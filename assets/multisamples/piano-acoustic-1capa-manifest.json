@@ -1,0 +1,389 @@
+{
+ "name": "piano-acoustic",
+ "rootMidi": 60,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/C1vH.wav",
+   "midi": 24,
+   "midiHigh": 25,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_26d.flac",
+   "midi": 26,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 27
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_28d.flac",
+   "midi": 28,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 29
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs1vH.wav",
+   "midi": 30,
+   "midiHigh": 31,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_32d.flac",
+   "midi": 32,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 32
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_33d.flac",
+   "midi": 33,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 34
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/B1vH.wav",
+   "midi": 35,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_37d.flac",
+   "midi": 37,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 38
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Ds2vH.wav",
+   "midi": 39,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_41d.flac",
+   "midi": 41,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 41
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs2vH.wav",
+   "midi": 42,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_44d.flac",
+   "midi": 44,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 44
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_45d.flac",
+   "midi": 45,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 46
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/B2vH.wav",
+   "midi": 47,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_49d.flac",
+   "midi": 49,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Ds3vH.wav",
+   "midi": 51,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_53d.flac",
+   "midi": 53,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 53
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs3vH.wav",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_56d.flac",
+   "midi": 56,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 56
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/A3vH.wav",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_59d.flac",
+   "midi": 59,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 59
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/C4vH.wav",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_62d.flac",
+   "midi": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 62
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Ds4vH.wav",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_65d.flac",
+   "midi": 65,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 65
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs4vH.wav",
+   "midi": 66,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_68d.flac",
+   "midi": 68,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 68
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/A4vH.wav",
+   "midi": 69,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_71d.flac",
+   "midi": 71,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 71
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/C5vH.wav",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_74d.flac",
+   "midi": 74,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 74
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Ds5vH.wav",
+   "midi": 75,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_77d.flac",
+   "midi": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 77
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs5vH.wav",
+   "midi": 78,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_80d.flac",
+   "midi": 80,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 80
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/A5vH.wav",
+   "midi": 81,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_83d.flac",
+   "midi": 83,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 83
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/C6vH.wav",
+   "midi": 84,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_86d.flac",
+   "midi": 86,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 86
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Ds6vH.wav",
+   "midi": 87,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_89d.flac",
+   "midi": 89,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 89
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs6vH.wav",
+   "midi": 90,
+   "midiHigh": 91,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_92d.flac",
+   "midi": 92,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/A6vH.wav",
+   "midi": 93,
+   "midiHigh": 94,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_95d.flac",
+   "midi": 95,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/C7vH.wav",
+   "midi": 96,
+   "midiHigh": 97,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_98d.flac",
+   "midi": 98,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 98
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Ds7vH.wav",
+   "midi": 99,
+   "midiHigh": 100,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_101d.flac",
+   "midi": 101,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 101
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/Fs7vH.wav",
+   "midi": 102,
+   "midiHigh": 103,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic-1capa/piano-acoustic-1capa_104d.flac",
+   "midi": 104,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 104
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/A7vH.wav",
+   "midi": 105,
+   "midiHigh": 106,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-acoustic/B7vH.wav",
+   "midi": 107,
+   "midiHigh": 108,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  }
+ ],
+ "__nota": "Densificado 27 zonas via rubberband (densify-bank.py, hueco-max 2).",
+ "license": "U Iowa MIS (dominio público, informal) — una capa",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo"
+}

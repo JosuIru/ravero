@@ -1,0 +1,149 @@
+{
+ "name": "Saz / Bağlama (Freesound fcerim, CC0)",
+ "rootMidi": 60,
+ "license": "CC0 1.0 — Freesound pack 40093 (fcerim), afinación medida por doble método",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Gl.mp3",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": -3.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Abl.mp3",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 9.8,
+   "brilloDb": 1.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_A.mp3",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Bb.mp3",
+   "midi": 46,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 12.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_C.mp3",
+   "midi": 48,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_D1N.mp3",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": 2.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_E.mp3",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.2,
+   "brilloDb": -3.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_F.mp3",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_G.mp3",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": -4.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Ab.mp3",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": -2.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Ah.mp3",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": 3.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Bbh.mp3",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127,
+   "brilloDb": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Bh.mp3",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 11.1,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Cs3h.mp3",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Dh.mp3",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 35.0,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Ebh.mp3",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 19.8,
+   "brilloDb": -0.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saz/Baglama_Eh.mp3",
+   "midi": 64,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.2,
+   "brilloDb": -3.4
+  }
+ ],
+ "__brillo": "brilloDb por archivo: scripts/build/igualar-brillo-por-muestra.py (2026-11-12)"
+}

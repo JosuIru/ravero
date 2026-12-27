@@ -1,0 +1,25 @@
+# LA WEB ANTIGUA LLEVA A LA NUEVA: gailu.net/desarrollo/ngmixer/ -> raverostudio.app
+# Va en la carpeta ngmixer de gailu.net, en lugar del .htaccess que hay (guardar antes una copia).
+#
+# Solo se redirigen las PAGINAS (la raiz y los .html), con su ruta y sus parametros. Los sonidos y scripts se
+# siguen sirviendo desde alli: los piden las pestanas ya abiertas (de otro dominio los bloquearia CORS) y los
+# Composer ya descargados. sw.js tampoco: un service worker redirigido no se actualiza, y el publicado es el
+# que se borra solo.
+#
+# 302 a proposito: el navegador no lo recuerda y se puede deshacer. Cuando lleve unos dias bien, cambiar a 301.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^((?:.+\.html)?)$ https://raverostudio.app/$1 [R=302,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "-processor\.js$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <Files "sw.js">
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+  </Files>
+</IfModule>

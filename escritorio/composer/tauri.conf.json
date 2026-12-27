@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Ravero Composer",
+  "version": "0.3.0",
+  "identifier": "net.gailu.ravero.composer",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "frontendDist": "../../dist/escritorio"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Ravero Composer",
+        "width": 900,
+        "height": 720,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "appimage"],
+    "shortDescription": "Compone por género y manda la canción a tu DAW por MIDI",
+    "linux": {
+      "deb": {
+        "depends": ["libgtk-3-0", "libwebkit2gtk-4.1-0", "libasound2"]
+      }
+    },
+    "icon": ["icons/icon.png"]
+  }
+}

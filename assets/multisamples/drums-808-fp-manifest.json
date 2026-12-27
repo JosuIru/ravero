@@ -1,0 +1,107 @@
+{
+  "name": "TR-808 (FreePats Synthesizer Percussion, CC0)",
+  "license": "CC0 1.0 — FreePats Synthesizer Percussion 2022-07-18",
+  "source": "freepats.zenvoid.org/Percussion/electric-percussion.html (SynthesizerPercussion-SFZ-20220718; sonidos sintetizados con Yoshimi/Geonkick por el proyecto FreePats). Mapeo GM igual que drums-808: kick 36, snare 38, clap 39, hats 42/46, toms 41/45/48, congas 62-64 (toms como sustituto: el pack no trae congas), cowbell 56 (claves como sustituto), cymbal 49, shaker 70",
+  "rootMidi": 36,
+  "type": "drums",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/Kick04.flac",
+      "midi": 36,
+      "midiHigh": 36,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/Snare09.flac",
+      "midi": 38,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/Clap01.flac",
+      "midi": 39,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/ClosedHiHat01-01.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/OpenHiHat02-01.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/Claves01.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/Cymbal01-01.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/LowTom02-01.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/MidTom02-01.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/HighTom02-01.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/LowTom02-02.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/MidTom02-02.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/HighTom02-02.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/drums-808-fp/Shaker04.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

@@ -1,0 +1,1497 @@
+[
+ {
+  "ruta": "scripts/eval/ab-emotion-contour.js",
+  "familia": "eval",
+  "nombre": "A/B CONTROLADO DEL CONTORNO EMOCIONAL.",
+  "pregunta": "Mismo género, misma emoción FORZADA (forceSongEmotion) y los MISMOS clips",
+  "alias": [
+   "eval:contorno"
+  ],
+  "textoBuscable": "scripts/eval/ab-emotion-contour.js a/b controlado del contorno emocional. mismo género, misma emoción forzada (forcesongemotion) y los mismos clips a/b controlado del contorno emocional. mismo género, misma emoción forzada (forcesongemotion) y los mismos clips regenerados dos veces, con `window.emotion_contour_shaping` como única variable. sin esto, comparar dos corridas es comparar dos canciones distintas: cada corrida del autodj es otra canción, y la varianza se come cualquier efecto.  mide dos descriptores, y la diferencia entre ellos es la lección (2026-08-03): - dirección: balance de signos de los intervalos (el zigzag). la capa acierta ~3/12. - registro: altura media de las voces que cantan. la capa acierta 10/12, con desplazamientos de hasta ±5 semitonos (classical −4,9 con tristeza, +4,1 con asombro; rock −2,7; pop ±1,5). o sea: la intención emocional sí llega, pero por el registro — que es lo que un oyente percibe como \"la melodía cae\" — no por el zigzag local. medir el descriptor equivocado hacía parecer que la capa no hacía nada (la primera lectura fue r=−0,10).  uso:  npm run eval:contorno node scripts/eval/ab-emotion-contour.js jazz,rock,classical tristeza,asombro",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/ab-emotion-roughness.js",
+  "familia": "eval",
+  "nombre": "A/B CONTROLADO DE LA ASPEREZA EMOCIONAL (emotion-roughness.js).",
+  "pregunta": "Mismo género, misma emoción FORZADA (forceSongEmotion) y los MISMOS clips",
+  "alias": [
+   "eval:aspereza"
+  ],
+  "textoBuscable": "scripts/eval/ab-emotion-roughness.js a/b controlado de la aspereza emocional (emotion-roughness.js). mismo género, misma emoción forzada (forcesongemotion) y los mismos clips a/b controlado de la aspereza emocional (emotion-roughness.js). mismo género, misma emoción forzada (forcesongemotion) y los mismos clips regenerados dos veces, con `window.emotion_roughness_shaping` como única variable. hermano de ab-emotion-contour.js.  mide la aspereza de la línea con la misma definición que eval:artistica (proporción de intervalos melódicos de 1/6/11 st módulo 12 en las voces que cantan), para que la sonda y la auditoría de corpus hablen el mismo idioma.  control negativo integrado: cada género se mide con furia (disonancia 0,50, dosis plena — el delta debe ser positivo) y con serenidad (0,06, bajo el umbral — el delta debe ser ~0). sin la fila de serenidad un delta positivo no significa nada: podría ser la varianza de regenerar (lección: grupo de control en la misma tanda, siempre).  uso:  npm run eval:aspereza node scripts/eval/ab-emotion-roughness.js jazz,rock,metal furia,serenidad",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/amp-guitarra-suma.js",
+  "familia": "eval",
+  "nombre": "¿Cuánto satura de más el amp COMPARTIDO cuando suenan varias cuerdas a la vez?",
+  "pregunta": "¿Cuánto satura de más el amp COMPARTIDO cuando suenan varias cuerdas a la vez?",
+  "alias": [
+   "eval:ampsuma"
+  ],
+  "textoBuscable": "scripts/eval/amp-guitarra-suma.js ¿cuánto satura de más el amp compartido cuando suenan varias cuerdas a la vez? ¿cuánto satura de más el amp compartido cuando suenan varias cuerdas a la vez? ¿cuánto satura de más el amp compartido cuando suenan varias cuerdas a la vez? el amp por pista (getsharedguitarvoiceamp) mete todas las voces de la pista por una sola cadena. eso es lo que hace un guitarrista real —y es lo que da el power chord, porque las cuerdas se intermodulan dentro del amp— pero tiene una consecuencia que hay que medir: el waveshaper ve la suma, no una nota. con n cuerdas entra n veces más señal de la que se usó para calibrar el drive, y un saturador es no lineal: el doble de entrada no da el doble de salida, da más distorsión.  la compensación es una constante, guitar_amp_shared_input = 0.7, y su comentario dice estar calibrada para \"un acorde de 2-3 notas\". un rasgueo de rítmica son 5-6 cuerdas. esta sonda mide si esa constante aguanta ahí o si el rasgueo entra al shaper mucho más caliente.  método: se extrae connectguitarvoiceamp del fuente vivo (no una copia: una copia mediría mi transcripción, no el amp que suena) y se renderiza en offlineaudiocontext, que es determinista. dos montajes con la misma señal de entrada: a) por voz     — cada cuerda su cadena, se suman después (el mundo pre-08-04) b) compartido  — cuerdas → input(0.7) → una cadena  se comparan a igualdad de nivel (se normaliza el rms antes de mirar el timbre): lo que importa no es que uno suene más alto —eso lo arregla un fader— sino si el reparto de energía cambia, que es lo que se oye como \"fina\", \"saturada\" o \"emborronada\".  uso: node scripts/eval/amp-guitarra-suma.js [--drive 60] [--input 0.7]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/arco-de-capas.js",
+  "familia": "eval",
+  "nombre": "EL ARCO DE CAPAS",
+  "pregunta": "¿entran voces cuando sube la energía, o al revés?",
+  "alias": [
+   "eval:arco"
+  ],
+  "textoBuscable": "scripts/eval/arco-de-capas.js el arco de capas ¿entran voces cuando sube la energía, o al revés? el arco de capas — ¿entran voces cuando sube la energía, o al revés? sospecha (2026-08-22, leyendo eval:dramaturgia): la correlación densidad↔energía sale negativa en hardtechno (−0,38), house (−0,37) y acid (−0,30). si eso es real, el arreglo de club está contradiciendo su propio idioma: el desarrollo de baile es aditivo —entra el hat abierto, entra el segundo plano, entra el pad— y la ruptura es la sustracción brusca. que haya menos material cuando sube la energía es la lógica de la canción, no la del club.  qué mide, y por qué así: - capas activas por compás, repartidas por familia (percusión / bajo / armonía / lead). no notas: capas. que el lead meta el doble de notas no es \"entrar una voz\"; lo que se oye como desarrollo es que aparezca un elemento que antes no estaba. - agrupadas por fase macro, y la correlación capas↔energía compás a compás. - en compases, nunca en segundos: aquí una canción son ~96-128 compases y las secciones duran decenas. la ventana por defecto es 128 = una canción entera y pico. una ventana corta no diría \"no sé\", diría \"no hay efecto\" (docs/testing.md).  a/b pareado y control negativo (las dos reglas que ya costaron cinco hipótesis): cada género se mide tres veces en la misma tanda y con la misma canción (songcounter fijo, para que la receta y el bpm no cambien entre condiciones — la varianza entre pasadas del mismo género llega a 5×): 1. base            — tal cual está hoy. 2. sin-plan-capas  — con section_layer_plan=false. es la palanca que se supone que gobierna qué capas entran en cada sección: si el arco lo dirige ella, apagarla tiene que mover la medida. 3. control         — con celta_respira=false, que en electrónica no puede hacer nada (es el aire de fin de frase del fiddle celta). lo que mueva esta condición es el suelo de ruido de la sonda.  y la regla de lectura, que es lo que hace útil todo lo anterior: si el control se mueve tanto como sin-plan-capas, la respuesta es \"esto no concluye\" — no \"ha cambiado un poco\".  uso: node scripts/eval/arco-de-capas.js node scripts/eval/arco-de-capas.js --genres=techno,hardtechno,house --bars=128",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/atmosphere-freeze-bench.js",
+  "familia": "eval",
+  "nombre": "Benchmark + verificación de la CAMA CONGELADA de la atmósfera (PR feat/atmosphere-freeze).",
+  "pregunta": "Mide, en Chrome headless y con el módulo AISLADO (solo atmosphere-layer.js + stubs),",
+  "alias": [
+   "eval:atmofreeze"
+  ],
+  "textoBuscable": "scripts/eval/atmosphere-freeze-bench.js benchmark + verificación de la cama congelada de la atmósfera (pr feat/atmosphere-freeze). mide, en chrome headless y con el módulo aislado (solo atmosphere-layer.js + stubs), benchmark + verificación de la cama congelada de la atmósfera (pr feat/atmosphere-freeze).  mide, en chrome headless y con el módulo aislado (solo atmosphere-layer.js + stubs), el tiempo de render de un offlineaudiocontext para tres grafos — la velocidad de render offline es proporcional al coste de cpu del grafo en vivo: a) los ~27 elementos procedurales construidos a la vez (el estado pre-poda: todo procesando aunque el género use 2), con los pesos del género en los activos b) solo los elementos activos del género (el estado post-poda por elemento) c) la cama congelada: un único buffersource en bucle (el estado con freeze) y verifica además que la cama de ingravidez (mood ancestral) renderiza no muda.  uso:  node scripts/eval/atmosphere-freeze-bench.js requiere: node_modules del repo (puppeteer-core) y chrome/chromium instalado.",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/audible-variety.js",
+  "familia": "eval",
+  "nombre": "VARIEDAD AUDIBLE POR GÉNERO",
+  "pregunta": "\"¿la variedad de las tablas llega al oído?\"",
+  "alias": [
+   "eval:variety:audible"
+  ],
+  "textoBuscable": "scripts/eval/audible-variety.js variedad audible por género \"¿la variedad de las tablas llega al oído?\" variedad audible por género — \"¿la variedad de las tablas llega al oído?\" (foco 2026-07-05: eval:variety mide dimensiones simbólicas —receta, lead, escala—; este mide si dos canciones del mismo género suenan distintas.)  método: n canciones por género (reroll entre ellas, género clavado como el harness oficial), huella sonora de cada una con el auditor audible real (window.auditaudiblegenre: lufs k-weighted, crest, ataques/s, centroide, rango espectral, repetición) y distancia media entre pares de canciones, normalizada por dimensión. dos canciones con distinta receta pero la misma huella = variedad cosmética (existe en datos, no en el altavoz).  veredicto (umbrales iniciales, calibrar con el uso): audible    ≥ 0.30  las canciones se distinguen con métricas de oído justa      0.18-0.30  se distinguen poco — revisar de oído cosmetica  < 0.18  suenan iguales aunque las tablas varíen  uso: npm run eval:variety:audible node scripts/eval/audible-variety.js --genres=celtic,trance --songs=4 --secs=10 node scripts/eval/audible-variety.js --out=reportes/audible-variety.json",
+  "ultimoCambio": "2026-07-15",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/audio-metrics.js",
+  "familia": "eval",
+  "nombre": "Métricas objetivas de timbre del kick por (sub)género",
+  "pregunta": "\"medidor\" reutilizable.",
+  "alias": [
+   "eval:audio"
+  ],
+  "textoBuscable": "scripts/eval/audio-metrics.js métricas objetivas de timbre del kick por (sub)género \"medidor\" reutilizable. métricas objetivas de timbre del kick por (sub)género — \"medidor\" reutilizable.  análogo a perplexity.js pero para audio: en vez de oír, mide. recrea la cadena de síntesis del kick de la ruta nativa (src/audio/trigger-kick.js: sine sweep + sub + click → drive pre-saturación → waveshaper tanh) muestra a muestra en js plano (sin deps, sin web audio) y calcula métricas de señal. usa la misma tabla de carácter que el runtime (src/audio/kick-character.js, isomorfo).  qué valida (corrección, no gusto): - crest factor (peak/rms): bajo = más saturado/distorsionado. - rms: cuerpo/loudness. - harmonicratio (energía banda alta / banda baja por fft): alto = más armónicos de distorsión. - decay_ms: longitud (rumble vs corto). - peak: debe quedar acotado (~0.79 por el tanh) → el drive no dispara el volumen. - veredicto automático: agresivo ok si satura más y pesa más que el neutro base, sin clipear; neutros deben quedar idénticos al kick base.  uso:  node scripts/eval/audio-metrics.js [--sr 44100] [--dur 0.5]",
+  "ultimoCambio": "2026-05-27",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/bajo-al-cambiar-de-genero.js",
+  "familia": "eval",
+  "nombre": "¿El bajo CAMBIA al cambiar de género?",
+  "pregunta": "¿El bajo CAMBIA al cambiar de género?",
+  "alias": [
+   "eval:bajocambio"
+  ],
+  "textoBuscable": "scripts/eval/bajo-al-cambiar-de-genero.js ¿el bajo cambia al cambiar de género? ¿el bajo cambia al cambiar de género? ¿el bajo cambia al cambiar de género? oído del usuario: \"al pasar a ragamuffin sigue el bajo machacando\". la palabra clave es sigue. medido por separado, el bajo de raggamuffin es razonable (3,7 notas por compás, duraciones de 2-4 pasos), así que la queja probablemente no es \"el bajo de raggamuffin es denso\" sino \"el bajo no se entera de que hemos cambiado de género\" y arrastra el patrón del anterior — que en rock son corcheas continuas.  esta sonda arranca en un género, mide el bajo, cambia al otro en vivo y vuelve a medir, comparando tres cosas que deberían cambiar todas: · el instrumento del canal · el patrón rítmico (firma de pasos ocupados por compás) · la densidad (notas por compás)  medir el género aislado no vale para esto: arrancar limpio en raggamuffin da el patrón correcto aunque en una transición real se quede pegado el anterior. hay que ejercitar la transición, que es justo lo que oye el usuario.  uso: node scripts/eval/bajo-al-cambiar-de-genero.js [--de=rock] [--a=raggamuffin] [--secs=30]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/banco-de-oido.js",
+  "familia": "eval",
+  "nombre": "BANCO DE OÍDO",
+  "pregunta": "que cada juicio del usuario deje de evaporarse",
+  "alias": [],
+  "textoBuscable": "scripts/eval/banco-de-oido.js banco de oído que cada juicio del usuario deje de evaporarse banco de oído — que cada juicio del usuario deje de evaporarse el cuello de botella del proyecto es que solo una persona puede decir si algo suena bien, y hoy cada uno de esos juicios se emite, se aplica y se pierde. este archivo los guarda, y —lo importante— los contrasta con lo que dicen los detectores automáticos.  ese contraste es la única forma de saber si la medición automática sirve para algo:  · el oído dice mal y los detectores callan  → hueco: falta un detector (o el umbral está demasiado alto, que es lo que pasó con el acordeón: quiensono avisaba a partir de 5 semitonos y aquello estiraba 2-3). · el oído dice bien y los detectores gritan → ruido: falsos positivos que acabarán haciendo que nadie mire el informe. · coinciden                                 → la métrica está calibrada ahí.  el objetivo no es sustituir el oído: es dejar de gastarlo dos veces en lo mismo. un defecto juzgado una vez se convierte en vigilancia permanente sobre los 64 géneros.  uso: npm run oido -- --mal balkan \"los acordeones se mezclan y suenan desafinados\" npm run oido -- --bien celtic \"ahora sí suena a sesión irlandesa\" npm run oido -- --lista npm run oido -- --contraste          ← lo que mide si la herramienta funciona  el registro vive en docs/banco-de-oido.jsonl (una línea por juicio, versionado en git: es de las pocas cosas del repo que no se puede reconstruir a partir del código).",
+  "ultimoCambio": "2026-07-28",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/band-melody-scoreboard.js",
+  "familia": "eval",
+  "nombre": "MARCADOR DE CALIDAD MELÓDICA DE BANDA (headless, app real).",
+  "pregunta": "Convierte \"suena cutre/triste/deambula\" en NÚMEROS que deben mejorar, para arreglar",
+  "alias": [
+   "eval:bandmelody"
+  ],
+  "textoBuscable": "scripts/eval/band-melody-scoreboard.js marcador de calidad melódica de banda (headless, app real). convierte \"suena cutre/triste/deambula\" en números que deben mejorar, para arreglar marcador de calidad melódica de banda (headless, app real).  convierte \"suena cutre/triste/deambula\" en números que deben mejorar, para arreglar el motor de frase de banda de forma verificable (no a fe). por cada género de banda deja al compositor llenar clips en la app real y mide, sobre las pistas melódicas:  - offscalepct : % de notas fuera de la escala vigente (notas \"mal\"/desafinadas). - pitchesunicos: nº de clases de altura distintas (variedad; pocas = pobre). - topnotepct  : % de notas que son la misma nota más repetida (martilleo; alto = \"una nota\"). - repconsecpct: % de pares consecutivos con el mismo pitch (deambuleo/pegado). - saltomedio  : intervalo medio |semitonos| entre notas consecutivas (0 = plano). - cutrescore  : 0..100, peor cuanto más alto (combina los de arriba). el número a bajar.  no mide nivel (pico/rms) — eso es render de audio (window.__renderaheadprobe, con el directo parado). aquí medimos la composición, que es la queja \"cutre/deambula/notas mal\".  uso: node scripts/eval/band-melody-scoreboard.js node scripts/eval/band-melody-scoreboard.js --genres=balkan,salsa,jazz --secs=14",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/calibrar-vara.js",
+  "familia": "eval",
+  "nombre": "CALIBRAR LA VARA",
+  "pregunta": "qué eje del TEMAZO predice el gusto del oyente (frente 1, plan 2026-09-08).",
+  "alias": [
+   "eval:calibrar"
+  ],
+  "textoBuscable": "scripts/eval/calibrar-vara.js calibrar la vara qué eje del temazo predice el gusto del oyente (frente 1, plan 2026-09-08). calibrar la vara — qué eje del temazo predice el gusto del oyente (frente 1, plan 2026-09-08). entrada: el json que exporta `veredictos.exportar()` desde el panel (o varios). cada veredicto trae el temazo y sus ejes en el instante de la escucha, más género, cara, forma y plan. salida: por eje, la correlación con el veredicto (+1/0/−1), el nº de muestras y una lectura; por género, la media del gusto; y las canciones peor y mejor valoradas con sus números.  uso: node scripts/eval/calibrar-vara.js veredictos-2026-09-08.json [otro.json …] regla de lectura: con menos de 10 veredictos por eje no hay hallazgo, hay anécdota.",
+  "ultimoCambio": "2026-09-08",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/capas-sin-lector.js",
+  "familia": "eval",
+  "nombre": "CAPAS SIN LECTOR",
+  "pregunta": "qué capas del motor están escritas y NUNCA se ejecutan.",
+  "alias": [
+   "eval:capas"
+  ],
+  "textoBuscable": "scripts/eval/capas-sin-lector.js capas sin lector qué capas del motor están escritas y nunca se ejecutan. capas sin lector — qué capas del motor están escritas y nunca se ejecutan.  por qué existe: en una sola sesión aparecieron tres capas pobladas y mudas — el portamento que el sampler ignoraba, el meend que competía por las sobras de un sorteo, y el idioma de ornamentación electrónica, con perfil para 24 géneros, cuya única llamada estaba en una rama por la que los electrónicos no pasan (cero ejecuciones en techno y en trance). las tres se encontraron a mano, y las tres con el mismo gesto: poner un contador dentro del bloque en vez de fiarse de que se ejecuta. esto lo hace de una vez y para todas.  uso: node scripts/eval/capas-sin-lector.js node scripts/eval/capas-sin-lector.js --generos arabic,techno,blues --segundos 60  cómo funciona. envuelve en caliente todas las funciones globales que parecen capas (`applyxxx`, `ensurexxx`, `*idiom`) contando sus llamadas, deja sonar el género y reporta cuáles no se invocaron ni una vez. lo que mide es ejecución, no existencia: un guardián estático ve la llamada en el código y da por buena una rama que en la práctica nunca se recorre, que es exactamente cómo sobrevivieron estas tres.  cómo leer el resultado — y esto importa tanto como el número: · \"0 llamadas\" no es un bug por sí solo. muchas capas son de un género o de un momento concreto (el idioma flamenco en techno debe dar 0, y el gesto del drop solo en el drop). lo que hay que buscar es una capa que dé 0 en el género al que dice servir. · por eso el informe agrupa por género y marca con ▲ las capas cuyo nombre casa con el género medido y aun así no se ejecutan. ese es el hallazgo; el resto es contexto. · una capa que se llama mucho tampoco garantiza que haga algo: puede entrar y salir por un gate interno. para eso hace falta un contador dentro, como el de `__portamentostats`.",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/celta-adornos-en-arco.js",
+  "familia": "eval",
+  "nombre": "¿Cómo suenan los adornos celtas en un banco de ARCO?",
+  "pregunta": "¿Cómo suenan los adornos celtas en un banco de ARCO?",
+  "alias": [],
+  "textoBuscable": "scripts/eval/celta-adornos-en-arco.js ¿cómo suenan los adornos celtas en un banco de arco? ¿cómo suenan los adornos celtas en un banco de arco? ¿cómo suenan los adornos celtas en un banco de arco? (2026-09-09) el cut/roll celta se escribe como notas de 1 paso. en un whistle o una gaita eso es idiomático; en un violín cada nota es un ataque de arco nuevo. esta sonda mide cuántas notas de adorno hay en el lead, cuánto duran en milisegundos y cuánto tarda en arrancar el sample del violín — que es lo que decide si el adorno se oye como adorno o como raspado. const http=require('http'), fs=require('fs'), path=require('path'), puppeteer=require('puppeteer-core'); const raiz=path.resolve(__dirname,'..','..'); const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml'}; function server(){return new promise(r=>{const s=http.createserver((rq,rs)=>{const rel=decodeuricomponent(rq.url.split('?')[0]).replace(/^\\/+/,'')||'index.html';const abs=path.join(raiz,rel);if(!abs.startswith(raiz)||!fs.existssync(abs)||fs.statsync(abs).isdirectory()){rs.writehead(404);rs.end();return;}rs.writehead(200,{'content-type':mime[path.extname(abs)]||'application/octet-stream','cache-control':'no-store'});fs.createreadstream(abs).pipe(rs);});s.listen(0,'127.0.0.1',()=>r(s));});} (async()=>{ const s=await server(); const port=s.address().port; const browser=await puppeteer.launch({executablepath:'/usr/bin/google-chrome-stable',headless:'new',args:['--autoplay-policy=no-user-gesture-required','--no-sandbox','--mute-audio', '--use-fake-device-for-media-stream']}); const page=await browser.newpage(); await page.goto(`http://127.0.0.1:${port}/index.html`,{waituntil:'networkidle2',timeout:60000}); arranque igual que audita-genero.js (por los mismos botones que el usuario): lo demás no levanta el autodj en headless y la sonda mide cero. await page.evaluate(async (g)=>{ document.getelementbyid('playbtn')?.click(); await new promise(r=>settimeout(r,800)); if(!window.state.autocomposerenabled) document.getelementbyid('autodjheaderbtn')?.click(); await new promise(r=>settimeout(r,800)); const sel=document.queryselector('select#autodjgenreunified'); if(sel){ sel.value=g; sel.dispatchevent(new event('change',{bubbles:true})); } }, 'celtic'); await new promise(r=>settimeout(r,30000)); forzar el arco: la paleta de celta sortea violín 2 de cada 7 canciones y la sonda tiene que medir ese caso, no el que salga. se asigna el banco y se deja reescribir unos compases. await page.evaluate(()=>{ try{ if(typeof window.assigninstrumenttotrack==='function') window.assigninstrumenttotrack('lead','violin'); window.state.autocomposersessionleadbank='violin'; const cs=(window.arrangementstate?.clips||[]).filter(c=>/lead/.test(string(c.trackid||''))); for(const c of cs){ const mc=c.midiclipid&&window.midiclips?window.midiclips[c.midiclipid]:null; if(mc) mc.notes=[]; } }catch(e){} }); await new promise(r=>settimeout(r,30000)); const res=await page.evaluate(async()=>{ const out={}; const st=window.state||{}; out.bpm=math.round(st.bpm||0); out.pasoms=math.round(60000/(st.bpm||120)/4); 1) notas del lead escritas en los clips",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/celula-ritmica-electronica.js",
+  "familia": "eval",
+  "nombre": "EVAL",
+  "pregunta": "¿tiene FRASE el ritmo de la electrónica, o es un sorteo por compás?",
+  "alias": [
+   "eval:celula"
+  ],
+  "textoBuscable": "scripts/eval/celula-ritmica-electronica.js eval ¿tiene frase el ritmo de la electrónica, o es un sorteo por compás? eval — ¿tiene frase el ritmo de la electrónica, o es un sorteo por compás? motivo (2026-08-30, el usuario): \"en lo electrónico también hay fraseo y suena simple muchas veces\". hasta hoy solo el riff hipnótico congelaba su ritmo; el resto de electrónicos re-sorteaba las duraciones enteras en cada compás, así que el motivo —que son alturas y ritmo— no se reconocía al volver.  qué mide, compás a compás y por género: - célula que vuelve: % de compases cuyo patrón de duraciones repite el del compás anterior. es la vara directa de \"hay una frase que se enuncia y se repite\". - patrones distintos: cuántos patrones rítmicos únicos salen en la tirada. con sorteo por compás son casi tantos como compases; con célula, unos pocos por frase. - notas por compás: media y desviación (la densidad no debe cambiar con esto).  compara el motor con la célula activa (por defecto) contra el sorteo por compás (electronic_rhythm_cell = false), que es el control negativo en la misma tirada.  uso: node scripts/eval/celula-ritmica-electronica.js [compases] [genero,genero…]",
+  "ultimoCambio": "2026-08-30",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/censo-compone-y-no-suena.js",
+  "familia": "eval",
+  "nombre": "CENSO \"COMPONE Y NO SUENA\"",
+  "pregunta": "canción entera, todos los géneros.",
+  "alias": [
+   "eval:mudos"
+  ],
+  "textoBuscable": "scripts/eval/censo-compone-y-no-suena.js censo \"compone y no suena\" canción entera, todos los géneros. sucedida (2026-09-17) por `npm run censo -- --lectores=compone-y-no-suena` (scripts/eval/lectores/): una sola pasada del arnés común sirve a todos los lectores, con reloj virtual (sin él fader_slew dejaba pegado a 0 lo que callaba en el groove) y caché por huella del código. se conserva hasta confirmar que nadie la necesita; no añadir nada aquí. censo \"compone y no suena\" — canción entera, todos los géneros. la ficha (`npm run audita`) ya avisa de pistas con notas y fader a cero, pero mira una ventana de 90 s: un cero en el break es descanso, no defecto. aquí se recorre la canción entera compás a compás (harness síncrono: runautocomposerbar + mantenimiento, sin reloj de pared) y, para cada pista melódica, se cuenta en cuántos compases tiene notas escritas y en cuántos de esos su canal está a cero. lo que se busca es trabajo tirado: pistas que se componen y no llegan al aire la mayor parte del tema, o nunca.  uso: node scripts/eval/censo-compone-y-no-suena.js                       # todos los géneros node scripts/eval/censo-compone-y-no-suena.js --genres=blues,funk --bars=96 --port=8191 node scripts/eval/censo-compone-y-no-suena.js --out=reportes/eval/compone-y-no-suena-a.json  salida: tabla por género/pista (compases con notas, % de ellos mudos, racha muda más larga, fases en que enmudece) y json en reportes/eval/. umbral de aviso: >= 50 % mudo o racha >= 16. ojo: no correr con el directo abierto (roba cpu al audio).",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/censo-de-bateria.js",
+  "familia": "eval",
+  "nombre": "CENSO DE BATERÍA",
+  "pregunta": "¿toca un baterista o suena una caja de ritmos?",
+  "alias": [
+   "eval:bateria"
+  ],
+  "textoBuscable": "scripts/eval/censo-de-bateria.js censo de batería ¿toca un baterista o suena una caja de ritmos? censo de batería — ¿toca un baterista o suena una caja de ritmos? el usuario, sobre los géneros de banda: \"la percusión suena a caja de ritmos\". esta sonda no opina: engancha el disparador real de pasos de percusión (`triggerarrangementtrackstep`) y apunta, golpe a golpe, compás, paso, pista, velocity y desviación respecto al grid. con eso contesta a las tres preguntas que separan a un baterista de una caja:  1. repetición — ¿cuántos compases distintos hay? se toma la huella del compás (qué pasos suenan en kick/snare/hihat) y se mide qué porcentaje de compases repiten la huella más frecuente. una caja de ritmos da ~100 %. 2. dinámica — ¿hay mano izquierda? por pista: cuántos niveles distintos de velocity, su desviación típica y qué porcentaje son golpes flojos (<0,6 del máximo de la pista) = los fantasmas que hacen que una caja respire. 3. fills — los compases cuya huella no es la dominante: cuántos son y si caen donde un baterista los pone (final de frase de 4 u 8 compases). 4. microtiming — desviación media en ms respecto al grid perfecto (el humanize que de verdad llega al audio, no el que dice el slider).  uso: node scripts/eval/censo-de-bateria.js --generos=rock,funk --segundos=120 [--semilla=7]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/censo-de-faders.js",
+  "familia": "eval",
+  "nombre": "¿Cuánto rato está cada pista con el fader a CERO?",
+  "pregunta": "¿Cuánto rato está cada pista con el fader a CERO?",
+  "alias": [
+   "eval:faders"
+  ],
+  "textoBuscable": "scripts/eval/censo-de-faders.js ¿cuánto rato está cada pista con el fader a cero? ¿cuánto rato está cada pista con el fader a cero? ¿cuánto rato está cada pista con el fader a cero? la orquestación por sección (sectionorchestration.resolvetrackvolumes, aplicada en run-bar.js) silencia las pistas que no pertenecen a la sección en curso. eso es correcto y es lo que da estructura —el verso no suena como el estribillo—, pero no hay ninguna medida de cuánto rato acaba muda cada pista. y \"no se oye la guitarra\" puede significar dos cosas muy distintas: que suene baja (eso lo mide eval:balance) o que no suene la mayor parte del tiempo. los dos síntomas se oyen igual y se arreglan de forma opuesta.  esta sonda muestrea el volumen real de cada canal a intervalos regulares y reporta el porcentaje de muestras a cero, además de la racha muda más larga —que es lo que de verdad se percibe: un 40 % repartido en pausas de dos compases no se nota, y el mismo 40 % en una sola tirada es \"la guitarra ha desaparecido\"—.  ojo al leerla: un cero aquí no es un error. es la pregunta de si la política de secciones es la que se quiere para ese rol en ese género: la rítmica de rock debería sonar casi siempre (es el motor del género), pero una pista de color puede estar muda a propósito la mayor parte del tema.  uso: node scripts/eval/censo-de-faders.js [--genres=rock,metal] [--secs=60]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/censo-de-nodos-vivos.js",
+  "familia": "eval",
+  "nombre": "CENSO DE NODOS VIVOS",
+  "pregunta": "¿quién deja basura en el grafo de audio?",
+  "alias": [
+   "eval:nodos"
+  ],
+  "textoBuscable": "scripts/eval/censo-de-nodos-vivos.js censo de nodos vivos ¿quién deja basura en el grafo de audio? censo de nodos vivos — ¿quién deja basura en el grafo de audio? (2026-09-15) por qué existe. el 09-15 se cazó una fuga en `electronic-percussion.js`: creaba 2-3 nodos por golpe y no los desconectaba nunca — 973 de 1.458 nodos huérfanos, 2.021 vivos al minuto tres. se cazó a mano, con un parcheo improvisado. esta vara lo vuelve repetible: parchea los `create*` del audiocontext, guarda el origen (primer marco de pila que cae dentro de `src/`) y cuenta cuántos de cada origen siguen sin desconectar al cabo de n minutos de directo.  un nodo vivo no es una fuga por sí solo, y el total tampoco lo dice. cuatro trampas, las dos primeras pagadas el día que se escribió esto: 1. el grafo permanente (buses, máster, colchones) se crea una vez y vive toda la sesión: cuenta alta y correcta. 2. el total incluye las voces en vuelo, así que sube y baja con lo que esté sonando en el instante de la foto. la misma house dio +14, −17 y +73 por minuto sin que cambiara nada del código: leer la pendiente del total como si fuera la fuga es engañarse. 3. (2026-09-15) un nodo permanente —creado una vez y conectado a propósito toda la canción— tiene el ratio alto para siempre y no es una fuga. aquí cayó `continuous-automation`, los lfo que ondulan pan y send de reverb: acusado con 5 vivos de 9 creados, e idéntico a los 2 y a los 6 minutos. cero crecimiento.  4. (2026-09-15) un cache que se va llenando —bancos de filtros, colchones por pista— crea nodos nuevos y los conserva todos mientras se llena: la firma exacta de una fuga. aquí cayó `resonancia-simpatica`, cuyos bancos están cacheados por (ctx, banco, destino) y acotados por ahí. lo que lo separa de una fuga es que el cache satura.  por eso se miden tres fotos y la fuga pide las tres cosas a la vez: · no suelta lo que crea       (huérfanos de la ventana ≥ 50 %) · crea bastante               (≥ 8 en la ventana, ≥ 4 en la segunda mitad: no es ruido) · y sigue creando al final    (ritmo de la 2ª mitad ≥ la mitad del de la 1ª) sin la tercera, todo cache a medio llenar sale acusado. un origen que cumple las dos primeras pero se desploma en la tercera se marca \"se llenó y paró: cache, no fuga\".  lo que acusa de verdad es el ratio huérfanos por origen, y medido sobre la ventana, no sobre el acumulado desde el arranque: de lo que ese sitio creó mientras se medía, ¿cuánto sigue conectado al final? un sitio que creó 1.166 nodos y tiene 8 vivos está devolviéndolos todos (voces en vuelo); uno que creó 22 en la ventana y sigue con los 22 vivos no ha devuelto ninguno — eso es la fuga. contra el acumulado, en cambio, el grafo permanente del arranque contamina el número para siempre (trampa 3), que es lo que mandó a perseguir un fantasma. la tabla enseña los dos: el de ventana juzga, el acumulado da contexto. ",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/check-virtual-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿A QUÉ RESUELVE UN GÉNERO VIRTUAL TRAS LA PRIMERA FRONTERA DE CANCIÓN?",
+  "pregunta": "¿A QUÉ RESUELVE UN GÉNERO VIRTUAL TRAS LA PRIMERA FRONTERA DE CANCIÓN?",
+  "alias": [
+   "sonda:virtual"
+  ],
+  "textoBuscable": "scripts/eval/check-virtual-probe.js sonda: ¿a qué resuelve un género virtual tras la primera frontera de canción? ¿a qué resuelve un género virtual tras la primera frontera de canción? sonda: ¿a qué resuelve un género virtual tras la primera frontera de canción? (2026-08-07)  un género virtual no es un género: es un nombre que el setter resuelve a otro, con su receta y su palimpsesto. lo que se pide y lo que suena pueden no coincidir, y la trampa es que la discrepancia no aparece al arrancar sino en el reroll: hay que esperar a la frontera de canción natural, con el género ya fijado, para ver a qué se queda de verdad.  portada al andamiaje común el 2026-09-21. al portarla se descubrió que arrastraba **30 líneas muertas tras un `return`**, silenciadas con un `eslint-disable no-unreachable`: era la tabla de longevidad de la sonda de la que se copió, que aquí no pintaba nada.  node scripts/eval/check-virtual-probe.js twilight",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/coste-cuerda-fisica.js",
+  "familia": "eval",
+  "nombre": "Coste del worklet de cuerda: cuánto tarda en renderizar N voces simultáneas frente al camino",
+  "pregunta": "sustractivo. Offline (más rápido que el reloj), así que el número que importa es la RELACIÓN.",
+  "alias": [
+   "eval:cuerda:coste"
+  ],
+  "textoBuscable": "scripts/eval/coste-cuerda-fisica.js coste del worklet de cuerda: cuánto tarda en renderizar n voces simultáneas frente al camino sustractivo. offline (más rápido que el reloj), así que el número que importa es la relación. coste del worklet de cuerda: cuánto tarda en renderizar n voces simultáneas frente al camino sustractivo. offline (más rápido que el reloj), así que el número que importa es la relación. const http=require('http'), fs=require('fs'), path=require('path'), puppeteer=require('puppeteer-core'); const raiz=path.resolve(__dirname,'..','..'); const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml'}; function server(){return new promise(r=>{const s=http.createserver((rq,rs)=>{const rel=decodeuricomponent(rq.url.split('?')[0]).replace(/^\\/+/,'')||'index.html';const abs=path.join(raiz,rel);if(!abs.startswith(raiz)||!fs.existssync(abs)||fs.statsync(abs).isdirectory()){rs.writehead(404);rs.end();return;}rs.writehead(200,{'content-type':mime[path.extname(abs)]||'application/octet-stream','cache-control':'no-store'});fs.createreadstream(abs).pipe(rs);});s.listen(0,'127.0.0.1',()=>r(s));});} (async()=>{ const s=await server(); const port=s.address().port; const browser=await puppeteer.launch({executablepath:'/usr/bin/google-chrome-stable',headless:'new',args:['--autoplay-policy=no-user-gesture-required','--no-sandbox']}); const page=await browser.newpage(); await page.goto(`http://127.0.0.1:${port}/index.html`,{waituntil:'networkidle2',timeout:60000}); await new promise(r=>settimeout(r,4000)); const res=await page.evaluate(async()=>{ const seg=4, sr=44100; async function medir(voces, tipo){ const ctx=new offlineaudiocontext(1, sr*seg, sr); if(tipo==='cuerda') await window.cuerdafisica.asegurarmodulo(ctx); const t0=performance.now(); for(let v=0; v<voces; v++){ const hz=110*math.pow(2,(v%12)/12); if(tipo==='cuerda'){ const n=window.cuerdafisica.construir(ctx, window.cuerdafisica.presets['cuerda-sitar'].cuerda, hz, 0.8, v*0.05, 3); if(n) n.salida.connect(ctx.destination); } else { sustractivo equivalente: 2 osc + filtro + ganancia const o1=ctx.createoscillator(), o2=ctx.createoscillator(), f=ctx.createbiquadfilter(), g=ctx.creategain(); o1.type='sawtooth'; o2.type='square'; o1.frequency.value=hz; o2.frequency.value=hz; o2.detune.value=7; f.type='lowpass'; f.frequency.value=2600; g.gain.value=0.2; o1.connect(f); o2.connect(f); f.connect(g); g.connect(ctx.destination); o1.start(v*0.05); o2.start(v*0.05); o1.stop(v*0.05+3); o2.stop(v*0.05+3); } } await ctx.startrendering(); return +(performance.now()-t0).tofixed(0); } const out={}; for(const v of [1,4,8,16]){ out[`cuerda x${v}`]=await medir(v,'cuerda'); out[`sustrac x${v}`]=await medir(v,'sustractivo'); } out.segundosrenderizados=seg;",
+  "ultimoCambio": "2026-09-10",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/curva-de-coste.js",
+  "familia": "eval",
+  "nombre": "CURVA DE COSTE",
+  "pregunta": "¿cuesta lo mismo el segundo 60 que el segundo 10?",
+  "alias": [
+   "eval:curvacoste"
+  ],
+  "textoBuscable": "scripts/eval/curva-de-coste.js curva de coste ¿cuesta lo mismo el segundo 60 que el segundo 10? curva de coste — ¿cuesta lo mismo el segundo 60 que el segundo 10? nace de una queja (2026-09-15, el usuario: \"fusion se ralentiza… asiandub también, igual es error de ravero\"). tenía razón en lo segundo: no es de ningún género.  el hallazgo. renderizando el mismo género y la misma cara con duraciones crecientes, el coste por segundo de música no se estabiliza — se dispara:  asiandub·steppers      house·classic 10 s            467 ms/s               329 ms/s 20 s            706                    509 30 s          1.113                  1.156 40 s          1.362                  1.850 60 s          2.250                  2.774      ← 5× y 8,4× el coste inicial  si esto fuera solo \"van entrando capas\", la curva se aplanaría al completarse el arreglo. no se aplana: entre el segundo 40 y el 60 —con la canción ya en peak/break y sin capas nuevas— house sube otro 50 %. y la tasa de creación de nodos de audio acompaña: de 133 nodos por compás en los primeros compases a 937 hacia el compás 25.  por qué importa: por debajo de 1,00× el motor no produce la música tan rápido como suena. en el export solo significa esperar; en la radio en vivo es la ralentización que se oye. y como el coste crece con el tiempo, todo género acaba cayendo por debajo si la canción es larga — los \"lentos\" solo llegan antes.  esto no está arreglado. queda como vara para reproducirlo y para comprobar si un cambio en el motor lo mejora. la sospecha es acumulación de nodos/voces que no se liberan, pero no está confirmada: el contador de `disconnect` da negativos (se desconecta más de una vez por nodo), así que hace falta perfilar de verdad antes de tocar nada.  cómo medir bien (esto costó tres mediciones falsas en una sesión): · en serie y sin nada más corriendo. con 25 chromes vivos, el mismo código y semilla dio 78,6 s y 56,2 s: 40 % de varianza. en limpio, ±0,02×. · fijando la cara con --cara: el coste cambia mucho de una cara a otra. · y sabiendo que el número no es comparable entre duraciones distintas: justo lo que esta vara mide.  uso: node scripts/eval/curva-de-coste.js --genero=house --cara=classic node scripts/eval/curva-de-coste.js --genero=asiandub --duraciones=10,30,60",
+  "ultimoCambio": "2026-09-15",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/curva-de-memoria.js",
+  "familia": "eval",
+  "nombre": "CURVA DE MEMORIA DEL DIRECTO",
+  "pregunta": "¿fuga, caché o basura sin recoger?",
+  "alias": [
+   "eval:memoria"
+  ],
+  "textoBuscable": "scripts/eval/curva-de-memoria.js curva de memoria del directo ¿fuga, caché o basura sin recoger? curva de memoria del directo — ¿fuga, caché o basura sin recoger? (2026-09-16) por qué existe. informe del usuario: \"memoria js 910 mb\" con cortes de audio, cuando sus informes anteriores daban ~130 mb. el número del panel (usedjsheapsize) no distingue tres cosas muy distintas: · basura que el recolector aún no ha pasado — baja sola, no es un problema; · caché que se llena y satura — bancos de samples al cambiar de género: sube a saltos y se queda; · fuga — memoria retenida que sigue creciendo con el tiempo sin cambiar nada. aquí se fuerza el recolector (gc) antes de cada foto, así que lo medido es memoria retenida, y se recorre un guion: un género quieto varios minutos (la pendiente es la fuga) y luego un paseo por géneros volviendo al primero (lo que no se devuelve al volver es caché o fuga de cambio de género).  uso: node scripts/eval/curva-de-memoria.js [--generos=techno,house,acid,trance] [--minutos=4] [--cada=30]",
+  "ultimoCambio": "2026-09-16",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/diario-de-bateria.js",
+  "familia": "eval",
+  "nombre": "DIARIO DE BATERÍA",
+  "pregunta": "¿cada cuántos compases hay redoble y crash?",
+  "alias": [
+   "eval:diariobateria"
+  ],
+  "textoBuscable": "scripts/eval/diario-de-bateria.js diario de batería ¿cada cuántos compases hay redoble y crash? diario de batería — ¿cada cuántos compases hay redoble y crash? lee `state.autocomposerbanddrumlog`, que band-composer ya escribe compás a compás (sección, si fue fill, crash en el 1, golpes de ride/hat, manos simultáneas).  nació el 2026-09-14 persiguiendo \"la percusión de banda suena a caja de ritmos\". el censo de golpes (eval:bateria) había dicho que la batería varía más que el techno —o sea que la queja no era falta de variedad— y este diario encontró lo contrario: sobra adorno y llega puntual. medido antes del arreglo: rock 1 fill cada 4,1 compases, soul 1 cada 3,5, metal 1 cada 2,3 con 36 crashes en 90 compases. un baterista remata cada ocho. tras alinear la frase a cuatro y escalonar el fill: 9,8-13,5.  uso: node scripts/eval/diario-de-bateria.js --generos=rock,soul --segundos=120",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/dramaturgy-audit.js",
+  "familia": "eval",
+  "nombre": "RADIOGRAFÍA DRAMATÚRGICA (headless)",
+  "pregunta": "Fase 0 del plan de \"dirección musical\".",
+  "alias": [
+   "eval:dramaturgia"
+  ],
+  "textoBuscable": "scripts/eval/dramaturgy-audit.js radiografía dramatúrgica (headless) fase 0 del plan de \"dirección musical\". radiografía dramatúrgica (headless) — fase 0 del plan de \"dirección musical\". en parte sustituida (2026-09-22): motivo y arco están en los lectores `tema` y `arco` del arnés, juntos en `npm run radiografia`. respiración, riqueza, protagonista y final siguen solo aquí.  mide, por género y sin oído, las 5 dimensiones que separan \"generar música plausible\" de componer. diagnóstica (informe, exit 0): dice qué palancas están muertas, mudas (existen en el código pero no se perciben) o ausentes, para priorizar las mejoras con números, no con intuición.  1) motivo que vuelve   — ¿hay un tema reconocible que reaparece entre secciones? 2) respiración          — ¿las capas entran y salen, o suena todo a la vez (muro)? 3) protagonista         — ¿hay una voz que manda, o todas compiten sin rostro? 4) arco / clímax        — ¿el clímax se distingue de la media, o es plano? 5) final                — ¿cierra con un gesto (respira/aguanta), o se corta seco?  reutiliza el harness de composición headless: fijación de género \"variante b\" (sin crossfade dj) + bucle runautocomposerbar de autodj-browser-snapshot.js, con un muestreo por compás añadido (fase macro / energía / intensidad) que la foto de estado final no captura. la huella interválica es la de genre-similarity.js.  uso:  node scripts/eval/dramaturgy-audit.js [--genres=celtic,techno,...] [--bars=64] npm run eval:dramaturgia",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/espia-barrido-de-seccion.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿EL BARRIDO DE FILTRO POR SECCIÓN LLEGA AL WAV EXPORTADO?",
+  "pregunta": "¿EL BARRIDO DE FILTRO POR SECCIÓN LLEGA AL WAV EXPORTADO?",
+  "alias": [
+   "sonda:barrido"
+  ],
+  "textoBuscable": "scripts/eval/espia-barrido-de-seccion.js sonda: ¿el barrido de filtro por sección llega al wav exportado? ¿el barrido de filtro por sección llega al wav exportado? sonda: ¿el barrido de filtro por sección llega al wav exportado? (2026-09-21) `ensuresectionfiltersweep` es la dramaturgia de producción de la electrónica: cierra el filtro en el breakdown, lo abre en el build y lo devuelve en el drop. en directo funciona. en el render offline no funcionaba y nadie lo veía, porque el export compone la pieza entera antes de `startrendering()` y ahí `ctx.currenttime` vale 0 en todas las llamadas: las rampas de todos los compases se programaban en t≈0 y, como cada una abre con `cancelscheduledvalues`, cada compás borraba la del anterior. sobrevivía solo la última fase, aplicada a toda la pieza. consecuencia: todo wav exportado salía con el filtro plano y cualquier veredicto de oído sobre la forma de un techno estaba medido con el instrumento roto.  esta sonda no mide el audio: mira lo que se programa. envuelve los tres métodos de audioparam que usa la rampa y anota, por compás, a qué instante y a qué frecuencia se programó. el veredicto es una pregunta sola: ¿los instantes avanzan con la canción, o se amontonan en 0?  node scripts/eval/espia-barrido-de-seccion.js                 # techno, 60 s node scripts/eval/espia-barrido-de-seccion.js house 90 node scripts/eval/espia-barrido-de-seccion.js techno 60 --control   # section_filter_sweep=false  --control es el control negativo: apaga el barrido y la sonda debe cazar cero rampas. sin él, un \"sí, hay rampas\" no distingue el barrido de cualquier otro filtro que pase por ahí.",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/espia-costura-de-radio.js",
+  "familia": "eval",
+  "nombre": "¿HAY UN VALLE EN LA COSTURA ENTRE TROZOS DE RADIO?",
+  "pregunta": "¿HAY UN VALLE EN LA COSTURA ENTRE TROZOS DE RADIO?",
+  "alias": [
+   "sonda:costura"
+  ],
+  "textoBuscable": "scripts/eval/espia-costura-de-radio.js ¿hay un valle en la costura entre trozos de radio? ¿hay un valle en la costura entre trozos de radio? ¿hay un valle en la costura entre trozos de radio? (2026-09-22) la radio suena encadenando trozos renderizados: cada uno entra exacto donde acaba el anterior, con un fundido de entrada de 15 ms (cortísimo a propósito, para no descafeinar el bombo del primer compás) mientras el saliente se apaga en `tailseg` (0,35 s).  el problema que busca esta vara: cada trozo se compone aislado, así que una nota larga —un colchón de ambient, un pad sostenido— no cruza la costura: muere con su trozo y en el siguiente vuelve a atacar desde cero. si el ataque es lento, la costura deja un hueco. con `barsperchunk` = 2 en móvil (4 en escritorio) esa costura llega cada pocos segundos, y eso el oído lo describe como \"un montón de cortes todo el rato, como un sssss ss ssss\".  mide, trozo a trozo, el nivel de la cabeza (los primeros 0,3 s) contra el cuerpo (el resto), en db. un género percusivo no debería tener valle: su primer golpe cae en el compás 1.  node scripts/eval/espia-costura-de-radio.js --generos=ingravidez --trozos=5 --movil node scripts/eval/espia-costura-de-radio.js --generos=ingravidez,techno --trozos=5 --movil  node scripts/eval/espia-costura-de-radio.js --generos=sueno --trozos=6 --caidas [--movil] [--knobs='{\"x\":false}']  --caidas (2026-09-26, oído: \"sueño sigue con cortes en el colchón de ruido gris, en móvil; en el ordenador se escucha bien\"): además del valle de la costura, cuenta dentro de cada trozo las caídas bruscas —el nivel en ventanas de 50 ms cae más de 8 db por debajo del máximo de los 250 ms anteriores—, en la banda completa y en los agudos (primera diferencia, que es donde vive el siseo). es la medida de la cuarta vuelta de radio-sueno-bajones-09-21, ahora repetible: escritorio contra --movil en dos pasadas, y --knobs para apagar una diferencia de móvil cada vez.  control: pasa un género percusivo (techno) en la misma tanda. si los dos dan el mismo valle, la vara mide el fundido de entrada y no el material, y no vale para adjudicar nada.  lo que ya descartó (2026-09-22, para no volver a perseguirlo). se escribió para explicar \"el sonido de fondo tiene un montón de cortes todo el rato, como un sssss ss ssss\" en ingravidez, con la hipótesis de que el colchón se truncaba en cada costura. la medición la tumbó: ingravidez da un valle medio de -1,7 db (trozos de 8,35 s) y techno, el control percusivo del que nadie se queja, da -5,6 db — el doble largo. la costura no es la causa de ese síntoma. tocar `tailseg`, `barsperchunk` o el fundido de 15 ms por este motivo sería arreglar lo que no está roto.",
+  "ultimoCambio": "2026-09-26",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/espia-secciones-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿QUÉ RECIBE LA ORQUESTACIÓN POR SECCIÓN, Y QUÉ VOLÚMENES DEVUELVE?",
+  "pregunta": "¿QUÉ RECIBE LA ORQUESTACIÓN POR SECCIÓN, Y QUÉ VOLÚMENES DEVUELVE?",
+  "alias": [
+   "sonda:secciones"
+  ],
+  "textoBuscable": "scripts/eval/espia-secciones-probe.js sonda: ¿qué recibe la orquestación por sección, y qué volúmenes devuelve? ¿qué recibe la orquestación por sección, y qué volúmenes devuelve? sonda: ¿qué recibe la orquestación por sección, y qué volúmenes devuelve? (2026-08-07)  `sectionorchestration.resolvetrackvolumes(sectioninfo, energy)` decide cuánto suena cada familia en cada sección. cuando una pista \"desaparece en el verso\" hay dos culpables posibles y piden arreglos opuestos: o le llega una `sectioninfo` equivocada (sección o instrumentos mal), o le llega bien y el volumen que devuelve es el que la calla. esta sonda envuelve la función y anota las dos caras — lo que entra y lo que sale — para las primeras 80 llamadas.  incluye además las rutas por pista, porque una familia a 0 y una familia que sale por otra ruta se confunden al oído. portada al andamiaje común el 2026-09-21.  node scripts/eval/espia-secciones-probe.js jazz 15      # género y minutos",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/faders-a-cero.js",
+  "familia": "eval",
+  "nombre": "FADERS A CERO",
+  "pregunta": "¿cuándo se queda la banda sin melódicas, y con qué sección coincide?",
+  "alias": [
+   "eval:faderscero"
+  ],
+  "textoBuscable": "scripts/eval/faders-a-cero.js faders a cero ¿cuándo se queda la banda sin melódicas, y con qué sección coincide? faders a cero — ¿cuándo se queda la banda sin melódicas, y con qué sección coincide? el usuario en ska: \"parece que a veces se atasca o se queda sin notas\". su panel daba `capas por fase: groove 2.0 []` (cero capas melódicas) con las cinco pistas a `fader 0.00`, y la ficha headless: 641 notas compuestas y ninguna sonando.  aquí se mira cada ~compás el volumen real de cada canal junto con la fase macro y la sección de banda, porque ese es justo el sitio donde ya se han pisado tres autoridades antes (ver la memoria de faders a cero): hay dos relojes —la fase macro y la sección del arreglo— y una medida por fase puede estar promediando secciones distintas.  medido en ska (200 s, semilla 7): el 10 % de los compases (13 de 133) no suena ninguna melódica teniendo notas escritas, y es seguido — compases 49 a 54 con las cuatro pistas a 0. pasa solo en groove/verse, nunca en chorus.  y la causa, que esta sonda caza en tres pasos: (1) quién escribe el 0 → run-bar.js; (2) qué devuelve la orquestación en ese compás → valores correctos (keys 0.68, organ 0.45, brass 0.68, guitar_rhythm 0.7 en el c49); (3) qué hay en el estado → esos mismos canales a 0 con el sello \"seccion-banda\" que les puso el bridge en el compás 41. o sea: el bridge de ska (drums+bass+horns) silencia las melódicas, el verso siguiente pide que vuelvan… y el estado no se entera. se quedan mudas hasta el siguiente cambio de sección.  ojo: `window.channels` no sirve para leer el volumen de una pista melódica — solo tiene los 5 canales de percusión (ver la memoria del espejo de channels). la fuente buena es `state.channels[pista].volume`, que es la que mira el panel.  uso: node scripts/eval/faders-a-cero.js --generos=ska --semilla=7 [--segundos=200]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/faders-por-fase-ab.js",
+  "familia": "eval",
+  "nombre": "FADERS POR FASE, A/B (2026-09-07, \"las electrónicas se han aplanado\"). El arco de capas",
+  "pregunta": "cuenta capas por NOTAS escritas; los suelos del 08-30 (presupuesto de cuerpo, PLAN_ACTIVE_FLOOR)",
+  "alias": [],
+  "textoBuscable": "scripts/eval/faders-por-fase-ab.js faders por fase, a/b (2026-09-07, \"las electrónicas se han aplanado\"). el arco de capas cuenta capas por notas escritas; los suelos del 08-30 (presupuesto de cuerpo, plan_active_floor) faders por fase, a/b (2026-09-07, \"las electrónicas se han aplanado\"). el arco de capas cuenta capas por notas escritas; los suelos del 08-30 (presupuesto de cuerpo, plan_active_floor) gobiernan faders, así que aquella sonda no los ve. aquí: harness síncrono, canción entera, por fase macro la media del fader de cada pista melódica con notas ese compás, en dos o más condiciones (flags window.*) sobre la misma canción. contraste = capas audibles en el pico menos en el break. uso: node scripts/eval/faders-por-fase-ab.js --genres=house,trance --bars=96 --port=8193",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/fases-por-genero.js",
+  "familia": "eval",
+  "nombre": "QUÉ FASE VE EL MOTOR EN CADA COMPÁS (2026-09-17).",
+  "pregunta": "Separa dos cosas que se confunden y que el 2026-09-17 me hicieron dar un diagnóstico falso:",
+  "alias": [],
+  "textoBuscable": "scripts/eval/fases-por-genero.js qué fase ve el motor en cada compás (2026-09-17). separa dos cosas que se confunden y que el 2026-09-17 me hicieron dar un diagnóstico falso: qué fase ve el motor en cada compás (2026-09-17).  separa dos cosas que se confunden y que el 2026-09-17 me hicieron dar un diagnóstico falso: · la fase planeada — `getautocomposerphaseatbar(compás)`, función pura del progreso; · la fase viva — `state.autocomposermacrophase`, la que el motor aplica de verdad.  el caso: la radiografía dramatúrgica daba flamenco \"48 de 64 compases en groove, nunca entra en peak\" y yo lo escribí como un hecho. esto demostró que su plan es correcto (16 compases de peak de 64) y que lo que fallaba era la ventana de medida: su canción dura más de 64 compases y la sonda la cortaba antes del clímax.  ojo con el muestreo en vivo de aquí: 45 s a 90-110 bpm son ~20 compases, o sea que no alcanza el clímax de ninguna canción. sirve para ver que la fase avanza, no para concluir que no llega — que es exactamente el error que documenta docs/testing.md.  node scripts/eval/fases-por-genero.js --generos=flamenco,celtic",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/fill-pegado.js",
+  "familia": "eval",
+  "nombre": "¿SE QUEDA PEGADO EL FILL?",
+  "pregunta": "el redoble de los géneros NO de banda",
+  "alias": [
+   "eval:fillpegado"
+  ],
+  "textoBuscable": "scripts/eval/fill-pegado.js ¿se queda pegado el fill? el redoble de los géneros no de banda ¿se queda pegado el fill? — el redoble de los géneros no de banda `apply-genre-drum-fill.js` escribe el redoble pisando `state.patterns[track][step]` y nunca guarda lo que había. quien repone el patrón es `set-song-section.js`, que solo corre al cambiar de sección. entre un cambio y el siguiente pasan 8-32 compases: la sospecha es que el \"fill\" se queda de patrón fijo hasta entonces.  esta sonda apunta el patrón de caja/bombo/charles compás a compás y mide cuántos compases seguidos conservan la huella del compás en que se disparó el fill.  veredicto 2026-09-14: no se queda pegado. medido en techno, house y trance (150 s cada uno): el patrón del fill dura 1,0 compases de media, máximo 1, en los tres. o sea que algo repone el patrón cada compás y la lectura del código de arriba era equivocada — `set-song-section` no es el único que lo rehace. hipótesis descartada: no tocar apply-genre-drum-fill por este motivo. la sonda se queda como prueba del descarte.  uso: node scripts/eval/fill-pegado.js --generos=techno,house --segundos=150",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/frases-y-forma.js",
+  "familia": "eval",
+  "nombre": "FRASES Y FORMA",
+  "pregunta": "¿las frases dicen todo lo que quieren decir?",
+  "alias": [
+   "eval:frases"
+  ],
+  "textoBuscable": "scripts/eval/frases-y-forma.js frases y forma ¿las frases dicen todo lo que quieren decir? frases y forma — ¿las frases dicen todo lo que quieren decir?  nacida del informe integral 2026-08-04. sobre los snapshots del navegador mide, para el lead de cada género: · frases (grupos separados por silencios ≥¼ compás): cuántas y de qué longitud. · cierre: % de frases que terminan en nota corta (corte, no cadencia), % cortadas por el borde del clip (el contenedor mandó, no la música) y % que no resuelven (colgadas). · forma a/b: familias de contorno y cuántas veces recurre la más repetida — a b c sin retorno de a es \"variedad sin hilo\". · cohesión: % de onsets del acompañamiento que caen en el mismo paso que el lead (pisar al solista; jazz da 13 %, orchestral 67 %).  con esta sonda se cazó el chorro (9 géneros con el lead al 92-100 % de ocupación sin un solo hueco — punk y breakbeat al 100 %) que resultó ser la ruta phrasebank saltándose el arco compartido, más dos agujeros en la propia respiración de cadencia.  uso:  node scripts/eval/frases-y-forma.js [dirsnapshots]   (default reportes/qa-snap-integral) npm run eval:frases",
+  "ultimoCambio": "2026-08-04",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/fronteras-churn.js",
+  "familia": "eval",
+  "nombre": "FRONTERAS SIN CHURN",
+  "pregunta": "el canario del criterio de hecho de F1 (plan 2026-08-12).",
+  "alias": [
+   "eval:fronteras"
+  ],
+  "textoBuscable": "scripts/eval/fronteras-churn.js fronteras sin churn el canario del criterio de hecho de f1 (plan 2026-08-12). fronteras sin churn — el canario del criterio de hecho de f1 (plan 2026-08-12).  qué vigila: al cambiar de género, el timbre del slot `instrument` debe cambiar una vez (la entrada legítima al banco del género nuevo) — no pasear por 3 instrumentos en 6 segundos (el \"saz→violin→clarinet\" oído en +342). las causas ya curadas que esto protege: dos árbitros peleando por el slot (health-guard vs capa, 37ace470) y alias de banco sin normalizar (accordion vs accordion-real).  método (el que dio la causa en una pasada): setter-espía con object.defineproperty sobre state.instrumentsamplerbank + state.instrumentpreset, capturando pila y timestamp de cada escritura durante la frontera. se cuentan escritores, no niveles.  uso:  node scripts/eval/fronteras-churn.js [nfronteras=4] sano: ≤2 escrituras de banco por frontera (la entrada + como mucho un alias/preset).",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/fusion-identidad-headless.js",
+  "familia": "eval",
+  "nombre": "SONDA DE IDENTIDAD DE FUSIÓN",
+  "pregunta": "¿suena a una banda o a una gramola?",
+  "alias": [
+   "eval:fusion"
+  ],
+  "textoBuscable": "scripts/eval/fusion-identidad-headless.js sonda de identidad de fusión ¿suena a una banda o a una gramola? sonda de identidad de fusión — ¿suena a una banda o a una gramola? (2026-09-01, el usuario: \"mi fusión no tiene pegada ni memorabilidad ni fluidez… se queda en música experimental más que bailable\".)  mide dos cosas sobre canciones consecutivas de fusión, forzando rerolls en vez de esperar en tiempo real:  1) bloque de cara — cuántas canciones seguidas comparten cara. con fusion_bloque_canciones=3 la secuencia debe ir en tríos (aaa bbb ccc), no en zigzag (abcdef). la memorabilidad se construye por repetición. 2) voces simultáneas — cuántas pistas melódicas tienen clip con notas y fader audible a la vez. la pegada sale del hueco: 8-9 voces sonando no dejan sitio para el golpe.  control negativo en la misma tanda: la pasada con fusion_bloque_canciones=1 debe dar bloques de longitud 1 (el comportamiento anterior). sin esa fila, \"salen tríos\" podría ser casualidad del sorteo.  uso:  npm run eval:fusion node scripts/eval/fusion-identidad-headless.js [ncanciones]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/genre-coherence.js",
+  "familia": "eval",
+  "nombre": "TEST DE COHERENCIA IDIOMÁTICA POR GÉNERO (headless).",
+  "pregunta": "Carga los MÓDULOS REALES del motor (no copias) y comprueba qué RESUELVE para cada",
+  "alias": [
+   "eval:genre"
+  ],
+  "textoBuscable": "scripts/eval/genre-coherence.js test de coherencia idiomática por género (headless). carga los módulos reales del motor (no copias) y comprueba qué resuelve para cada test de coherencia idiomática por género (headless).  carga los módulos reales del motor (no copias) y comprueba qué resuelve para cada género: instrumento del lead, kit de batería (kick/snare/hihat), groove/feel. lo contrasta con lo idiomático esperado. no \"oye\" el audio — verifica las decisiones del motor, que es donde viven los fallos de \"no suena a su género\" (p.ej. jazz cayendo a un kit 808/909, o la guitarra rítmica metida en la pista solista).  uso:  node scripts/eval/genre-coherence.js   (sale != 0 si hay fail)  para añadir cobertura: amplía expect (regex o string exacto por dimensión).",
+  "ultimoCambio": "2026-06-29",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/genre-coverage.js",
+  "familia": "eval",
+  "nombre": "Informe de COBERTURA y DIVERSIDAD por género en los 3 corpus n-gram",
+  "pregunta": "(acordes, melodía, bajo). Complementa a perplexity.js (que mide CALIDAD/PP):",
+  "alias": [
+   "eval:coverage"
+  ],
+  "textoBuscable": "scripts/eval/genre-coverage.js informe de cobertura y diversidad por género en los 3 corpus n-gram (acordes, melodía, bajo). complementa a perplexity.js (que mide calidad/pp): informe de cobertura y diversidad por género en los 3 corpus n-gram (acordes, melodía, bajo). complementa a perplexity.js (que mide calidad/pp): aquí se ve, de un vistazo, qué géneros tienen datos reales vs finos vs ausentes.  por qué hace falta: la perplejidad global engaña (la dominan los pocos géneros ricos) y perplexity.js omite los géneros con <5 secuencias (desaparecen del informe → parecen no existir). además una pp baja puede ser un género fino y repetitivo (poca variedad), no uno bueno. este informe expone ambas cosas: - phrases   = nº de secuencias/frases del género en ese corpus - distinct  = frases distintas (dedup) → variedad real - div%      = distinct/phrases (100% = todas únicas; bajo = repetitivo) - tokens    = nº total de tokens (volumen de datos) - flag      = ok (≥ umbral) · thin (pocos datos) · — (ausente, irá por backoff)  uso:  node scripts/eval/genre-coverage.js npm run eval:coverage",
+  "ultimoCambio": "2026-05-29",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/genre-evolution-shape.js",
+  "familia": "eval",
+  "nombre": "AUDITORÍA MUSICAL TEMPORAL (Fase 3, punto 7)",
+  "pregunta": "forma de la CANCIÓN, no snapshot.",
+  "alias": [
+   "eval:evolution"
+  ],
+  "textoBuscable": "scripts/eval/genre-evolution-shape.js auditoría musical temporal (fase 3, punto 7) forma de la canción, no snapshot. auditoría musical temporal (fase 3, punto 7) — forma de la canción, no snapshot.  el resto de auditorías miden un instante (validate:*) o agregan sobre toda la corrida (eval:richness). ninguna comprueba la evolución en el tiempo: ¿el build sube?, ¿el break cae por debajo del groove?, ¿el drop llega de verdad a su pico o el lerp lo aplana?  esto último es la clave: audit-genre-quality.js valida el perfil declarado, pero el riesgo real (plan-mejoras) es la ejecución — en fases cortas el lerp suave (0.16) no converge antes de que la fase cambie, así que \"el drop nunca suena a tope\". aquí cargamos los módulos reales (get-macro-phase-profile + apply-macro-structure + macro-structure) y simulamos el arco energético compás a compás con el mismo lerp y los mismos compases por género (incluido el ciclo corto de 48 en electrónicos), para medir la forma tal como se ejecuta.  uso: node scripts/eval/genre-evolution-shape.js                 # tabla de todos los géneros node scripts/eval/genre-evolution-shape.js --genre goa --dump   # timeline compás a compás",
+  "ultimoCambio": "2026-07-23",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/genre-similarity.js",
+  "familia": "eval",
+  "nombre": "SCORE DE SIMILITUD ENTRE GÉNEROS",
+  "pregunta": "\"¿la variedad es real o cosmética?\"",
+  "alias": [
+   "eval:similarity"
+  ],
+  "textoBuscable": "scripts/eval/genre-similarity.js score de similitud entre géneros \"¿la variedad es real o cosmética?\" score de similitud entre géneros — \"¿la variedad es real o cosmética?\" (medición 2026-07-05; hermana del eval:variety, que mide dentro de un género).  toma los snapshots de composición real (autodj-browser-snapshot: state + midiclips + drumbars) y construye una huella por género:  rítmica   — densidades kick/snare/hihat por compás + set de hashes de patrón melódica  — histograma de intervalos (12 clases), rango/centro de pitch, densidad de notas, duración media tempo     — bpm  después compara todas las parejas (coseno numérico + jaccard de hashes) y señala gemelos (similitud ≥ umbral): si techno/goa/psytrance colapsan en la práctica, sale aquí — con el desglose de por qué se parecen (ritmo vs melodía).  uso: node scripts/eval/genre-similarity.js --dir reportes/qa-snapshots node scripts/eval/genre-similarity.js --fresh --genres techno,psytrance,goa,trance npm run eval:similarity  (usa reportes/qa-snapshots por defecto)  los snapshots se generan con: node scripts/validate/autodj-browser-snapshot.js --keep-snapshots --out-dir reportes/qa-snapshots --genres a,b,c",
+  "ultimoCambio": "2026-08-12",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/guitarras-registro-y-duracion.js",
+  "familia": "eval",
+  "nombre": "GUITARRAS DE BANDA: REGISTRO Y DURACIÓN (headless, app real).",
+  "pregunta": "Nace del oído 2026-08-15: \"las guitarras eléctricas suenan finas y muy rápidas, notas",
+  "alias": [
+   "eval:guitarras"
+  ],
+  "textoBuscable": "scripts/eval/guitarras-registro-y-duracion.js guitarras de banda: registro y duración (headless, app real). nace del oído 2026-08-15: \"las guitarras eléctricas suenan finas y muy rápidas, notas guitarras de banda: registro y duración (headless, app real).  nace del oído 2026-08-15: \"las guitarras eléctricas suenan finas y muy rápidas, notas muy cortas\". son dos quejas distintas y cada una tiene su medida, así que se miden por separado en vez de discutirlas:  - \"finas\"  → registro. percentiles de altura midi por pista. un power chord de rock vive en 40-52 (e2-e3); si la rítmica está en 65-72 suena a ukelele por mucho ampli que le pongas. la sospecha viene de un comentario del propio repo (refresh-managed-clip-midi ~5184): \"keys y guitar_rhythm no obedecen (medido: siguen llegando a 76 y 72)\". - \"cortas\" → histograma de duraciones en pasos, que es el método que resolvió el mismo síntoma en celta (allí: 94% de las notas a 1 paso por un detached que recortaba la mitad de una corchea). se informa también la mediana y el % de notas de 1 paso, que es el número que delata el recorte.  se mide la composición (notas escritas), no el audio: la queja es de escritura. si las notas salieran bien y sonaran mal igualmente, el culpable estaría en el amp por voz (connectguitarvoiceamp), y eso es otra medición.  uso: node scripts/eval/guitarras-registro-y-duracion.js node scripts/eval/guitarras-registro-y-duracion.js --genres=rock,metal --secs=14",
+  "ultimoCambio": "2026-10-06",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/hambruna-de-voces.js",
+  "familia": "eval",
+  "nombre": "HAMBRUNA DE VOCES",
+  "pregunta": "¿por qué no se oye esta pista: le niegan el turno o no tiene notas?",
+  "alias": [
+   "eval:hambruna"
+  ],
+  "textoBuscable": "scripts/eval/hambruna-de-voces.js hambruna de voces ¿por qué no se oye esta pista: le niegan el turno o no tiene notas? sucedida (2026-09-17) por `npm run censo -- --lectores=hambruna` (scripts/eval/lectores/): una sola pasada del arnés común sirve a todos los lectores, con reloj virtual (sin él fader_slew dejaba pegado a 0 lo que callaba en el groove) y caché por huella del código. se conserva hasta confirmar que nadie la necesita; no añadir nada aquí. hambruna de voces — ¿por qué no se oye esta pista: le niegan el turno o no tiene notas?  el panel de radio anota `densidad-turno×n` cuando el gobernador de densidad manda callar a una voz. ese contador no distingue las dos causas, y piden arreglos opuestos:  · el gobernador la deja fuera turno tras turno  → hay que tocar el reparto · su clip está vacío                            → el gobernador es inocente; el fallo está en el escritor o en la siembra  la denegación ocurre antes de mirar si hay notas (track-step-trigger.js ~166), así que por el contador solo no se puede saber. esto mira las dos cosas a la vez: cuántas notas tiene escritas cada pista en sus clips, y cuántas veces el gobernador le da permiso.  node scripts/eval/hambruna-de-voces.js --generos celtic,rock,techno",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/instrument-firing.js",
+  "familia": "eval",
+  "nombre": "TEST DE \"DISPARO\" DE INSTRUMENTOS Y SAMPLES (headless).",
+  "pregunta": "Caza instrumentos/samples que NO llegan a sonar:",
+  "alias": [
+   "eval:firing"
+  ],
+  "textoBuscable": "scripts/eval/instrument-firing.js test de \"disparo\" de instrumentos y samples (headless). caza instrumentos/samples que no llegan a sonar: test de \"disparo\" de instrumentos y samples (headless).  caza instrumentos/samples que no llegan a sonar: a) bancos reales sin manifest en disco o con manifest vacío → no cargan = silencio. b) referencias de instrumento por género (primarybank/fallbackpreset/altpresets, genre_banks, paleta de lead del reroll, instrumento por track) que no resuelven a un banco real existente ni a un preset synth válido → el track quedaría mudo. c) presets synth referenciados que no están en la whitelist / no devuelven config.  no reproduce audio (no hay audiocontext en node), pero verifica que la cadena que lleva al sonido está completa (el sample existe / el preset es válido). lo que no cubre (nivel real, ganancia hundida) se oye con probegenresound en el navegador.  uso:  node scripts/eval/instrument-firing.js npm run eval:firing sale != 0 si hay referencias rotas (mudas).",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/instrumento-por-genero.js",
+  "familia": "eval",
+  "nombre": "¿SUENA EL INSTRUMENTO CORRECTO EN CADA PISTA DE CADA GÉNERO?",
+  "pregunta": "¿SUENA EL INSTRUMENTO CORRECTO EN CADA PISTA DE CADA GÉNERO?",
+  "alias": [
+   "eval:instrumentos"
+  ],
+  "textoBuscable": "scripts/eval/instrumento-por-genero.js ¿suena el instrumento correcto en cada pista de cada género? ¿suena el instrumento correcto en cada pista de cada género? ¿suena el instrumento correcto en cada pista de cada género? (2026-08-28) el censo estático dice qué debería sonar; esta sonda mide qué suena. recorre los géneros en el navegador real y, en cada uno, deja sonar y lee del anillo de disparos qué banco tocó de verdad cada pista (bass, lead, keys, pad, chords, guitarras…).  nació para el bajo (`--pista=bass`) y se generalizó: el fallback silencioso —el banco declarado no está cacheado y el trigger tira de un preset— no es exclusivo del bajo. ya mordió en fusión, donde el clarinete de la voz cruzada no sonó nunca y en su lugar salió un `acid` chillando en el registro agudo.  distingue las tres cosas que se confunden: · declarado  — lo que dice el mapa (o el bassbank de la receta, que manda) · sustituido — la regla de runtime cambia bass-electric por los karoryfer (bass-pick-kar en punk/metal/…, bass-finger-kar en el resto) y eso no es un fallo: es el bajo bueno · fallback   — sonó un preset synth donde el género declara un banco real: el banco no estaba cacheado y el trigger tiró de sustituto. esto sí es el bug.  uso: node scripts/eval/bajo-por-genero.js [--generos=a,b,c] [--secs=8]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/intencion-vs-realidad.js",
+  "familia": "eval",
+  "nombre": "INTENCIÓN vs REALIDAD",
+  "pregunta": "¿suena lo que el código dice que debería sonar?",
+  "alias": [
+   "eval:intencion"
+  ],
+  "textoBuscable": "scripts/eval/intencion-vs-realidad.js intención vs realidad ¿suena lo que el código dice que debería sonar? intención vs realidad — ¿suena lo que el código dice que debería sonar? (2026-09-08) el patrón más repetido de esta base: un sistema bien hecho y mal poblado, un árbitro sin consumidor, un comentario que promete lo contrario de lo que suena. solo hoy, en synthwave: el plan de capas sin efecto, el arp con hueco 1 de cada 3 compases, el 'motor que nunca cede' topado a 5 notas, el section-gate de banda callando el lead del verso. ningún guardián cruzaba lo declarado con lo medido. este lo hace, por género y compás a compás: 1. plan de capas   pista vetada en la fase con notas · pista viva sin notas 2. director        papel 'descansa' con notas · 'protagonista'/'motor' mudo 3. firma del arp   paso declarado vs notas/compás · registro declarado vs mediana midi 4. blueprint       pista declarada sin clip nunca · huecos de cobertura en pistas no vetadas 5. instrumento     canal ≠ mapa del género uso: node scripts/eval/intencion-vs-realidad.js --genres=synthwave,acid --bars=96 [--port=8123] sonda headless (no con el directo). requiere el dev-server en el puerto.",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/ligado-en-vivo.js",
+  "familia": "eval",
+  "nombre": "¿EL LIGADO ACTÚA?",
+  "pregunta": "cuántas notas entran LIGADAS a la anterior, por banco (2026-09-16).",
+  "alias": [
+   "eval:ligado"
+  ],
+  "textoBuscable": "scripts/eval/ligado-en-vivo.js ¿el ligado actúa? cuántas notas entran ligadas a la anterior, por banco (2026-09-16). ¿el ligado actúa? — cuántas notas entran ligadas a la anterior, por banco (2026-09-16).  sin esto el a/b del legato es ciego: se puede implementar un ligado impecable que no se dispare nunca —porque las notas no llegan pegadas, o porque el banco no entra en la lista de sostenidos— y el audio sonaría idéntico sin que nadie supiera por qué. es la lección del corte del solista: daba delta 0 porque el contador miraba la duración programada mientras el corte ocurría en la voz de audio.  el motor cuenta en window.__ligadostats = { banco: { notas, ligadas } }. con --apagado (legato_sampler=false) tiene que dar cero ligadas: ese es el control negativo, y sin él el número de arriba no significa nada.  node scripts/eval/ligado-en-vivo.js --generos classical,jazz [--apagado] [--segundos 30]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/longevidad-directo-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿EL DIRECTO SE DEGRADA CON LOS MINUTOS? (2026-08-06, portada al andamiaje el 2026-09-21)",
+  "pregunta": "¿EL DIRECTO SE DEGRADA CON LOS MINUTOS?",
+  "alias": [
+   "sonda:longevidad"
+  ],
+  "textoBuscable": "scripts/eval/longevidad-directo-probe.js sonda: ¿el directo se degrada con los minutos? (2026-08-06, portada al andamiaje el 2026-09-21) ¿el directo se degrada con los minutos? sonda: ¿el directo se degrada con los minutos? (2026-08-06, portada al andamiaje el 2026-09-21)  el usuario: \"con el tiempo de reproducción va empeorando el rendimiento, muchos parones — por ejemplo dark cuando lleva un rato\". un parón en directo es el scheduler llegando tarde: si algo trinquetea (lag ema subiendo, heap, fuentes vivas, activaciones de la protección de estrés), esta sonda lo ve. si está plano en escritorio, la evidencia apunta a throttling térmico del móvil, no a una fuga del motor.  node scripts/eval/longevidad-directo-probe.js dark 15      # género y minutos",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/melodias-entre-canciones.js",
+  "familia": "eval",
+  "nombre": "¿Se repiten las MELODÍAS entre canciones? Fuerza N rerolls de canción y captura la",
+  "pregunta": "¿Se repiten las MELODÍAS entre canciones?",
+  "alias": [
+   "eval:melodias"
+  ],
+  "textoBuscable": "scripts/eval/melodias-entre-canciones.js ¿se repiten las melodías entre canciones? fuerza n rerolls de canción y captura la ¿se repiten las melodías entre canciones? ¿se repiten las melodías entre canciones? fuerza n rerolls de canción y captura la firma del lead (secuencia de intervalos+ritmo) tras regenerar sus clips. cuenta firmas únicas: eso es \"parecen canciones distintas\" en el eje melódico. rutas relativas al propio fichero (2026-08-17): estaban cableadas a ~/projects/mesa-mezclas, así que en cualquier otro equipo o checkout reventaban con module_not_found antes de medir nada. const http=require('http'); const fs=require('fs'); const path=require('path'); const puppeteer=require('puppeteer-core'); const root=require('path').resolve(__dirname, '..', '..'); const gen=process.argv[2]||'synthwave'; const n=number(process.argv[3]||8); const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'}; function server(){return new promise(r=>{const s=http.createserver((rq,rs)=>{const rel=decodeuricomponent(rq.url.split('?')[0]).replace(/^\\/+/,'')||'index.html';const abs=path.join(root,rel);if(!abs.startswith(root)||!fs.existssync(abs)||fs.statsync(abs).isdirectory()){rs.writehead(404);rs.end();return;}rs.writehead(200,{'content-type':mime[path.extname(abs)]||'application/octet-stream','cache-control':'no-store'});fs.createreadstream(abs).pipe(rs);});s.listen(0,'127.0.0.1',()=>r(s));});} (async()=>{ const srv=await server(); const port=srv.address().port; const b=await puppeteer.launch({executablepath:'/usr/bin/google-chrome',headless:'new',protocoltimeout:0,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required','--mute-audio', '--use-fake-device-for-media-stream']}); const p=await b.newpage(); await p.goto(`http://127.0.0.1:${port}/index.html`,{waituntil:'networkidle2',timeout:60000}); await new promise(r=>settimeout(r,3500)); await p.evaluate((g)=>{ document.getelementbyid('playbtn')?.click(); window.setautocomposerenabled?.(true); window.setautocomposergenre(g,{apply:true}); window.state.autocomposergenremanuallock=true; window.state.autocomposerlockedgenre=window.state.autocomposergenre; }, gen); await new promise(r=>settimeout(r,15000)); const res = await p.evaluate(async (n)=>{ const firmas=[]; const firmadellead = () => { pista del lead melódico: la primera con notas entre lead/melody/guitar_lead/keys for (const t of ['lead','melody','guitar_lead']) { const clips=(window.getclipsfortrack && window.getclipsfortrack(t))||[]; const notas=[]; for(const c of clips){ const mc=(c.midiclipid&&window.midiclips)?window.midiclips[c.midiclipid]:null; if(mc&&array.isarray(mc.notes)) for(const x of mc.notes) if(number.isfinite(x.pitch)) notas.push({p:x.pitch,s:(number(c.startbar)||0)*16+(number(x.startstep)||0),d:number(x.durationsteps)||1}); } if(notas.length>=6){ notas.sort((a,b)=>a.s-b.s); firma: intervalos consecutivos + duraciones (independiente de tónica/octava) const iv=[]; for(let i=1;i<math.min(notas.length,40);i++) iv.push(((notas[i].p-notas[i-1].p)%12+12)%12, notas[i].d); return t+':'+iv.join(','); } }",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/melodic-tuning-audit.js",
+  "familia": "eval",
+  "nombre": "AUDIT DE AFINACIÓN MELÓDICA (headless, app real)",
+  "pregunta": "caza el \"suena desafinado\".",
+  "alias": [
+   "eval:tuning"
+  ],
+  "textoBuscable": "scripts/eval/melodic-tuning-audit.js audit de afinación melódica (headless, app real) caza el \"suena desafinado\". sustituida (2026-09-22) por el lector `afinacion` del arnés: mismos umbrales, referencia armónica grabada compás a compás, caché y control negativo. úsalo: `npm run censo -- --lectores=afinacion`.  audit de afinación melódica (headless, app real) — caza el \"suena desafinado\".  queja (oído 2026-07-20): \"pobre, desafinado y desajustado — de siempre en algunos géneros\". las huellas (lufs/crest) no miden afinación; este audit sí: deja al compositor llenar clips en la app real y mide, por pista melódica y por compás, qué % de notas caen fuera de la escala vigente y qué % de notas en tiempo fuerte caen fuera del acorde del compás (raíz de frase + offset del bandcomposer).  un off-scale alto = \"desafinado\" de verdad (la capa no respeta la tonalidad). un off-chord fuerte alto = \"no encaja\" (roza contra la armonía aunque esté en escala).  caveats: arabic/indian usan maqam con microtonos (los cents no se ven en el midi entero — su off-scale aquí es orientativo); las decoraciones cromáticas de paso legítimas inflan algo el off-scale (por eso el umbral de alarma es alto).  el % fuera de escala no es una alarma — míralo solo junto a \"choques\" (triaje 2026-08-07, para que nadie vuelva a perseguirlo). salía 22-25% en salsa, ska y newage, y el desglose por pista lo explica: quien lo infla son las pistas armónicas (basslinegen 34-40%, skankpattern 43%, montunopattern 31%), que tocan notas del acorde y se están midiendo contra la escala. en una pentatónica menor (0,3,5,7,10) faltan dos grados, así que casi cualquier acorde que no sea i o biii mete notas \"fuera\" siendo perfectamente correctas. la prueba está en el propio informe: esos mismos géneros dan 0 géneros con notas que rocen el acorde. la métrica que sí duele es `choques` (b9 contra la raíz del acorde y fuera de escala), que es la que decide el veredicto.  uso: node scripts/eval/melodic-tuning-audit.js node scripts/eval/melodic-tuning-audit.js --genres=jazz,salsa,pop --secs=12",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/modulacion-reconcile-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿CUÁNTO TARDA LA CANCIÓN EN QUEDAR EN UN SOLO TONO TRAS MODULAR?",
+  "pregunta": "¿CUÁNTO TARDA LA CANCIÓN EN QUEDAR EN UN SOLO TONO TRAS MODULAR?",
+  "alias": [],
+  "textoBuscable": "scripts/eval/modulacion-reconcile-probe.js sonda: ¿cuánto tarda la canción en quedar en un solo tono tras modular? ¿cuánto tarda la canción en quedar en un solo tono tras modular? sonda: ¿cuánto tarda la canción en quedar en un solo tono tras modular? (2026-08-15) de dónde sale: la única alta del maratón (bossanova, choque bajo×keys) resultó ser una modulación — 43 clips en el tono viejo y 35 en el nuevo entrelazados en los mismos compases. los clips se escriben por adelantado y el reconciliador de tonalidad va a 6 por tick, dimensionado para la deriva lenta de tónica; una modulación desalinea la canción entera de golpe.  el arreglo (golpe de cupo en el compás del cambio) no se podía validar esperando: las canciones que salían al medir no modulaban. esta sonda la fuerza y mide el a/b.  qué hace: arranca el motor con un género, espera a que haya clips escritos, cambia `state.autocomposerkeyshift` a mano (el reconciliador lo detecta como cualquier modulación real) y cuenta, compás a compás, cuántos clips gestionados siguen con la tonalidad vieja — hasta que no queda ninguno o se agota la paciencia.  uso: node scripts/eval/modulacion-reconcile-probe.js [--genero=bossanova] [--compases=16] node scripts/eval/modulacion-reconcile-probe.js --sin-golpe   # a/b: cupo viejo",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/notas-fuera-de-banco.js",
+  "familia": "eval",
+  "nombre": "CENSO DE NOTAS FUERA DEL BANCO MUESTREADO (2026-08-25): responde \"¿por qué siguen",
+  "pregunta": "¿por qué siguen sonando notas estiradas?",
+  "alias": [
+   "eval:estirado"
+  ],
+  "textoBuscable": "scripts/eval/notas-fuera-de-banco.js censo de notas fuera del banco muestreado (2026-08-25): responde \"¿por qué siguen ¿por qué siguen sonando notas estiradas? censo de notas fuera del banco muestreado (2026-08-25): responde \"¿por qué siguen sonando notas estiradas?\" con datos — por género y por pista, no solo en el lead. const http=require('http'); const fs=require('fs'); const path=require('path'); const puppeteer=require('puppeteer-core'); const root=path.resolve(__dirname,'..','..'); const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg'}; function server(){return new promise(r=>{const s=http.createserver((rq,rs)=>{const rel=decodeuricomponent(rq.url.split('?')[0]).replace(/^\\/+/,'')||'index.html';const abs=path.join(root,rel);if(!abs.startswith(root)||!fs.existssync(abs)||fs.statsync(abs).isdirectory()){rs.writehead(404);rs.end();return;}rs.writehead(200,{'content-type':mime[path.extname(abs)]||'application/octet-stream','cache-control':'no-store'});fs.createreadstream(abs).pipe(rs);});s.listen(0,'127.0.0.1',()=>r(s));});} (async()=>{ const srv=await server(); const port=srv.address().port; const b=await puppeteer.launch({executablepath:'/usr/bin/google-chrome',headless:'new',protocoltimeout:0,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required','--mute-audio', '--use-fake-device-for-media-stream']}); const generos=(process.argv[2]||'arabic,celtic,indian,world,medieval,classical,jazz,salsa,flamenco,gypsyswing').split(','); for(const gen of generos){ const p=await b.newpage(); await p.goto(`http://127.0.0.1:${port}/index.html`,{waituntil:'networkidle2',timeout:60000}); await new promise(r=>settimeout(r,3000)); const res=await p.evaluate(async (g)=>{ document.getelementbyid('playbtn')?.click(); window.setautocomposerenabled?.(true); window.setautocomposergenre(g,{apply:true}); window.state.autocomposergenremanuallock=true; window.state.autocomposerlockedgenre=g; await new promise(r=>settimeout(r,26000)); const perfil=window.real_bank_playback_profile||{}; const reales=window.instrument_real_sampler_banks||{}; const salida=[]; const tracks=new set(); for(const t of object.keys(window.state.channels||{}))tracks.add(t); for(const c of (window.arrangementstate?.clips||[]))tracks.add(string(c.trackid||'')); for(const t of tracks){ if(!t||/kick|snare|hihat|clap|perc|drum|tom|crash|ride/.test(t))continue; banco efectivo (el que suena), no el declarado: el sorteo de acompañamiento puede haber puesto otro, y medir contra el declarado da falsos estirones. const canal=(window.state.channels||{})[t]||{}; const banco=string(canal.instrument||((typeof window.getgenretrackinstrument==='function')?window.getgenretrackinstrument(g,t):'')||''); if(!banco||!object.prototype.hasownproperty.call(reales,banco))continue;   // solo bancos reales const rango=perfil[banco]; if(!rango||!number.isfinite(rango.midimin))continue; let n=0,fuera=0,peor=0; for(const c of (window.getclipsfortrack&&window.getclipsfortrack(t))||[]){ const mc=c.midiclipid&&window.midiclips?window.midiclips[c.midiclipid]:null; if(!mc||!array.isarray(mc.notes))continue; for(const nt of mc.notes){ if(!number.isfinite(nt.pitch))continue; n++; const d=nt.pitch<rango.midimin?rango.midimin-nt.pitch:(nt.pitch>rango.midimax?nt.pitch-rango.midimax:0); if(d>0){fuera++; if(d>peor)peor=d;} }",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/pattern-fitness.js",
+  "familia": "eval",
+  "nombre": "Fitness APRENDIDO de patrones de batería",
+  "pregunta": "mejora la función de fitness del",
+  "alias": [
+   "eval:fitness"
+  ],
+  "textoBuscable": "scripts/eval/pattern-fitness.js fitness aprendido de patrones de batería mejora la función de fitness del fitness aprendido de patrones de batería — mejora la función de fitness del orquestador genético (src/core/genetic-patterns.js), que hoy es 100% heurística (reglas a mano + genre_target_density). aquí el fitness sale de los datos: mide cuánto se parece un patrón a la batería real del género, según el modelo aprendido de groove midi (assets/models/drums-positional-v1.json).  dos términos, ambos derivados del modelo (sin tablas a mano): - learnedlikelihood: verosimilitud geométrica media por paso bajo hitprobability (1 = encaja perfectamente con la distribución del género, ~0 = improbable). - densityscore: cercanía de la densidad del patrón a la densidad media aprendida.  se valida solo (abajo): patrones reales del corpus deben puntuar > aleatorios. cuando convenza, se enchufa como término extra en calculatefitness del ga (con peso configurable), para que evolucione hacia patrones que suenan a género.  uso:  node scripts/eval/pattern-fitness.js [--samples 200] [--seed 42]",
+  "ultimoCambio": "2026-05-27",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/pattern-select.js",
+  "familia": "eval",
+  "nombre": "Bucle GENERAR → PUNTUAR → SELECCIONAR de patrones de batería (offline).",
+  "pregunta": "¿elige patrones musicales sensatos?",
+  "alias": [
+   "eval:select"
+  ],
+  "textoBuscable": "scripts/eval/pattern-select.js bucle generar → puntuar → seleccionar de patrones de batería (offline). ¿elige patrones musicales sensatos? bucle generar → puntuar → seleccionar de patrones de batería (offline).  demuestra/audita el loop que mejora el orquestador: genera candidatos (patrones reales del corpus + mutaciones + aleatorios), los puntúa con el fitness aprendido (scripts/eval/pattern-fitness.js) y muestra los mejores y peores. sirve para ver qué selecciona el fitness (¿elige patrones musicales sensatos?) antes de fiarlo al ga en vivo, y como base de la calibración con tu oído.  uso:  node scripts/eval/pattern-select.js [--genre house] [--track kick] [--candidates 400] [--top 6] [--seed 42]",
+  "ultimoCambio": "2026-05-27",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/perceptual-compare.js",
+  "familia": "eval",
+  "nombre": "COMPARADOR PERCEPTIVO baseline ↔ cambio",
+  "pregunta": "cierra el lazo de medición.",
+  "alias": [
+   "eval:compare"
+  ],
+  "textoBuscable": "scripts/eval/perceptual-compare.js comparador perceptivo baseline ↔ cambio cierra el lazo de medición. comparador perceptivo baseline ↔ cambio — cierra el lazo de medición.  genre-render-audit.js ya mide el máster real por género (lufs, crest, silencio, clipping, densidad de ataques, rango espectral) y guarda un json. este script diffea dos de esos json con tolerancias por métrica y da un veredicto por género: ok / regresión / mejora / cambio. es el equivalente musical de un test de regresión: tras cualquier cambio de audio/composición, se corre el render contra el baseline y las desviaciones salen solas — sin depender del oído.  ciclo de uso: node scripts/eval/genre-render-audit.js --out=reportes/baseline-render.json   # una vez ... (cambios de código) ... node scripts/eval/genre-render-audit.js --out=reportes/render-actual.json npm run eval:compare        # (usa las dos rutas por defecto) node scripts/eval/perceptual-compare.js <baseline.json> <actual.json>  umbrales: pensados para señal, no para ruido — el render es estocástico (composición distinta en cada run), así que las tolerancias absorben la varianza normal entre canciones y solo saltan los corrimientos grandes. exit code 1 si hay alguna regresión (integrable en ci/pre-push).",
+  "ultimoCambio": "2026-07-04",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/perfil-de-cpu-directo.js",
+  "familia": "eval",
+  "nombre": "PERFIL DE CPU DEL DIRECTO",
+  "pregunta": "¿en qué se va el tiempo de verdad?",
+  "alias": [
+   "eval:cpudirecto"
+  ],
+  "textoBuscable": "scripts/eval/perfil-de-cpu-directo.js perfil de cpu del directo ¿en qué se va el tiempo de verdad? perfil de cpu del directo — ¿en qué se va el tiempo de verdad? (2026-09-15) por qué. `peso-de-genero.js` contesta cuánto material se escribe, y su propia cabecera avisa de que no mide cpu (la correlación con los renders salió inversa). el render mide el total pero no dice quién se lo come. esta vara pone el perfilador de chrome sobre el hilo principal durante n segundos de directo y lista las funciones por tiempo propio, con su archivo — o sea: a quién hay que ir a mirar antes de optimizar nada.  ojo con lo que no ve: la síntesis del audio corre en el hilo de audio (y en los audioworklets), no aquí. lo que sale es el coste del scheduler, el compositor y el cableado del grafo — que es justo la parte que provoca parones, porque llegar tarde a programar un golpe se oye y consumir en el hilo de audio no (hasta que satura).  uso: node scripts/eval/perfil-de-cpu-directo.js --genero=house --segundos=45",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/perplexity.js",
+  "familia": "eval",
+  "nombre": "Evaluacion held-out de los modelos n-gram (acordes, melodia y bajo).",
+  "pregunta": "Hace split train/test, construye conteos n-gram SOLO con train y mide la",
+  "alias": [
+   "eval:bass",
+   "eval:chord",
+   "eval:melody"
+  ],
+  "textoBuscable": "scripts/eval/perplexity.js evaluacion held-out de los modelos n-gram (acordes, melodia y bajo). hace split train/test, construye conteos n-gram solo con train y mide la evaluacion held-out de los modelos n-gram (acordes, melodia y bajo).  hace split train/test, construye conteos n-gram solo con train y mide la perplejidad sobre test (que tan bien predice secuencias no vistas). perplejidad menor = mejor generalizacion. sirve para comparar objetivamente configuraciones (orden del n-grama, suavizado add-k) en vez de juzgar a oido.  autodetecta el formato del corpus: - \"chord\"  (genres -> [secuencias]):        unidad de evaluacion = genero. - \"melody\" (genres -> acorde -> [frases]):  unidad = (genero, acorde), porque el modelo entrena un n-gram separado por acorde; se agrega por genero. el corpus de bajo comparte el formato \"melody\".  uso:  node scripts/eval/perplexity.js [--order 3] [--k 0.1] [--split 0.2] [--seed 42] node scripts/eval/perplexity.js --corpus assets/training/melody-corpus.json node scripts/eval/perplexity.js --corpus assets/training/bass-corpus.json",
+  "ultimoCambio": "2026-05-27",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/peso-de-genero.js",
+  "familia": "eval",
+  "nombre": "PESO DE UN GÉNERO",
+  "pregunta": "cuánto trabajo pide, sin renderizar audio",
+  "alias": [
+   "eval:peso"
+  ],
+  "textoBuscable": "scripts/eval/peso-de-genero.js peso de un género cuánto trabajo pide, sin renderizar audio peso de un género — cuánto trabajo pide, sin renderizar audio por qué existe (2026-09-15, el usuario: \"es un rollo esto de las mediciones, ¿no se podría agilizar?\"). para saber si un género va a ahogar la reproducción se venía renderizando audio: 30 s de música cuestan ~60 s de export, así que un a/b honesto —dos ramas, dos pasadas cada una— son cuatro minutos. y encima el resultado depende de la carga de la máquina: el mismo código y la misma semilla dieron 78,6 s y 56,2 s con otras cosas corriendo, un 40 % de diferencia. dos conclusiones mías se cayeron por eso en una sola sesión.  aquí no se sintetiza nada. se carga la app una vez, se compone de verdad (con transporte real, que es lo que hace que los generadores se comporten) y se cuentan las cosas que de verdad cuestan: cuántas voces suenan a la vez, cuántas notas se escriben y cuántas se escriben para no sonar. varios géneros en la misma sesión de navegador: segundos por género en vez de minutos, y sin depender de la carga porque no se mide tiempo.  ⚠ lo que esto **no** mide: el coste de cpu. lo probé y la hipótesis se cayó — medido el 2026-09-15 contra los renders reales, la correlación es inversa:  género     voces/paso (esta vara)    velocidad de render (la verdad) house              3,46                      1,15× techno             3,44                      0,75× jazz               3,00                      1,62× rock               2,52                      0,95× fusion             2,10                      0,55×   ← el más lento con menos voces  o sea que lo caro no es cuántas voces suenan sino qué suena: la síntesis de cada instrumento y sus efectos. para saber si un género ahoga la reproducción sigue haciendo falta renderizar (o medir por instrumento). esta vara contesta \"¿cuánto material escribe?\", que es una pregunta musical, no de rendimiento.  qué mira, y por qué cada cosa: · vocesporpaso    — voces simultáneas medias: densidad del arreglo. alta = amontonado, baja = ralo. musical, no de cpu (ver el aviso de arriba). · notas           — trabajo del compositor (el otro coste, mucho menor: ~1 % del total). · notasquenosuenan— notas escritas en pistas que el plan calla: trabajo tirado. un número alto aquí es un desajuste entre el fader y el compositor. · pistasvivas     — cuántas pistas melódicas llevan material a la vez.  no sustituye al render cuando lo que se juzga es el sonido (timbre, mezcla, loudness): para eso está `oido:tanda`, que además cachea y paraleliza. ni para el coste, ver arriba.",
+  "ultimoCambio": "2026-09-15",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/prisa-del-lead-por-fase.js",
+  "familia": "eval",
+  "nombre": "PRISA DEL LEAD, FASE A FASE",
+  "pregunta": "¿toca cada vez más rápido según avanza la canción?",
+  "alias": [
+   "eval:prisa"
+  ],
+  "textoBuscable": "scripts/eval/prisa-del-lead-por-fase.js prisa del lead, fase a fase ¿toca cada vez más rápido según avanza la canción? prisa del lead, fase a fase — ¿toca cada vez más rápido según avanza la canción? oído del usuario (2026-08-13, celta): \"los líderes tocan todo el rato como si tuvieran prisa, sin respirar, todo semicorcheas/corcheas… y cada vez se aceleran más\".  son dos quejas distintas y hay que separarlas, porque el arreglo de una no es el de la otra:  1. prisa (nivel): cuántos ataques por compás mete el lead y cuánto duran sus notas. un valor alto en todas las fases = el idioma escribe rápido, sin más. 2. aceleración (pendiente): que ese valor crezca de intro a peak sin techo. eso ya no es idioma, es un gesto de desarrollo que nadie tapa.  un número solo no distingue las dos: 6 golpes/compás en peak puede ser \"siempre 6\" o \"2 en intro y 6 en peak\". por eso se reparte por fase macro y se informa de la pendiente.  qué se mide, y en qué unidades. todo en unidades musicales (pasos y compases), nunca en milisegundos: el bpm del celta se sortea en 90-152 y en ms el mismo material parecería acelerar solo porque salió una canción rápida.  golpes/compás  → ataques distintos del compás, no notas. un adorno de dos notas sobre el mismo paso es un golpe. (misma vara que rhythm-density-audit: contar notas marcaba como densos a géneros con acordes sin que les pasara nada.) dur. media     → duración media de las notas del lead, en pasos (16 = compás entero). es el \"sin respirar\": notas cortas encadenadas dan valores < 1,5. % compás mudo  → fracción de compases de esa fase en que el lead no toca nada. el aire entre frases vive aquí; si es 0 %, el líder no calla nunca. pausa máx      → el silencio más largo dentro del compás, en pasos. distingue \"toca 8 corcheas seguidas\" de \"toca 4 y respira media parte\".  grupo de control, obligatorio. una cifra de celta sola no significa nada: se miden siempre varios géneros en la misma tanda. el vecino natural es otro género de melodía protagonista y raíz folclórica (arabic); rock entra como banda de referencia. si celta sale con prisa y los demás también, la vara está mal, no el género.  quién es el lead. no vale el nombre de pista a secas: en el celta la voz principal sale por fiddle/whistle/flute/pipes/accordion además de 'lead'. se toma la traza de composición (role) cuando existe y el nombre de pista como respaldo.  uso: node scripts/eval/prisa-del-lead-por-fase.js node scripts/eval/prisa-del-lead-por-fase.js --genres=celtic,arabic,rock --bars=96",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/probar-cuerda-fisica.js",
+  "familia": "eval",
+  "nombre": "Prueba headless del worklet de cuerda: carga la app, monta el módulo en un OfflineAudioContext",
+  "pregunta": "(el caso de la radio) y renderiza una nota; comprueba que suena y a qué altura.",
+  "alias": [
+   "eval:cuerda"
+  ],
+  "textoBuscable": "scripts/eval/probar-cuerda-fisica.js prueba headless del worklet de cuerda: carga la app, monta el módulo en un offlineaudiocontext (el caso de la radio) y renderiza una nota; comprueba que suena y a qué altura. prueba headless del worklet de cuerda: carga la app, monta el módulo en un offlineaudiocontext (el caso de la radio) y renderiza una nota; comprueba que suena y a qué altura. const http=require('http'), fs=require('fs'), path=require('path'), puppeteer=require('puppeteer-core'); const root=path.resolve(__dirname); const raiz='~/projects/mesa-mezclas'; const mime={'.html':'text/html','.js':'text/javascript','.json':'application/json','.wav':'audio/wav','.mp3':'audio/mpeg','.flac':'audio/flac','.ogg':'audio/ogg','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml'}; function server(){return new promise(r=>{const s=http.createserver((rq,rs)=>{const rel=decodeuricomponent(rq.url.split('?')[0]).replace(/^\\/+/,'')||'index.html';const abs=path.join(raiz,rel);if(!abs.startswith(raiz)||!fs.existssync(abs)||fs.statsync(abs).isdirectory()){rs.writehead(404);rs.end();return;}rs.writehead(200,{'content-type':mime[path.extname(abs)]||'application/octet-stream','cache-control':'no-store'});fs.createreadstream(abs).pipe(rs);});s.listen(0,'127.0.0.1',()=>r(s));});} (async()=>{ const s=await server(); const port=s.address().port; const browser=await puppeteer.launch({executablepath:'/usr/bin/google-chrome-stable',headless:'new',args:['--autoplay-policy=no-user-gesture-required','--no-sandbox']}); const page=await browser.newpage(); const errores=[]; page.on('pageerror',e=>errores.push(string(e).slice(0,140))); await page.goto(`http://127.0.0.1:${port}/index.html`,{waituntil:'networkidle2',timeout:60000}); await new promise(r=>settimeout(r,4000)); const res=await page.evaluate(async()=>{ const out={}; out.modulopresente = typeof window.cuerdafisica === 'object'; if(!out.modulopresente) return out; const ctx=new offlineaudiocontext(1, 44100*1.2, 44100); const ok=await window.cuerdafisica.asegurarmodulo(ctx); out.addmodule=ok; if(!ok) return out; const preset=window.cuerdafisica.presets['cuerda-sitar']; const nodo=window.cuerdafisica.construir(ctx, preset.cuerda, 220, 0.8, 0, 0.9); out.nodocreado=!!nodo; if(!nodo) return out; nodo.salida.connect(ctx.destination); const buf=await ctx.startrendering(); const d=buf.getchanneldata(0); let pico=0,suma=0; for(let i=0;i<d.length;i++){const a=math.abs(d[i]); if(a>pico)pico=a; suma+=d[i]*d[i];} out.pico=+pico.tofixed(4); out.rms=+math.sqrt(suma/d.length).tofixed(4); altura por dft alrededor de 220 hz let mejor=-1,mf=0; const a=d.subarray(44100*0.1, 44100*0.4); for(let c=-100;c<=100;c+=2){const f=220*math.pow(2,c/1200); let re=0,im=0; const w=2*math.pi*f/44100; for(let i=0;i<a.length;i++){re+=a[i]*math.cos(w*i); im+=a[i]*math.sin(w*i);} const m=re*re+im*im; if(m>mejor){mejor=m;mf=f;}} out.hz=+mf.tofixed(1); out.cents=+(1200*math.log2(mf/220)).tofixed(1); decaimiento const r=(t)=>{const w=d.subarray(math.floor(44100*t),math.floor(44100*(t+0.05)));let sm=0;for(const x of w)sm+=x*x;return math.sqrt(sm/w.length);}; out.caidadb=+(20*math.log10(r(0.6)/r(0.05))).tofixed(1); tanpura: la capa por compás debe encenderse en indio y callar al salir del género.",
+  "ultimoCambio": "2026-09-10",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/pua-cambia-el-timbre.js",
+  "familia": "eval",
+  "nombre": "¿LA PÚA CAMBIA EL TIMBRE?",
+  "pregunta": "misma nota, suave y fuerte, comparadas.",
+  "alias": [
+   "eval:pua"
+  ],
+  "textoBuscable": "scripts/eval/pua-cambia-el-timbre.js ¿la púa cambia el timbre? misma nota, suave y fuerte, comparadas. ¿la púa cambia el timbre? — misma nota, suave y fuerte, comparadas. oído 2026-08-18: \"las guitarras no parecen guitarras reales\". descartadas las dos primeras hipótesis (el banco cubre midi 36-85 con huecos de ≤4 st, y guitar_rhythm sale 100 % sample), queda la que el manifest deja a la vista: `vellow: 1, velhigh: 127`, una sola capa de dinámica. toda la fuerza de pulsación dispara el mismo fichero.  en una eléctrica real la púa no cambia solo el volumen: empuja más o menos el previo del ampli, y eso mueve armónicos y compresión. por eso el arreglo va en el drive.  lo que mide, y por qué no basta con \"suena distinto\": si una nota fuerte fuera solo una nota suave más alta, la diferencia sería de nivel y no de timbre. así que las dos se normalizan al mismo rms antes de comparar el espectro. lo que quede después es timbre de verdad. se informa: · centroide espectral de cada una (más armónicos = más agudo el centro de masa) · distancia espectral tras igualar nivel (0 = idénticas = la púa no hace nada)  grupo de control: la misma medida con guitar_pick_dynamics=false. sin ella, una distancia de 0,08 no dice si es el arreglo o el ruido de dos renders distintos — la humanización de velocity ya mete ±10 % por nota.  uso: node scripts/eval/pua-cambia-el-timbre.js [--genero metal] [--nota 52]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/que-suena-con-todo-muteado.js",
+  "familia": "eval",
+  "nombre": "¿QUÉ SIGUE SONANDO CON TODAS LAS PISTAS MUTEADAS?",
+  "pregunta": "¿QUÉ SIGUE SONANDO CON TODAS LAS PISTAS MUTEADAS?",
+  "alias": [
+   "eval:fondomudo"
+  ],
+  "textoBuscable": "scripts/eval/que-suena-con-todo-muteado.js ¿qué sigue sonando con todas las pistas muteadas? ¿qué sigue sonando con todas las pistas muteadas? ¿qué sigue sonando con todas las pistas muteadas? descubierto al escribir eval:solape: con todos los canales de la mesa en mute (`state.channels[t].muted = true`), el máster de hardtechno seguía midiendo −30,3 db. o sea que hay señal sonando por fuera del gobierno de la mesa: no la para el mute, y por tanto tampoco la gobiernan los faders ni la tabla objetivo de mezcla.  eso importa por dos motivos: · ensucia la mezcla sin aparecer en ningún medidor por pista; · invalida cualquier sonda que \"aísle\" una pista muteando las demás — las pistas por debajo de ese fondo no se miden a ellas, se miden al fondo.  método 1 (por niveles, no concluyente — se conserva por el dato del fondo): mutear todo, medir, e ir apagando capas. no sirve para atribuir: el fondo oscila 11,2 db él solo entre medidas consecutivas sin tocar nada (−44,8 / −39 / −33,6 / −34,1 / −34), así que un \"−8 db al apagar la atmósfera\" es ruido, no efecto. se vio porque apagar tres capas por separado daba −7 a −9 db cada una y apagarlas las tres a la vez daba −0,4: imposible si fueran fuentes reales. por eso la sonda mide siempre el control de estabilidad y lo imprime primero: si oscila más que el efecto buscado, no se concluye nada.  método 2 (quién se conecta, determinista): se envuelve audionode.prototype.connect antes de que arranque la app y se registra la pila de llamadas de todo lo que se enchufa al máster o al bus de instrumentos. eso no depende del nivel ni del ruido: dice qué código conecta al máster sin pasar por un canal de la mesa.  uso: node scripts/eval/que-suena-con-todo-muteado.js [--genres=hardtechno] [--secs=3]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/radio-variedad-movil-ab.js",
+  "familia": "eval",
+  "nombre": "A/B DE VARIEDAD EN RADIO: escritorio vs móvil (2026-08-23, \"en móvil la radio es más monótona\").",
+  "pregunta": "Renderiza N trozos del mismo género en dos páginas (una con __NGM_REAL_MOBILE) y compara",
+  "alias": [],
+  "textoBuscable": "scripts/eval/radio-variedad-movil-ab.js a/b de variedad en radio: escritorio vs móvil (2026-08-23, \"en móvil la radio es más monótona\"). renderiza n trozos del mismo género en dos páginas (una con __ngm_real_mobile) y compara a/b de variedad en radio: escritorio vs móvil (2026-08-23, \"en móvil la radio es más monótona\"). renderiza n trozos del mismo género en dos páginas (una con __ngm_real_mobile) y compara lo que la composición produjo: tema (stats), clips con sello de dinámica/cadencia, ciclos expresivos saltados, capas (autodjcompositiontrace). uso: node scripts/eval/radio-variedad-movil-ab.js --genre=rock --chunks=24",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/radio-voces-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿POR QUÉ LA RADIO NO PONE FILLS?",
+  "pregunta": "¿POR QUÉ LA RADIO NO PONE FILLS?",
+  "alias": [],
+  "textoBuscable": "scripts/eval/radio-voces-probe.js sonda: ¿por qué la radio no pone fills? ¿por qué la radio no pone fills? sonda: ¿por qué la radio no pone fills? (2026-08-06)  evidencia previa (maratón de radio vs vivo, techno): en vivo la batería viaja (intro 9,5 → build 14 → break 1 → peak 15, con fill); en radio es plana (8-11 en todas las fases, 0 fills en 28 compases). section_fills anuncia los cambios de fase comparando getautocomposerphaseatbar(currentbar) con la de currentbar+1 — si en radio ese reloj canónico discrepa de la fase que suena (la clase \"dos relojes\"), el fill apunta a fronteras que no existen.  método: renderiza techno con __renderaheadprobe y espía por compás: - fase viva (state.autocomposermacrophase) - fase canónica (getautocomposerphaseatbar(currentbar)) - llamadas a applyautocomposergenredrumfill (con force o sin él)",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/radiografia.js",
+  "familia": "eval",
+  "nombre": "RADIOGRAFÍA",
+  "pregunta": "la canción entera de un vistazo, sección a sección",
+  "alias": [
+   "radiografia"
+  ],
+  "textoBuscable": "scripts/eval/radiografia.js radiografía la canción entera de un vistazo, sección a sección radiografía — la canción entera de un vistazo, sección a sección (2026-09-22) los lectores contestan cada uno su pregunta y el censo devuelve listas de hallazgos; para una lectura artística había que montar la dramaturgia a mano juntando seis listas. esto no mide nada nuevo: graba una canción con el arnés (caché por huella del código) y la pinta como forma —una fila por aparición de sección— con lo que el oído sigue en una canción:  voces    melódicas sonando a la vez (con notas, fader abierto y turno del gobernador) golpes   golpes de batería audibles por compás energía  lo que el motor cree que debe sentirse (autocomposerenergy) nuevo    % de figuras (ritmo+contorno) que se estrenan en esta sección tema     % de celdas de contorno del solista que ya habían sonado antes (el motivo que vuelve)  y debajo, los hallazgos de todos los lectores sobre esa misma grabación.  npm run radiografia -- rock npm run radiografia -- pop --cancion=2 --bars=128",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/ranking-dramaturgia.js",
+  "familia": "eval",
+  "nombre": "RANKING DE DRAMATURGIA",
+  "pregunta": "ordena los géneros por contraste audible entre secciones (2026-09-17).",
+  "alias": [],
+  "textoBuscable": "scripts/eval/ranking-dramaturgia.js ranking de dramaturgia ordena los géneros por contraste audible entre secciones (2026-09-17). ranking de dramaturgia — ordena los géneros por contraste audible entre secciones (2026-09-17). graba con el arnés (caché compartida con `npm run censo`) y aplica lectores/dramaturgia.medir. node scripts/eval/ranking-dramaturgia.js [--genres=a,b] [--canciones=2] [--bars=96] [--control] [--knobs=json] [--out=ruta] --control: además mide dos grabaciones sintéticas (una plana, una con forma) y falla si el lector no las separa — sin eso un contraste de 0,3 no significa nada.",
+  "ultimoCambio": "2026-09-17",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/registro-y-estirado-headless.js",
+  "familia": "eval",
+  "nombre": "REGISTRO Y ESTIRADO POR PISTA, HEADLESS",
+  "pregunta": "Nace de dos quejas de oído: \"en clásica los violines suenan muy agudos, hacen",
+  "alias": [],
+  "textoBuscable": "scripts/eval/registro-y-estirado-headless.js registro y estirado por pista, headless nace de dos quejas de oído: \"en clásica los violines suenan muy agudos, hacen registro y estirado por pista, headless (2026-08-23) nace de dos quejas de oído: \"en clásica los violines suenan muy agudos, hacen daño\" y \"en arabic/indian/balkan/acoustic se estiran las notas\". ninguna de las dos es ganancia: la primera es altura escrita, la segunda es rate de lectura, bucle o nota más larga que el sample. reutiliza trazanota (ruta sample) y agrega por pista×banco: midi p10/mediana/p90/máx, rate p10/mediana/p90, % de notas en bucle y % de notas que piden más duración de la que el sample tiene.  uso: node scripts/eval/registro-y-estirado-headless.js --genre=classical [--settle=22 --trace=24]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/rhythm-density-audit.js",
+  "familia": "eval",
+  "nombre": "AUDIT DE RITMO/DENSIDAD (headless, app real)",
+  "pregunta": "caza \"cada uno va a su ritmo / embarrado\".",
+  "alias": [
+   "eval:rhythm"
+  ],
+  "textoBuscable": "scripts/eval/rhythm-density-audit.js audit de ritmo/densidad (headless, app real) caza \"cada uno va a su ritmo / embarrado\". audit de ritmo/densidad (headless, app real) — caza \"cada uno va a su ritmo / embarrado\".  compañera de melodic-tuning-audit (que mide afinación). deja componer clips en la app real y mide por pista melódica: solape mono (una nota cuyo fin invade el onset de la siguiente = legato que embarra), velocity plana (una sola banda de dinámica = mecánico) y densidad (notas/compás). firma el generador de cada clip para localizar el culpable.  la densidad se mide en golpes (ataques distintos del compás), no en notas: un acorde de comping son 3 notas en un golpe y contarlas por separado marcaba como densos a ska, pop, soul y funk sin que les pasara nada. antes esto era un caveat escrito; ahora está medido. caveat histórico: \"denso\" en pistas de comping es polifonía legítima (un acorde = 3 notas/golpe); el solape en pad/drone suele ser sustain intencional (bordón). leer con esa cautela.  uso: node scripts/eval/rhythm-density-audit.js node scripts/eval/rhythm-density-audit.js --genres=celtic,funk,ska --secs=12",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/roce-armonico.js",
+  "familia": "eval",
+  "nombre": "ROCE ARMÓNICO",
+  "pregunta": "cuánta ASPEREZA hay entre las voces, y de qué pareja viene.",
+  "alias": [
+   "eval:roce"
+  ],
+  "textoBuscable": "scripts/eval/roce-armonico.js roce armónico cuánta aspereza hay entre las voces, y de qué pareja viene. roce armónico — cuánta aspereza hay entre las voces, y de qué pareja viene.  para qué sirve: adjudicar cambios de composición que tocan alturas (quién sigue el acorde, qué voz cede el paso, en qué registro va cada capa). el detector de choque vertical cuenta casos; esta sonda mide energía, que es lo que se oye, y la desglosa por pareja de pistas — sin el desglose no se sabe si el número subió por donde tocabas o por otra parte.  uso: node scripts/eval/roce-armonico.js --genero techno node scripts/eval/roce-armonico.js --genero techno --knobs '{\"drone_pad_techno\":false}' node scripts/eval/roce-armonico.js --genero celta --semilla 4242 --receta outrun --pasadas 3  qué mide. por cada par de notas de pistas distintas que suenan a la vez: peso = min(velocity) × pasos de solape × cercanía y se acumula en dos cubos, semitono (2ª menor) y tritono, normalizados sobre la energía total de las pistas melódicas. un 0% es imposible y tampoco se busca: la tensión es música. lo que se compara son dos ramas del mismo cambio.  dos sesgos que esta sonda corrige, y que conviene no reintroducir en la siguiente:  1. clase de altura vs distancia real. medir el intervalo módulo 12 trata una 2ª menor adyacente igual que la misma clase separada por dos octavas, que es una 9ª menor amplia y apenas muerde. con esa versión, mover una capa entera de registro para sacarla de encima de otra no cambiaba el número — o sea, la sonda era ciega justo al arreglo que se estaba probando. aquí el peso decae de 1 (hasta una 9ª menor) a 0 en tres octavas.  2. recuento vs energía. contar pasos con roce no ve un cambio que atenúa la voz que roza en vez de moverla, que es lo que hace un arreglista. pesar por velocity sí.  y una trampa que no corrige, porque no se puede: un generador que escribe notas más largas o más densas acumula más energía de solape aunque sea armónicamente más correcto. no comparar generadores de densidad muy distinta por el total; mirar el desglose por pareja y el número de notas, que va en la misma línea.  reproducibilidad: se mide sobre las notas de los clips (estructura), no sobre pasos que suenan (tiempo), así que aguanta entre pasadas — a diferencia de las sondas temporales, que ni sembrando math.random reproducen. aun así la canción cambia entre pasadas: fijar --semilla y --receta, y correr --pasadas 2-3 por rama antes de creerse una diferencia.",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/rutas-por-pista-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿POR QUÉ RUTA SUENA CADA PISTA EN DIRECTO? (2026-08-07, portada el 2026-09-21)",
+  "pregunta": "¿POR QUÉ RUTA SUENA CADA PISTA EN DIRECTO?",
+  "alias": [
+   "sonda:rutas"
+  ],
+  "textoBuscable": "scripts/eval/rutas-por-pista-probe.js sonda: ¿por qué ruta suena cada pista en directo? (2026-08-07, portada el 2026-09-21) ¿por qué ruta suena cada pista en directo? sonda: ¿por qué ruta suena cada pista en directo? (2026-08-07, portada el 2026-09-21)  el mismo trinquete que mira `longevidad-directo-probe`, pero además atribuye: con `__tracevoices` encendido, cada voz disparada anota su ruta (sampler, síntesis, one-shot…) y aquí se agrega por pista. sirve para la pregunta que sigue siempre a \"esto suena raro\": ¿por dónde está saliendo, de verdad, esta pista? el anillo de trazas guarda las últimas 240, así que lo que se ve es el final de la ventana, no la canción entera.  node scripts/eval/rutas-por-pista-probe.js dark 15      # género y minutos",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/sample-se-queda-corto.js",
+  "familia": "eval",
+  "nombre": "¿SE QUEDA CORTO EL SAMPLE?",
+  "pregunta": "por qué una nota suena \"cortada\" (headless, app real).",
+  "alias": [
+   "eval:samplecorto"
+  ],
+  "textoBuscable": "scripts/eval/sample-se-queda-corto.js ¿se queda corto el sample? por qué una nota suena \"cortada\" (headless, app real). ¿se queda corto el sample? — por qué una nota suena \"cortada\" (headless, app real).  nace del oído 2026-08-16: \"el oud suena un poco cortado y a veces estirado como raro\", \"el cello drone suena mal, las notas como cortadas\". las sondas que había miden notas (registro, duración en pasos) o el grafo de nodos; ninguna mira lo único que explica un corte: cuánto material de sample hay frente a cuánto se pide que suene.  método. se envuelve `ctx.createbuffersource` y se anotan, por voz disparada: · material  = duración real del audio disponible desde el offset de la zona · pedido    = cuánto tiempo se le manda sonar (stop − start) · loop      = si el motor activó el bucle para rellenar una voz se queda corta cuando pide más de lo que hay y no tiene bucle: ahí el sonido se acaba antes de tiempo y el oído lo escucha como una nota cercenada.  por qué importa el flag `plucked`: los bancos de cuerda pulsada (oud, sitar, harp, qanun, guitarra flamenca…) tienen el bucle prohibido a propósito — una cuerda pulsada decae y no se sostiene, y hacerla loop suena a órgano. la consecuencia es que si la composición les pide notas largas, no hay nada que las sostenga. el arreglo de un \"cortado\" en un banco pulsado no es activar el bucle: es escribirle notas más cortas.  uso: node scripts/eval/sample-se-queda-corto.js node scripts/eval/sample-se-queda-corto.js --genres=arabic,celtic --secs=20",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/saturacion-por-genero.js",
+  "familia": "eval",
+  "nombre": "¿Qué géneros SATURAN el máster?",
+  "pregunta": "vara del SaturationMonitor",
+  "alias": [
+   "eval:saturacion"
+  ],
+  "textoBuscable": "scripts/eval/saturacion-por-genero.js ¿qué géneros saturan el máster? vara del saturationmonitor ¿qué géneros saturan el máster? — vara del saturationmonitor \"suena sucio\" puede venir de muchos sitios (un timbre que ocupa la banda de otro, un generador denso, el exciter…), pero hay una causa que se puede medir sin discutir: que la señal se pegue al techo del máster. el detector fiable de eso ya existe — src/audio/saturation-monitor.js, un worklet post-limitador que solo escucha— pero solo se consulta a mano desde consola y en móvil real. nunca se había usado para comparar géneros.  esta sonda arranca el motor, fija cada género y lee el monitor: nearpct  — % de muestras pegadas al techo (≥0,96). es la cifra de \"satura\". clippct  — % de clipping duro (≥0,995). con el brick-wall sano debe ser ~0. peak     — pico absoluto en dbfs. el propio monitor da por saturando nearpct > 3 % o clippct > 0,01 %.  ojo al leerla: un nearpct alto no es necesariamente un fallo — hardtechno o gabber están hechos para ir pegados al techo. lo que delata un problema es un género que satura más que sus vecinos de familia, o un clippct que no sea ~0 (eso sí es el brick-wall fallando).  uso: node scripts/eval/saturacion-por-genero.js [--genres=hardtechno,techno] [--secs=30]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/saturacion-progresiva-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: SATURACIÓN PROGRESIVA EN SESIÓN LARGA DE UN GÉNERO (2026-08-06).",
+  "pregunta": "El usuario: \"cuando hardtechno lleva unos minutos los instrumentos se van",
+  "alias": [],
+  "textoBuscable": "scripts/eval/saturacion-progresiva-probe.js sonda: saturación progresiva en sesión larga de un género (2026-08-06). el usuario: \"cuando hardtechno lleva unos minutos los instrumentos se van sonda: saturación progresiva en sesión larga de un género (2026-08-06).  el usuario: \"cuando hardtechno lleva unos minutos los instrumentos se van saturando y llega un punto en que suena todo borroso turbio saturado\". \"progresivo en minutos\" = algo trinquetea: el trim del lazo de loudness, el número de fuentes vivas, el drive acumulado… esta sonda fija un género y muestrea cada 5 s durante n minutos todo lo que puede trinquetear: metertrim, lufs/crest/truepeak del medidor, nearpct/clippct del saturationmonitor, fuentes de audio vivas y rms.  uso: node scripts/eval/saturacion-progresiva-probe.js [--genero=hardtechno] [--min=8]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/scratch-suena-a-plato.js",
+  "familia": "eval",
+  "nombre": "¿EL SCRATCH SUENA A PLATO?",
+  "pregunta": "se renderiza el gesto AISLADO y se mide.",
+  "alias": [
+   "eval:scratch"
+  ],
+  "textoBuscable": "scripts/eval/scratch-suena-a-plato.js ¿el scratch suena a plato? se renderiza el gesto aislado y se mide. ¿el scratch suena a plato? — se renderiza el gesto aislado y se mide. oído 2026-08-18: \"los scratches que metemos suenan muy cutres\". ya hubo un intento el 08-05 que arregló la colocación (caía un compás tarde y suelto del reloj) y no tocó el timbre, así que la queja siguió viva: la voz era un oscilador de sierra al que se le rampeaba la frecuencia, y eso suena a sirena, no a vinilo.  en el máster no se puede medir —el auto-mix mueve el nivel por su cuenta y el gesto dura medio segundo—, así que se renderiza en un offlineaudiocontext con el módulo apuntando a un destino propio. lo que se mira:  · rms y pico: que suene (un gesto mudo y uno feo se confunden a simple vista). · centroide espectral a lo largo del gesto: en un scratch de verdad el centro de masa espectral sube y baja con la mano, porque se mueve el tiempo y todo el espectro va junto. un barrido de frecuencia sobre un espectro rígido lo mueve igual, así que el centroide por sí solo no distingue — por eso se mide también: · riqueza armónica (aplanamiento espectral): material real rascado tiene formantes y ruido de superficie, y su espectro es más denso que el de una sierra filtrada. ojo con la escala: medido a/b el 08-18, la sierra daba 0,44-0,52 y el vinilo 0,58-0,64. la diferencia es real pero modesta, porque en los dos casos el ruido de aguja pesa mucho en el total. no es la métrica que decide sola: el recorrido del centroide y, sobre todo, el oído mandan.  grupo de control: se mide el gesto nuevo y, con el knob de vuelta, no hay versión vieja que medir — así que el control es el silencio (mismo render sin disparar el gesto). sin él, un rms de 0,01 no dice si es el gesto o el suelo del contexto.  uso: node scripts/eval/scratch-suena-a-plato.js [--gestos baby,chirp,scribble]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/sellos-de-clip-headless.js",
+  "familia": "eval",
+  "nombre": "Cuenta clips melódicos con cada sello de los pases de cierre (cadencia/dinámica/respiración) y",
+  "pregunta": "verifica la cadencia: clase de altura de la última nota de los compases 4/8 vs raíz. Uso: node ... <genero> <seg>",
+  "alias": [],
+  "textoBuscable": "scripts/eval/sellos-de-clip-headless.js cuenta clips melódicos con cada sello de los pases de cierre (cadencia/dinámica/respiración) y verifica la cadencia: clase de altura de la última nota de los compases 4/8 vs raíz. uso: node ... <genero> <seg> cuenta clips melódicos con cada sello de los pases de cierre (cadencia/dinámica/respiración) y verifica la cadencia: clase de altura de la última nota de los compases 4/8 vs raíz. uso: node ... <genero> <seg> 'use strict'; const http=require('http'),fs=require('fs'),path=require('path'),puppeteer=require('puppeteer-core'); const repo=path.resolve(__dirname,'..','..');const genero=process.argv[2]||'rock';const dur=number(process.argv[3]||70); const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.flac':'audio/flac','.wav':'audio/wav','.mp3':'audio/mpeg','.ogg':'audio/ogg','.png':'image/png','.svg':'image/svg+xml'}; const srv=http.createserver((q,r)=>{let rel=decodeuricomponent(q.url.split('?')[0]);if(rel==='/')rel='/index.html';const f=path.join(repo,rel);if(!fs.existssync(f)||fs.statsync(f).isdirectory()){r.writehead(404);r.end();return;}r.writehead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});fs.createreadstream(f).pipe(r);}); srv.listen(0,'127.0.0.1',async()=>{const port=srv.address().port;const b=await puppeteer.launch({executablepath:'/usr/bin/google-chrome',headless:'new',protocoltimeout:0,args:['--no-sandbox','--autoplay-policy=no-user-gesture-required','--mute-audio', '--use-fake-device-for-media-stream']}); const p=await b.newpage();await p.goto(`http://127.0.0.1:${port}/index.html`,{waituntil:'networkidle2',timeout:45000});await new promise(r=>settimeout(r,3500)); const res=await p.evaluate(async({g,dur})=>{const w=ms=>new promise(r=>settimeout(r,ms));const s=window.state; window.setautocomposergenre(g,{apply:true});s.autocomposergenremanuallock=true;s.autocomposerlockedgenre=g;s.autocomposerintensity=0.55; try{await window.audioctx.resume()}catch(e){}window.setautocomposerenabled(true); let t=0;while(t<25000&&!(s.playing&&window.audioctx.state==='running')){try{await window.audioctx.resume()}catch(e){}await w(500);t+=500;} await w(dur*1000);const steps=window.steps||16;const out={clipslead:0,concadencia:0,condinamica:0,conrespiracion:0,conraices:0,cadenciasok:0,cadenciasmal:0,ejemplos:[]}; for(const clip of (window.arrangementstate?.clips||[])){if(!/^(lead|melody|guitar_lead|instrument)$/.test(string(clip.trackid||'')))continue;const mc=window.midiclips?.[clip.midiclipid];if(!mc)continue;out.clipslead++; if(mc.__chordrootperbar)out.conraices++;if(mc.__cadenciadeperiodo)out.concadencia++;if(mc.__dinamicaseccion)out.condinamica++;if(mc.__respiracionorquestal)out.conrespiracion++;if(mc.__bends)out.conbends++;if(mc.__digitados)out.condigitados++;if(mc.__rasgueado)out.conrasgueo++;if(mc.__registrodesplazado)out.conregistro++;if(mc.__motifid)out.conmotivo++; for(const n of (mc.notes||[])){if(!n.__cadencia)continue;const barrel=math.floor(n.startstep/steps);const pos=(clip.startbar+barrel)%8;const raiz=number(mc.__chordrootperbar?.[math.min(mc.__chordrootperbar.length-1,barrel)]);const objetivo=((pos===7?raiz:raiz+7)%12+12)%12;const ok=((n.pitch%12)+12)%12===objetivo;ok?out.cadenciasok++:out.cadenciasmal++;if(out.ejemplos.length<4)out.ejemplos.push({pos,raiz,pitch:n.pitch,dur:n.durationsteps,ok});}} return out;},{g:genero,dur:dur}); console.log(genero,json.stringify(res));await b.close();srv.close();}); ",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/session-marathon-radio.js",
+  "familia": "eval",
+  "nombre": "MARATÓN DE RADIO",
+  "pregunta": "auditoría de TODOS los géneros en el carril de RENDER-AHEAD.",
+  "alias": [
+   "eval:maraton:radio"
+  ],
+  "textoBuscable": "scripts/eval/session-marathon-radio.js maratón de radio auditoría de todos los géneros en el carril de render-ahead. maratón de radio — auditoría de todos los géneros en el carril de render-ahead. hermano de session-marathon.js, pero para el modo radio: nada de lo que valida el maratón en vivo garantiza la ruta offline (offlineaudiocontext, relojes propios, safety-timers, escalera de calidad), y varias memorias del proyecto son bugs que solo existieron en radio. aquí la radio arranca una vez y rota por todos los géneros con __radiocambiargeneroahora — la mecánica real de la playlist — acumulando estado como en una sesión de horas.  por género recoge: - voces: censo acumulado del anillo unificado (__sampletriggerlog, drenado cada 2 s): disparos por pista, % sintético y qué bancos caen a synth (fallback = el banco real no llegó). ojo: el anillo registra voces melódicas/bajo; la batería no pasa por ahí. ⚠ subcuenta conocida (2026-08-06): en géneros de banda este censo pierde pistas (reggae salía \"voces=1, keys/skank/brass mudas\" con el audio vivo — verificado por render real, rms y película). el flag __radio_censo_externo ya evita que la radio vacíe el anillo, pero bajo emulación móvil sigue perdiendo. no adjudicar \"muda\" de banda con este censo: usar scripts/eval/radio-voces-probe.js (rutas+anillo sobre el render real). - pistas mudas del blueprint (melódicas) + huérfanas (arrastre del género anterior) + salidas de __radiotrace (por qué una voz no sonó). - pcm real del último trozo renderizado (__radioultimobuffer): rms, pico, % de silencio y % de muestras al techo — loudness medido sobre el audio de verdad, no sobre un analyser muestreando. - render: velocidad ×tiempo real, nivel de la escalera, sample rate, cortes (delta por género) y colchón restante. - composición: snapshot por género → eval:patologias en bloque al final. - sesión larga: heap, nº clips/midiclips, caché de bancos, evicciones y errores de consola/página etiquetados con el género activo. transversal: escalones de loudness entre géneros, fugas por crecimiento, velocidad mínima de render, cortes acumulados.  por defecto emula móvil (donde la radio aprieta); --escritorio para lo otro. no correrlo mientras se escucha en vivo (compite por cpu con el directo).  uso: npm run eval:maraton:radio                        # todos los géneros, 3 trozos c/u node scripts/eval/session-marathon-radio.js --genres=techno,celtic --chunks=2   # humo node scripts/eval/session-marathon-radio.js --laps=2 --chunks=4                 # nocturno salida: reportes/maraton-radio-<fecha>.json + reportes/maraton-radio-snapshots/",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/session-marathon.js",
+  "familia": "eval",
+  "nombre": "MARATÓN DE SESIÓN",
+  "pregunta": "auditoría de TODOS los géneros en UNA sesión larga.",
+  "alias": [
+   "eval:maraton"
+  ],
+  "textoBuscable": "scripts/eval/session-marathon.js maratón de sesión auditoría de todos los géneros en una sesión larga. maratón de sesión — auditoría de todos los géneros en una sesión larga. lo que las sondas de 10-30 s no pueden ver: los bugs de este proyecto que históricamente salieron caros son de sesión larga y de transición — el trinquete de ganancia al cambiar de género, el banco pegado del género anterior, el thrashing de la caché de bancos, las fugas del clip-index, el churn de osciladores. este arnés mantiene un navegador y un autodj vivos y recorre todos los géneros seguidos (opcionalmente varias vueltas en orden inverso, porque hay historial de bugs dependientes del orden), recogiendo por género:  - pistas mudas: pistas del blueprint sin un solo disparo en toda la ventana. - fallbacks: voces por ruta synth con banco real pedido (__voicetrace), y aborts por motivo (bad-config, bank-pending, start-failed…). - composición: un snapshot por género (autodjcompositiontrace.buildsnapshot) que al final se pasa en bloque por eval:patologias (disonancias, bajo desalineado, armonía inerte… el catálogo entero). - sonido: rms del máster (mediana/min/max por género → escalones de loudness entre géneros, el \"parón\") + saturationmonitor (peak/techo/clip). - rendimiento: contadores del motor, no \"se oyó un corte\" (headless con cpu compartida da microparones falsos): fuentes de audio creadas, heap, drift del reloj de audio, nº de clips y midiclips (fugas), tamaño y evicciones de la caché de bancos, errores de consola/página etiquetados con género.  ojo (memoria del proyecto): no correrlo mientras se escucha en vivo — compite por cpu con la pestaña del directo. de noche va perfecto.  uso: npm run eval:maraton                                  # todos los géneros, 60 s c/u node scripts/eval/session-marathon.js --secs=120 --laps=2      # nocturno (~4,5 h) node scripts/eval/session-marathon.js --genres=rock,celtic --secs=20   # humo ... --sin-patologias        # no pasar el catálogo al final salida: reportes/maraton-<fecha>.json + reportes/maraton-snapshots/*.json exit != 0 si hay hallazgos graves (pista lead muda, errores de página, saturación).",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/session-repetition.js",
+  "familia": "eval",
+  "nombre": "AUDITORÍA DE REPETICIÓN DE SESIÓN LARGA (Fase 3, punto 9).",
+  "pregunta": "¿la sesión larga EVOLUCIONA o repite el mismo arreglo?",
+  "alias": [
+   "eval:session"
+  ],
+  "textoBuscable": "scripts/eval/session-repetition.js auditoría de repetición de sesión larga (fase 3, punto 9). ¿la sesión larga evoluciona o repite el mismo arreglo? auditoría de repetición de sesión larga (fase 3, punto 9).  consume el log temporal `arrangementrewrites[]` que autodjcompositiontrace ahora persiste en cada snapshot (una entrada por reescritura de arreglo, con su firma, modo y estado del anti-repetición). responde lo que antes era invisible: ¿la sesión larga evoluciona o repite el mismo arreglo?  métricas por género (un snapshot = un género): · uniqueratio   — firmas únicas / total (bajo = repite el mismo arreglo). · repeatconsec  — % de reescrituras con firma idéntica a la anterior (loop plano). · antirepeatuse — % de reescrituras donde saltó la anti-repetición (el guard trabajando). · noveltydebt   — media/máx del \"novelty-debt\": si se satura (~1.4) el sistema no puede diversificar más (típico en móvil/estrés) → monotonía forzada. · modespread    — reparto de modos (strip/rebuild/contrast/densify); si uno domina (>0.8) el arreglo no contrasta.  uso: node scripts/eval/session-repetition.js <snapshot.json | dir-de-snapshots> node scripts/eval/session-repetition.js --selftest      # test sintético de la lógica  para generar snapshots con datos reales: npm run validate:autodj:browser -- --genres techno,rock --bars 192 --keep-snapshots",
+  "ultimoCambio": "2026-07-01",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/solapamiento-de-bandas.js",
+  "familia": "eval",
+  "nombre": "¿QUÉ PISTAS SE PISAN EN LA MISMA BANDA?",
+  "pregunta": "¿QUÉ PISTAS SE PISAN EN LA MISMA BANDA?",
+  "alias": [
+   "eval:solape"
+  ],
+  "textoBuscable": "scripts/eval/solapamiento-de-bandas.js ¿qué pistas se pisan en la misma banda? ¿qué pistas se pisan en la misma banda? ¿qué pistas se pisan en la misma banda? cuando el máster no satura (comprobado con eval:saturacion: 0 % pegado al techo en los géneros duros) pero algo \"suena sucio\", la causa suele ser que dos pistas ocupan la misma banda de frecuencias a la vez. eso no lo ve ningún medidor de nivel —cada pista puede estar perfectamente en su sitio— y sin embargo la suma se emborrona.  eval:balance ya da el centroide espectral, pero un centroide es un solo número: dos pistas con centroides distintos pueden solaparse mucho, y dos con el mismo centroide pueden no estorbarse si una es estrecha y la otra ancha. aquí se mide el perfil completo por bandas de octava y se compara par a par.  método: se aísla cada pista (mute a las demás, igual que eval:balance), se promedia su espectro por bandas, se normaliza a suma 1 y se cruzan los perfiles con el índice de intersección — sum(min(a_i, b_i)) — que da 1 si dos pistas ocupan exactamente la misma banda y 0 si no comparten nada.  cómo leerlo: un solape alto no es por sí mismo un fallo. kick y bajo comparten graves en toda la música electrónica y eso es el género, no un bug. lo que delata un problema es un solape alto entre dos pistas que además suenan las dos fuerte (la columna db) y que no tienen por qué compartir sitio — un stab de medios contra un pad, una textura contra el bajo. por eso se reporta el nivel de cada una: sin él, la lista miente.  ⚠ limitación grave, mirar siempre la línea \"control\" antes de creer nada: el aislamiento por `channels[t].muted` no silencia toda la mezcla. medido en hardtechno: con todas las pistas muteadas el máster sigue dando −30,3 db. eso significa que: · las pistas por debajo de ese fondo (el hihat midió −32 db, más bajo que el control) no se están midiendo a ellas, sino al fondo — su perfil es un artefacto; · las pistas fuertes (kick −15,2, instrument −23,4) salen contaminadas por ese fondo. por eso todos los perfiles se parecían y todo solapaba ~0,9, incluido un hihat con un 38 % de energía en 30-60 hz, que es físicamente imposible y fue lo que destapó el fallo. es el mismo aviso que ya trae eval:balance en su cabecera (\"hay fuentes que el solo del canal no captura\"), pero aquí invalida las conclusiones en vez de solo sesgarlas. mientras el control no baje muy por debajo de la pista más floja, esta sonda no concluye. arreglarla pide un aislamiento de verdad (desconectar el nodo, o rendir cada pista sola en offlineaudiocontext), no un flag de mute.  uso: node scripts/eval/solapamiento-de-bandas.js [--genres=hardtechno] [--secs=4]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/sonda-tema-de-cancion.js",
+  "familia": "eval",
+  "nombre": "SONDA DEL TEMA DE CANCIÓN",
+  "pregunta": "¿la exposición y el retorno literal SUENAN tal cual?",
+  "alias": [],
+  "textoBuscable": "scripts/eval/sonda-tema-de-cancion.js sonda del tema de canción ¿la exposición y el retorno literal suenan tal cual? sonda del tema de canción — ¿la exposición y el retorno literal suenan tal cual? corre una canción de un género en chrome headless (mismo camino que autodj-browser-snapshot), fotografía compás a compás lo escrito para el lead antes de que se evicte, envuelve applysongthemeaudible para saber qué clip recibió cada inyección y si sigue vivo, y vuelca songthemeinfo() (apariciones con compás de destino). uso: node scripts/eval/sonda-tema-de-cancion.js pop > /tmp/tema-pop.json con esto se cazó (2026-09-07) que 8 de 11 inyecciones morían con su clip al re-sembrarse el arreglo, y que el pliegue de registro aplanaba los retornos. no correr en directo.",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/suelo-fuga-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: ¿QUÉ SIGUE SONANDO CON EL TRANSPORTE PARADO Y TODO MUTEADO?",
+  "pregunta": "¿QUÉ SIGUE SONANDO CON EL TRANSPORTE PARADO Y TODO MUTEADO?",
+  "alias": [
+   "sonda:suelo"
+  ],
+  "textoBuscable": "scripts/eval/suelo-fuga-probe.js sonda: ¿qué sigue sonando con el transporte parado y todo muteado? ¿qué sigue sonando con el transporte parado y todo muteado? sonda: ¿qué sigue sonando con el transporte parado y todo muteado? (2026-08-07)  el \"suelo\": ese zumbido o esa cola que no se va cuando la canción ya no suena. mutea todos los canales, para el transporte y mide el máster; luego biseca por desconexión — va desenchufando candidatos (capa de atmósfera, buses, reverb, delay) y el que mate el suelo se delata. anota también las fuentes en bucle con su pila de llamada, que es lo que suele quedarse encendido.  portada al andamiaje común el 2026-09-21: el bloque de medición y bisección se conserva tal cual — es la medida misma, y reescribirlo a mano sería arriesgar un cambio silencioso justo donde no se puede permitir.  node scripts/eval/suelo-fuga-probe.js dark",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/tema-clips-lead-headless.js",
+  "familia": "eval",
+  "nombre": "tema-clips-lead-headless.js",
+  "pregunta": "",
+  "alias": [],
+  "textoBuscable": "scripts/eval/tema-clips-lead-headless.js   ",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/tonalidad-rezagada-probe.js",
+  "familia": "eval",
+  "nombre": "SONDA: TRAS UNA MODULACIÓN, ¿CUÁNTOS CLIPS QUE AÚN NO HAN SONADO SIGUEN EN LA",
+  "pregunta": "¿CUÁNTOS CLIPS QUE AÚN NO HAN SONADO SIGUEN EN LA TONALIDAD VIEJA?",
+  "alias": [],
+  "textoBuscable": "scripts/eval/tonalidad-rezagada-probe.js sonda: tras una modulación, ¿cuántos clips que aún no han sonado siguen en la ¿cuántos clips que aún no han sonado siguen en la tonalidad vieja? sonda: tras una modulación, ¿cuántos clips que aún no han sonado siguen en la tonalidad vieja? (2026-08-07)  nace de eval:tuning, que marca \"tonalidad mixta (2 raíces a la vez)\" en rock, blues, ska, dubstep y newage — géneros de banda incluidos, y el usuario venía diciendo \"las melodías suenan un poco disonantes en géneros de banda\".  pero dos raíces vivas no prueban un fallo: cuando la canción modula es normal que queden clips de la tonalidad anterior ya sonando. lo que duele al oído es otra cosa: clips que todavía no han sonado —programados para compases futuros— y que van a entrar con la tonalidad vieja contra la nueva. eso es lo que mide esto.  distingue por tanto: - rezagado inevitable: el clip ya está sonando cuando llega la modulación. - rezagado evitable:   el clip suena después y nadie lo regeneró. <- el fallo y cuántos compases tarda en quedar limpio tras cada cambio de raíz.  uso: node scripts/eval/tonalidad-rezagada-probe.js [genero] [segundos]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/transgresion-headless.js",
+  "familia": "eval",
+  "nombre": "SONDA DE LA TRANSGRESIÓN PRESUPUESTADA (transgresion.js).",
+  "pregunta": "Verifica que la cadencia engañosa NACE CON LECTOR: que en una llegada de",
+  "alias": [
+   "eval:transgresion"
+  ],
+  "textoBuscable": "scripts/eval/transgresion-headless.js sonda de la transgresión presupuestada (transgresion.js). verifica que la cadencia engañosa nace con lector: que en una llegada de sonda de la transgresión presupuestada (transgresion.js). verifica que la cadencia engañosa nace con lector: que en una llegada de estribillo el offset torcido lo consulta de verdad la ruta de acorde de la banda (bandcadenceoffsetatbar) — la traza 'transgresion' solo se escribe cuando el lector real llama al módulo con una sección derivada.  control negativo en la misma tanda (doctrina de docs/testing.md): la misma ventana con window.transgresion=false debe dar cero gestos. sin esa fila, \"hay gestos\" no significa nada. ventana larga: aquí una ventana corta no da \"no sé\", da \"no hay efecto\" — el estribillo objetivo puede ser el 2º.  uso:  node scripts/eval/transgresion-headless.js [genero] [segundos] node scripts/eval/transgresion-headless.js rock 150",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/transicion-caliente.js",
+  "familia": "eval",
+  "nombre": "TRANSICIÓN EN CALIENTE",
+  "pregunta": "¿cuánto tarda un género en ser ÉL MISMO?",
+  "alias": [
+   "eval:transicion"
+  ],
+  "textoBuscable": "scripts/eval/transicion-caliente.js transición en caliente ¿cuánto tarda un género en ser él mismo? transición en caliente — ¿cuánto tarda un género en ser él mismo? todas las sondas de este repo miden géneros en frío: arrancan el motor, fijan un género y miden. pero nadie escucha así. se escucha en rotación, y el usuario lleva tiempo diciendo que al cambiar de género algo se estropea. esta sonda mide lo que aquella ceguera no podía ver.  por cada salto a→b, en ventanas sucesivas tras el cambio: - convergencia: de las pistas que suenan, cuántas usan el banco que su género declara. una pista tocando el banco del género anterior es arrastre audible. - quién arrastra: la pista y el banco intruso, con nombre y apellidos. - nivel: el rms del máster por ventana → el escalón y el hueco de la transición.  límite del eje de nivel, medido a mi costa (2026-08-03). el rms se muestrea instantáneamente cada 0,5 s, y en un género de textura escasa (techno: kick a negras y poco más) esa lectura salta sola entre −13 y −27 db de un segundo al otro sin que pase nada. con el umbral de \"−6 db del techo\" eso pinta un valle de 13 s que no existe: perseguí ese fantasma hasta el fondo y descarté por el camino el trinquete de ganancia (máster en 1.000 exacto tras 5 cambios) y el gobernador de densidad (densitybudget=1 durante todo el supuesto valle). para juzgar nivel de verdad hace falta rms promediado en ventana, no muestras sueltas. el eje de convergencia de bancos sí es fiable — ahí no hay muestreo, hay identidad. con eso sale una curva: a los 3 s, 8 s, 15 s, 25 s… ¿ya suena a lo que dice ser?  uso: npm run eval:transicion node scripts/eval/transicion-caliente.js --cadena=jazz,ska,techno,celtic --ventanas=3,8,15,25",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/eval/viaje-tonal.js",
+  "familia": "eval",
+  "nombre": "VIAJE TONAL",
+  "pregunta": "¿queda material sonando en la tónica ANTERIOR?",
+  "alias": [
+   "eval:viajetonal"
+  ],
+  "textoBuscable": "scripts/eval/viaje-tonal.js viaje tonal ¿queda material sonando en la tónica anterior? viaje tonal — ¿queda material sonando en la tónica anterior? cuando una canción modula (el plan tonal de tonal-plan.js: subida o excursión), la armonía viva salta de golpe pero los clips ya escritos llevan dentro la tónica con la que se compusieron. el motor lo reconcilia —transpone todos los clips sellados con `__genroot` en cuanto ve la modulación (run-bar-maintenance)— pero esa reconciliación llega en el tick siguiente, y mientras tanto la canción suena en dos tonalidades.  esto mide esa ventana: cada 1,5 s (≈ un compás) compara el sello `__genroot` de cada clip con la tónica viva y cuenta los rezagados.  medido en ska el 2026-09-14 (200 s, semilla 7): la bitonalidad aparece en 6 compases aislados —7, 41, 49, 65, 89 y 95— de unas 130 muestras. o sea: no es un desafine continuo, es un compás por cada cambio de tónica, y se reconcilia antes del siguiente. en el peor (compás 65, plan \"c → d\") los 84 clips de las cinco pistas —706 notas— sonaban en la tónica vieja a la vez.  ojo a la resolución, que aquí cambia la conclusión: muestreando cada 10 s parecía que la bitonalidad duraba 5-7 compases; a 1,5 s se ve que dura uno. con una vara gruesa se habría \"arreglado\" un sistema que funciona.  no sirve el export offline para esto: en cuatro semillas de ska el plan tonal no llegó a activarse ni una vez (`plan: null`), así que los renders del oído nunca contienen modulaciones. hay que medirlo en vivo, como aquí.  uso: node scripts/eval/viaje-tonal.js --generos=ska --semilla=7 [--segundos=200]",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/app-js-runtime-deps.js",
+  "familia": "audit",
+  "nombre": "INVENTARIO de dependencias runtime sobre app.js (métrica de la Fase 3 del",
+  "pregunta": "diseño de carga — docs/historico/planes-cumplidos/DISENO-CARGA-SCRIPTS.md).",
+  "alias": [],
+  "textoBuscable": "scripts/audit/app-js-runtime-deps.js inventario de dependencias runtime sobre app.js (métrica de la fase 3 del diseño de carga — docs/historico/planes-cumplidos/diseno-carga-scripts.md). inventario de dependencias runtime sobre app.js (métrica de la fase 3 del diseño de carga — docs/historico/planes-cumplidos/diseno-carga-scripts.md).  el horizonte esm exige que nadie dependa del scope léxico de app.js. este informe lista exactamente qué bindings top-level de app.js se referencian bare desde src/ (en runtime — el guardián de carga ya cubre el load-time): es la lista literal de lo que falta por migrar/exportar para vaciar app.js.  - lectura vs escritura (las escrituras cruzadas son las que atan más). - si el nombre ya está en window.* (consumidores podrían migrar a window.x hoy) o es solo-léxico (hay que darle casa primero).  uso: node scripts/audit/app-js-runtime-deps.js [--csv]",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/audita-comentarios.js",
+  "familia": "audit",
+  "nombre": "audita-comentarios.js",
+  "pregunta": "los comentarios de este repo son su memoria, y una memoria que",
+  "alias": [
+   "audita:comentarios"
+  ],
+  "textoBuscable": "scripts/audit/audita-comentarios.js audita-comentarios.js los comentarios de este repo son su memoria, y una memoria que audita-comentarios.js — los comentarios de este repo son su memoria, y una memoria que nadie revisa se convierte en doctrina. esta herramienta busca las tres formas en que un comentario deja de decir la verdad, ordenadas de más objetiva a más opinable:  1. knob fantasma  — el comentario documenta `window.x` y nadie lee ya esa variable. objetivo y automático: o se borró el knob y quedó el comentario, o el arreglo se rehízo de otra forma y el texto se quedó describiendo lo que ya no existe. 2. cifra que no cuadra — el comentario dice \"(def 72)\" y el código pone otro número. también objetivo: alguien afinó el valor y no tocó el texto. 3. síntoma como causa — el comentario cita lo que el usuario oyó (\"suena estridente\") y a continuación afirma por qué pasaba. lo primero es un hecho: él lo oyó. lo segundo es una hipótesis mía, y varias han resultado falsas. no es un error por sí mismo: es la lista de lo que conviene re-verificar antes de tratarlo como sabido.  uso: node scripts/audit/audita-comentarios.js [--tipo=knobs|cifras|sintomas] [--limite=n]",
+  "ultimoCambio": "2026-09-05",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/auditoria-fx-produccion.js",
+  "familia": "audit",
+  "nombre": "AUDITORÍA DE EFECTOS DE PRODUCCIÓN",
+  "pregunta": "¿los tenemos, y los USA el AutoDJ?",
+  "alias": [
+   "audit:fx"
+  ],
+  "textoBuscable": "scripts/audit/auditoria-fx-produccion.js auditoría de efectos de producción ¿los tenemos, y los usa el autodj? auditoría de efectos de producción — ¿los tenemos, y los usa el autodj? un productor de electrónica no solo elige notas: juega con los efectos de las pistas. filtros que barren, gates rítmicos, delay throws, tape stops, lfos sobre el filtro. eso es la mitad del género, y un motor puede tener todos los efectos implementados y sonar plano igualmente si nadie los mueve.  por eso esto mide dos cosas distintas, y la segunda es la que importa: 1. ¿existe el código del efecto? 2. ¿lo invoca el flujo vivo del autodj (autocomposer/, autodj/, arrangement/, audio/)? un efecto que solo se llama desde subsystems/ es de la ui: existe para que lo muevas tú a mano, y en la radio no lo toca nadie.  esa distinción no es teórica: en esta misma sesión, tres capas (vocal chops, disparo de chops, percusión secundaria) estaban implementadas y muertas para el autodj, y un grep ingenuo las daba por presentes.  uso: node scripts/audit/auditoria-fx-produccion.js",
+  "ultimoCambio": "2026-07-26",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/auditoria-por-genero.js",
+  "familia": "audit",
+  "nombre": "AUDITORÍA CONSOLIDADA POR GÉNERO",
+  "pregunta": "una tabla, todas las herramientas.",
+  "alias": [
+   "audit:generos",
+   "audit:generos:audio"
+  ],
+  "textoBuscable": "scripts/audit/auditoria-por-genero.js auditoría consolidada por género una tabla, todas las herramientas. auditoría consolidada por género — una tabla, todas las herramientas. hay 53 herramientas de evaluación y cada una imprime lo suyo en su formato. para responder a \"¿cómo está el género x?\" había que correr media docena y cruzarlas a mano, y para \"¿cuáles están peor?\" no había forma.  esto ejecuta las auditorías y las cruza en una fila por género. separa dos mundos que no se pueden mezclar:  · estáticas (por defecto): analizan tablas y código. no abren chrome ni tocan el audio, así que se pueden correr con la radio sonando sin robarle cpu. · de audio (--con-audio): abren chrome y renderizan de verdad. miden lo que suena (patologías, balance, afinación, dramaturgia), que es lo único que decide si un género está bien. nunca se lanzan mientras alguien escucha: el render de la radio compite por los mismos núcleos y provoca justo los cortes que se intentan medir.  uso: node scripts/audit/auditoria-por-genero.js               → estáticas, tabla en consola node scripts/audit/auditoria-por-genero.js --con-audio   → + las de chrome (radio parada) node scripts/audit/auditoria-por-genero.js --html=ruta   → informe navegable node scripts/audit/auditoria-por-genero.js --genero=techno",
+  "ultimoCambio": "2026-07-26",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/calibrar-mezcla.js",
+  "familia": "audit",
+  "nombre": "CALIBRAR MEZCLA",
+  "pregunta": "de la medición a la tabla de correcciones (2026-07-31).",
+  "alias": [
+   "calibrar:mezcla"
+  ],
+  "textoBuscable": "scripts/audit/calibrar-mezcla.js calibrar mezcla de la medición a la tabla de correcciones (2026-07-31). calibrar mezcla — de la medición a la tabla de correcciones (2026-07-31). cierra el lazo de la tabla objetivo (src/config/mix-target-table.js):  eval:balance (≥2 pasadas) → este script → propuesta de mix_converge_db  lee los json de track-balance.js (que ya traen rol/objetivodb/desvobjetivodb por pista) y agrega la desviación por género×rol. solo propone corrección cuando la evidencia lo aguanta — el propio eval avisa de 6-8 db de varianza entre pasadas del mismo género, así que por debajo de eso sería corregir ruido:  1. la mediana de la desviación supera varianza_ruido_db (def 6) en valor absoluto, y 2. todas las pasadas desvían en la misma dirección (consistencia), y 3. hay ≥2 medidas (pistas×pasadas) del rol en ese género.  y aun entonces propone la mitad del déficit (parte es legítimo: un colchón debe ir por debajo; y la varianza aconseja quedarse corto), con tope ±6 db — el mismo criterio validado a oído en los makeups del 2026-07-30.  uso: node scripts/audit/calibrar-mezcla.js pasada1.json pasada2.json [más...] node scripts/audit/calibrar-mezcla.js --ruido=7 p1.json p2.json  la salida incluye el bloque listo para pegar en mix_converge_db (o para fijar en vivo desde consola: window.mix_converge_db = {...}). la corrección sale por nota como el factor 'objetivo.género' — trazarganancia() la enseña.",
+  "ultimoCambio": "2026-07-31",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/capture-behavior.js",
+  "familia": "audit",
+  "nombre": "Captura el comportamiento de una función global PURA cargando la app real en Chrome",
+  "pregunta": "headless y evaluándola con un conjunto de casos de entrada. Imprime un JSON",
+  "alias": [],
+  "textoBuscable": "scripts/audit/capture-behavior.js captura el comportamiento de una función global pura cargando la app real en chrome headless y evaluándola con un conjunto de casos de entrada. imprime un json captura el comportamiento de una función global pura cargando la app real en chrome headless y evaluándola con un conjunto de casos de entrada. imprime un json {caso -> resultado|error}. se usa para comparar la salida antes y después de borrar una definición duplicada de app.js: si es idéntica, unificar es seguro; si difiere, la unificación cambia el comportamiento y hay que decidir a mano.  uso: node scripts/audit/capture-behavior.js <fnname> '<casosjson>' casosjson = array de arrays de argumentos, p.ej. '[[\"c\",\"major\"],[\"a\",\"minor\"]]' (cada sub-array son los argumentos de una llamada). para funciones sin args: '[[]]'.",
+  "ultimoCambio": "2026-06-16",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/censo-caras-clonadas.js",
+  "familia": "audit",
+  "nombre": "CENSO DE CARAS CLONADAS",
+  "pregunta": "¿qué géneros tienen caras que suenan a lo mismo?",
+  "alias": [
+   "censo:caras"
+  ],
+  "textoBuscable": "scripts/audit/censo-caras-clonadas.js censo de caras clonadas ¿qué géneros tienen caras que suenan a lo mismo? censo de caras clonadas — ¿qué géneros tienen caras que suenan a lo mismo? de dónde sale (2026-09-15): medido que cambiar de cara casi no movía el audio (flamenco, 0,940 de similitud clap entre siete palos contra 0,378 del flamenco real) y que la causa era una tabla, no el motor: los once palos declaraban la misma instrumentación. dar la paleta por cara bajó esa cifra a 0,762 — un tercio del hueco, cambiando el banco de tres pistas. este censo dice dónde queda ese mismo margen, para no ir género por género a ciegas.  qué mira, por cara: el timbre que la declara distinta de sus hermanas —`lead`, `bassbank`, `bancos`— y los ejes de partitura (`scale`, `progression`, `bpm`). un género cuyas caras comparten los tres timbres solo se distingue por la partitura, y eso es justo lo que la huella de audio no recoge: son caras que en el papel son distintas y por el altavoz no.  no mide sonido. es un censo de declaraciones: dice dónde mirar, no qué está mal. la confirmación es una tanda de `eval:variedadreal` con control negativo (quitarle los `bancos` a las caras), que es como se validó flamenco.  node scripts/audit/censo-caras-clonadas.js            # ranking completo node scripts/audit/censo-caras-clonadas.js --top=15   # solo los peores",
+  "ultimoCambio": "2026-09-23",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/censo-de-adornos.js",
+  "familia": "audit",
+  "nombre": "CENSO DE ADORNOS",
+  "pregunta": "¿a qué nivel sale REALMENTE cada sonido de atmósfera?",
+  "alias": [
+   "adornos"
+  ],
+  "textoBuscable": "scripts/audit/censo-de-adornos.js censo de adornos ¿a qué nivel sale realmente cada sonido de atmósfera? censo de adornos — ¿a qué nivel sale realmente cada sonido de atmósfera? el usuario, escuchando (2026-09-05): \"hay adornos y sonidos muy bajos que apenas se escuchan… hay otros chulos muy bajos que lo justo se llegan a escuchar. ¿cómo podríamos ver esto?\".  hasta hoy no se podía ver: el nivel de un one-shot sale de multiplicar cuatro cosas repartidas por `src/audio/atmosphere-layer.js` (un pico base, la intensidad, un peakmul por sonido y un peso_fauna por género) contra la loudness real del mp3, que nadie había medido. un sonido puede estar \"bien puesto\" en la tabla y salir inaudible porque su sample viene 12 db más bajo que sus vecinos — y al revés.  esto lo junta todo en una tabla: pico configurado   — el multiplicador que aplica el motor (fórmula real del código) sample (db)        — pico y media medidos con ffmpeg sobre el archivo de verdad nivel previsto     — dónde acaba: sample + pico configurado, en dbfs veredicto          — contra el suelo de audibilidad de la mezcla de ese género  no sustituye al oído: dice dónde mirar, no qué es bonito. un \"inaudible\" es una promesa incumplida (el sonido está declarado y no llega); un \"alto\" es un candidato a lo que el usuario llama \"cutre\", porque asoma más de lo que su papel de adorno pide.  uso:  node scripts/audit/censo-de-adornos.js [--genero=dark] [--todos] npm run adornos",
+  "ultimoCambio": "2026-09-05",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/classify-ast.js",
+  "familia": "audit",
+  "nombre": "Clasificador AST de las colisiones globales app.js ↔ src/ (robusto, con parser real).",
+  "pregunta": "Para cada nombre del baseline compara el CUERPO de la función definida en app.js con",
+  "alias": [],
+  "textoBuscable": "scripts/audit/classify-ast.js clasificador ast de las colisiones globales app.js ↔ src/ (robusto, con parser real). para cada nombre del baseline compara el cuerpo de la función definida en app.js con clasificador ast de las colisiones globales app.js ↔ src/ (robusto, con parser real). para cada nombre del baseline compara el cuerpo de la función definida en app.js con la definida/exportada en src/ y lo clasifica: identica  → mismo cuerpo (normalizado). borrar la de app.js deja src/ con idéntico comportamiento (revisar estado de scope antes de borrar en masa). stub-app  → la de app.js es trivial (log/return/vacía) y la de src/ es sustancial → app.js es un stub que pisa la buena de src/. borrar app.js restaura src/. stub-src  → al revés: src/ es trivial, app.js tiene la real → no borrar de app.js. diverge   → ambas sustanciales y distintas → decidir a mano + validar. nd        → no se pudo resolver una de las dos (alias raro, objeto, no-función).  uso: node scripts/audit/classify-ast.js [--names a,b,c]",
+  "ultimoCambio": "2026-06-16",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/classify-duplicates.js",
+  "familia": "audit",
+  "nombre": "Auditoría: clasifica las funciones globales definidas TANTO en app.js como en un",
+  "pregunta": "archivo de src/ (app.js carga la última → su cuerpo es el que GANA; el de src/ queda",
+  "alias": [],
+  "textoBuscable": "scripts/audit/classify-duplicates.js auditoría: clasifica las funciones globales definidas tanto en app.js como en un archivo de src/ (app.js carga la última → su cuerpo es el que gana; el de src/ queda auditoría: clasifica las funciones globales definidas tanto en app.js como en un archivo de src/ (app.js carga la última → su cuerpo es el que gana; el de src/ queda muerto). para cada función extrae el cuerpo en ambos sitios (balance de llaves), lo normaliza (sin comentarios ni espacios) y compara: idéntica  → borrar la copia de app.js es seguro (src/ toma el relevo sin cambio). diverge   → borrar cambia el comportamiento; decidir a mano cuál cuerpo conservar. alias/nd  → no es una función comparable directamente (asignación a clase/var) o no se pudo localizar el cuerpo → revisar a mano.  uso: node scripts/audit/classify-duplicates.js <lista.txt> donde lista.txt tiene líneas \"nombrefuncion  →  src: ruta/al/archivo.js\"",
+  "ultimoCambio": "2026-06-16",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/find-duplicate-globals.js",
+  "familia": "audit",
+  "nombre": "AUDITORÍA DE GLOBALS REDEFINIDOS (red de seguridad anti \"no-op silencioso\").",
+  "pregunta": "El sistema publica casi todo en window y carga ~120 scripts por orden en",
+  "alias": [],
+  "textoBuscable": "scripts/audit/find-duplicate-globals.js auditoría de globals redefinidos (red de seguridad anti \"no-op silencioso\"). el sistema publica casi todo en window y carga ~120 scripts por orden en auditoría de globals redefinidos (red de seguridad anti \"no-op silencioso\").  el sistema publica casi todo en window y carga ~120 scripts por orden en index.html + app.js al final. si un `window.x = ...` se hace en >1 archivo, gana el último en orden de carga y las otras copias quedan muertas: editar la copia equivocada no surte efecto y nadie lo nota.  este script: 1) lee el orden de <script src=\"...\"> de index.html. 2) en cada archivo busca asignaciones `window.x = ` (export de global). 3) distingue definicion local de re-export trivial (`window.x = x` sin declaracion local de x), para no inflar falsos positivos. 4) reporta cada x definido en >1 archivo, con el ganador (último en cargar).  uso: node scripts/audit/find-duplicate-globals.js",
+  "ultimoCambio": "2026-06-02",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/inventario-timbres.js",
+  "familia": "audit",
+  "nombre": "INVENTARIO DE TIMBRES",
+  "pregunta": "qué material tenemos, qué suena y qué no",
+  "alias": [],
+  "textoBuscable": "scripts/audit/inventario-timbres.js inventario de timbres qué material tenemos, qué suena y qué no inventario de timbres — qué material tenemos, qué suena y qué no (2026-09-17) de los 82 bancos melódicos declarados en src/config/instruments-real.js, 34 no aparecen en un barrido de 63 géneros. no es código muerto: es sonido comprado, con licencia revisada y manifest en disco, que nadie pide. y al mismo tiempo el 56 % de las caras clona el timbre de una hermana.  este inventario cruza tres cosas y saca filas accionables: 1. los bancos declarados y, del comentario de su ficha, los géneros para los que se compraron («celta/medieval/nativeamerican/newage» en la ocarina, y así en casi todos); 2. si alguien los nombra en el código (mapas por género, pools, paletas) — un banco que nadie nombra no puede sonar nunca, y esa es una omisión distinta de \"compite y pierde\"; 3. lo que suena de verdad, leyendo las grabaciones del arnés (scripts/lib/arnes-cancion.js): instrumento por pista y compás, con su fader.  uso:  node scripts/audit/inventario-timbres.js [--huella=<hash>] [--json=ruta] sin barrido en caché avisa y sale: este inventario no inventa lo que no ha medido. genera el barrido con:  node scripts/eval/ranking-dramaturgia.js --canciones=1",
+  "ultimoCambio": "2026-09-17",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/manifest-zonas-descolgadas.js",
+  "familia": "audit",
+  "nombre": "ZONAS DESCOLGADAS EN LOS MANIFESTS DE MULTIMUESTRA",
+  "pregunta": "Caza el bug que produjo el \"acordeón desafinado y fantasmal\" de balcánica (r307):",
+  "alias": [
+   "audit:zonas"
+  ],
+  "textoBuscable": "scripts/audit/manifest-zonas-descolgadas.js zonas descolgadas en los manifests de multimuestra caza el bug que produjo el \"acordeón desafinado y fantasmal\" de balcánica (r307): zonas descolgadas en los manifests de multimuestra caza el bug que produjo el \"acordeón desafinado y fantasmal\" de balcánica (r307): una zona de un banco declarada con un midi que no sigue el patrón de sus vecinas.  cómo funciona, y por qué así: no mide audio. compara el midi declarado de cada zona con el que sugiere el nombre del archivo (`accordion_d4.wav` → d4) y calcula el desfase. un banco sano tiene el mismo desfase en todas sus zonas —da igual cuál sea, porque los bancos usan convenciones de octava distintas y todas son legítimas—; lo sospechoso es que una se salga del patrón de las demás.  con eso bastaba: en el acordeón, trece zonas iban a -12 y `accordion_d4` a -13. esa sola zona cubría de midi 49 a 54, así que seis notas sonaban +1.25 semitonos altas (más de un cuarto de tono) justo en el registro donde el acordeón hace los acordes.  por qué no mide el audio. medir el pitch por autocorrelación funciona en instrumentos armónicos pero miente en los inarmónicos: en tubular-bells da as4→37.7, c4→65.2 y d4→67.2, valores incoherentes entre sí porque engancha parciales distintos en cada muestra. un detector que se apoyara en eso \"corregiría\" manifests sanos. este script solo señala la incoherencia interna, que es barata y no se equivoca; confirmar con el oído (o con scripts/audit/sample-pitch.py en bancos armónicos) queda para después.  uso: node scripts/audit/manifest-zonas-descolgadas.js sale con código 1 si encuentra alguna, para poder engancharlo a la red de seguridad.",
+  "ultimoCambio": "2026-07-28",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/revision-de-bancos.js",
+  "familia": "audit",
+  "nombre": "REVISIÓN DE TODOS LOS BANCOS",
+  "pregunta": "los defectos que aparecieron uno a uno, buscados a la vez.",
+  "alias": [
+   "audita:bancos"
+  ],
+  "textoBuscable": "scripts/audit/revision-de-bancos.js revisión de todos los bancos los defectos que aparecieron uno a uno, buscados a la vez. revisión de todos los bancos — los defectos que aparecieron uno a uno, buscados a la vez.  el 2026-09-16, revisando los violines, salieron cinco clases de defecto que no tenía ninguna vara. todas son baratas de comprobar y ninguna necesita oír nada:  dos bancos para un instrumento  dos bancos del mismo instrumento entre los que el motor alterna → \"cambia de instrumento a media frase\" ataque cortado                  ataque50 = 0 ms: el troceo entró dentro de la nota y se comió la mordida del arco o del aire sostenido sin bucle             banco de notas largas sin puntos de bucle: la nota se acaba cuando se acaba la muestra pobre                           más de 2,5 semitonos por muestra: la mayoría de las notas son una vecina transportada derivado de otro padre          una articulación derivada de un banco distinto del que toca su instrumento (la sordina de un violín y el arco de otro, el swell de una trompa y el sostenido de otra)  no juzga el sonido: juzga el material y el cableado. lo que salga aquí es un candidato a mirar, no una sentencia.  uso:  node scripts/audit/revision-de-bancos.js",
+  "ultimoCambio": "2026-09-16",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/audit/strip-app-duplicates.js",
+  "familia": "audit",
+  "nombre": "Borrado asistido por AST de definiciones globales en app.js (para unificar duplicados",
+  "pregunta": "app.js↔src dejando la versión de src/ como única). Localiza con parser real (acorn) y",
+  "alias": [],
+  "textoBuscable": "scripts/audit/strip-app-duplicates.js borrado asistido por ast de definiciones globales en app.js (para unificar duplicados app.js↔src dejando la versión de src/ como única). localiza con parser real (acorn) y borrado asistido por ast de definiciones globales en app.js (para unificar duplicados app.js↔src dejando la versión de src/ como única). localiza con parser real (acorn) y elimina, para los nombres dados, las definiciones top-level en app.js: - functiondeclaration  name(...) {...} - window.name = function/() => {...}   (expressionstatement) - window.name = name;                  (export alias, se borra junto a la función) borra de mayor a menor offset para no desplazar posiciones. no toca src/.  uso: node scripts/audit/strip-app-duplicates.js name1 name2 ... node scripts/audit/strip-app-duplicates.js --dry name1   (solo muestra qué borraría)",
+  "ultimoCambio": "2026-06-16",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/audio-node-census-test.js",
+  "familia": "validate",
+  "nombre": "Test de la lógica del CENSO DE NODOS (src/core/audio-node-census.js).",
+  "pregunta": "El módulo es browser-only (parchea BaseAudioContext.prototype), pero su lógica de conteo se",
+  "alias": [
+   "validate:nodecensus"
+  ],
+  "textoBuscable": "scripts/validate/audio-node-census-test.js test de la lógica del censo de nodos (src/core/audio-node-census.js). el módulo es browser-only (parchea baseaudiocontext.prototype), pero su lógica de conteo se test de la lógica del censo de nodos (src/core/audio-node-census.js).  el módulo es browser-only (parchea baseaudiocontext.prototype), pero su lógica de conteo se puede verificar en node contra un baseaudiocontext falso: comprobamos que cuenta creaciones por tipo, que las fuentes vivas suben/bajan con 'ended', que el pico se registra y que el opt-out (audio_node_census=false) desactiva el parcheo. guarda contra regresiones de la instrumentación sin necesidad de navegador.",
+  "ultimoCambio": "2026-07-01",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/censo-caras-fusion.js",
+  "familia": "validate",
+  "nombre": "CENSO DE CARAS DE FUSIÓN",
+  "pregunta": "cada cara necesita TODAS las capas de la pila.",
+  "alias": [],
+  "textoBuscable": "scripts/validate/censo-caras-fusion.js censo de caras de fusión cada cara necesita todas las capas de la pila. censo de caras de fusión — cada cara necesita todas las capas de la pila.  fusión tiene ~26 caras creadas en tandas distintas, y la checklist por cara fue creciendo con las tandas (receta → kit → arp → patrón de bajo → estilo de bajo → batería → bando → emoción). resultado: \"muchas caras pero incompletas\" — las primeras no pasaron por las capas nuevas y las últimas se saltan alguna vieja. este censo cruza la familia contra cada tabla por-cara y canta los huecos.  además verifica que los cinco regex de bando (dominio, forma, escritura, timbre, director) listan exactamente el mismo conjunto de caras máquina — viven copiados en cinco archivos y una cara nueva tiene que tocar los cinco.  node scripts/validate/censo-caras-fusion.js",
+  "ultimoCambio": "2026-08-26",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/censo-paletas-de-lead.js",
+  "familia": "validate",
+  "nombre": "CENSO DE PALETAS DE SOLISTA",
+  "pregunta": "¿llegan calientes los bancos del lead?",
+  "alias": [
+   "validate:paletas"
+  ],
+  "textoBuscable": "scripts/validate/censo-paletas-de-lead.js censo de paletas de solista ¿llegan calientes los bancos del lead? censo de paletas de solista — ¿llegan calientes los bancos del lead?  origen (2026-08-17): el sorteo de timbre del lead y el solista invitado de las bandas solo aceptan un banco real si ya está en caché (`skipuncachedbank` / `if (isbankcached(...))`); lo que esté frío se descarta en silencio. y 29 de los 56 géneros con paleta curada la tienen 100% de bancos reales, sin un solo preset synth: dependen por completo de que la caché esté caliente cuando toca decidir.  esto mide justo eso: entra en cada género y cuenta cuántos bancos de su paleta quedan cacheados. un 0/n no significa banco roto — casi siempre es latencia: medido, ska pasa de 0/4 con 3,5 s a 4/4 con 12 s, y chillout (8 bancos, la paleta más grande) llega a 8/8 con margen. en escucha real se está minutos en un género, así que el caso normal es el holgado; los números bajos aparecen al encadenar géneros deprisa, que es lo que hacen los arneses.  ojo: arranca el audio antes de medir. sin audiocontext no hay decodeaudiodata y ningún banco puede cachearse — sin eso, la sonda diría \"no funciona\" siempre (pasó).  uso:  node scripts/validate/censo-paletas-de-lead.js reggae ska chillout espera_censo=12000 node scripts/validate/censo-paletas-de-lead.js ska",
+  "ultimoCambio": "2026-08-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/dj-scratch-suena-y-no-toca-el-bus.js",
+  "familia": "validate",
+  "nombre": "GESTOS DE PLATO: ¿suenan de verdad, y dejan el bus en paz?",
+  "pregunta": "¿suenan de verdad, y dejan el bus en paz?",
+  "alias": [
+   "validate:scratch"
+  ],
+  "textoBuscable": "scripts/validate/dj-scratch-suena-y-no-toca-el-bus.js gestos de plato: ¿suenan de verdad, y dejan el bus en paz? ¿suenan de verdad, y dejan el bus en paz? gestos de plato: ¿suenan de verdad, y dejan el bus en paz? esta prueba nació creyendo comprobar otra cosa, y la corrección es la lección que conviene no perder.  `frenado()` atenuaba `musicbus.gain` para que el tape stop sustituyera al audio en vez de sumarse. esta prueba lo midió bajando 1.00 → 0.92 → 0.84 sin restaurarse, y la conclusión evidente fue \"el gesto se está comiendo el bus\". con un grupo de control —los mismos instantes sin disparar nada— salió exactamente la misma curva: quien baja el bus en los primeros segundos es el lazo de loudness, no el gesto. sin control, una medición correcta lleva a una conclusión falsa.  así que ahora se mide lo que importa, y cada afirmación contra su control: 1. que el gesto suena — el nivel del máster sube respecto al control. sin esto la prueba solo demostraría que un módulo desactivado no rompe nada. 2. que no altera la trayectoria del `musicbus.gain` — comparando la caída del bus con gesto contra la caída sin gesto en la misma sesión. 3. que tras dos gestos seguidos el motor sigue vivo y sonando.  uso: node scripts/validate/dj-scratch-suena-y-no-toca-el-bus.js sin_gesto=1 node …  → línea base: recorre exactamente el mismo camino sin disparar nada. si un fallo también aparece aquí, no lo causa el gesto. existe porque ya pasó: `buslevels.music` lo mueve además el auto-mix por sección (apply-mix-enhancements), y sin línea base se le atribuye al gesto la deriva de otro sistema.",
+  "ultimoCambio": "2026-09-22",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/frase-de-otro-instrumento.js",
+  "familia": "validate",
+  "nombre": "GUARDIÁN: una frase escrita PARA un instrumento no puede tocarla otro que no lo es.",
+  "pregunta": "2026-09-13, oído del usuario en country: \"la percusión lo rompe todo… hace que la música",
+  "alias": [
+   "check:fraseinstrumento"
+  ],
+  "textoBuscable": "scripts/validate/frase-de-otro-instrumento.js guardián: una frase escrita para un instrumento no puede tocarla otro que no lo es. 2026-09-13, oído del usuario en country: \"la percusión lo rompe todo… hace que la música guardián: una frase escrita para un instrumento no puede tocarla otro que no lo es. 2026-09-13, oído del usuario en country: \"la percusión lo rompe todo… hace que la música parezca otra cosa\". la percusión no tenía nada malo. lo que pasaba es que la pista `lead` tocaba `country-fiddle-cell` —células escritas para violín, con sus adornos y sus dobles cuerdas— con una **guitarra eléctrica limpia**, que es el timbre del jazz. una frase de fiddle tocada por una telecaster no suena a country ni a jazz: suena a error.  solo se destapó preguntando `quiensono()` en un render. estáticamente se puede: las frases del banco van siempre a la pista lead/solo/melody (generarfraserealdebanco en refresh-managed-clip-midi.js lo exige), y el instrumento de esa pista está declarado en el mapa por género y, cara a cara, en las recetas. si el nombre de la frase nombra un instrumento, ese instrumento tiene que estar entre los que pueden sonar en el lead.  qué no mira: nombres de frase que no nombran instrumento (country-honky-cell, gospel-amen-cell son el estilo, no el timbre). solo salta con las palabras del vocabulario de abajo, para que el guardián no se invente hallazgos.  uso: node scripts/validate/frase-de-otro-instrumento.js   (exit 1 si hay alguno)",
+  "ultimoCambio": "2026-09-14",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/genre-track-assignment-audit.js",
+  "familia": "validate",
+  "nombre": "AUDITORÍA DE ASIGNACIONES género × track → instrumento (read-only, headless).",
+  "pregunta": "Recorre CADA género × CADA track que su blueprint crea de verdad",
+  "alias": [
+   "validate:assignments"
+  ],
+  "textoBuscable": "scripts/validate/genre-track-assignment-audit.js auditoría de asignaciones género × track → instrumento (read-only, headless). recorre cada género × cada track que su blueprint crea de verdad auditoría de asignaciones género × track → instrumento (read-only, headless).  recorre cada género × cada track que su blueprint crea de verdad (getautodjcomposertrackblueprints) y resuelve el instrumento con la misma función que el runtime (getgenretrackinstrument de genre-track-instrument-map.js, ya corregida para respetar null explícito = pista suprimida). luego marca como rara cualquier asignación que rompa una de estas reglas:  - guitarra en la pista lead/solo de un género electrónico. - bajo (bass-electric/upright/tuba…) asignado a una pista lead/melody/solo. - percusión/batería (conga/drum/perc…) en una pista melódica (lead/melody/solo/keys). - pad/drone/strings en una pista lead/solo (se espera un solista). - pista que debería sonar (lead/melody melódica) pero resuelve a null/none sin fallback razonable.  no corrige nada — solo reporta. la corrección la decide un humano.  carga los módulos de src/ con un shim de window vía vm (mismo patrón que symbolic-composer-tests.js). el shim es mínimo: sin state/recipe/reroll, de modo que getgenretrackinstrument devuelve los valores estáticos de la tabla (el caso base, sin sorteo por canción) — que es lo que esta auditoría quiere inspeccionar.  uso:  node scripts/validate/genre-track-assignment-audit.js node scripts/validate/genre-track-assignment-audit.js --json exit 0 siempre (es informe, no gate); --strict hace exit 1 si hay raros.",
+  "ultimoCambio": "2026-06-26",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/mixed-fusion-breathing.js",
+  "familia": "validate",
+  "nombre": "VALIDADOR del modo COMBINAR (mixed): respiración y receta de las capas de fusión.",
+  "pregunta": "Los evals de audio existentes fijan UN género y desactivan el blend, así que el",
+  "alias": [
+   "validate:mixed"
+  ],
+  "textoBuscable": "scripts/validate/mixed-fusion-breathing.js validador del modo combinar (mixed): respiración y receta de las capas de fusión. los evals de audio existentes fijan un género y desactivan el blend, así que el validador del modo combinar (mixed): respiración y receta de las capas de fusión.  los evals de audio existentes fijan un género y desactivan el blend, así que el modo mixed era un punto ciego. este validador carga la app real en chrome headless y comprueba la lógica nueva (sin renderizar audio):  1. getfusionlayerallowance: con una fusión banda×electrónico activa, las capas de fusión descansan en break (0) y suenan en peak (>0). 2. receta de fusión por canción: rerollautocomposersongvariation escribe state.autocomposerfusionsongrecipe y varía entre canciones. 3. rotación del par en runtime lite: applymixedmoderemix({litemode:true}) solo elige géneros baratos (electrónicos o con bancos cacheados). 4. pool honesto: filtergenresforhonestmode saca la blocklist con el flag activo y es identidad sin él.  uso: node scripts/validate/mixed-fusion-breathing.js   (exit 0 ok, 1 regresión)",
+  "ultimoCambio": "2026-07-13",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/validate/runtime-inspector-audit.js",
+  "familia": "validate",
+  "nombre": "Static/source audit for AutoDJRuntimeInspector.",
+  "pregunta": "Browser snapshots validate runtime behavior; this audit guards the low-overhead",
+  "alias": [
+   "validate:runtime"
+  ],
+  "textoBuscable": "scripts/validate/runtime-inspector-audit.js static/source audit for autodjruntimeinspector. browser snapshots validate runtime behavior; this audit guards the low-overhead static/source audit for autodjruntimeinspector.  browser snapshots validate runtime behavior; this audit guards the low-overhead contract: the inspector is loaded, exposes the public api and stays passive.",
+  "ultimoCambio": "2026-06-28",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/debug/band-harness.js",
+  "familia": "debug",
+  "nombre": "band-harness.js",
+  "pregunta": "",
+  "alias": [],
+  "textoBuscable": "scripts/debug/band-harness.js   ",
+  "ultimoCambio": "2026-04-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/refactor/bloques-extraibles.js",
+  "familia": "refactor",
+  "nombre": "BLOQUES EXTRAÍBLES",
+  "pregunta": "qué trozos de una función monstruo se pueden sacar sin romperla.",
+  "alias": [],
+  "textoBuscable": "scripts/refactor/bloques-extraibles.js bloques extraíbles qué trozos de una función monstruo se pueden sacar sin romperla. bloques extraíbles — qué trozos de una función monstruo se pueden sacar sin romperla. el tercer tipo de monolito, y el que no tiene atajo. medido el 2026-09-21:  · muchos archivos pequeños mezclados  → `trocear-familia.js` (saca familias por nombre) · catálogo dentro de la lógica        → mover las tablas (band-composer: 49 %, reroll: 45 %) · una función enorme                  → esto  `run-bar.js` son 3.603 líneas y **una sola función de 3.523**: `runautocomposerbar`, el ciclo que corre en cada compás. no hay familias que separar ni catálogo que mover; hay que partir la función. a mano, eso es leer 3.500 líneas buscando dónde cortar sin romper nada.  esto lo calcula: para cada tramo de sentencias consecutivas del cuerpo, mira con el parser · qué variables locales declara dentro y se usan después  → si hay alguna, no se puede sacar · a qué locales de fuera asigna                           → habría que devolverlas: más caro · qué locales de fuera lee                                → esos son sus parámetros y ordena por líneas ganadas contra parámetros necesarios. un tramo con 0 fugas y 1 parámetro es una extracción de diez minutos; uno con 12 parámetros no merece la pena, y saberlo antes de abrirlo es justamente el ahorro.  node scripts/refactor/bloques-extraibles.js src/autocomposer/run-bar.js node scripts/refactor/bloques-extraibles.js <archivo> --funcion=runautocomposerbar --min=40  no extrae: informa. el corte lo hace una persona, porque el nombre que se le ponga al bloque es la mitad del valor de partirlo — y eso no lo sabe un script.",
+  "ultimoCambio": "2026-09-21",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/report/genre-qa-report.js",
+  "familia": "report",
+  "nombre": "GENRE QA REPORT",
+  "pregunta": "inspección rápida de géneros en UN html (idea 4, versión",
+  "alias": [
+   "qa:genres"
+  ],
+  "textoBuscable": "scripts/report/genre-qa-report.js genre qa report inspección rápida de géneros en un html (idea 4, versión genre qa report — inspección rápida de géneros en un html (idea 4, versión headless-barata: antes de construir pantalla interactiva, exprimir los evals que ya existen y presentarlos juntos).  combina, por género: - contrato de identidad (genre-richness-audit, modo estático: la tabla genre_expected_features no miente). - composición real (con --fresh: snapshots del navegador vía autodj-browser-snapshot + richness --snapshot → eclipsado/repetido/solapado). - métricas de máster (el render-*.json más reciente de reportes/, o --render x.json).  uso: npm run qa:genres                       # estático + último render (rápido) npm run qa:genres -- --fresh            # + snapshots reales de navegador (lento) npm run qa:genres -- --genres=ska,jazz --fresh  salida: reportes/genre-qa.html (+ resumen en terminal). reportes/ es local.",
+  "ultimoCambio": "2026-07-04",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ },
+ {
+  "ruta": "scripts/report/quality-dashboard.js",
+  "familia": "report",
+  "nombre": "QUALITY DASHBOARD",
+  "pregunta": "estado del sistema de un vistazo (idea 1 del roadmap 2026-07-05).",
+  "alias": [
+   "dashboard"
+  ],
+  "textoBuscable": "scripts/report/quality-dashboard.js quality dashboard estado del sistema de un vistazo (idea 1 del roadmap 2026-07-05). quality dashboard — estado del sistema de un vistazo (idea 1 del roadmap 2026-07-05).  reúne las métricas que ya existen pero viven repartidas (guardianes, audit de realismo, tamaños, deuda documentada) en una tabla de terminal + un html autocontenido en reportes/dashboard.html (reportes/ está gitignored: informe local).  rápido por defecto (~2s, todo estático). con --full añade lo que necesita chrome (smoke) y el suite de samplers completo.  uso:  npm run dashboard          ·  node scripts/report/quality-dashboard.js [--full]",
+  "ultimoCambio": "2026-07-04",
+  "estado": "podada",
+  "podadaEl": "2026-12-11",
+  "vivaEn": "67f1708d7c"
+ }
+]

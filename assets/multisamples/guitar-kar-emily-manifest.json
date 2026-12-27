@@ -1,0 +1,3180 @@
+{
+  "name": "Guitarra Eléctrica Epiphone (Karoryfer Emily CC0, 4 capas)",
+  "rootMidi": 57,
+  "velocityLayers": true,
+  "license": "CC0 1.0",
+  "source": "Karoryfer Emilyguitar — Epiphone Emily the Strange, DI ambas pastillas (raw/emilyguitar/LICENSE CC0)",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v0_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31,
+      "centsDeAfinacion": -13.5,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v0_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": -12.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v0_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": -11.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v1_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63,
+      "centsDeAfinacion": -10.0,
+      "gainMulCapa": 0.524
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v1_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.524,
+      "gainMul": 1.044,
+      "__gainMulDeEscritura": 1.044,
+      "centsDeAfinacion": -9.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v1_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.524,
+      "gainMul": 1.013,
+      "__gainMulDeEscritura": 1.013,
+      "centsDeAfinacion": -9.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v2_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": -8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v2_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": -6.8,
+      "gainMul": 0.91
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v2_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": -8.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v3_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v3_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -6.5,
+      "gainMul": 1.108
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_v3_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -7.5,
+      "gainMul": 0.965
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v0_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.608
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v0_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.608,
+      "gainMul": 1.101,
+      "__gainMulDeEscritura": 1.101
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v0_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.608,
+      "gainMul": 1.014,
+      "__gainMulDeEscritura": 1.014
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v1_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.666
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v1_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.666
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v1_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.666,
+      "gainMul": 1.015,
+      "__gainMulDeEscritura": 1.015
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v2_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v2_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v2_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMul": 1.098,
+      "__gainMulDeEscritura": 1.262
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v3_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v3_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_v3_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v0_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.644
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v0_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.644
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v0_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.644
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v1_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.661
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v1_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.661
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v1_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.661,
+      "gainMul": 1.115,
+      "__gainMulDeEscritura": 1.115
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v2_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v2_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v2_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v3_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v3_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_v3_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127,
+      "gainMul": 1.027,
+      "__gainMulDeEscritura": 1.027,
+      "centsDeAfinacion": 6.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v0_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.539
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v0_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.539
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v0_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.539,
+      "gainMul": 1.068,
+      "__gainMulDeEscritura": 1.068
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v1_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63,
+      "centsDeAfinacion": 5.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v1_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v1_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v2_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v2_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": 6.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v2_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": 6.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v3_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v3_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_v3_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127,
+      "gainMul": 1.049,
+      "__gainMulDeEscritura": 1.049,
+      "centsDeAfinacion": 11.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v0_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31,
+      "centsDeAfinacion": 5.8,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v0_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.058,
+      "__gainMulDeEscritura": 1.058,
+      "centsDeAfinacion": 5.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v0_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": 5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v1_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63,
+      "centsDeAfinacion": 6.2,
+      "gainMulCapa": 0.547
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v1_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.547,
+      "centsDeAfinacion": 6.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v1_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.547,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v2_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": 7.2,
+      "gainMulCapa": 0.704
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v2_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.704,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v2_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.704,
+      "centsDeAfinacion": 8.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v3_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v3_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_v3_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v0_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v0_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v0_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v1_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v1_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v1_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v2_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.553
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v2_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.553
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v2_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.553
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v3_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v3_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_v3_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -7.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v0_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v0_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v0_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v1_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v1_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v1_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v2_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.681
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v2_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.681
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v2_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.681,
+      "gainMul": 1.009,
+      "__gainMulDeEscritura": 1.009
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v3_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v3_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_v3_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127,
+      "gainMul": 1.111,
+      "__gainMulDeEscritura": 1.111
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v0_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v0_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v0_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v1_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v1_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.281,
+      "__gainMulDeEscritura": 1.281
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v1_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.528,
+      "__gainMulDeEscritura": 1.528
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v2_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v2_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v2_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v3_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v3_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_v3_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v0_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v0_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.125,
+      "__gainMulDeEscritura": 1.125
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v0_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.104,
+      "__gainMulDeEscritura": 1.104
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v1_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v1_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.067,
+      "__gainMulDeEscritura": 1.067
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v1_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.114,
+      "__gainMulDeEscritura": 1.114
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v2_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v2_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v2_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v3_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v3_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_v3_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v0_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v0_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.067,
+      "__gainMulDeEscritura": 1.07
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v0_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v1_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v1_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v1_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.091,
+      "__gainMulDeEscritura": 1.168
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v2_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v2_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v2_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.034,
+      "__gainMulDeEscritura": 1.034
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v3_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v3_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_v3_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v0_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v0_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v0_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v1_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v1_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.042,
+      "__gainMulDeEscritura": 1.042
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v1_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.092,
+      "__gainMulDeEscritura": 1.092
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v2_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.671
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v2_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.671
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v2_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.671,
+      "gainMul": 1.052,
+      "__gainMulDeEscritura": 1.052
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v3_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v3_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_v3_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127,
+      "gainMul": 1.094,
+      "__gainMulDeEscritura": 1.094
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v0_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v0_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v0_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v1_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v1_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v1_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v2_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v2_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v2_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v3_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v3_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_v3_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v0_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v0_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v0_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v1_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v1_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "__gainMulDeEscritura": 1.004
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v1_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v2_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v2_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.087
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v2_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.132,
+      "__gainMulDeEscritura": 1.132
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v3_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v3_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_v3_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v0_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31,
+      "centsDeAfinacion": 8.6,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v0_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": 8.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v0_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": 8.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v1_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63,
+      "centsDeAfinacion": 9.4,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v1_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": 9.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v1_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "centsDeAfinacion": 8.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v2_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95,
+      "centsDeAfinacion": 8.8,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v2_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v2_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.105,
+      "__gainMulDeEscritura": 1.105
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v3_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -7.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v3_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_v3_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127,
+      "centsDeAfinacion": -7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v0_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v0_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v0_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v1_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v1_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v1_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63,
+      "gainMulCapa": 0.5,
+      "gainMul": 1.257,
+      "__gainMulDeEscritura": 1.071
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v2_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.642
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v2_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.642
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v2_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95,
+      "gainMulCapa": 0.642
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v3_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v3_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_v3_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr1.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr2.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr3.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr4.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr4.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr4.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_37_release_rr4.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr4.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr4.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr4.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_40_release_rr4.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr4.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr4.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr4.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_42_release_rr4.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr4.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr4.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr4.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_45_release_rr4.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr4.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr4.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr4.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_48_release_rr4.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_51_release_rr4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr4.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr4.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr4.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_54_release_rr4.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_57_release_rr4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr1.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr3.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr4.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr4.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr4.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_60_release_rr4.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr4.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr4.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr4.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_63_release_rr4.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr4.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr4.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr4.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_66_release_rr4.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr4.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr4.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr4.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_69_release_rr4.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr4.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr4.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr4.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_72_release_rr4.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr4.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr4.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr4.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_75_release_rr4.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr1.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr2.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr3.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr4.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 0,
+      "velHigh": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr4.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 32,
+      "velHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr4.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 64,
+      "velHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-emily/guitar-kar-emily_78_release_rr4.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 96,
+      "velHigh": 127
+    }
+  ],
+  "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 40 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -14 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda",
+  "__tomas": "2026-10-24: segunda toma (rr2 de raw/emilyguitar) en las capas mf y f, con la ganancia que se le dio a su rr1; el doble de la rítmica la usa como toma real (GUITARRA_DOBLE_DE_OTRA_TOMA). gainMulCapa heredado de la rr1."
+}

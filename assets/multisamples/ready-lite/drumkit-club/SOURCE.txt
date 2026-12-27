@@ -1,0 +1,3 @@
+Kit de club sintetizado offline por scripts/build/generar-kit-club.py (mesa-mezclas, licencia ISC del proyecto).
+Capas: bombo seno+click+saturación, palmada 4-5 ráfagas + cola de reverb, charles metálico 6 parciales + ruido, ride y crash.
+Sin material de terceros. Regenerar: python3 scripts/build/generar-kit-club.py

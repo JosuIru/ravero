@@ -1,0 +1,283 @@
+/* hud-docks.css — chrome flotante: HUD de rendimiento, docks laterales
+   (tools-side-dock, panel-sidebar-dock) con sus breakpoints 900/901, toasts y
+   panel-out-of-view. QUINTA pieza de la modularización de styles.css: carga
+   DESPUÉS de mixer.css y ANTES de styles.css (cascada intacta). */
+/* Quick dock estilos movidos a sección QUICK DOCK MEJORADO (línea ~3630) */
+
+.performance-hud {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 35;
+  width: min(320px, calc(100vw - 20px));
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.performance-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.performance-hud-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.performance-hud-open {
+  width: 100%;
+}
+
+.performance-hud.warn {
+  border-color: rgba(255, 93, 125, 0.5);
+  box-shadow: 0 0 0 1px rgba(255, 93, 125, 0.16), 0 12px 34px rgba(0, 0, 0, 0.34);
+}
+
+#performanceHudSummary {
+  margin: 0;
+  max-height: 5.2em;
+  overflow: hidden;
+}
+
+body.perf-hud-hidden .performance-hud {
+  display: none;
+}
+
+.tools-side-dock {
+  position: fixed;
+  left: 10px;
+  top: 110px;
+  z-index: 48;
+  width: 68px;
+  padding: 8px;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+/* Asegurar que hidden funcione */
+.tools-side-dock[hidden],
+.panel-sidebar-dock[hidden] {
+  display: none !important;
+}
+
+.tools-side-dock .mini {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+.panel-sidebar-dock {
+  position: fixed;
+  left: 10px;
+  top: 110px;
+  z-index: 47;
+  width: 136px;
+  padding: 8px;
+  border-radius: 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.panel-sidebar-dock.with-tools-dock {
+  top: 408px;
+}
+
+.panel-sidebar-btn {
+  width: 100%;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 0.66rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-icon-btn {
+  display: grid;
+  place-items: center;
+}
+
+.side-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #c9fff0;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 901px) {
+  .workspace-tools {
+    max-width: calc(100vw - 118px);
+  }
+
+  .workspace-tools.resizing {
+    user-select: none;
+    cursor: ew-resize;
+  }
+
+  .panel-sidebar-dock {
+    left: 0;
+    transform: translateX(calc(-100% + 80px));
+    transition: transform 0.2s ease;
+  }
+
+  .panel-sidebar-dock .panel-sidebar-btn {
+    text-align: right;
+  }
+
+  .panel-sidebar-dock:hover,
+  .panel-sidebar-dock:focus-within {
+    transform: translateX(0);
+  }
+
+  .panel-sidebar-dock:hover .panel-sidebar-btn,
+  .panel-sidebar-dock:focus-within .panel-sidebar-btn {
+    text-align: left;
+  }
+
+  /* Herramientas se ocultan completamente cuando tools-docked */
+  body.tools-docked .workspace-tools,
+  .workspace-tools.tools-docked {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body.mobile-sidebar-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(2, 10, 14, 0.36);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+  }
+
+  .workspace-tools {
+    display: none !important;
+  }
+
+  .workspace-tools .workspace-section-title {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: -2px -2px 6px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    background: rgba(8, 26, 34, 0.95);
+    border: 1px solid rgba(154, 255, 228, 0.12);
+  }
+
+  .tools-side-dock {
+    display: none !important;
+  }
+
+  /* Dock flotante legacy desactivado en móvil; menú único dentro del sidebar */
+  .panel-sidebar-dock {
+    display: none !important;
+  }
+
+  .app-sidebar.mobile-open .sidebar-tools-inline.is-open {
+    display: block !important;
+    max-height: calc(100vh - 190px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .app-sidebar.mobile-open .sidebar-tools-inline:not(.is-open) {
+    display: none !important;
+  }
+
+  .sidebar-minimized-host {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .sidebar-minimized-host .panel-restore-btn {
+    min-height: 34px;
+    font-size: 0.62rem;
+  }
+
+  body.ui-calm .workspace-tools .workspace-row {
+    display: flex;
+  }
+
+  body.ui-calm .workspace-tools .workspace-row:not(:first-child) {
+    display: none;
+  }
+
+  body.ui-calm .workspace-panel:not(.panel-focus) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .performance-hud {
+    left: auto;
+    right: 8px;
+    width: min(260px, calc(100vw - 16px));
+    top: calc(56px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+}
+
+.toast-stack {
+  position: fixed;
+  right: 10px;
+  bottom: 12px;
+  /* Por encima de la portada (#simpleMode, 8900): si no, los avisos no se veían nunca desde ella. */
+  z-index: 9100;
+  display: grid;
+  gap: 8px;
+  width: min(92vw, 320px);
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 255, 228, 0.28);
+  background: rgba(7, 23, 31, 0.92);
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--text);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+}
+
+.toast-item.toast-warn {
+  border-color: rgba(255, 199, 109, 0.56);
+}
+
+.toast-item.toast-error {
+  border-color: rgba(255, 93, 125, 0.66);
+}
+
+.toast-item.toast-ok {
+  border-color: rgba(59, 233, 171, 0.56);
+}
+
+.workspace-panel.panel-out-of-view {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 460px;
+}
+

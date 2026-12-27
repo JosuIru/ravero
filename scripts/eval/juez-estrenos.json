@@ -1,0 +1,67 @@
+{
+  "_leeme": "Comprobaciones ESTRENADAS: la vara empezó a medir algo que antes no veía. La primera noche que el juez compara con un historial anterior a `desde`, un ✗ nuevo de estas claves sale como «estrena» (no «empeora»): no es regresión del motor, es la vara que ahora lo ve. Desde la noche siguiente cuenta como siempre. `caras` vacío = todas; si no, genero/cara.",
+  "estrenos": [
+    {
+      "desde": "2026-12-18",
+      "claves": [
+        "CARTA:timbre"
+      ],
+      "caras": [],
+      "porque": "traductor de cartas: nombres en castellano y familias (8d504b08b), melody incluye lead (dbe78e522), presencia sobre la canción entera o por secciones (a91b5ba51), solista de la vuelta aceptado; 147 rasgos de timbre cambian de comprobaciones"
+    },
+    {
+      "desde": "2026-12-18",
+      "claves": [
+        "CARTA:melodia",
+        "CARTA:bajo"
+      ],
+      "caras": [
+        "cinematic/lamento-epico",
+        "cinematic/batalla"
+      ],
+      "porque": "el traductor nuevo lee rasgos de melodía y bajo de estas dos caras que antes no leía"
+    },
+    {
+      "desde": "2026-12-18",
+      "claves": [
+        "*"
+      ],
+      "caras": [
+        "palimpsesto-hard/raspado",
+        "palimpsesto-hard/sobrescritura",
+        "palimpsesto-hard/enmienda"
+      ],
+      "porque": "se juzgan con la carta de palimpsesto-hard y no con la del palimpsesto de siempre (d49a1f031): todas sus comprobaciones son otras"
+    },
+    {
+      "desde": "2026-12-18",
+      "claves": [
+        "CARTA:armonia"
+      ],
+      "caras": [],
+      "porque": "armonía en castellano (121→221 rasgos medibles: cuántos acordes, tonalidad, notas de la escala, clases que suenan) y la raíz por compás sale de la que sonó (fila.raices), no de armonia.raizAcorde, que se quedaba fija toda la canción en varios géneros: las comprobaciones de raíces de antes medían una raíz congelada"
+    },
+    {
+      "desde": "2026-12-18",
+      "claves": [
+        "CARTA:melodia"
+      ],
+      "caras": [],
+      "porque": "melodía en castellano (52→78 rasgos medibles: intervalos entre notas seguidas, alturas distintas por compás, ámbito por frase, registro de todas las notas, si canta el lead) y «pistas melódicas no-pad» ya no cuenta el pad (ambient nocturno, ingravidez nocturno)"
+    },
+    {
+      "desde": "2026-12-19",
+      "claves": [
+        "CARTA:timbre",
+        "CARTA:bateria",
+        "CARTA:densidad"
+      ],
+      "caras": [
+        "bossanova/classic-bossa",
+        "bossanova/slow-bossa",
+        "bossanova/moderna"
+      ],
+      "porque": "la carta de bossanova mide por primera vez quién lleva la batida (violão de guitar_rhythm, pulgar en 0 y 8, ataques por compás) y que el teclado comente sin doblarla (ataques de keys y su densidad) y, desde 1a07b141a, en qué registro suena (keys MIDI 50-96: antes bajaba a 43, sobre el contrabajo): el juez daba estas caras al 100 % con el teclado tocando otra batida 23 dB más fuerte (desde el 12-19: classic-bossa ya se juzgó el 12-18 y la regla compara fechaAnterior < desde)"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+ "name": "Txalaparta de hierro (cuatro tablas, síntesis modal)",
+ "rootMidi": 36,
+ "license": "CC0 1.0 — síntesis propia (scripts/build/generar-txalaparta.py)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla1-suave-1.wav",
+   "midi": 36,
+   "midiHigh": 37,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla1-suave-2.wav",
+   "midi": 36,
+   "midiHigh": 37,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla1-fuerte-1.wav",
+   "midi": 36,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla1-fuerte-2.wav",
+   "midi": 36,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla2-suave-1.wav",
+   "midi": 38,
+   "midiHigh": 40,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla2-suave-2.wav",
+   "midi": 38,
+   "midiHigh": 40,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla2-fuerte-1.wav",
+   "midi": 38,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla2-fuerte-2.wav",
+   "midi": 38,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla3-suave-1.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla3-suave-2.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla3-fuerte-1.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla3-fuerte-2.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla4-suave-1.wav",
+   "midi": 43,
+   "midiHigh": 60,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla4-suave-2.wav",
+   "midi": 43,
+   "midiHigh": 60,
+   "velLow": 0,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla4-fuerte-1.wav",
+   "midi": 43,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta-hierro/tabla4-fuerte-2.wav",
+   "midi": 43,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  }
+ ]
+}

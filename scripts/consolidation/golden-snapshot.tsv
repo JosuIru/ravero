@@ -1,0 +1,27 @@
+# Golden snapshot de configs del motor — BASELINE POST-CONSOLIDACION (2026-05-28, localhost:8080).
+# Formato: NOMBRE <tab> hash <tab> nClaves <tab> bytes
+# Tras consolidar las 7 configs duplicadas, re-capturar con snapshot.js: todos deben coincidir.
+# Historico de la consolidacion (verificado contra el baseline PRE):
+#   - 15 configs quedaron con hash IDENTICO (consolidacion neutral): RISER_TYPES, TRANSITION_TYPES,
+#     ORCHESTRATION_PROFILES, AUTO_COMPOSER_GENRE_PROFILES, AUTO_COMPOSER_MELODY_PROFILES, etc.
+#   - AUTO_DJ_MACRO_HARMONY_BY_PHASE paso de AUSENTE a 2017457621: ahora se expone a window el MISMO
+#     objeto que ya vivia en window._autoDjMacroStructure (fuente unica: src/autodj/macro-structure.js).
+#   - AUTO_COMPOSER_SECTION_REAL_BANKS paso de 18 a 35 generos (1724849131 -> 4080118534): recuperados
+#     ~16 generos que caian a fallback + arabic con timbre violin/cello/guitar-spanish. Los 18 generos
+#     previos conservan su hash por-genero (ver srb-baseline-por-genero.tsv).
+AUTO_COMPOSER_MELODY_PROFILES	2259224525	33	5194
+AUTO_COMPOSER_GENRE_PROFILES	1227378963	37	19453
+AUTO_COMPOSER_SCALE_MAP	3765102567	20	563
+ORCHESTRATION_PROFILES	2589319101	8	2480
+GENRE_FILL_PATTERNS	3892548170	9	1510
+GENRE_ENERGY_CURVES	3764976484	11	1439
+GENRE_PATTERN_VARIATIONS	1895999108	8	2306
+PATTERN_SECTION_MODIFIERS	1476296442	11	2677
+RISER_TYPES	1602736664	4	435
+SECTION_FX_PROFILES	1710100080	9	1345
+TRANSITION_TYPES	3257270634	6	473
+CHORD_SUGGESTIONS	3527888433	7	334
+AUTO_DJ_MACRO_HARMONY_BY_PHASE	2017457621	7	131
+GENRE_TRACK_INSTRUMENTS	2804008324	40	4072
+AUTO_COMPOSER_CHORUS_CADENCE_GENRES	5861859	0	2
+AUTO_COMPOSER_SECTION_REAL_BANKS	4080118534	35	7403

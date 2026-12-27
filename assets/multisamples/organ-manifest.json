@@ -1,0 +1,315 @@
+{
+ "name": "organ",
+ "license": "CC0 1.0 — FreePats Rock Organ Emulation (render de setBfree)",
+ "source": "freepats.zenvoid.org — Rock Organ Emulation; verificado 2026-08-23 (ver SAMPLES-CC0-PENDIENTES.md). Ficheros C2R.wav = nomenclatura del pack.",
+ "rootMidi": 48,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/C2R.flac",
+   "midi": 24,
+   "midiHigh": 25,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.754286,
+   "loopEnd": 1.42746
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_26d.flac",
+   "midi": 26,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 27,
+   "loopStart": 3.261837,
+   "loopEnd": 3.761973
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/E2R.flac",
+   "midi": 28,
+   "midiHigh": 29,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 5.64,
+   "loopEnd": 6.328934
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_30d.flac",
+   "midi": 30,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 31,
+   "loopStart": 0.630816,
+   "loopEnd": 0.956009
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/Gs2R.flac",
+   "midi": 32,
+   "midiHigh": 33,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 4.39746,
+   "loopEnd": 4.888957
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_34d.flac",
+   "midi": 34,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 35,
+   "loopStart": 3.71449,
+   "loopEnd": 4.209206,
+   "centsDeAfinacion": -26.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/C3R.flac",
+   "midi": 36,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 1.120023,
+   "loopEnd": 1.656032
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_38d.flac",
+   "midi": 38,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 39,
+   "loopStart": 0.634898,
+   "loopEnd": 0.967574
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/E3R.flac",
+   "midi": 40,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 3.762063,
+   "loopEnd": 4.077642
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_42d.flac",
+   "midi": 42,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 42,
+   "loopStart": 4.42898,
+   "loopEnd": 4.755442
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/G3R.flac",
+   "midi": 43,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 4.426599,
+   "loopEnd": 4.753288
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_45d.flac",
+   "midi": 45,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 45,
+   "loopStart": 4.260952,
+   "loopEnd": 4.583333
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_46d.flac",
+   "midi": 46,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 47,
+   "loopStart": 4.107506,
+   "loopEnd": 4.434853
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/C4R.flac",
+   "midi": 48,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 3.679932,
+   "loopEnd": 4.176893
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_50d.flac",
+   "midi": 50,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 51,
+   "loopStart": 3.658821,
+   "loopEnd": 4.159048
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/E4R.flac",
+   "midi": 52,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 3.494966,
+   "loopEnd": 4.496304
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_54d.flac",
+   "midi": 54,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 55,
+   "loopStart": 4.15746,
+   "loopEnd": 5.156689
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/Gs4R.flac",
+   "midi": 56,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.314603,
+   "loopEnd": 1.316531
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_58d.flac",
+   "midi": 58,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 59,
+   "loopStart": 2.825578,
+   "loopEnd": 3.8239
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/C5R.flac",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 2.122245,
+   "loopEnd": 3.120181
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_62d.flac",
+   "midi": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 63,
+   "loopStart": 2.431497,
+   "loopEnd": 3.431927
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/E5R.flac",
+   "midi": 64,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 1.384921,
+   "loopEnd": 2.383265
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_66d.flac",
+   "midi": 66,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 67,
+   "loopStart": 2.217937,
+   "loopEnd": 3.215896
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/Gs5R.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 2.121361,
+   "loopEnd": 3.121202
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_70d.flac",
+   "midi": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 71,
+   "loopStart": 2.258866,
+   "loopEnd": 3.25771
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/C6R.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 3.222857,
+   "loopEnd": 4.22288
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_74d.flac",
+   "midi": 74,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 75,
+   "loopStart": 2.532789,
+   "loopEnd": 3.232177
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/E6R.flac",
+   "midi": 76,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 1.069048,
+   "loopEnd": 1.399161
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_78d.flac",
+   "midi": 78,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 79,
+   "loopStart": 0.975737,
+   "loopEnd": 1.975102
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/Gs6R.flac",
+   "midi": 80,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.990839,
+   "loopEnd": 1.99068
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/organ_82d.flac",
+   "midi": 82,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 83,
+   "loopStart": 0.567914,
+   "loopEnd": 1.567642
+  },
+  {
+   "file": "assets/multisamples/ready-lite/organ-loop/C7R.flac",
+   "midi": 84,
+   "midiHigh": 127,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 3.133333,
+   "loopEnd": 3.682721
+  }
+ ],
+ "__origen": "FreePats \"Rock Organ Emulation\" v2019-07-15 (render de setBfree), CC0 1.0 — https://freepats.zenvoid.org/Organ/electric-organ.html. Identificado 2026-08-23 por los nombres C2R/E2R… (canal R). No existe versión más densa; un Hammond son armónicos puros y estirar ±2 st es inaudible.",
+ "__nota": "Densificado 16 zonas via rubberband (densify-bank.py, hueco-max 2).",
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 32 con bucle, 0 sin sostenido suficiente (copiados tal cual)"
+}

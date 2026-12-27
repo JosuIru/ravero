@@ -1,0 +1,419 @@
+{
+  "name": "Hang en re menor (FreePats, CC0)",
+  "license": "CC0 1.0 — FreePats Hang D minor 2022-03-30 (LICENSE.txt copiado)",
+  "source": "freepats.zenvoid.org/ChromaticPercussion/hang.html — handpan en re menor, 9 notas × round-robin; 2026-09-07. Retiradas F4_05, F4_06 y C5_04: la sonda las mide a 224 Hz (otra nota del instrumento captada en el golpe)",
+  "rootMidi": 62,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/hang/A3_01.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 57,
+      "centsDeAfinacion": 33.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A3_02.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 57,
+      "centsDeAfinacion": 31.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A3_03.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 57,
+      "centsDeAfinacion": 33.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A3_04.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 57,
+      "centsDeAfinacion": 31.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A3_05.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 57,
+      "centsDeAfinacion": 29.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_01.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_02.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62,
+      "centsDeAfinacion": 6.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_03.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62,
+      "centsDeAfinacion": 7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_04.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62,
+      "centsDeAfinacion": 5.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_05.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62,
+      "centsDeAfinacion": 5.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_06.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62,
+      "centsDeAfinacion": 5.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D4_07.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/E4_01.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/E4_02.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/E4_03.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/E4_04.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/E4_05.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/E4_06.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64,
+      "centsDeAfinacion": -7.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/F4_01.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/F4_02.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/F4_03.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/F4_04.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 65,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/G4_01.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67,
+      "centsDeAfinacion": 14.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/G4_02.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67,
+      "centsDeAfinacion": 12.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/G4_03.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67,
+      "centsDeAfinacion": 13.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/G4_04.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67,
+      "centsDeAfinacion": 10.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/G4_05.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67,
+      "centsDeAfinacion": 10.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/G4_06.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67,
+      "centsDeAfinacion": 9.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A4_01.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A4_02.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A4_03.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A4_04.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A4_05.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/A4_06.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/Bb4_01.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/Bb4_02.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 70,
+      "centsDeAfinacion": 5.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/Bb4_03.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 70,
+      "centsDeAfinacion": 9.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/Bb4_04.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 70,
+      "centsDeAfinacion": 8.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/Bb4_05.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 70,
+      "centsDeAfinacion": 10.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/C5_01.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 72,
+      "centsDeAfinacion": 10.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/C5_02.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 72,
+      "centsDeAfinacion": 9.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/C5_03.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 72,
+      "centsDeAfinacion": 14.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/C5_05.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 72,
+      "centsDeAfinacion": 12.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D5_01.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D5_02.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D5_03.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D5_04.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/hang/D5_05.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 74
+    }
+  ]
+}

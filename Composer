@@ -1,0 +1,11 @@
+index.html:973:            <p class="workspace-panel-kicker">Mix Bus</p>
+index.html:1013:              <option value="mix" selected>Mix</option>
+index.html:1192:              <p class="workspace-panel-kicker">Composer</p>
+index.html:1249:                  <option value="edm">EDM / Club</option>
+index.html:1428:                <option value="edm">EDM / Club</option>
+index.html:1841:            <p class="workspace-panel-kicker">Synth Rack</p>
+index.html:2251:            <p class="workspace-panel-kicker">Output View</p>
+dist/web/neon-grid-web/index.html:598:              <option value="mix" selected>Mix</option>
+styles.css:1171:.workspace-panel-kicker,
+styles.css:1176:.workspace-panel-kicker {
+tauri-frontend-dist/index.html:598:              <option value="mix" selected>Mix</option>

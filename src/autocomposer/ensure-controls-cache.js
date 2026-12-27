@@ -1,0 +1,87 @@
+/**
+ * AUTO-MIGRATED: ensureAutoComposerControlsCache (Fase 3)
+ */
+(function() {
+  'use strict';
+
+  function ensureAutoComposerControlsCache() {
+    if (autoComposerControlsCache) return autoComposerControlsCache;
+    autoComposerControlsCache = {
+      simpleCard: document.getElementById("autoDjSimpleCard"),
+      simplePrompt: document.getElementById("autoDjSimplePrompt"),
+      simpleTemplate: document.getElementById("autoDjSimpleTemplate"),
+      simpleTemplatePro: document.getElementById("autoDjSimpleTemplatePro"),
+      simpleGenre: document.getElementById("autoDjSimpleGenre"),
+      simpleBpm: document.getElementById("autoDjSimpleBpm"),
+      simpleBars: document.getElementById("autoDjSimpleBars"),
+      simpleGenerateBtn: document.getElementById("autoDjSimpleGenerateBtn"),
+      simpleSurpriseBtn: document.getElementById("autoDjSimpleSurpriseBtn"),
+      simpleVariationBtn: document.getElementById("autoDjSimpleVariationBtn"),
+      simpleEnergyBtn: document.getElementById("autoDjSimpleEnergyBtn"),
+      simpleProToggleBtn: document.getElementById("autoDjSimpleProToggleBtn"),
+      toolbarModeBtn: document.getElementById("autoDjToolbarModeBtn"),
+      proControls: document.getElementById("autoDjProControls"),
+      toggle: document.getElementById("autoComposerToggleBtn"),
+      songwriterToggle: document.getElementById("autoComposerSongwriterBtn"),
+      instrumentToggle: document.getElementById("autoComposerInstrumentBtn"),
+      instrumentGuardToggle: document.getElementById("autoComposerInstrumentGuardBtn"),
+      thereminToggle: document.getElementById("autoComposerThereminBtn"),
+      sawbladeToggle: document.getElementById("autoComposerSawbladeBtn"),
+      tempoLockToggle: document.getElementById("autoComposerTempoLockBtn"),
+      mobileBpmHoldToggle: document.getElementById("autoComposerMobileBpmHoldBtn"),
+      transitionToggle: document.getElementById("autoComposerTransitionBtn"),
+      stableSoundToggle: document.getElementById("autoComposerStableSoundBtn"),
+      liveSetToggle: document.getElementById("autoComposerLiveSetBtn"),
+      ultraStableToggle: document.getElementById("autoComposerUltraStableBtn"),
+      concertToggle: document.getElementById("autoComposerConcertBtn"),
+      ceremonyToggle: document.getElementById("autoComposerCeremonyBtn"),
+      ritualDriftToggle: document.getElementById("autoComposerRitualDriftBtn"),
+      infiniteMelodyToggle: document.getElementById("autoComposerInfiniteMelodyBtn"),
+      progBuildToggle: document.getElementById("autoComposerProgBuildBtn"),
+      genre: document.getElementById("autoComposerGenre"),
+      songForm: document.getElementById("autoComposerSongForm"),
+      songLength: document.getElementById("autoComposerSongLength"),
+      songFormCycleBtn: document.getElementById("autoComposerSongFormCycleBtn"),
+      setWarmupBtn: document.getElementById("autoDjSetWarmupBtn"),
+      setPrimeBtn: document.getElementById("autoDjSetPrimeBtn"),
+      setClosingBtn: document.getElementById("autoDjSetClosingBtn"),
+      setAutoBtn: document.getElementById("autoDjSetAutoBtn"),
+      setAutoMode: document.getElementById("autoDjSetAutoMode"),
+      intensity: document.getElementById("autoComposerIntensity"),
+      energy: document.getElementById("autoComposerEnergy"),
+      energyCalmBtn: document.getElementById("autoComposerEnergyCalmBtn"),
+      energyGrooveBtn: document.getElementById("autoComposerEnergyGrooveBtn"),
+      energyPeakBtn: document.getElementById("autoComposerEnergyPeakBtn"),
+      energyBuildBtn: document.getElementById("autoComposerEnergyBuildBtn"),
+      stability: document.getElementById("autoComposerStability"),
+      drummerFeel: document.getElementById("autoComposerDrummerFeel"),
+      drummerStyle: document.getElementById("autoComposerDrummerStyle"),
+      genreFidelity: document.getElementById("autoComposerGenreFidelity"),
+      tempoRps: document.getElementById("autoComposerTempoRps"),
+      tempoLockBpm: document.getElementById("autoComposerTempoLockBpm"),
+      tempoLockBpmNumber: document.getElementById("autoComposerTempoLockBpmNumber"),
+      toneAmount: document.getElementById("autoComposerToneAmount"),
+      melody: document.getElementById("autoComposerMelody"),
+      melodyNovelty: document.getElementById("autoComposerMelodyNovelty"),
+      hookAmount: document.getElementById("autoComposerHookAmount"),
+      riffIntensityToggle: document.getElementById("autoComposerRiffIntensityBtn"),
+      melodyScale: document.getElementById("autoComposerScale"),
+      melodyRange: document.getElementById("autoComposerMelodyRange"),
+      bars: document.getElementById("autoComposerBars"),
+      livePhraseBars: document.getElementById("autoComposerLivePhraseBars"),
+      ceremonyBars: document.getElementById("autoComposerCeremonyBars"),
+      ritualDriftDepth: document.getElementById("autoComposerRitualDriftDepth"),
+      progBuildIntensity: document.getElementById("autoComposerProgBuildIntensity"),
+      behaviorMode: document.getElementById("autoComposerBehaviorMode"),
+      maintenanceMode: document.getElementById("autoComposerMaintenanceMode"),
+      warmupCycles: document.getElementById("autoComposerWarmupCycles"),
+      maintenancePulseToggle: document.getElementById("autoComposerMaintPulseBtn"),
+      softClipToggle: document.getElementById("autoComposerSoftClipBtn"),
+      softClipAmount: document.getElementById("autoComposerSoftClipAmount"),
+    };
+    return autoComposerControlsCache;
+  }
+
+  window.ensureAutoComposerControlsCache = ensureAutoComposerControlsCache;
+  if (typeof DEBUG_LOGGING !== 'undefined' && DEBUG_LOGGING) console.log('[AutoMig] ensureAutoComposerControlsCache cargado');
+})();

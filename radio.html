@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ravero Radio</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/textos-web.js). -->
+  <script src="idioma-ravero.js"></script>
+  <meta name="description" content="Instala Ravero Radio: música por géneros que no se repite.">
+  <meta name="theme-color" content="#07131a">
+  <link rel="manifest" href="manifest-radio.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Ravero Radio">
+  <meta property="og:description" content="Radio generativa por estilos: música que se compone mientras suena y no se repite.">
+  <meta property="og:url" content="https://gailu.net/desarrollo/ngmixer/radio.html">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <link rel="apple-touch-icon" href="assets/brand/ravero-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Radio">
+  <!--
+    PUERTA DE INSTALACIÓN de Ravero Radio (2026-09-24). No es otra app: es la MISMA página del
+    motor (index.html?renderprobe=1) con su propio manifiesto, para que en el móvil quede un
+    icono "Radio" aparte del de la mesa. Si se abre ya instalada (modo standalone) salta directa
+    a la radio: así da igual si el sistema lanza start_url (Android) o esta URL (algunos iOS).
+    Sin service worker a propósito: el deploy los desregistra (código viejo en el móvil).
+  -->
+  <script>
+    (function () {
+      var destinoDeLaRadio = 'index.html?renderprobe=1';
+      var abiertaComoApp = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || window.navigator.standalone === true;
+      if (abiertaComoApp) window.location.replace(destinoDeLaRadio);
+    })();
+  </script>
+  <style>
+    :root { --fondo: #07131a; --texto: #eafff8; --apagado: #7eb8aa; --acento: #2af7b2; --linea: rgba(42, 247, 178, 0.22); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--fondo); color: var(--texto);
+      font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
+    }
+    main { max-width: 420px; width: 100%; text-align: center; }
+    img.logo { width: 112px; height: 112px; border-radius: 24px; }
+    h1 { margin: 18px 0 6px; font-family: 'Syne', sans-serif; font-size: 1.9rem; }
+    p { color: var(--apagado); margin: 0 0 22px; line-height: 1.5; }
+    .acciones { display: flex; flex-direction: column; gap: 10px; }
+    .boton { font: inherit; font-weight: 600; font-size: 1rem; border-radius: 999px; padding: 13px 18px; text-decoration: none; border: 1px solid var(--acento); cursor: pointer; }
+    .boton-principal { background: var(--acento); color: #042018; }
+    .boton-secundario { background: transparent; color: var(--acento); }
+    .boton[hidden], .aviso[hidden] { display: none; }
+    .aviso { border: 1px solid var(--linea); border-radius: 14px; padding: 14px; text-align: left; font-size: 0.92rem; color: var(--texto); margin-top: 14px; }
+    .volver { display: inline-block; margin-top: 22px; color: var(--apagado); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="assets/brand/ravero-icon.png" alt="">
+    <h1>Ravero Radio</h1>
+    <p>Música por géneros que se compone mientras suena. Instálala y tendrás su icono en el móvil, aparte del de la mesa.</p>
+    <div class="acciones">
+      <button class="boton boton-principal" id="boton-instalar" type="button" hidden>Instalar la radio</button>
+      <a class="boton boton-secundario" id="boton-escuchar" href="index.html?renderprobe=1">Escuchar sin instalar</a>
+    </div>
+    <div class="aviso" id="aviso-iphone" hidden>
+      En iPhone y iPad: pulsa <strong>Compartir</strong> y después <strong>Añadir a pantalla de inicio</strong>.
+    </div>
+    <div class="aviso" id="aviso-otros" hidden>
+      Si tu navegador no muestra el botón de instalar, búscalo en su menú: <strong>Instalar app</strong> o <strong>Añadir a pantalla de inicio</strong>.
+    </div>
+    <a class="volver" href="apps.html">← Todas las apps</a>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      var botonInstalar = document.getElementById('boton-instalar');
+      var avisoIphone = document.getElementById('aviso-iphone');
+      var avisoOtros = document.getElementById('aviso-otros');
+      var peticionDeInstalacion = null;
+
+      var esIphoneOIpad = /iphone|ipad|ipod/i.test(navigator.userAgent)
+        || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (esIphoneOIpad) avisoIphone.hidden = false;
+
+      // Chrome y Edge ofrecen la instalación con este evento; se guarda para lanzarla al pulsar.
+      window.addEventListener('beforeinstallprompt', function (evento) {
+        evento.preventDefault();
+        peticionDeInstalacion = evento;
+        botonInstalar.hidden = false;
+        avisoOtros.hidden = true;
+      });
+
+      botonInstalar.addEventListener('click', function () {
+        if (!peticionDeInstalacion) return;
+        peticionDeInstalacion.prompt();
+        peticionDeInstalacion.userChoice.finally(function () {
+          peticionDeInstalacion = null;
+          botonInstalar.hidden = true;
+        });
+      });
+
+      window.addEventListener('appinstalled', function () {
+        botonInstalar.hidden = true;
+        document.getElementById('boton-escuchar').textContent = 'Abrir la radio';
+      });
+
+      // Si en unos segundos el navegador no ofreció instalar (Firefox, Safari de escritorio…),
+      // se explica dónde buscarlo en vez de dejar al usuario sin pista.
+      setTimeout(function () {
+        if (!peticionDeInstalacion && !esIphoneOIpad) avisoOtros.hidden = false;
+      }, 3000);
+    })();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

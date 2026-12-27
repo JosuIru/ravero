@@ -1,0 +1,20 @@
+{
+  "name": "Ravero",
+  "short_name": "Ravero",
+  "description": "Dale al play. Que no pare la fiesta.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07131a",
+  "theme_color": "#07131a",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "brand/ravero-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

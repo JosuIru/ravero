@@ -1,0 +1,218 @@
+{
+ "name": "Electric Guitar Jazz (FSBS, CC0)",
+ "rootMidi": 52,
+ "license": "CC0 1.0 — FreePats FSBS Electric Guitar, bridge jazz (amp calido grabado)",
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_36_soft.wav",
+   "midi": 36,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_36_hard.wav",
+   "midi": 36,
+   "midiHigh": 38,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_40_soft.wav",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_40_hard.wav",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_41_soft.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_41_hard.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_45_soft.wav",
+   "midi": 45,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 92,
+   "centsDeAfinacion": -11.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_45_hard.wav",
+   "midi": 45,
+   "midiHigh": 46,
+   "velLow": 93,
+   "velHigh": 127,
+   "centsDeAfinacion": 9.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_48_soft.wav",
+   "midi": 48,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 92,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_48_hard.wav",
+   "midi": 48,
+   "midiHigh": 49,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_50_soft.wav",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_50_hard.wav",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_52_soft.wav",
+   "midi": 52,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 92,
+   "gainMulCapa": 0.588
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_52_hard.wav",
+   "midi": 52,
+   "midiHigh": 53,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_55_soft.wav",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 92,
+   "gainMulCapa": 0.551
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_55_hard.wav",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_59_soft.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 92,
+   "centsDeAfinacion": 5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_59_hard.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_61_soft.wav",
+   "midi": 61,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_61_hard.wav",
+   "midi": 61,
+   "midiHigh": 62,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_64_soft.wav",
+   "midi": 64,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 92
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_64_hard.wav",
+   "midi": 64,
+   "midiHigh": 65,
+   "velLow": 93,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_67_full.wav",
+   "midi": 67,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_71_full.wav",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_74_full.wav",
+   "midi": 74,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_77_full.wav",
+   "midi": 77,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_80_full.wav",
+   "midi": 80,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_82_full.wav",
+   "midi": 82,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-electric-jazz/eguitar-jazz_85_full.wav",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ],
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 2 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -5 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

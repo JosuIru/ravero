@@ -1,0 +1,4 @@
+FreePats — Kalimba 2019-07-23
+freepats.zenvoid.org/Ethnic/kalimba.html
+Licencia: CC0 1.0 (la página del pack y su LICENSE/cc0.txt lo declaran).
+Identificado el 2026-09-07: 8/8 ficheros originales idénticos (correlación 1,0) a samples/*.wav del pack Kalimba-SFZ-20190723; los *_NNd.flac son densificados a partir de ellos.

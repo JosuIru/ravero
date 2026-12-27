@@ -1,0 +1,154 @@
+{
+  "name": "Ruidos de guitarra (los dedos rozando las cuerdas, la púa que se posa y la mano que apaga: Karoryfer Emily)",
+  "rootMidi": 36,
+  "license": "CC0 1.0 — Karoryfer Emily (guitarra eléctrica Epiphone, la misma del banco guitar-electric), carpeta «noises»: dedos-N ← fingering1_rrN (el roce de los dedos por las cuerdas), pua-N ← pickrest1_rrN (la púa posándose; los primeros 0,3 s), mano-M-N ← mutedM_rrN (la mano apagando las cuerdas). Copyright 2014 Karoryfer Lecolds, publicado con CC0 (assets/multisamples/raw/emilyguitar/LICENSE). Normalizado, recortado el silencio, 16 bits mono (2026-11-15). Notas: 36-39 dedos, 40-44 púa, 45-56 mano.",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/dedos-1.wav",
+      "midi": 36,
+      "midiHigh": 36,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/dedos-2.wav",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/dedos-3.wav",
+      "midi": 38,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/dedos-4.wav",
+      "midi": 39,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/pua-1.wav",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/pua-2.wav",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/pua-3.wav",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/pua-4.wav",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/pua-5.wav",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-1-1.wav",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-1-2.wav",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-1-3.wav",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-2-1.wav",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-2-2.wav",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-2-3.wav",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-3-1.wav",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-3-2.wav",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-3-3.wav",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-4-1.wav",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-4-2.wav",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ruidos-de-guitarra/mano-4-3.wav",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+ "name": "Órgano de tubos — manual (VSCO-2 / Ivy Audio, CC0)",
+ "rootMidi": 66,
+ "velocityLayers": true,
+ "license": "CC0 1.0 (VSCO-2 Community Edition; órgano grabado por Simon Dalzell / Ivy Audio, redistribución autorizada por Versilian Studios LLC)",
+ "source": "scripts/build/build-pipe-organ.py desde raw/vsco-organ (Keys/Organ de VSCO-2 CE). Mapa lineal midi = 36 + (índice − base): las capas QUIET verificadas exactas por HPS en las 32 muestras; las LOUD desvían ±12 de forma dispersa porque son PLENO (varios rangos por tecla), no por error de mapeo. Recortado a 8 s con fundido. Cruce de capa en velocity 100 (no 64): el `loud` es PLENO, otra registración, reservado a los picos.",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_36_quiet.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_36_loud.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 5.886304,
+   "loopEnd": 6.200159
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_39_quiet.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 7.334286,
+   "loopEnd": 7.539932
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_39_loud.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.401655,
+   "loopEnd": 5.092902
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_42_quiet.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 0.858163,
+   "loopEnd": 1.411134,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_42_loud.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 6.434286,
+   "loopEnd": 6.876712
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_45_quiet.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 6.288617,
+   "loopEnd": 6.880363,
+   "centsDeAfinacion": 6.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_45_loud.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 5.664762,
+   "loopEnd": 6.19161
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_48_quiet.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 7.118866,
+   "loopEnd": 7.440045
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_48_loud.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 3.158118,
+   "loopEnd": 3.470975
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_51_quiet.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 1.265261,
+   "loopEnd": 1.958685,
+   "centsDeAfinacion": 7.7,
+   "gainMulCapa": 0.699
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_51_loud.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 3.006349,
+   "loopEnd": 3.890703
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_54_quiet.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 4.774082,
+   "loopEnd": 5.771134,
+   "centsDeAfinacion": 10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_54_loud.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 6.323492,
+   "loopEnd": 6.824376
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_57_quiet.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 5.198889,
+   "loopEnd": 5.747642
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_57_loud.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 5.168957,
+   "loopEnd": 5.491383
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_60_quiet.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 5.025238,
+   "loopEnd": 5.353492
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_60_loud.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.664694,
+   "loopEnd": 5.458753
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_63_quiet.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 3.778934,
+   "loopEnd": 4.778435
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_63_loud.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.26585,
+   "loopEnd": 4.593946
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_66_quiet.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 4.329524,
+   "loopEnd": 5.029184
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_66_loud.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 1.891587,
+   "loopEnd": 2.221156
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_69_quiet.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 2.357347,
+   "loopEnd": 2.856077
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_69_loud.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 3.661973,
+   "loopEnd": 4.460862
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_72_quiet.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 2.76381,
+   "loopEnd": 3.164059
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_72_loud.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 1.743968,
+   "loopEnd": 2.741315
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_75_quiet.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 3.092902,
+   "loopEnd": 3.492177
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_75_loud.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 1.254739,
+   "loopEnd": 1.854172
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_78_quiet.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 6.522313,
+   "loopEnd": 7.021088,
+   "gainMulCapa": 0.666
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_78_loud.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.570317,
+   "loopEnd": 4.900136
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_81_quiet.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 6.059524,
+   "loopEnd": 6.609751
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_81_loud.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 3.807959,
+   "loopEnd": 4.806961
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_84_quiet.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 0.953333,
+   "loopEnd": 1.353515
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_84_loud.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.270476,
+   "loopEnd": 4.599138
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_87_quiet.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 3.972857,
+   "loopEnd": 4.302971,
+   "centsDeAfinacion": -6.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_87_loud.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.354036,
+   "loopEnd": 4.681995
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_90_quiet.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 4.538299,
+   "loopEnd": 4.938503
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_90_loud.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 2.46517,
+   "loopEnd": 2.965011
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_93_quiet.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 2.531542,
+   "loopEnd": 3.331633
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_93_loud.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 5.671905,
+   "loopEnd": 6.671565
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_96_quiet.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 99,
+   "loopStart": 5.551905,
+   "loopEnd": 5.951655
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pipe-organ-loop/pipe-organ_96_loud.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 100,
+   "velHigh": 127,
+   "loopStart": 4.931429,
+   "loopEnd": 5.481406
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 41 con bucle, 1 sin sostenido suficiente (copiados tal cual)",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 3 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -13 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

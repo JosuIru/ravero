@@ -1,0 +1,48 @@
+{
+ "nota": "Hallazgos conocidos y pendientes de decisión. Uno nuevo hace fallar el check.",
+ "actualizado": "2026-09-21",
+ "conocidos": [
+  {
+   "ruta": "scripts/eval/genre-timbre-probe.js",
+   "simbolo": "TRANSITION_EAR_CANDY",
+   "guarda": null,
+   "clase": "knob",
+   "clave": "scripts/eval/genre-timbre-probe.js::TRANSITION_EAR_CANDY"
+  },
+  {
+   "ruta": "scripts/eval/pua-cambia-el-timbre.js",
+   "simbolo": "GUITAR_PICK_DYNAMICS",
+   "guarda": null,
+   "clase": "knob",
+   "clave": "scripts/eval/pua-cambia-el-timbre.js::GUITAR_PICK_DYNAMICS"
+  },
+  {
+   "ruta": "scripts/eval/que-suena-con-todo-muteado.js",
+   "simbolo": "BINAURAL_ENABLED",
+   "guarda": null,
+   "clase": "knob",
+   "clave": "scripts/eval/que-suena-con-todo-muteado.js::BINAURAL_ENABLED"
+  },
+  {
+   "ruta": "scripts/eval/suelo-fuga-probe.js",
+   "simbolo": "masterDelay",
+   "guarda": null,
+   "clase": "dato",
+   "clave": "scripts/eval/suelo-fuga-probe.js::masterDelay"
+  },
+  {
+   "ruta": "scripts/audit/check-varas-ciegas.js",
+   "simbolo": "$",
+   "guarda": null,
+   "clase": "dato",
+   "clave": "scripts/audit/check-varas-ciegas.js::$"
+  },
+  {
+   "ruta": "scripts/debug/band-harness.js",
+   "simbolo": "autoComposerBandPhraseIntegration",
+   "guarda": null,
+   "clase": "dato",
+   "clave": "scripts/debug/band-harness.js::autoComposerBandPhraseIntegration"
+  }
+ ]
+}

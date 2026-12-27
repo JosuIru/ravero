@@ -1,0 +1,979 @@
+{
+ "name": "Trombón Tenor (U Iowa MIS — 3 capas pp/mf/ff)",
+ "rootMidi": 55,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_40_pp.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.669887,
+   "loopEnd": 1.557438,
+   "centsDeAfinacion": 20.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_41_pp.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.931859,
+   "loopEnd": 1.719116,
+   "centsDeAfinacion": 7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_42_pp.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.190794,
+   "loopEnd": 1.182925,
+   "gainMulCapa": 0.505
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_43_pp.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.333175,
+   "loopEnd": 0.780363,
+   "centsDeAfinacion": 7.2,
+   "gainMulCapa": 0.573
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_44_pp.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.04,
+   "loopEnd": 1.032426,
+   "gainMulCapa": 0.525
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_45_pp.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.186395,
+   "loopEnd": 1.178413,
+   "gainMulCapa": 0.63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_46_pp.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.3,
+   "loopEnd": 1.295828
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_47_pp.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.09,
+   "loopEnd": 0.967642,
+   "centsDeAfinacion": 10.3,
+   "gainMulCapa": 0.59
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_48_pp.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.04,
+   "loopEnd": 1.040499,
+   "centsDeAfinacion": -10.7,
+   "gainMulCapa": 0.612
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_49_pp.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.726939,
+   "loopEnd": 1.725533,
+   "centsDeAfinacion": -16.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_50_pp.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.749206,
+   "loopEnd": 1.076893
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_51_pp.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.4,
+   "loopEnd": 1.396576,
+   "centsDeAfinacion": -10.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_52_pp.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.15,
+   "loopEnd": 1.148526,
+   "gainMulCapa": 0.678
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_53_pp.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.281429,
+   "loopEnd": 1.283084
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_54_pp.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.423492,
+   "loopEnd": 1.422086
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_55_pp.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.15,
+   "loopEnd": 1.152358,
+   "gainMulCapa": 0.689
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_56_pp.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.21,
+   "loopEnd": 1.209116,
+   "centsDeAfinacion": -11.8,
+   "gainMulCapa": 0.598
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_57_pp.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.15,
+   "loopEnd": 1.148163,
+   "gainMulCapa": 0.668
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_58_pp.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.41,
+   "loopEnd": 1.407052
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_59_pp.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.79,
+   "loopEnd": 1.787778
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_60_pp.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.422925,
+   "loopEnd": 1.418503,
+   "gainMulCapa": 0.681
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_61_pp.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.190748,
+   "loopEnd": 1.190975,
+   "centsDeAfinacion": 5.6,
+   "gainMulCapa": 0.682
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_62_pp.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.504875,
+   "loopEnd": 1.5022,
+   "centsDeAfinacion": 13.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_63_pp.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.3,
+   "loopEnd": 1.297959
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_64_pp.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.544603,
+   "loopEnd": 1.542766,
+   "centsDeAfinacion": 11.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_65_pp.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.411882,
+   "loopEnd": 1.408367,
+   "centsDeAfinacion": 15.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_66_pp.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.741088,
+   "loopEnd": 1.740091,
+   "centsDeAfinacion": 11.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_67_pp.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.07,
+   "loopEnd": 1.897188,
+   "centsDeAfinacion": 14.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_68_pp.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.6,
+   "loopEnd": 1.599433
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_69_pp.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.880091,
+   "loopEnd": 1.879887,
+   "centsDeAfinacion": 9.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_70_pp.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.5,
+   "loopEnd": 1.499841,
+   "centsDeAfinacion": 12.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_71_pp.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.267574,
+   "loopEnd": 1.266508,
+   "centsDeAfinacion": 23.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_72_pp.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.131905,
+   "loopEnd": 1.131383,
+   "centsDeAfinacion": 14.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_40_mf.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.39195,
+   "loopEnd": 1.381565,
+   "centsDeAfinacion": 30.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_41_mf.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.25,
+   "loopEnd": 1.241837,
+   "centsDeAfinacion": 8.8,
+   "gainMulCapa": 0.673
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_42_mf.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.242902,
+   "loopEnd": 1.242494,
+   "centsDeAfinacion": 10.7,
+   "gainMulCapa": 0.649
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_43_mf.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.636984,
+   "loopEnd": 1.631882,
+   "centsDeAfinacion": 9.0,
+   "gainMulCapa": 0.635
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_44_mf.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.38,
+   "loopEnd": 1.37585,
+   "centsDeAfinacion": -7.0,
+   "gainMulCapa": 0.629
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_45_mf.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.285465,
+   "loopEnd": 1.277732
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_46_mf.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.574286,
+   "loopEnd": 1.568503
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_47_mf.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.342653,
+   "loopEnd": 1.337937
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_48_mf.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.31,
+   "loopEnd": 1.309229
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_49_mf.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.302109,
+   "loopEnd": 1.29771
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_50_mf.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.631383,
+   "loopEnd": 1.627098,
+   "centsDeAfinacion": 11.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_51_mf.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.353039,
+   "loopEnd": 1.348912
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_52_mf.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.449388,
+   "loopEnd": 1.445828
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_53_mf.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.552857,
+   "loopEnd": 1.552721
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_54_mf.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.303537,
+   "loopEnd": 1.29839,
+   "centsDeAfinacion": -9.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_55_mf.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.28,
+   "loopEnd": 1.275306,
+   "centsDeAfinacion": 8.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_56_mf.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.32,
+   "loopEnd": 1.321429
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_57_mf.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.37,
+   "loopEnd": 1.368776
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_58_mf.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.391429,
+   "loopEnd": 1.38839
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_59_mf.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.597302,
+   "loopEnd": 1.594558
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_60_mf.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.611429,
+   "loopEnd": 1.609252,
+   "centsDeAfinacion": 6.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_61_mf.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.55,
+   "loopEnd": 1.547211
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_62_mf.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.726236,
+   "loopEnd": 1.724331,
+   "centsDeAfinacion": 11.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_63_mf.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.524218,
+   "loopEnd": 1.523923
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_64_mf.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.618889,
+   "loopEnd": 1.617574
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_65_mf.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.678571,
+   "loopEnd": 1.677914,
+   "centsDeAfinacion": 5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_66_mf.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.596032,
+   "loopEnd": 1.595329,
+   "centsDeAfinacion": 6.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_67_mf.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.766871,
+   "loopEnd": 1.765533,
+   "centsDeAfinacion": 20.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_68_mf.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.537392,
+   "loopEnd": 1.53839,
+   "centsDeAfinacion": 9.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_69_mf.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.520204,
+   "loopEnd": 1.519592,
+   "centsDeAfinacion": 13.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_70_mf.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.621156,
+   "loopEnd": 1.621769,
+   "centsDeAfinacion": 14.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_71_mf.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.683946,
+   "loopEnd": 1.682948,
+   "centsDeAfinacion": 20.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_72_mf.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.38,
+   "loopEnd": 1.380023,
+   "centsDeAfinacion": 10.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_40_ff.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.219274,
+   "loopEnd": 1.210454,
+   "centsDeAfinacion": 27.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_41_ff.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.325714,
+   "loopEnd": 1.315873,
+   "centsDeAfinacion": 12.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_42_ff.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.396689,
+   "loopEnd": 1.396122,
+   "centsDeAfinacion": 10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_43_ff.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.713469,
+   "loopEnd": 1.706871,
+   "centsDeAfinacion": -5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_44_ff.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.5,
+   "loopEnd": 1.499138
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_45_ff.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.298798,
+   "loopEnd": 1.295737,
+   "centsDeAfinacion": -10.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_46_ff.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.522857,
+   "loopEnd": 1.518639
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_47_ff.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.23,
+   "loopEnd": 1.228912
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_48_ff.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.28,
+   "loopEnd": 1.278095,
+   "centsDeAfinacion": -7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_49_ff.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.399138,
+   "loopEnd": 1.399637,
+   "centsDeAfinacion": -8.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_50_ff.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.223741,
+   "loopEnd": 1.220794,
+   "centsDeAfinacion": -16.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_51_ff.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.27,
+   "loopEnd": 1.266417,
+   "centsDeAfinacion": -22.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_52_ff.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.25,
+   "loopEnd": 1.242109,
+   "centsDeAfinacion": -5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_53_ff.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.3,
+   "loopEnd": 1.296553
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_54_ff.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.22,
+   "loopEnd": 1.215147,
+   "centsDeAfinacion": -10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_55_ff.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.27,
+   "loopEnd": 1.270658
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_56_ff.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.453379,
+   "loopEnd": 1.453356,
+   "centsDeAfinacion": -14.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_57_ff.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.34,
+   "loopEnd": 1.338413
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_58_ff.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.29,
+   "loopEnd": 1.287506,
+   "centsDeAfinacion": 11.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_59_ff.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.416825,
+   "loopEnd": 1.417347,
+   "centsDeAfinacion": -7.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_60_ff.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.35,
+   "loopEnd": 1.344535
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_61_ff.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.54288,
+   "loopEnd": 1.542132,
+   "centsDeAfinacion": 6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_62_ff.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.437846,
+   "loopEnd": 1.435556,
+   "centsDeAfinacion": 11.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_63_ff.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.429932,
+   "loopEnd": 1.426531,
+   "centsDeAfinacion": 5.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_64_ff.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.780159,
+   "loopEnd": 1.779388,
+   "centsDeAfinacion": 14.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_65_ff.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.504875,
+   "loopEnd": 1.503243,
+   "centsDeAfinacion": 11.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_66_ff.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.48068,
+   "loopEnd": 1.478707,
+   "centsDeAfinacion": 13.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_67_ff.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.495918,
+   "loopEnd": 1.494943,
+   "centsDeAfinacion": 19.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_68_ff.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.527868,
+   "loopEnd": 1.528095,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_69_ff.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.62542,
+   "loopEnd": 1.624376,
+   "centsDeAfinacion": 14.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_70_ff.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.653832,
+   "loopEnd": 1.654172,
+   "centsDeAfinacion": 10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_71_ff.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.345828,
+   "loopEnd": 1.346349,
+   "centsDeAfinacion": 20.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trombone-loop/trombone_72_ff.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.763333,
+   "loopEnd": 1.762517,
+   "centsDeAfinacion": 14.1
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40.0 ms): 95 con bucle, 4 sin sostenido suficiente (copiados tal cual) || 2026-10-22: trombone_40/41/43/50_pp estaban VACÍOS (pico −38/−45 dBFS, el silenceremove a −50 dB del troceo se los comió); reexportados con umbral −75 dB y horneados",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 16 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -6 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

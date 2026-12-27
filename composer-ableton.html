@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ravero Composer para Ableton Live</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Compone una canción entera y manda las notas a tu pista de Ableton Live. Sin internet y sin cuenta.">
+  <meta name="theme-color" content="#050a0d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!--
+    PÁGINA DE VENTA DEL COMPOSER: BORRADOR (2026-12-24). No está en SHELL_FILES de build-web-bundle.js, así que
+    no se publica. Antes de publicarla:
+      1. Abrir el dispositivo en un Live de verdad (nunca se ha hecho: docs/COMPOSER-MAX-FOR-LIVE-2026-09-17.md).
+      2. Quitar la franja .borrador y el noindex (el contacto ya está: kaixo@raverostudio.app).
+      3. Decidir el precio, y qué pasa con la descarga gratuita de apps.html.
+    La partitura es una canción real del motor: house, cara deep, semilla 20261224, 64 compases; se ven del 41 al 44.
+  -->
+  <style>
+    :root { --fondo: #050a0d; --panel: #0a1419; --linea: #17343a; --texto: #eafff8; --apagado: #8fc2b5; --acento: #2af7b2; --aviso: #ffc857; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.05rem/1.55 'Space Grotesk', system-ui, sans-serif; }
+    .borrador { background: var(--aviso); color: #241a00; padding: 8px 16px; font-size: .9rem; font-weight: 600; text-align: center; }
+    main, footer { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    h1, h2 { font-family: 'Syne', sans-serif; line-height: 1.08; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3.9rem); max-width: 15ch; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 18px; }
+    p { margin: 0 0 14px; max-width: 62ch; }
+    section { padding: 44px 0; }
+    .portada { padding: 56px 0 28px; }
+    .portada p { font-size: 1.2rem; color: var(--apagado); margin: 20px 0 26px; max-width: 52ch; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+    .boton { display: inline-block; padding: 13px 22px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 1px solid var(--acento); color: var(--acento); }
+    .boton.principal { background: var(--acento); color: #042018; }
+    .boton:focus-visible, a:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+    .arreglo { display: grid; grid-template-columns: auto minmax(0, 1fr); background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; }
+    .arreglo ul { list-style: none; margin: 0; padding: 0 14px; border-right: 1px solid var(--linea); display: grid; grid-auto-rows: 1fr; font-size: .85rem; color: var(--apagado); align-items: center; }
+    .arreglo svg { display: block; width: 100%; height: clamp(260px, 40vw, 380px); }
+    .carril { fill: #0d1c22; }
+    .compas { stroke: #24505a; stroke-width: 1; }
+    .pie-de-arreglo { color: var(--apagado); font-size: .92rem; margin-top: 12px; }
+    ol { padding-left: 1.3em; margin: 0; max-width: 62ch; }
+    ol li { margin-bottom: 12px; }
+    ol li::marker { color: var(--acento); font-weight: 700; }
+    dl { margin: 0; border-top: 1px solid var(--linea); }
+    dl div { display: grid; grid-template-columns: minmax(150px, 1fr) 3fr; gap: 6px 24px; padding: 13px 0; border-bottom: 1px solid var(--linea); }
+    dt { font-weight: 700; }
+    dd { margin: 0; color: var(--apagado); }
+    .precio { background: var(--panel); border: 1px solid var(--linea); border-radius: 10px; padding: 30px; }
+    .cifra { font: 800 2.8rem/1 'Syne', sans-serif; margin-bottom: 12px; }
+    footer { border-top: 1px solid var(--linea); padding-top: 22px; padding-bottom: 44px; color: var(--apagado); font-size: .92rem; }
+    footer a, p a { color: inherit; }
+    @media (max-width: 560px) { dl div { grid-template-columns: 1fr; } .arreglo ul { padding: 0 9px; font-size: .74rem; } .precio { padding: 22px; } }
+  </style>
+</head>
+<body>
+  <div class="borrador">Borrador sin publicar. Faltan el precio final y probarlo en un Live de verdad.</div>
+  <main>
+    <section class="portada">
+      <h1>Una canción entera en tus pistas de Live</h1>
+      <p>Eliges género y duración. Ravero Composer escribe batería, bajo, acordes y melodía, y te manda las notas. Tú pones los sonidos.</p>
+      <div class="acciones">
+        <a class="boton principal" href="#precio">Quiero probarlo</a>
+        <a class="boton" href="composer.html">Componer gratis en la web</a>
+      </div>
+    </section>
+
+    <div class="arreglo"><ul><li>Bombo</li><li>Caja</li><li>Palmas</li><li>Charles</li><li>Bajo</li><li>Acordes</li><li>Golpes de sinte</li><li>Melodía</li></ul><svg viewBox="0 0 768 362" preserveAspectRatio="none" role="img" aria-label="Cuatro compases compuestos por Ravero Composer, repartidos en ocho pistas"><path d="M0 0V368" class="compas"/><path d="M192 0V368" class="compas"/><path d="M384 0V368" class="compas"/><path d="M576 0V368" class="compas"/><rect x="0" y="0" width="768" height="40" class="carril"/><g fill="#2af7b2"><rect x="1" y="17.0" width="22" height="5" rx="1"/><rect x="49" y="17.0" width="10" height="5" rx="1"/><rect x="97" y="17.0" width="10" height="5" rx="1"/><rect x="145" y="17.0" width="22" height="5" rx="1"/><rect x="193" y="17.0" width="10" height="5" rx="1"/><rect x="241" y="17.0" width="10" height="5" rx="1"/><rect x="289" y="17.0" width="22" height="5" rx="1"/><rect x="337" y="17.0" width="10" height="5" rx="1"/><rect x="385" y="17.0" width="22" height="5" rx="1"/><rect x="433" y="17.0" width="10" height="5" rx="1"/><rect x="481" y="17.0" width="10" height="5" rx="1"/><rect x="529" y="17.0" width="22" height="5" rx="1"/><rect x="577" y="17.0" width="10" height="5" rx="1"/><rect x="625" y="17.0" width="10" height="5" rx="1"/><rect x="673" y="17.0" width="22" height="5" rx="1"/><rect x="721" y="17.0" width="10" height="5" rx="1"/></g><rect x="0" y="46" width="768" height="40" class="carril"/><g fill="#2af7b2"><rect x="49" y="63.0" width="10" height="5" rx="1"/><rect x="145" y="63.0" width="10" height="5" rx="1"/><rect x="241" y="63.0" width="22" height="5" rx="1"/><rect x="337" y="63.0" width="10" height="5" rx="1"/><rect x="433" y="63.0" width="10" height="5" rx="1"/><rect x="529" y="63.0" width="10" height="5" rx="1"/><rect x="625" y="63.0" width="22" height="5" rx="1"/><rect x="721" y="63.0" width="10" height="5" rx="1"/></g><rect x="0" y="92" width="768" height="40" class="carril"/><g fill="#2af7b2"><rect x="49" y="109.0" width="10" height="5" rx="1"/><rect x="145" y="109.0" width="10" height="5" rx="1"/><rect x="241" y="109.0" width="22" height="5" rx="1"/><rect x="337" y="109.0" width="10" height="5" rx="1"/><rect x="433" y="109.0" width="22" height="5" rx="1"/><rect x="529" y="109.0" width="10" height="5" rx="1"/><rect x="625" y="109.0" width="10" height="5" rx="1"/><rect x="721" y="109.0" width="22" height="5" rx="1"/></g><rect x="0" y="138" width="768" height="40" class="carril"/><g fill="#2af7b2"><rect x="25" y="155.0" width="22" height="5" rx="1"/><rect x="73" y="155.0" width="10" height="5" rx="1"/><rect x="121" y="155.0" width="10" height="5" rx="1"/><rect x="169" y="155.0" width="22" height="5" rx="1"/><rect x="217" y="155.0" width="10" height="5" rx="1"/><rect x="265" y="155.0" width="10" height="5" rx="1"/><rect x="361" y="155.0" width="10" height="5" rx="1"/><rect x="409" y="155.0" width="10" height="5" rx="1"/><rect x="457" y="155.0" width="22" height="5" rx="1"/><rect x="505" y="155.0" width="10" height="5" rx="1"/><rect x="553" y="155.0" width="10" height="5" rx="1"/><rect x="601" y="155.0" width="22" height="5" rx="1"/><rect x="649" y="155.0" width="10" height="5" rx="1"/><rect x="697" y="155.0" width="10" height="5" rx="1"/><rect x="745" y="155.0" width="22" height="5" rx="1"/></g><rect x="0" y="184" width="768" height="40" class="carril"/><g fill="#ffc857"><rect x="25" y="210.5" width="22" height="5" rx="1"/><rect x="37" y="210.5" width="10" height="5" rx="1"/><rect x="85" y="210.5" width="22" height="5" rx="1"/><rect x="121" y="194.8" width="22" height="5" rx="1"/><rect x="169" y="210.5" width="22" height="5" rx="1"/><rect x="217" y="210.5" width="22" height="5" rx="1"/><rect x="277" y="210.5" width="22" height="5" rx="1"/><rect x="313" y="194.8" width="22" height="5" rx="1"/><rect x="361" y="210.5" width="22" height="5" rx="1"/><rect x="409" y="210.5" width="22" height="5" rx="1"/><rect x="421" y="210.5" width="10" height="5" rx="1"/><rect x="469" y="210.5" width="22" height="5" rx="1"/><rect x="505" y="194.8" width="22" height="5" rx="1"/><rect x="553" y="210.5" width="22" height="5" rx="1"/><rect x="601" y="215.0" width="22" height="5" rx="1"/><rect x="661" y="188.0" width="22" height="5" rx="1"/><rect x="697" y="199.2" width="22" height="5" rx="1"/><rect x="745" y="212.8" width="22" height="5" rx="1"/></g><rect x="0" y="230" width="768" height="40" class="carril"/><g fill="#7cc7ff"><rect x="1" y="261.0" width="34" height="5" rx="1"/><rect x="1" y="255.6" width="10" height="5" rx="1"/><rect x="1" y="252.4" width="22" height="5" rx="1"/><rect x="1" y="244.8" width="34" height="5" rx="1"/><rect x="49" y="261.0" width="10" height="5" rx="1"/><rect x="49" y="255.6" width="22" height="5" rx="1"/><rect x="49" y="252.4" width="34" height="5" rx="1"/><rect x="49" y="244.8" width="10" height="5" rx="1"/><rect x="97" y="261.0" width="22" height="5" rx="1"/><rect x="97" y="255.6" width="34" height="5" rx="1"/><rect x="97" y="252.4" width="10" height="5" rx="1"/><rect x="97" y="244.8" width="22" height="5" rx="1"/><rect x="145" y="261.0" width="34" height="5" rx="1"/><rect x="145" y="255.6" width="10" height="5" rx="1"/><rect x="145" y="252.4" width="22" height="5" rx="1"/><rect x="145" y="244.8" width="34" height="5" rx="1"/><rect x="193" y="250.2" width="10" height="5" rx="1"/><rect x="193" y="244.8" width="22" height="5" rx="1"/><rect x="193" y="240.5" width="34" height="5" rx="1"/><rect x="193" y="234.0" width="10" height="5" rx="1"/><rect x="241" y="250.2" width="22" height="5" rx="1"/><rect x="241" y="244.8" width="34" height="5" rx="1"/><rect x="241" y="240.5" width="10" height="5" rx="1"/><rect x="241" y="234.0" width="22" height="5" rx="1"/><rect x="289" y="250.2" width="34" height="5" rx="1"/><rect x="289" y="244.8" width="10" height="5" rx="1"/><rect x="289" y="240.5" width="22" height="5" rx="1"/><rect x="289" y="234.0" width="34" height="5" rx="1"/><rect x="337" y="250.2" width="10" height="5" rx="1"/><rect x="337" y="244.8" width="22" height="5" rx="1"/><rect x="337" y="240.5" width="34" height="5" rx="1"/><rect x="337" y="234.0" width="10" height="5" rx="1"/><rect x="385" y="261.0" width="34" height="5" rx="1"/><rect x="385" y="255.6" width="10" height="5" rx="1"/><rect x="385" y="252.4" width="22" height="5" rx="1"/><rect x="385" y="244.8" width="34" height="5" rx="1"/><rect x="433" y="261.0" width="10" height="5" rx="1"/><rect x="433" y="255.6" width="22" height="5" rx="1"/><rect x="433" y="252.4" width="34" height="5" rx="1"/><rect x="433" y="244.8" width="10" height="5" rx="1"/><rect x="481" y="261.0" width="22" height="5" rx="1"/><rect x="481" y="255.6" width="34" height="5" rx="1"/><rect x="481" y="252.4" width="10" height="5" rx="1"/><rect x="481" y="244.8" width="22" height="5" rx="1"/><rect x="529" y="261.0" width="34" height="5" rx="1"/><rect x="529" y="255.6" width="10" height="5" rx="1"/><rect x="529" y="252.4" width="22" height="5" rx="1"/><rect x="529" y="244.8" width="34" height="5" rx="1"/><rect x="577" y="250.2" width="10" height="5" rx="1"/><rect x="577" y="244.8" width="22" height="5" rx="1"/><rect x="577" y="240.5" width="34" height="5" rx="1"/><rect x="577" y="234.0" width="10" height="5" rx="1"/><rect x="625" y="250.2" width="22" height="5" rx="1"/><rect x="625" y="244.8" width="34" height="5" rx="1"/><rect x="625" y="240.5" width="10" height="5" rx="1"/><rect x="625" y="234.0" width="22" height="5" rx="1"/></g><rect x="0" y="276" width="768" height="40" class="carril"/><g fill="#7cc7ff"><rect x="25" y="295.8" width="34" height="5" rx="1"/><rect x="25" y="294.0" width="34" height="5" rx="1"/><rect x="25" y="292.1" width="34" height="5" rx="1"/><rect x="25" y="287.4" width="34" height="5" rx="1"/><rect x="25" y="280.0" width="34" height="5" rx="1"/><rect x="121" y="295.8" width="34" height="5" rx="1"/><rect x="121" y="294.0" width="34" height="5" rx="1"/><rect x="121" y="292.1" width="34" height="5" rx="1"/><rect x="121" y="287.4" width="34" height="5" rx="1"/><rect x="121" y="280.0" width="34" height="5" rx="1"/><rect x="217" y="307.0" width="34" height="5" rx="1"/><rect x="217" y="305.1" width="34" height="5" rx="1"/><rect x="217" y="303.3" width="34" height="5" rx="1"/><rect x="217" y="297.7" width="34" height="5" rx="1"/><rect x="217" y="289.3" width="34" height="5" rx="1"/><rect x="313" y="307.0" width="34" height="5" rx="1"/><rect x="313" y="305.1" width="34" height="5" rx="1"/><rect x="313" y="303.3" width="34" height="5" rx="1"/><rect x="313" y="297.7" width="34" height="5" rx="1"/><rect x="313" y="289.3" width="34" height="5" rx="1"/><rect x="409" y="295.8" width="34" height="5" rx="1"/><rect x="409" y="294.0" width="34" height="5" rx="1"/><rect x="409" y="292.1" width="34" height="5" rx="1"/><rect x="409" y="287.4" width="34" height="5" rx="1"/><rect x="409" y="280.0" width="34" height="5" rx="1"/><rect x="505" y="295.8" width="34" height="5" rx="1"/><rect x="505" y="294.0" width="34" height="5" rx="1"/><rect x="505" y="292.1" width="34" height="5" rx="1"/><rect x="505" y="287.4" width="34" height="5" rx="1"/><rect x="505" y="280.0" width="34" height="5" rx="1"/><rect x="601" y="307.0" width="34" height="5" rx="1"/><rect x="601" y="305.1" width="34" height="5" rx="1"/><rect x="601" y="303.3" width="34" height="5" rx="1"/><rect x="601" y="297.7" width="34" height="5" rx="1"/><rect x="601" y="289.3" width="34" height="5" rx="1"/></g><rect x="0" y="322" width="768" height="40" class="carril"/><g fill="#ff8fa3"><rect x="1" y="348.5" width="106" height="5" rx="1"/><rect x="193" y="353.0" width="82" height="5" rx="1"/><rect x="385" y="332.8" width="94" height="5" rx="1"/><rect x="577" y="326.0" width="106" height="5" rx="1"/></g></svg></div>
+    <p class="pie-de-arreglo">Cuatro compases de una canción compuesta por Ravero: deep house a 119 BPM. Sin retoques.</p>
+
+    <section>
+      <h2>Cómo se usa</h2>
+      <ol>
+        <li>Pon el dispositivo en una pista MIDI.</li>
+        <li>Elige género, estilo y compases, y pulsa Componer. Si no te convence, tira otra vez los dados.</li>
+        <li>Pulsa Enviar por MIDI y graba las notas en tu pista. Si prefieres las partes separadas, descarga el .mid: cada instrumento viene en su pista, con su nombre.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Lo que te llevas</h2>
+      <dl>
+        <div><dt>Notas, no bucles</dt><dd>Todo es MIDI: cambias lo que quieras, nota a nota, con tus instrumentos.</dd></div>
+        <div><dt>De 4 a 256 compases</dt><dd>De una idea suelta a un tema completo, con sus entradas, su pico y sus descansos.</dd></div>
+        <div><dt>Más de 70 géneros</dt><dd>House, techno, trance, drum and bass, dub, jazz, flamenco y más, cada uno con varios estilos.</dd></div>
+        <div><dt>Siempre recuperable</dt><dd>Apunta la semilla: con el mismo género, estilo, compases y versión sale la misma canción.</dd></div>
+        <div><dt>Sin internet</dt><dd>Compone en tu ordenador. Sin cuenta y sin subir nada a ningún sitio.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Lo que necesitas saber antes</h2>
+      <dl>
+        <div><dt>Requisitos</dt><dd>Ableton Live Suite, o Live con Max for Live.</dd></div>
+        <div><dt>Sincronía</dt><dd>El envío empieza al pulsar el botón. Todavía no sigue el Play ni el tempo de Live.</dd></div>
+        <div><dt>Sonido</dt><dd>El dispositivo manda notas. Los sonidos los ponen tus instrumentos.</dd></div>
+        <div><dt>Estado</dt><dd>Versión de prueba. Buscamos productores que la usen y nos digan qué falla.</dd></div>
+      </dl>
+    </section>
+
+    <section id="precio">
+      <div class="precio">
+        <h2>Pruébalo antes de que salga</h2>
+        <p class="cifra">29 €</p>
+        <p>Precio previsto, en un solo pago y con las actualizaciones de la versión 1. Mientras dure la prueba no se cobra nada.</p>
+        <p>El código es libre y el Composer de la web seguirá siendo gratis. Lo que se paga es tenerlo dentro de Live, listo para usar, con ayuda si algo falla.</p>
+        <div class="acciones"><a class="boton principal" href="mailto:kaixo@raverostudio.app?subject=Prueba%20de%20Ravero%20Composer%20para%20Ableton">Apuntarme a la prueba</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Ravero, de Código Despierto. <a href="index.html">Escuchar Ravero</a> · <a href="legal.html">Legal y licencias</a></p>
+    <p>Ableton, Live y Max for Live son marcas de sus dueños. Ravero no tiene relación con ellos.</p>
+  </footer>
+</body>
+</html>

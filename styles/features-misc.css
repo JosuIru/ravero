@@ -1,0 +1,770 @@
+/* features-misc.css — paneles de features: undo/redo, grabación de audio,
+   biblioteca de loops, smart instruments, amp designer, pedalboard,
+   automatización, exportación y count-in. Pieza 25 de la modularización de
+   styles.css: carga tras track-manager.css, antes de styles.css. */
+/* ==========================================
+   UNDO/REDO CONTROLS
+   ========================================== */
+
+.undo-redo-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+}
+
+.undo-redo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.undo-redo-btn:hover:not(:disabled) {
+  background: rgba(154, 255, 228, 0.15);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.undo-redo-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.undo-redo-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.undo-redo-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.undo-info {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+/* Tooltip mejorado para undo/redo */
+.undo-redo-btn[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.5rem;
+  background: rgba(30, 35, 50, 0.95);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* ==========================================
+   GRABACIÓN DE AUDIO
+   ========================================== */
+
+.audio-recording-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.recording-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.input-device-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-device-section select {
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+}
+
+.input-level-section {
+  flex: 1;
+  min-width: 100px;
+}
+
+.input-level-container {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.input-level-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), #5dff8a);
+  transition: width 0.05s;
+}
+
+.input-level-bar.clipping {
+  background: linear-gradient(90deg, #ffc857, var(--accent-secondary));
+}
+
+.rec-btn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.rec-btn.monitor.active {
+  background: rgba(154, 255, 228, 0.2);
+  border-color: var(--accent-primary);
+}
+
+.rec-btn.record {
+  background: rgba(255, 93, 125, 0.2);
+  border-color: var(--accent-secondary);
+}
+
+.rec-btn.record.recording {
+  background: var(--accent-secondary);
+  color: #fff;
+  animation: pulse-recording 1s infinite;
+}
+
+@keyframes pulse-recording {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.recording-duration {
+  font-family: monospace;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.recording-duration.active {
+  color: var(--accent-secondary);
+}
+
+.audio-clips-list {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.audio-clip-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(40, 45, 60, 0.6);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}
+
+.audio-clip-waveform {
+  width: 150px;
+  height: 30px;
+  color: var(--clip-color, var(--accent-primary));
+}
+
+.audio-clip-waveform svg {
+  width: 100%;
+  height: 100%;
+}
+
+.audio-clip-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.audio-clip-name {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  padding: 0;
+}
+
+.audio-clip-duration {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.audio-clip-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.audio-clip-actions button {
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* ==========================================
+   BIBLIOTECA DE LOOPS
+   ========================================== */
+
+.loop-library-header {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.loop-search {
+  flex: 1;
+  min-width: 150px;
+  padding: 0.35rem 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.loop-drop-zone {
+  padding: 1.5rem;
+  margin: 0.5rem;
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--text-secondary);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.loop-drop-zone.drag-over {
+  border-color: var(--accent-primary);
+  background: rgba(154, 255, 228, 0.1);
+}
+
+.loop-drop-zone input {
+  display: none;
+}
+
+.loop-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.loop-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(40, 45, 60, 0.6);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+  cursor: grab;
+}
+
+.loop-item.playing {
+  border-left: 3px solid var(--accent-primary);
+}
+
+.loop-waveform {
+  width: 100px;
+  height: 25px;
+  color: var(--loop-color, var(--accent-primary));
+}
+
+.loop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.loop-name {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.loop-meta {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   SMART INSTRUMENTS
+   ========================================== */
+
+.smart-instruments-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.smart-instruments-tabs button {
+  flex: 1;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.smart-instruments-tabs button.active {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border-color: var(--accent-primary);
+}
+
+.chord-selector {
+  padding: 0.5rem;
+}
+
+.chord-root-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.chord-btn {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.chord-btn.active {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+}
+
+.chord-type-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.chord-type-btn {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+
+.chord-type-btn.active {
+  background: rgba(154, 255, 228, 0.2);
+  color: var(--accent-primary);
+}
+
+.play-chord-btn {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--bg-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ==========================================
+   AMP DESIGNER
+   ========================================== */
+
+.amp-designer {
+  padding: 0.5rem;
+}
+
+.amp-header {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.amp-selector, .cab-selector {
+  flex: 1;
+  padding: 0.35rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.amp-knobs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.amp-knob {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.amp-knob input[type="range"] {
+  width: 60px;
+  transform: rotate(-90deg);
+  margin: 20px 0;
+}
+
+.amp-knob label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.knob-value {
+  font-size: 0.65rem;
+  color: var(--accent-primary);
+}
+
+/* ==========================================
+   PEDALBOARD
+   ========================================== */
+
+.pedalboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.add-pedal-select {
+  padding: 0.35rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.pedalboard-chain {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  background: linear-gradient(180deg, rgba(30, 30, 35, 0.9), rgba(20, 20, 25, 0.9));
+}
+
+.pedalboard-chain.bypassed {
+  opacity: 0.5;
+}
+
+.pedal {
+  flex-shrink: 0;
+  width: 100px;
+  padding: 0.5rem;
+  background: linear-gradient(180deg, var(--pedal-color), rgba(0, 0, 0, 0.5));
+  border: 2px solid var(--pedal-color);
+  border-radius: var(--radius-sm);
+}
+
+.pedal.bypassed {
+  opacity: 0.5;
+  filter: grayscale(0.5);
+}
+
+.pedal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.pedal-icon {
+  font-size: 1.2rem;
+}
+
+.pedal-name {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.pedal-remove {
+  width: 16px;
+  height: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.pedal-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pedal-knob {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pedal-knob input {
+  flex: 1;
+  height: 4px;
+}
+
+.pedal-knob label {
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.7);
+  width: 40px;
+}
+
+.pedal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.pedal-move {
+  width: 20px;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  cursor: pointer;
+}
+
+.pedal-bypass {
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+
+.pedal-bypass.on {
+  background: #5dff8a;
+  color: #000;
+}
+
+.pedal-connector {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+/* ==========================================
+   AUTOMATIZACIÓN
+   ========================================== */
+
+.automation-header {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  align-items: center;
+}
+
+.automation-mode {
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+}
+
+.btn-add-lane {
+  padding: 0.25rem 0.5rem;
+  background: rgba(154, 255, 228, 0.15);
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  color: var(--accent-primary);
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.automation-lanes {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.automation-lane-item {
+  padding: 0.5rem;
+  background: rgba(40, 45, 60, 0.6);
+  border-left: 3px solid var(--lane-color, var(--accent-primary));
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.automation-lane-item.selected {
+  background: rgba(154, 255, 228, 0.1);
+}
+
+.lane-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lane-visibility {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.lane-name {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.lane-target {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.lane-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.lane-preview {
+  height: 30px;
+  margin-top: 0.5rem;
+}
+
+.lane-preview svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================
+   EXPORTACIÓN
+   ========================================== */
+
+.export-options {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.export-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.export-option label {
+  width: 100px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.export-option select {
+  flex: 1;
+  padding: 0.35rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.export-checkboxes {
+  display: flex;
+  gap: 1rem;
+}
+
+.export-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.export-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.export-actions button {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+/* ==========================================
+   COUNT-IN DISPLAY
+   ========================================== */
+
+.count-in-display {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  font-weight: bold;
+  color: var(--accent-primary);
+  background: rgba(20, 25, 35, 0.95);
+  border: 3px solid var(--accent-primary);
+  border-radius: 50%;
+  z-index: 10000;
+}
+
+.count-in-display.pulse {
+  animation: count-pulse 0.2s ease-out;
+}
+
+@keyframes count-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+

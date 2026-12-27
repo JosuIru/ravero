@@ -1,0 +1,31 @@
+Impulse Responses — licencias
+==============================
+
+karlskirche-vienna.mp3
+  Espacio: Karlskirche (St. Carolus), Viena — RT60 ~5.0 s, medido a 8 m de la fuente.
+  Autor:   jmuehlhans (Freesound)
+  Fuente:  https://freesound.org/people/jmuehlhans/sounds/220752/
+  Licencia: Creative Commons 0 (CC0 1.0) — dominio público, sin atribución requerida.
+            (Se acredita por cortesía.)
+  Uso:     impulse response para el ConvolverNode de la capa de reverb de ingravidez.
+
+guitarra/*.wav  (v30-clasica, v30-mordida, v30-equilibrada, v30-dv77, rockdriver-v30 · 44 y 48 kHz)
+  Qué:     pantallas de guitarra 4x12 cerrada (Behringer BG412S modificada) con Celestion Vintage 30,
+           Celestion Rockdriver Jr y Eminence DV-77; micros Shure SM57, Sennheiser e606, Pyle PDMIC75.
+           Son 5 de los 15 impulsos del paquete, pasados a mono y recortados a 250 ms.
+  Autor:   Bastian Karschewski — Jester Dyne Productions ("Jester's Brutal Pack" v1.0, 2022)
+  Fuente:  https://www.jester-dyne-productions.com/brutal-ir-pack/
+           (copia usada: https://darwinscat.com/sound-utils/cabinet-ir-utility/samples/jesters-brutal-pack.zip)
+  Licencia: Creative Commons 0 (CC0 1.0). El manual del paquete: "LICENSED 2022 UNDER: CC0 … allows
+            reusers to distribute, remix, adapt, and build upon the material in any medium or format,
+            with no conditions." (Se acredita por cortesía.)
+  Uso:     pantalla del ampli de guitarra por pista (src/instruments/pantalla-de-guitarra.js).
+  Regenerar: scripts/ingest/pantallas-de-guitarra.py
+
+plate-soundcraft-signature12.wav
+  Qué:     la reverb PLATE de una mesa Soundcraft Signature 12 (finales de los 90), impulso de 1 muestra,
+           estéreo, 0,94 s. Pasado a WAV 44,1 kHz/16 bit desde la vista previa hq-ogg de Freesound.
+  Autor:   modusmogulus (Freesound)
+  Fuente:  https://freesound.org/s/841309/
+  Licencia: Creative Commons 0 (CC0 1.0), verificada en la API de Freesound el 2026-10-13. (Se acredita por cortesía.)
+  Uso:     plate de house y deephouse en las reverbs de instrumentos y de la batería (src/audio/plate-de-house.js).

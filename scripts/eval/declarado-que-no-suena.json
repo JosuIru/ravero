@@ -1,0 +1,65 @@
+{
+ "nota": "Timbres que una cara declara y no suenan nunca A PROPÓSITO (scripts/eval/declarado-que-no-suena.js). Cada fila: genero (obligatorio), cara y pista opcionales, y la razón. Lo que no esté aquí y salga 0 de 10 canciones es un aviso nuevo.",
+ "aceptados": [
+  {
+   "genero": "techno",
+   "pista": "instrument",
+   "razon": "la voz del proceso de techno (TechnoPorCara.vozDelProceso, decisión 09-21: «melodías tontas, fábrica de pasteles») manda sobre el banco de la cara"
+  },
+  {
+   "genero": "goa",
+   "pista": "instrument",
+   "razon": "la segunda 303 de goa está apagada desde el 10-19 («pollos haciendo puy puy»): GOA_SEGUNDA_303"
+  },
+  {
+   "genero": "breakbeat",
+   "pista": "bass",
+   "razon": "«el bajo no dobla al reese» (genre-track-instrument-map, dobleReese): el género tiene pista reese propia y el bajo declarado reese suena allí; en el bajo va el del mapa — OJO (12-10; nuskool ya lleva el reese de verdad en su pista desde el 12-10): en dubstep «riddim» la cara además pone bancos.reese = 'wt-growl', así que el timbre reese no suena en NINGUNA pista: la pista reese lleva el growl y el bajo el del mapa. Es la elección de la cara (growl), no un banco perdido."
+  },
+  {
+   "genero": "breakbeat",
+   "pista": "bass_synth",
+   "razon": "la misma regla del reese, para bass_synth (dnb «jump-up», 10-27: 93 compases como una sola voz)"
+  },
+  {
+   "genero": "drumandbass",
+   "pista": "bass",
+   "razon": "«el bajo no dobla al reese» (genre-track-instrument-map, dobleReese): el género tiene pista reese propia y el bajo declarado reese suena allí; en el bajo va el del mapa"
+  },
+  {
+   "genero": "drumandbass",
+   "pista": "bass_synth",
+   "razon": "la misma regla del reese, para bass_synth (dnb «jump-up», 10-27: 93 compases como una sola voz)"
+  },
+  {
+   "genero": "dnb",
+   "pista": "bass",
+   "razon": "«el bajo no dobla al reese» (genre-track-instrument-map, dobleReese): el género tiene pista reese propia y el bajo declarado reese suena allí; en el bajo va el del mapa"
+  },
+  {
+   "genero": "dnb",
+   "pista": "bass_synth",
+   "razon": "la misma regla del reese, para bass_synth (dnb «jump-up», 10-27: 93 compases como una sola voz)"
+  },
+  {
+   "genero": "jungle",
+   "pista": "bass",
+   "razon": "«el bajo no dobla al reese» (genre-track-instrument-map, dobleReese): el género tiene pista reese propia y el bajo declarado reese suena allí; en el bajo va el del mapa"
+  },
+  {
+   "genero": "jungle",
+   "pista": "bass_synth",
+   "razon": "la misma regla del reese, para bass_synth (dnb «jump-up», 10-27: 93 compases como una sola voz)"
+  },
+  {
+   "genero": "dubstep",
+   "pista": "bass",
+   "razon": "«el bajo no dobla al reese» (genre-track-instrument-map, dobleReese): el género tiene pista reese propia y el bajo declarado reese suena allí; en el bajo va el del mapa — OJO (12-10): en dubstep «riddim» y breakbeat «nuskool» la cara además pone bancos.reese = 'wt-growl', así que el timbre reese no suena en NINGUNA pista: la pista reese lleva el growl y el bajo el del mapa. Es la elección de la cara (growl), no un banco perdido."
+  },
+  {
+   "genero": "dubstep",
+   "pista": "bass_synth",
+   "razon": "la misma regla del reese, para bass_synth (dnb «jump-up», 10-27: 93 compases como una sola voz)"
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "name": "Bagpipe (chanter, FreePats CC0)",
+ "rootMidi": 72,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-G4.flac",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.790159,
+   "loopEnd": 1.789478,
+   "centsDeAfinacion": -34.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-A4.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 1.342041,
+   "loopEnd": 2.34093,
+   "centsDeAfinacion": -29.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-As4.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 1.360794,
+   "loopEnd": 2.358299,
+   "centsDeAfinacion": -45.3,
+   "centsDeAtaque": -37.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-B4.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.894921,
+   "loopEnd": 1.892744,
+   "centsDeAfinacion": -41.7,
+   "centsDeAtaque": -36.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-C5.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.660181,
+   "loopEnd": 1.659433,
+   "centsDeAfinacion": -36.2,
+   "centsDeAtaque": -31.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-Cs5.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.199751,
+   "loopEnd": 1.197959,
+   "centsDeAfinacion": -45.4,
+   "centsDeAtaque": -40.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-D5.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.36161,
+   "loopEnd": 1.361474,
+   "centsDeAfinacion": -23.3,
+   "centsDeAtaque": -15.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-Ds5.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.351156,
+   "loopEnd": 1.349977,
+   "centsDeAfinacion": -61.4,
+   "centsDeAtaque": -53.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-E5.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.696395,
+   "loopEnd": 1.695601,
+   "centsDeAfinacion": -60.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-F5.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 1.003129,
+   "loopEnd": 2.001814,
+   "centsDeAfinacion": -51.6,
+   "centsDeAtaque": -43.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-Fs5.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 0.559116,
+   "loopEnd": 1.558163,
+   "centsDeAfinacion": -47.5,
+   "centsDeAtaque": -43.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bagpipe-loop/bagpipe-G5.flac",
+   "midi": 79,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.611224,
+   "loopEnd": 1.610476,
+   "centsDeAfinacion": -27.2
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40.0 ms): 12 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "license": "CC0 1.0 — VCSL (Versilian Community Sample Library)",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo",
+ "__afinacion": "2026-10-22: el chanter entero va 26-63 c BAJO (no es escala propia: es uniforme, la grabación está baja respecto a La 440). centsDeAfinacion por muestra; Re#5/Mi5/Fa5 están a −50/−62/−63 y se dejan en −50 (el cargador acota a ±50): quedan ~12 c bajas, mejor que 60"
+}

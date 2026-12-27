@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · la tabla</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>:root { --calma: #5fb3a8; --tension: #e0b050; --combate: #e0566a; --jugador: #8fb4ff; --orbe: #f2e38a; --agujero: #b99bff; }</style>
+<style>
+  /* A pantalla completa en horizontal, los botones del juego van en columna en el margen de la
+     izquierda: abajo y en el centro tapaban la pared de abajo y sus puertas. */
+  @media (orientation: landscape) {
+    body.inmersivo .controles-tactiles { top: 50%; bottom: auto; right: auto; transform: translateY(-50%); flex-direction: column; justify-content: center; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>La tabla</h1>
+  <canvas id="lienzo" width="820" height="520" aria-label="Juego: una bola sobre una tabla que se inclina; donde está la bola decide qué instrumentos suenan y cada pared toca una nota"></canvas>
+  <p class="ayuda">Inclina el móvil · sin sensor: flechas, WASD o arrastra el dedo · un toque o B suelta otra bola · sacude (o espacio) para soltar el drop · «nivelar» o N toma la postura de ahora como plana · P pausa · R de nuevo · F pantalla completa</p>
+  <small id="credito">Cargando música…</small>
+
+<script src="ravero-adaptativo.js"></script>
+<script src="jugadores.js"></script>
+<script src="juegos-comun.js"></script>
+<script src="escenarios.js"></script>
+<script src="sensores-movil.js"></script>
+<script src="instrumento.js"></script>
+<script src="tabla.js"></script>
+<script src="sombra.js"></script>
+<script src="tambores.js"></script>
+<script src="eco.js"></script>
+</body>
+</html>

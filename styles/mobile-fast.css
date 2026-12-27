@@ -1,0 +1,108 @@
+/* mobile-fast.css — MOBILE FAST MODE: fachada móvil ligera (oculta sidebar/tools,
+   panel AutoDJ compacto, quick dock reducido). OCTAVA pieza de la modularización
+   de styles.css: carga DESPUÉS de autodj.css y ANTES de styles.css (cascada
+   intacta). Ojo: más reglas móviles viven aún en styles.css (breakpoints 980/620). */
+/* ===== MOBILE FAST MODE ===== */
+body.mobile-fast-mode .app-sidebar .sidebar-btn:not([data-tab="mix"]):not([data-tab="all"]) {
+  display: none;
+}
+
+body.mobile-fast-mode .workspace-tools {
+  display: none !important;
+}
+
+body.mobile-fast-mode .workspace-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.mobile-fast-mode .workspace-panel {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(110, 210, 190, 0.25);
+  backdrop-filter: blur(3px);
+}
+
+body.mobile-fast-mode .glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(6, 18, 24, 0.86) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.mobile-fast-mode .workspace-panel:not([data-panel="autodj"]):not([data-panel="mixer"]):not([data-panel="master"]) {
+  display: none !important;
+}
+
+body.mobile-fast-mode [data-workspace-section-body],
+body.mobile-fast-mode .panel-docs-overlay,
+body.mobile-fast-mode .workspace-tools,
+body.mobile-fast-mode .workspace-section-toggle,
+body.mobile-fast-mode .panel-action-docs {
+  display: none !important;
+}
+
+body.mobile-fast-mode .panel-toolbar button.panel-action {
+  transition: none;
+}
+
+body.mobile-fast-mode * {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.mobile-fast-mode .panel-toolbar button.panel-action[data-action="panel-docs"],
+body.mobile-fast-mode .panel-toolbar button.panel-action[data-action="panel-basic"],
+body.mobile-fast-mode .panel-toolbar button.panel-action[data-action="fullscreen"],
+body.mobile-fast-mode .panel-toolbar button.panel-action[data-action="pin"] {
+  display: none;
+}
+
+body.mobile-fast-mode .panel-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(6, 18, 24, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+body.mobile-fast-mode .quick-dock {
+  left: 8px;
+  right: 8px;
+  transform: none;
+  width: auto;
+  max-width: none;
+  overflow-x: hidden;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem;
+}
+
+body.mobile-fast-mode .quick-dock .quick-dock-divider,
+body.mobile-fast-mode .quick-dock .quick-tab-btn:not([data-quick-tab="mix"]),
+body.mobile-fast-mode .quick-dock #dockStopBtn,
+body.mobile-fast-mode .quick-dock #dockRecalibrateAudioBtn,
+body.mobile-fast-mode .quick-dock #dockRandomBtn,
+body.mobile-fast-mode .quick-dock #dockClearBtn,
+body.mobile-fast-mode .quick-dock #dockPresetsBtn,
+body.mobile-fast-mode .quick-dock #dockUndoBtn,
+body.mobile-fast-mode .quick-dock #dockRedoBtn {
+  display: none !important;
+}
+
+body.mobile-fast-mode .quick-dock .quick-dock-tabs {
+  gap: 0;
+}
+
+body.mobile-fast-mode .quick-dock .mini,
+body.mobile-fast-mode .quick-dock .quick-tab-btn {
+  min-width: 42px;
+  max-width: 64px;
+  min-height: 32px;
+  padding: 0.35rem 0.5rem;
+}
+
+body.mobile-fast-mode .quick-dock .dock-bpm input {
+  width: 44px;
+}
+

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de instrumentos · Ravero</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+  <script src="idioma-ravero.js" data-textos="web aprender"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!--
+  EXPLORADOR DE INSTRUMENTOS (cara de USUARIO)
+  ============================================================================
+  Hermano de test-instrumentos.html, y deliberadamente distinto. Aquel es el taller: cromática,
+  knobs internos, porcentajes de energía espectral. Este responde las preguntas que se hace
+  quien USA el generador:
+
+      ¿cómo suena este instrumento?   ¿y en otro género?   ¿dónde lo usa el sistema?
+
+  Tres decisiones de diseño que lo separan del taller:
+   · Frase MUSICAL, no cromática. Se construye sobre la escala REAL del género activo
+     (getAutoComposerScaleIntervals) y a su tempo: así el clarinete en árabe suena a árabe.
+     Una cromática es diagnóstica pero fea, y aquí el objetivo es que se oiga bonito y útil.
+   · Nombres humanos y familias. "Guitarra española", no guitar-spanish.
+   · "Dónde se usa": se deriva del mapa género→pista→banco del propio motor, así que no hay
+     una lista que mantener a mano — si mañana el reggae cambia de guitarra, esto lo refleja.
+
+  Comparte con el taller el truco de cargar el motor en un iframe de index.html en vez de
+  replicar su bloque de ~1060 scripts: una copia quedaría rancia en una semana.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --fondo: #0f1216; --panel: #171b21; --borde: #262c35; --texto: #e6ecf3;
+    --suave: #97a3b0; --acento: #7cc4ff; --acento2: #8ee0a1;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; padding: 1.4rem 1.2rem 4rem; line-height: 1.5; }
+  .envoltura { max-width: 66rem; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  .intro { color: var(--suave); margin: 0 0 1.4rem; max-width: 46rem; }
+  .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .fila { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: flex-end; }
+  label { display: block; font-size: .8rem; color: var(--suave); margin-bottom: .25rem; }
+  select { background: #101419; color: var(--texto); border: 1px solid var(--borde); border-radius: 7px; padding: .5rem .6rem; font-size: .95rem; min-width: 14rem; }
+  button { background: #1d2632; color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; padding: .55rem 1rem; font-size: .95rem; }
+  button:hover:not(:disabled) { border-color: var(--acento); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #08111a; font-weight: 600; }
+  button.principal:hover:not(:disabled) { filter: brightness(1.1); }
+  .estado { font-size: .85rem; color: var(--suave); margin-left: .2rem; }
+  .ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; margin-top: .2rem; }
+  .dato { background: #101419; border: 1px solid var(--borde); border-radius: 8px; padding: .6rem .7rem; }
+  .dato .clave { font-size: .72rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+  .dato .valor { font-size: .95rem; margin-top: .15rem; }
+  .generos-uso { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+  .chip { background: #101419; border: 1px solid var(--borde); border-radius: 999px; padding: .15rem .6rem; font-size: .78rem; color: var(--suave); cursor: pointer; }
+  .chip:hover { border-color: var(--acento); color: var(--texto); }
+  .comparador { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; }
+  .nota { color: var(--suave); font-size: .82rem; }
+  .aviso { background: #241c12; border: 1px solid #4a3a22; border-radius: 8px; padding: .6rem .8rem; font-size: .85rem; color: #f0d9b8; }
+  iframe { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; }
+  @media (max-width: 640px) { .comparador { grid-template-columns: 1fr; } select { min-width: 100%; } }
+</style>
+</head>
+<body>
+<div class="envoltura">
+
+  <h1>Explorador de instrumentos</h1>
+  <p class="intro">
+    Escucha cualquiera de los instrumentos del generador tocando una frase del género que elijas.
+    El mismo instrumento suena distinto en cada género — no solo cambian las notas: cambia el
+    espacio, el brillo y el carácter. Aquí puedes comprobarlo.
+  </p>
+
+  <div class="panel">
+    <div class="fila">
+      <div>
+        <label for="instrumento">Instrumento</label>
+        <select id="instrumento"></select>
+      </div>
+      <div>
+        <label for="genero">Tocando un fragmento de</label>
+        <select id="genero"></select>
+      </div>
+      <div>
+        <button id="escuchar" class="principal" disabled>▶ Escuchar</button>
+        <button id="parar" disabled>Parar</button>
+      </div>
+      <span class="estado" id="estado">Pulsa «Escuchar» para encender el audio</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ficha" id="ficha"></div>
+    <div id="usos"></div>
+  </div>
+
+  <div class="panel">
+    <div class="nota" style="margin-bottom:.6rem">
+      <b>Compara el mismo instrumento en dos géneros.</b> Es la forma más rápida de oír lo que hace
+      el género con el timbre: mismo banco de sonido, misma frase, distinta producción.
+    </div>
+    <div class="comparador">
+      <div>
+        <label for="generoA">Género A</label>
+        <select id="generoA"></select>
+        <button id="escucharA" style="margin-top:.5rem; width:100%" disabled>▶ Escuchar en A</button>
+      </div>
+      <div class="nota" style="text-align:center">vs</div>
+      <div>
+        <label for="generoB">Género B</label>
+        <select id="generoB"></select>
+        <button id="escucharB" style="margin-top:.5rem; width:100%" disabled>▶ Escuchar en B</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="nota">
+    ¿Prefieres explorar por género? <a href="explorador-generos.html" style="color:var(--acento)">Explorador de géneros</a>.
+    · <a href="index.html" style="color:var(--acento)">Abrir la mesa de mezclas</a>
+  </p>
+
+</div>
+
+<iframe id="motor" src="index.html" title="motor de audio"></iframe>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  let W = null;           // window del iframe: el motor
+  let arrancado = false;
+  let cancelar = false;
+
+  // ── Nombres humanos ────────────────────────────────────────────────────────
+  // Solo para los bancos que un usuario puede reconocer; el resto se formatea desde su id.
+  // La FAMILIA agrupa el desplegable: sin esto son 63 entradas en orden alfabético, que es
+  // exactamente igual de inútil que una lista de ficheros.
+  const NOMBRES = {
+    violin: 'Violín', viola: 'Viola', cello: 'Violonchelo', 'double-bass': 'Contrabajo',
+    'upright-bass': 'Contrabajo (jazz)', 'strings-ensemble': 'Sección de cuerdas',
+    'violin-pizz': 'Violín (pizzicato)', 'violin-trem': 'Violín (trémolo)',
+    'violin-sord': 'Violín (con sordina)', 'violin-spic': 'Violín (spiccato)',
+    'violin-trill': 'Violín (trino)', 'cello-spic': 'Violonchelo (spiccato)',
+    'guitar-electric': 'Guitarra eléctrica', 'guitar-electric-clean': 'Guitarra eléctrica limpia',
+    'guitar-electric-jazz': 'Guitarra de jazz', 'guitar-spanish': 'Guitarra española',
+    'guitar-classical': 'Guitarra clásica', 'guitar-flamenca': 'Guitarra flamenca',
+    'bass-electric': 'Bajo eléctrico', 'bass-electric-cc0': 'Bajo eléctrico', ukulele: 'Ukelele',
+    harp: 'Arpa', 'folk-harp': 'Arpa celta', saz: 'Saz', oud: 'Oúd', qanun: 'Qanún',
+    dantranh: 'Đàn tranh', kalimba: 'Kalimba',
+    trumpet: 'Trompeta', 'trumpet-stac': 'Trompeta (staccato)', trombone: 'Trombón',
+    tuba: 'Tuba', 'tuba-9muestras': 'Tuba', 'french-horn': 'Trompa',
+    'french-horn-swell': 'Trompa (crescendo)',
+    sax: 'Saxofón alto', 'sax-tenor': 'Saxofón tenor', clarinet: 'Clarinete',
+    flute: 'Flauta dulce', 'transverse-flute': 'Flauta travesera', ney: 'Ney', bagpipe: 'Gaita',
+    'piano-acoustic': 'Piano', 'piano-acoustic-1capa': 'Piano', rhodes: 'Piano eléctrico',
+    'fm-piano': 'Piano FM', organ: 'Órgano', harmonium: 'Armonio', accordion: 'Acordeón',
+    'accordion-with-rel': 'Acordeón',
+    marimba: 'Marimba', xylophone: 'Xilófono', vibraphone: 'Vibráfono',
+    'tubular-bells': 'Campanas tubulares', glass: 'Copas de cristal', timpani: 'Timbales',
+    darbuka: 'Darbuka', djembe: 'Yembé', conga: 'Congas', bongo: 'Bongos',
+    framedrum: 'Pandero', pandeireta: 'Pandereta', txalaparta: 'Txalaparta',
+    'metal-perc': 'Percusión metálica', 'finger-cymbals': 'Crótalos',
+    'drums-acoustic': 'Batería acústica', 'drums-808': 'Caja de ritmos 808',
+  };
+  const FAMILIAS = [
+    ['Cuerda frotada', /^(violin|viola|cello|double-bass|upright-bass|strings-ensemble)/],
+    ['Cuerda pulsada', /^(guitar|bass-electric|ukulele|harp|folk-harp|saz|oud|qanun|dantranh|kalimba)/],
+    ['Viento madera', /^(sax|clarinet|flute|transverse-flute|ney|bagpipe|oboe|bassoon)/],
+    ['Metales', /^(trumpet|trombone|tuba|french-horn|brass)/],
+    ['Teclados', /^(piano|rhodes|fm-piano|organ|harmonium|accordion)/],
+    ['Percusión melódica', /^(marimba|xylophone|vibraphone|tubular-bells|glass|kalimba)/],
+    ['Percusión', /^(darbuka|djembe|conga|bongo|framedrum|pandeireta|txalaparta|timpani|metal-perc|finger-cymbals|drums)/],
+  ];
+  const nombreDe = (id) => NOMBRES[id] || id.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  const familiaDe = (id) => (FAMILIAS.find(([, re]) => re.test(id)) || ['Otros'])[0];
+
+  const GENEROS_BONITOS = {
+    classical: 'Clásica', orchestral: 'Orquestal', cinematic: 'Cinematográfica', jazz: 'Jazz',
+    blues: 'Blues', rock: 'Rock', hardrock: 'Hard rock', metal: 'Metal', punk: 'Punk',
+    grunge: 'Grunge', funk: 'Funk', funkrock: 'Funk rock', soul: 'Soul', pop: 'Pop',
+    reggae: 'Reggae', ska: 'Ska', salsa: 'Salsa', latin: 'Latina', bossanova: 'Bossa nova',
+    flamenco: 'Flamenco', celtic: 'Atlántica', arabic: 'Árabe', indian: 'Indio', balkan: 'Balcánico',
+    gypsyswing: 'Swing gitano', ambient: 'Ambiental', newage: 'New age', chillout: 'Chill out',
+    techno: 'Techno', house: 'House', trance: 'Trance', lofi: 'Lo-fi', country: 'Country',
+    disco: 'Disco', gospel: 'Gospel', world: 'Música del mundo', ingravidez: 'Ingravidez',
+  };
+  const generoBonito = (g) => GENEROS_BONITOS[g] || g.replace(/\b\w/g, (c) => c.toUpperCase());
+
+  // ── Arranque perezoso del motor (el navegador exige un gesto) ──────────────
+  async function asegurarMotor() {
+    if (arrancado) return true;
+    W = $('motor').contentWindow;
+    if (!W || typeof W.triggerInstrumentOneShotAt !== 'function') {
+      $('estado').textContent = 'el motor aún se está cargando, prueba otra vez en un segundo';
+      return false;
+    }
+    try {
+      if (typeof W.createAudioGraph === 'function' && !W.audioCtx) {
+        W.createAudioGraph();
+        if (typeof W.attachChannelControls === 'function') W.attachChannelControls();
+      }
+      if (W.audioCtx && W.audioCtx.state === 'suspended') await W.audioCtx.resume();
+      if (typeof W.ensureKeyboardAudibleRouting === 'function') W.ensureKeyboardAudibleRouting();
+      const vol = Math.max(0.4, Number(W.state && W.state.masterVol) || 0.75);
+      if (W.masterBus) W.masterBus.gain.setTargetAtTime(vol, W.audioCtx.currentTime, 0.02);
+    } catch (e) {
+      $('estado').textContent = 'no se pudo encender el audio: ' + e.message;
+      return false;
+    }
+    arrancado = Boolean(W.audioCtx && W.audioCtx.state === 'running');
+    if (!arrancado) $('estado').textContent = 'el navegador bloqueó el audio; vuelve a pulsar';
+    return arrancado;
+  }
+
+  // ── Poblado ───────────────────────────────────────────────────────────────
+  function poblar() {
+    const W0 = $('motor').contentWindow;
+    const bancos = Object.keys((W0 && W0.INSTRUMENT_REAL_SAMPLER_BANKS) || {});
+    if (!bancos.length) { setTimeout(poblar, 700); return; }
+
+    const porFamilia = new Map();
+    for (const id of bancos) {
+      const f = familiaDe(id);
+      if (!porFamilia.has(f)) porFamilia.set(f, []);
+      porFamilia.get(f).push(id);
+    }
+    const sel = $('instrumento');
+    sel.innerHTML = '';
+    const orden = FAMILIAS.map(([n]) => n).concat(['Otros']);
+    for (const familia of orden) {
+      const ids = (porFamilia.get(familia) || []).sort((a, b) => nombreDe(a).localeCompare(nombreDe(b), 'es'));
+      if (!ids.length) continue;
+      const grupo = document.createElement('optgroup');
+      grupo.label = familia;
+      for (const id of ids) grupo.appendChild(new Option(nombreDe(id), id));
+      sel.appendChild(grupo);
+    }
+    if (bancos.includes('violin')) sel.value = 'violin';
+
+    const generos = Object.keys((W0 && W0.GENRE_TRACK_INSTRUMENTS) || {})
+      .sort((a, b) => generoBonito(a).localeCompare(generoBonito(b), 'es'));
+    for (const id of ['genero', 'generoA', 'generoB']) {
+      const s = $(id);
+      s.innerHTML = '';
+      for (const g of generos) s.appendChild(new Option(generoBonito(g), g));
+    }
+    if (generos.includes('classical')) { $('genero').value = 'classical'; $('generoA').value = 'classical'; }
+    if (generos.includes('celtic')) $('generoB').value = 'celtic';
+
+    for (const b of ['escuchar', 'parar', 'escucharA', 'escucharB']) $(b).disabled = false;
+    $('estado').textContent = bancos.length + ' instrumentos disponibles';
+    sel.addEventListener('change', pintarFicha);
+    $('genero').addEventListener('change', pintarFicha);
+    pintarFicha();
+  }
+
+  // ── Ficha del instrumento ─────────────────────────────────────────────────
+  function pintarFicha() {
+    const W0 = $('motor').contentWindow;
+    const id = $('instrumento').value;
+    const perfil = ((W0 && W0.REAL_BANK_PLAYBACK_PROFILE) || {})[id] || {};
+    const NOTAS = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+    const nombreNota = (m) => Number.isFinite(m) ? NOTAS[m % 12] + (Math.floor(m / 12) - 1) : '—';
+
+    // "Dónde se usa": derivado del motor, no de una lista escrita a mano. TRES puertas por las que un banco llega a
+    // sonar (2026-11-14: la página solo miraba el mapa base y decía «ninguno por defecto» del saxo tenor, que tocan las
+    // caras de funk, jazz y soul; de 96 bancos daba 45 sin uso y una pasada por src/ encontró que los 96 los pide alguien):
+    //   · el MAPA base del género (GENRE_TRACK_INSTRUMENTS): la pista que lo lleva siempre;
+    //   · las CARAS (RecetasYPaletas): una cara del género lo pone en una pista, de solista o entre los afines;
+    //   · la PRECARGA del género (AUTO_COMPOSER_GENRE_BANKS): ahí entran las articulaciones (staccato, pizzicato…)
+    //     que el motor elige nota a nota sobre el banco padre.
+    // Lo que no sale por ninguna de las tres entra por la carta de sorpresas, la percusión de la familia o el mando.
+    const normalizar = (clave) => {
+      try { return typeof W0.normalizeRealSamplerBankKey === 'function' ? W0.normalizeRealSamplerBankKey(clave) : clave; } catch (e) { return clave; }
+    };
+    const esEste = (valor) => typeof valor === 'string' && (valor === id || normalizar(valor) === id);
+    const usosPorGenero = new Map();
+    const apuntar = (genero, como) => {
+      if (!usosPorGenero.has(genero)) usosPorGenero.set(genero, new Set());
+      usosPorGenero.get(genero).add(como);
+    };
+    const ROLES = { lead: 'solista', guitar_lead: 'solista', guitar_rhythm: 'acompañamiento',
+      chords: 'armonía', pad: 'colchón', keys: 'teclado', bass: 'bajo', strings: 'cuerdas',
+      arp: 'arpegios', brass: 'metales', winds: 'vientos', instrument: 'melodía', synth_stab: 'stabs', bass_synth: 'bajo' };
+    const mapa = (W0 && W0.GENRE_TRACK_INSTRUMENTS) || {};
+    for (const [genero, pistas] of Object.entries(mapa)) {
+      for (const [rol, banco] of Object.entries(pistas || {})) if (esEste(banco)) apuntar(genero, ROLES[rol] || rol);
+    }
+    const recetas = (W0 && W0.RecetasYPaletas) || {};
+    const familias = recetas.RECIPE_FAMILIES || {};
+    const generosDeFamilia = {};
+    for (const [genero, familia] of Object.entries(recetas.GENRE_RECIPE_FAMILY || {})) (generosDeFamilia[familia] || (generosDeFamilia[familia] = [])).push(genero);
+    // Dónde lo lleva la cara: recorre la receta entera (bancos por pista, lead, afines, bajo…) y devuelve el rol.
+    const rolesEnLaCara = (valor, rol, encontrados) => {
+      if (esEste(valor)) encontrados.add(ROLES[rol] || (/lead|afin/i.test(rol) ? 'solista' : /bass/i.test(rol) ? 'bajo' : 'en una cara'));
+      else if (Array.isArray(valor)) for (const elemento of valor) rolesEnLaCara(elemento, rol, encontrados);
+      else if (valor && typeof valor === 'object') for (const [clave, interior] of Object.entries(valor)) rolesEnLaCara(interior, ROLES[clave] ? clave : (rol || clave), encontrados);
+      return encontrados;
+    };
+    for (const [familia, caras] of Object.entries(familias)) {
+      for (const cara of (Array.isArray(caras) ? caras : [])) {
+        const roles = rolesEnLaCara(cara, '', new Set());
+        if (!roles.size) continue;
+        for (const genero of (generosDeFamilia[familia] || [familia.replace(/Family$/, '')])) {
+          for (const rol of roles) apuntar(genero, `${rol} en la cara «${cara.name}»`);
+        }
+      }
+    }
+    for (const [genero, bancos] of Object.entries((W0 && W0.AUTO_COMPOSER_GENRE_BANKS) || {})) {
+      if (Array.isArray(bancos) && bancos.some(esEste) && !usosPorGenero.has(genero)) apuntar(genero, 'articulación o capa que precarga');
+    }
+    const usos = [...usosPorGenero.entries()].map(([genero, comos]) => ({ genero, roles: [...comos] }));
+
+    $('ficha').innerHTML = [
+      ['Instrumento', nombreDe(id)],
+      ['Familia', familiaDe(id)],
+      ['Registro', `${nombreNota(perfil.midiMin)} – ${nombreNota(perfil.midiMax)}`],
+      ['Se usa en', usos.length ? `${usos.length} género${usos.length > 1 ? 's' : ''}` : 'sin pista fija'],
+    ].map(([k, v]) => `<div class="dato"><div class="clave">${k}</div><div class="valor">${v}</div></div>`).join('');
+
+    // Las caras dan listas largas («solista en la cara a, b, c…»): se agrupan por rol para que el chip se lea.
+    const resumirRoles = (roles) => {
+      const porRol = new Map();
+      for (const rol of roles) {
+        const [, base, cara] = rol.match(/^(.*?) en la cara «(.*)»$/) || [null, rol, null];
+        if (!porRol.has(base)) porRol.set(base, []);
+        if (cara) porRol.get(base).push(cara);
+      }
+      return [...porRol.entries()].map(([base, caras]) => caras.length ? `${base} (cara${caras.length > 1 ? 's' : ''} ${caras.slice(0, 3).join(', ')}${caras.length > 3 ? '…' : ''})` : base).join(' · ');
+    };
+    $('usos').innerHTML = usos.length
+      ? '<div class="nota" style="margin-top:.9rem">Pulsa un género para oírlo ahí:</div><div class="generos-uso">'
+        + usos.sort((a, b) => generoBonito(a.genero).localeCompare(generoBonito(b.genero), 'es'))
+          .map((u) => `<span class="chip" data-genero="${u.genero}">${generoBonito(u.genero)} <span style="opacity:.6">· ${resumirRoles(u.roles)}</span></span>`).join('')
+        + '</div>'
+      : '<div class="nota" style="margin-top:.9rem">Ningún género lo pone en una pista fija ni en una cara: entra como articulación '
+        + 'de otro banco (el motor la elige nota a nota), por la carta de sorpresas (el «timbre único» de una canción), la '
+        + 'percusión de su familia o el mando. Puedes oírlo igualmente '
+        + 'con la producción del género que elijas arriba.</div>';
+    for (const chip of $('usos').querySelectorAll('.chip')) {
+      chip.addEventListener('click', () => { $('genero').value = chip.dataset.genero; tocarFrase($('genero').value); });
+    }
+  }
+
+  // ── La frase ──────────────────────────────────────────────────────────────
+  const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  /** Contorno melódico por GRADOS de escala: sube, se asienta y cierra. Suena a frase, no a
+   *  ejercicio, y al construirse sobre la escala real del género hereda su color. */
+  const CONTORNO = [0, 2, 4, 2, 5, 4, 2, 0, -3, 0];
+  const RITMO_MS = [420, 210, 210, 420, 320, 210, 210, 420, 320, 640];
+
+  async function tocarFrase(genero) {
+    if (!(await asegurarMotor())) return;
+    cancelar = false;
+    const banco = $('instrumento').value;
+    $('estado').textContent = 'preparando ' + nombreDe(banco) + '…';
+    try {
+      if (typeof W.setAutoComposerGenre === 'function') W.setAutoComposerGenre(genero, { apply: true });
+      if (W.state) { W.state.autoComposerGenreManualLock = true; W.state.autoComposerLockedGenre = genero; }
+      if (typeof W.preloadInstrumentBanks === 'function') await W.preloadInstrumentBanks([banco]);
+    } catch (_e) {}
+
+    // Escala REAL del género (la misma que usaría el compositor); si no está, mayor.
+    let intervalos = [0, 2, 4, 5, 7, 9, 11];
+    try {
+      const vivos = typeof W.getAutoComposerScaleIntervals === 'function'
+        ? W.getAutoComposerScaleIntervals(null) : null;
+      if (Array.isArray(vivos) && vivos.length >= 5) intervalos = vivos;
+    } catch (_e) {}
+
+    // Registro cantábile: ni el extremo grave ni el agudo del banco (donde los samples se
+    // estiran y el instrumento deja de sonar a sí mismo).
+    const perfil = (W.REAL_BANK_PLAYBACK_PROFILE || {})[banco] || {};
+    const min = Number.isFinite(perfil.midiMin) ? perfil.midiMin : 48;
+    const max = Number.isFinite(perfil.midiMax) ? perfil.midiMax : 84;
+    const tonica = Math.round(min + (max - min) * 0.42);
+
+    const gradoAMidi = (grado) => {
+      const octava = Math.floor(grado / intervalos.length);
+      const idx = ((grado % intervalos.length) + intervalos.length) % intervalos.length;
+      return Math.max(min, Math.min(max, tonica + intervalos[idx] + octava * 12));
+    };
+
+    $('estado').textContent = '♪ ' + nombreDe(banco) + ' en ' + generoBonito(genero);
+    for (let i = 0; i < CONTORNO.length; i += 1) {
+      if (cancelar) break;
+      const midi = gradoAMidi(CONTORNO[i]);
+      const dur = Math.max(0.45, RITMO_MS[i] / 1000 * 1.6);
+      try {
+        W.triggerInstrumentOneShotAt(midi, W.audioCtx.currentTime + 0.02, dur, 0.82, {
+          stable: true, instrumentId: banco, trackId: 'instrument',
+        });
+      } catch (_e) {}
+      await dormir(RITMO_MS[i]);
+    }
+    if (!cancelar) $('estado').textContent = 'listo · prueba otro género para comparar';
+  }
+
+  $('escuchar').addEventListener('click', () => tocarFrase($('genero').value));
+  $('escucharA').addEventListener('click', () => { $('genero').value = $('generoA').value; tocarFrase($('generoA').value); });
+  $('escucharB').addEventListener('click', () => { $('genero').value = $('generoB').value; tocarFrase($('generoB').value); });
+  $('parar').addEventListener('click', () => {
+    cancelar = true;
+    try { if (W && typeof W.panicStopAllVoices === 'function') W.panicStopAllVoices(); } catch (_e) {}
+    $('estado').textContent = 'parado';
+  });
+
+  $('motor').addEventListener('load', () => setTimeout(poblar, 1200));
+  setTimeout(poblar, 2500);
+}());
+</script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

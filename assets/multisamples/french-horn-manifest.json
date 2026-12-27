@@ -1,0 +1,926 @@
+{
+ "name": "Trompa en fa (U Iowa MIS, cromática — 3 dinámicas)",
+ "rootMidi": 56,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público: \"may be downloaded and used for any projects, without restrictions\")",
+ "source": "scripts/build/trocear-escala-iowa.py sobre assets/multisamples/raw/iowa",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_34_v1.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.738367,
+   "loopEnd": 1.175102,
+   "centsDeAfinacion": 37.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_34_v2.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.138458,
+   "loopEnd": 1.530385
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_35_v0.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.632585,
+   "loopEnd": 1.960113,
+   "centsDeAfinacion": -16.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_35_v1.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.746077,
+   "loopEnd": 2.132245,
+   "centsDeAfinacion": 10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_35_v2.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.358254,
+   "loopEnd": 1.854376,
+   "centsDeAfinacion": 18.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_36_v1.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.534694,
+   "loopEnd": 1.032676
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_36_v2.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.048889,
+   "loopEnd": 1.546145
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_37_v1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.910272,
+   "loopEnd": 2.291088,
+   "centsDeAfinacion": -25.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_37_v2.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.652222,
+   "loopEnd": 2.329841
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_38_v1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.302018,
+   "loopEnd": 2.283016
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_38_v2.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.122857,
+   "loopEnd": 1.565601
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_39_v1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 2.132925,
+   "loopEnd": 2.623129,
+   "centsDeAfinacion": -5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_39_v2.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.091837,
+   "loopEnd": 1.58322,
+   "centsDeAfinacion": -10.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_40_v1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.836893,
+   "loopEnd": 2.378821,
+   "centsDeAfinacion": -24.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_40_v2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.66356,
+   "loopEnd": 2.352449,
+   "centsDeAfinacion": -23.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_41_v1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.58102,
+   "loopEnd": 1.975193,
+   "centsDeAfinacion": -21.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_41_v2.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.290567,
+   "loopEnd": 1.617029,
+   "centsDeAfinacion": -30.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_42_v1.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.212721,
+   "loopEnd": 0.535442,
+   "centsDeAfinacion": 9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_42_v2.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.218322,
+   "loopEnd": 1.764082
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_43_v1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.642154,
+   "loopEnd": 1.966508,
+   "centsDeAfinacion": 10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_43_v2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.439478,
+   "loopEnd": 2.430794
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_44_v1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.344286,
+   "loopEnd": 1.785805,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_44_v2.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.630794,
+   "loopEnd": 2.221995,
+   "centsDeAfinacion": -11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_45_v1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.792336,
+   "loopEnd": 2.188639,
+   "centsDeAfinacion": 17.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_45_v2.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.677551,
+   "loopEnd": 1.072834,
+   "centsDeAfinacion": -19.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_46_v1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.811429,
+   "loopEnd": 2.257778
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_46_v2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.527279,
+   "loopEnd": 1.846417,
+   "centsDeAfinacion": -7.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_47_v1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.667619,
+   "loopEnd": 2.063946
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_47_v2.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.295714,
+   "loopEnd": 1.686667,
+   "centsDeAfinacion": -8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_48_v2.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.225896,
+   "loopEnd": 1.62068,
+   "centsDeAfinacion": 12.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_49_v2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.392585,
+   "loopEnd": 1.716916
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_50_v2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.240408,
+   "loopEnd": 1.564172,
+   "centsDeAfinacion": 17.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_51_v2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.533197,
+   "loopEnd": 0.929116,
+   "centsDeAfinacion": 12.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_52_v2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.347415,
+   "loopEnd": 0.845306
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_53_v2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.490612,
+   "loopEnd": 1.888413,
+   "centsDeAfinacion": 13.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_54_v2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.608571,
+   "loopEnd": 0.937075,
+   "centsDeAfinacion": 6.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_55_v2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.508413,
+   "loopEnd": 0.90542
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_56_v2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.600952,
+   "loopEnd": 1.92907
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_57_v2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.479864,
+   "loopEnd": 2.077166
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_58_v2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.284286,
+   "loopEnd": 1.611995,
+   "centsDeAfinacion": 14.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_59_v2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.486689,
+   "loopEnd": 2.033197
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_60_v0.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.771859,
+   "loopEnd": 2.218844,
+   "centsDeAfinacion": -11.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_60_v1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.238571,
+   "loopEnd": 1.685714
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_60_v2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.400136,
+   "loopEnd": 1.726236,
+   "centsDeAfinacion": -5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_61_v0.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.781293,
+   "loopEnd": 1.108685,
+   "centsDeAfinacion": 7.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_61_v1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.957302,
+   "loopEnd": 1.287483,
+   "centsDeAfinacion": 10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_61_v2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.022041,
+   "loopEnd": 1.350454
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_62_v0.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.626803,
+   "loopEnd": 2.023741,
+   "centsDeAfinacion": 8.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_62_v1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.08517,
+   "loopEnd": 1.483356
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_62_v2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.217823,
+   "loopEnd": 0.668118,
+   "centsDeAfinacion": 10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_63_v0.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.892789,
+   "loopEnd": 1.441678
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_63_v1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.535261,
+   "loopEnd": 2.134286
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_63_v2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.943741,
+   "loopEnd": 1.491202,
+   "centsDeAfinacion": 7.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_64_v0.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.018889,
+   "loopEnd": 1.715805,
+   "centsDeAfinacion": 11.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_64_v1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.785556,
+   "loopEnd": 1.681247,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_64_v2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.45873,
+   "loopEnd": 1.956984,
+   "centsDeAfinacion": 8.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_65_v0.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.38288,
+   "loopEnd": 2.080159,
+   "centsDeAfinacion": -15.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_65_v1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.464308,
+   "loopEnd": 0.962676,
+   "centsDeAfinacion": 20.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_65_v2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.598413,
+   "loopEnd": 2.096372,
+   "centsDeAfinacion": 21.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_66_v0.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.263061,
+   "loopEnd": 1.760136,
+   "centsDeAfinacion": -6.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_66_v1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.422857,
+   "loopEnd": 1.920952,
+   "centsDeAfinacion": 7.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_66_v2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.288594,
+   "loopEnd": 1.617029,
+   "centsDeAfinacion": 21.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_67_v0.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.473333,
+   "loopEnd": 0.800952,
+   "centsDeAfinacion": 10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_67_v1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.809206,
+   "loopEnd": 1.80712,
+   "centsDeAfinacion": 5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_67_v2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.466667,
+   "loopEnd": 1.014467,
+   "centsDeAfinacion": 18.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_68_v0.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.114195,
+   "loopEnd": 1.563311
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_68_v1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.752449,
+   "loopEnd": 1.201973
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_68_v2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.420272,
+   "loopEnd": 1.749977
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_69_v0.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.984943,
+   "loopEnd": 1.4339,
+   "centsDeAfinacion": -11.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_69_v1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.111973,
+   "loopEnd": 1.561655
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_69_v2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.467052,
+   "loopEnd": 1.915261,
+   "centsDeAfinacion": 7.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_70_v0.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.514512,
+   "loopEnd": 0.913379
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_70_v1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.342018,
+   "loopEnd": 1.841723,
+   "centsDeAfinacion": 9.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_70_v2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.493991,
+   "loopEnd": 1.492812,
+   "centsDeAfinacion": 9.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_71_v0.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.462449,
+   "loopEnd": 0.862177,
+   "centsDeAfinacion": 7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_71_v1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.287778,
+   "loopEnd": 0.735442,
+   "centsDeAfinacion": 8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_71_v2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.425556,
+   "loopEnd": 1.874308
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_72_v0.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.3378,
+   "loopEnd": 0.787642
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_72_v1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.672381,
+   "loopEnd": 1.220839
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_72_v2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.661905,
+   "loopEnd": 1.991927
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_73_v0.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.408821,
+   "loopEnd": 1.736825,
+   "centsDeAfinacion": -5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_73_v1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.08,
+   "loopEnd": 1.408821,
+   "centsDeAfinacion": -19.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_73_v2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.750408,
+   "loopEnd": 1.149501,
+   "centsDeAfinacion": -16.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_74_v0.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.285782,
+   "loopEnd": 0.61551
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_74_v1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.663424,
+   "loopEnd": 2.262472,
+   "centsDeAfinacion": -16.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_74_v2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.473288,
+   "loopEnd": 1.072608,
+   "centsDeAfinacion": -18.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_75_v0.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.222154,
+   "loopEnd": 1.67059
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_75_v1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.84542,
+   "loopEnd": 1.174218
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_75_v2.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.539524,
+   "loopEnd": 1.238005,
+   "centsDeAfinacion": -9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_76_v0.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.337324,
+   "loopEnd": 1.786757,
+   "centsDeAfinacion": -11.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_76_v1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.496213,
+   "loopEnd": 1.895442
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_76_v2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.44873,
+   "loopEnd": 1.948594,
+   "centsDeAfinacion": -7.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_77_v0.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.232857,
+   "loopEnd": 1.68288,
+   "centsDeAfinacion": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_77_v1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.428571,
+   "loopEnd": 2.126848
+  },
+  {
+   "file": "assets/multisamples/ready-lite/horn-iowa-loop/horn-iowa_77_v2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.501429,
+   "loopEnd": 1.83102,
+   "centsDeAfinacion": -7.9
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 95 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "__sustituye": "Trompa en fa (U Iowa MIS, cromática — 3 dinámicas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04."
+}

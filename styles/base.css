@@ -1,0 +1,80 @@
+/* base.css — variables de tema (:root) y reset universal.
+   PRIMERA pieza de la modularización de styles.css (17k líneas): se carga ANTES
+   de styles.css para conservar la cascada exacta. Siguientes candidatas: layout,
+   mixer, arrangement, piano-roll, autodj, mobile. */
+:root {
+  --bg: #07131a;
+  --bg-soft: #0d2029;
+  --panel: rgba(12, 34, 43, 0.66);
+  --line: rgba(154, 255, 228, 0.24);
+  --text: #eafff8;
+  --muted: #9bc7be;
+  --accent: #2af7b2;
+  --accent-2: #00d3ff;
+  --accent-soft: rgba(42, 247, 178, 0.15);
+  --danger: #ff5d7d;
+  --step-off: #1e363f;
+  --panel-toolbar-offset: 112px;
+  --workspace-tools-dock-width: 520px;
+  --hover-assist-scale: 1.22;
+  --hover-assist-scale-soft: 1.12;
+  /* Variables adicionales usadas en componentes */
+  --card: rgba(12, 34, 43, 0.8);
+  --border: rgba(154, 255, 228, 0.24);
+  --background: #0d2029;
+  --text-secondary: #7aa39a;
+  color-scheme: dark;
+
+  /* Colores de track estilo GarageBand */
+  --track-drums: #FF6B35;
+  --track-bass: #4ECDC4;
+  --track-synth: #9B59B6;
+  --track-audio: #3498DB;
+  --track-drummer: #E74C3C;
+  --track-guitar: #F1C40F;
+  --track-keys: #1ABC9C;
+  --track-pads: #8E44AD;
+
+  /* Colores de arrangement */
+  --playhead-color: #FF3E7A;
+  --loop-region-bg: rgba(0, 211, 255, 0.15);
+  --loop-region-border: rgba(0, 211, 255, 0.4);
+  --clip-midi: rgba(155, 89, 182, 0.8);
+  --clip-audio: rgba(52, 152, 219, 0.8);
+  --clip-selected-border: #00d3ff;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.runtime-debug-status {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  letter-spacing: 0.01em;
+  opacity: 0.9;
+}
+
+.runtime-debug-status.runtime-debug-good {
+  color: #7ef3c8;
+}
+
+.runtime-debug-status.runtime-debug-warn {
+  color: #ffd58a;
+}
+
+.runtime-debug-status.runtime-debug-bad {
+  color: #ff9eb2;
+}
+
+* {
+  box-sizing: border-box;
+}
+

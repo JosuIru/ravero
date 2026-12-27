@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · probador de música adaptativa</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>
+  /* Una página de herramienta, no de juego: el cuerpo no va centrado en columna como los juegos. */
+  body { display: block; padding: 20px 16px 40px; }
+  main { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 4px 0 6px; }
+  .entradilla { color: var(--tenue); margin: 0 0 18px; max-width: 760px; }
+  .rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  section { background: var(--panel); border: 1px solid #2a2d3a; border-radius: 14px; padding: 14px 16px; }
+  section h2 { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tenue); margin: 0 0 10px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select { font: 600 14px system-ui; color: var(--texto); background: #232634; border: 1px solid #333747; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--acento); }
+  button.activo { background: #34407a; border-color: var(--acento); }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button.principal { background: var(--acento); color: #0b0d14; border-color: var(--acento); }
+  label { color: var(--tenue); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .capa { display: grid; grid-template-columns: 78px 1fr 44px 70px; gap: 8px; align-items: center; margin: 6px 0; font-size: 14px; }
+  .capa input[type=range] { width: 100%; }
+  .capa output { color: var(--tenue); font-variant-numeric: tabular-nums; text-align: right; }
+  .reloj { display: flex; gap: 14px; align-items: center; font-variant-numeric: tabular-nums; }
+  .lampara { width: 22px; height: 22px; border-radius: 50%; background: #2a2d3a; transition: background 60ms; }
+  .lampara.encendida { background: var(--a-tiempo); }
+  .grande { font-size: 26px; font-weight: 700; }
+  .compases { display: flex; gap: 3px; align-items: flex-end; height: 46px; margin-top: 10px; }
+  .compases div { flex: 1; background: #3a3e52; border-radius: 3px 3px 0 0; min-height: 4px; }
+  .compases div.ahora { background: var(--acento); }
+  .datos { color: var(--tenue); font-size: 13px; margin-top: 8px; line-height: 1.6; }
+  pre { background: #0b0c12; border: 1px solid #2a2d3a; border-radius: 10px; padding: 12px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: #cfe3ff; max-height: 320px; margin: 0; user-select: text; -webkit-user-select: text; }
+  .teclas button { min-width: 42px; padding: 10px 0; }
+  .pie { color: var(--tenue); font-size: 13px; margin-top: 18px; }
+  .pie a { color: var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>Probador de música adaptativa</h1>
+  <p class="entradilla">Todo lo que un juego le puede pedir a la música de Ravero, a mano: estados, capas, efectos, notas y golpes propios, y el cruce a otra canción. Cada cosa que tocas escribe abajo la línea de código que la hace. Suena en el navegador, sin servidor: son las capas y los JSON que usan los juegos.</p>
+
+  <div class="rejilla">
+    <section>
+      <h2>Canción</h2>
+      <div class="fila">
+        <select id="cancion" aria-label="Canción"></select>
+        <button id="cargar">Cargar</button>
+        <button id="empezar" class="principal" disabled>▶ Empezar</button>
+        <button id="parar" disabled>■ Parar</button>
+      </div>
+      <div class="reloj" style="margin-top:14px">
+        <div class="lampara" id="lampara" aria-hidden="true"></div>
+        <div><div class="grande" id="posicion">—</div><div class="datos" id="estadoActual">sin cargar</div></div>
+      </div>
+      <div class="compases" id="compases" aria-label="Energía de cada compás del bucle"></div>
+      <div class="datos" id="ficha"></div>
+    </section>
+
+    <section>
+      <h2>Estados</h2>
+      <div class="fila" id="estados" translate="no"></div>
+      <p class="datos">Un estado es una mezcla de capas y un corte de filtro. Entra en el compás siguiente, con un compás de fundido.</p>
+      <h2 style="margin-top:14px">Cruzar a otra canción</h2>
+      <div class="fila">
+        <select id="destino" aria-label="Canción a la que cruzar"></select>
+        <button id="cruzar" disabled>Cruzar en el compás siguiente</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Capas</h2>
+      <div id="capas"><p class="datos">Carga una canción.</p></div>
+      <p class="datos">Con «fijar» la capa se queda en ese nivel pase lo que pase; sin él, manda el estado.</p>
+    </section>
+
+    <section>
+      <h2>Efectos</h2>
+      <div class="fila" id="efectos" translate="no"></div>
+      <div class="fila" style="margin-top:10px">
+        <label><input type="checkbox" id="efectoYa"> ya (sin esperar al pulso)</label>
+        <label>duración de sumergido / radio / cueva <input type="range" id="duracion" min="0.5" max="8" step="0.5" value="2"> <output id="duracionValor">2 s</output></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Notas y golpes propios</h2>
+      <div class="fila teclas" id="teclado"></div>
+      <div class="fila" style="margin-top:10px">
+        <label><input type="checkbox" id="cuantizar" checked> a la semicorchea</label>
+        <button data-golpe="bombo">bombo</button><button data-golpe="caja">caja</button><button data-golpe="charles">charles</button>
+      </div>
+      <p class="datos">El teclado toca la escala de la canción desde su tónica: lo que toques está en tono.</p>
+    </section>
+
+    <section style="grid-column: 1 / -1">
+      <h2>Código</h2>
+      <pre id="codigo" aria-live="polite"></pre>
+      <div class="fila" style="margin-top:10px"><button id="copiar">Copiar</button><button id="limpiar">Empezar de cero</button></div>
+    </section>
+  </div>
+  <p class="pie">El reproductor es <code>ravero-adaptativo.js</code> (sin dependencias). Las canciones salen de <code>scripts/motor/build-juego.js</code>. Para jugar con todo esto, los <a href="index.html">juegos</a>.</p>
+</main>
+
+<script src="ravero-adaptativo.js"></script>
+<script src="jugadores.js"></script>
+<script src="juegos-comun.js"></script>
+<script>
+/**
+ * PROBADOR DE MÚSICA ADAPTATIVA (2026-09-30): el escaparate del SDK para quien hace juegos. Cada
+ * control llama a la misma API que usan los juegos y apunta en «Código» la línea que lo hace, para
+ * copiarla tal cual.
+ */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const ESCALAS = {
+    minor: [0, 2, 3, 5, 7, 8, 10], major: [0, 2, 4, 5, 7, 9, 11], phrygian: [0, 1, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10],
+    mixolydian: [0, 2, 4, 5, 7, 9, 10], lydian: [0, 2, 4, 6, 7, 9, 11], harmonicMinor: [0, 2, 3, 5, 7, 8, 11], minorPentatonic: [0, 3, 5, 7, 10],
+  };
+  const NOMBRES = ['do', 'do#', 're', 're#', 'mi', 'fa', 'fa#', 'sol', 'sol#', 'la', 'la#', 'si'];
+  const EFECTOS_DE_LUGAR = ['sumergido', 'radio', 'cueva'];
+
+  let niveles = [], musica = null, composicion = null, contexto = null, cancionCargada = null;
+  const lineas = [];
+
+  const direccionDe = (nivel) => (nivel.version ? `${nivel.manifiesto}?v=${nivel.version}` : nivel.manifiesto);
+  function escribir(linea) {
+    lineas.push(linea);
+    if (lineas.length > 40) lineas.splice(2, lineas.length - 40);
+    $('codigo').textContent = lineas.join('\n');
+    $('codigo').scrollTop = $('codigo').scrollHeight;
+  }
+  function codigoInicial(nivel) {
+    lineas.length = 0;
+    escribir(`const musica = await RaveroAdaptativo.cargar('${nivel.manifiesto}');   // ${nivel.nombre}`);
+    escribir("boton.onclick = () => musica.empezar('calma');   // el audio necesita un gesto del jugador");
+  }
+
+  async function iniciar() {
+    const datos = await fetch('musica/niveles.json', { cache: 'no-cache' }).then((respuesta) => respuesta.json());
+    niveles = datos.niveles;
+    for (const selector of [$('cancion'), $('destino')]) {
+      selector.innerHTML = niveles.map((nivel, indice) => `<option value="${indice}">${nivel.nombre} · ${nivel.tempo} BPM</option>`).join('');
+    }
+    $('destino').value = String(Math.min(1, niveles.length - 1));
+    $('codigo').textContent = '// Elige una canción y pulsa «Cargar».';
+  }
+
+  async function cargar() {
+    const nivel = niveles[Number($('cancion').value)];
+    if (musica && musica.sonando) musica.parar();
+    $('cargar').disabled = true; $('empezar').disabled = true; $('parar').disabled = true;
+    $('estadoActual').textContent = 'cargando…';
+    try {
+      musica = await RaveroAdaptativo.cargar(direccionDe(nivel), { ...(contexto ? { contexto } : {}), alProgresar: (hechas, total) => { $('estadoActual').textContent = `cargando ${hechas}/${total} capas…`; } });
+    } catch (error) {
+      $('estadoActual').textContent = `no se pudo cargar: ${error.message}`;
+      $('cargar').disabled = false;
+      return;
+    }
+    contexto = musica.contexto;
+    cancionCargada = nivel;
+    composicion = JuegosRavero.composicionDe(musica);
+    montarControles();
+    codigoInicial(nivel);
+    $('estadoActual').textContent = 'cargada: pulsa Empezar';
+    $('cargar').disabled = false; $('empezar').disabled = false;
+  }
+
+  function montarControles() {
+    const partitura = musica.partitura || {};
+    $('ficha').innerHTML = `${cancionCargada.nombre} · cara «${partitura.cara || cancionCargada.cara || '—'}» · ${musica.manifiesto.tempo} BPM · ${musica.manifiesto.compasesDelBucle} compases en bucle · escala ${partitura.escala || '—'}${Number.isFinite(partitura.raiz) ? ` en ${NOMBRES[partitura.raiz % 12]}` : ''}<br>capas: ${Object.keys(musica.manifiesto.capas).join(', ')}`;
+    $('compases').innerHTML = (composicion.energia.length ? composicion.energia : Array(musica.manifiesto.compasesDelBucle).fill(0.5)).map((energia) => `<div style="height:${10 + energia * 90}%"></div>`).join('');
+    // Estados.
+    $('estados').innerHTML = '';
+    for (const estado of musica.estados) {
+      const boton = document.createElement('button');
+      boton.textContent = estado; boton.dataset.estado = estado;
+      boton.onclick = () => { if (!musica.sonando) return; musica.estado(estado); escribir(`musica.estado('${estado}');`); };
+      $('estados').appendChild(boton);
+    }
+    // Capas.
+    $('capas').innerHTML = '';
+    for (const capa of Object.keys(musica.manifiesto.capas)) {
+      const fila = document.createElement('div');
+      fila.className = 'capa';
+      fila.innerHTML = `<span>${capa}</span><input type="range" min="0" max="1" step="0.05" value="1" aria-label="Nivel de ${capa}"><output>1</output><label><input type="checkbox"> fijar</label>`;
+      const [deslizador, valor, fijar] = [fila.querySelector('input[type=range]'), fila.querySelector('output'), fila.querySelector('input[type=checkbox]')];
+      const aplicar = () => {
+        valor.textContent = Number(deslizador.value).toFixed(2).replace(/\.?0+$/, '') || '0';
+        if (fijar.checked) { musica.fijarCapa(capa, Number(deslizador.value)); escribir(`musica.fijarCapa('${capa}', ${Number(deslizador.value)});`); }
+        else { musica.fijarCapa(capa, null); escribir(`musica.fijarCapa('${capa}', null);   // vuelve a mandar el estado`); }
+      };
+      deslizador.addEventListener('change', () => { fijar.checked = true; aplicar(); });
+      deslizador.addEventListener('input', () => { fijar.checked = true; musica.fijarCapa(capa, Number(deslizador.value)); valor.textContent = deslizador.value; });
+      fijar.addEventListener('change', aplicar);
+      $('capas').appendChild(fila);
+    }
+    // Efectos.
+    $('efectos').innerHTML = '';
+    for (const efecto of musica.efectos) {
+      const boton = document.createElement('button');
+      boton.textContent = efecto;
+      boton.onclick = () => {
+        if (!musica.sonando) return;
+        const opciones = {};
+        if ($('efectoYa').checked) opciones.ya = true;
+        if (EFECTOS_DE_LUGAR.includes(efecto)) opciones.segundos = Number($('duracion').value);
+        musica.efecto(efecto, opciones);
+        escribir(`musica.efecto('${efecto}'${Object.keys(opciones).length ? `, ${JSON.stringify(opciones).replace(/"(\w+)":/g, '$1: ')}` : ''});`);
+      };
+      $('efectos').appendChild(boton);
+    }
+    // Teclado: la escala de la canción desde su tónica, dos octavas cortas.
+    const intervalos = ESCALAS[partitura.escala] || ESCALAS.minor;
+    const tonica = 57 + (((Number.isFinite(partitura.raiz) ? partitura.raiz : 57) - 57) % 12 + 12) % 12;
+    $('teclado').innerHTML = '';
+    for (let grado = 0; grado < intervalos.length + 3; grado += 1) {
+      const midi = tonica + intervalos[grado % intervalos.length] + 12 * Math.floor(grado / intervalos.length);
+      const boton = document.createElement('button');
+      boton.textContent = NOMBRES[midi % 12];
+      boton.onclick = () => {
+        if (!musica.sonando) return;
+        const cuantizar = $('cuantizar').checked;
+        musica.tocarNota(midi, { cuantizar });
+        escribir(`musica.tocarNota(${midi}${cuantizar ? '' : ', { cuantizar: false }'});   // ${NOMBRES[midi % 12]}`);
+      };
+      $('teclado').appendChild(boton);
+    }
+  }
+
+  // El reloj de la música, dibujado: compás y pulso, la lámpara del pulso y el compás del bucle.
+  function refrescar() {
+    requestAnimationFrame(refrescar);
+    if (!musica) return;
+    const sonando = musica.sonando;
+    $('parar').disabled = !sonando; $('empezar').disabled = sonando || !cancionCargada; $('cruzar').disabled = !sonando;
+    if (!sonando) { $('lampara').classList.remove('encendida'); return; }
+    const pulso = musica.pulso();
+    const reloj = musica.tiempoEnBucle();
+    const compas = Math.floor(reloj.paso / 16);
+    $('posicion').textContent = `compás ${compas + 1} · pulso ${pulso.tiempo + 1}`;
+    $('estadoActual').textContent = `estado: ${musica.estadoActual || '—'} · vuelta ${reloj.vuelta + 1}`;
+    $('lampara').classList.toggle('encendida', pulso.fase < 0.18);
+    [...$('compases').children].forEach((barra, indice) => barra.classList.toggle('ahora', indice === compas));
+    for (const boton of $('estados').children) boton.classList.toggle('activo', boton.dataset.estado === musica.estadoActual);
+  }
+
+  $('cargar').onclick = cargar;
+  $('empezar').onclick = () => { musica.empezar('calma'); escribir("musica.empezar('calma');"); };
+  $('parar').onclick = () => { musica.parar(); escribir('musica.parar();'); };
+  $('cruzar').onclick = async () => {
+    const nivel = niveles[Number($('destino').value)];
+    $('cruzar').disabled = true;
+    const siguiente = await RaveroAdaptativo.cargar(direccionDe(nivel), { contexto });
+    await RaveroAdaptativo.cruzar(musica, siguiente, musica.estadoActual);
+    escribir(`const siguiente = await RaveroAdaptativo.cargar('${nivel.manifiesto}', { contexto: musica.contexto });`);
+    escribir(`await RaveroAdaptativo.cruzar(musica, siguiente, '${musica.estadoActual}');   // entra en el compás siguiente`);
+    musica = siguiente;
+    cancionCargada = nivel;
+    $('cancion').value = $('destino').value;
+    composicion = JuegosRavero.composicionDe(musica);
+    montarControles();
+  };
+  for (const boton of document.querySelectorAll('[data-golpe]')) {
+    boton.onclick = () => { if (!musica || !musica.sonando) return; musica.tocarGolpe(boton.dataset.golpe); escribir(`musica.tocarGolpe('${boton.dataset.golpe}');`); };
+  }
+  $('duracion').oninput = () => { $('duracionValor').textContent = `${$('duracion').value} s`; };
+  $('copiar').onclick = () => { navigator.clipboard && navigator.clipboard.writeText($('codigo').textContent).then(() => { $('copiar').textContent = 'Copiado'; setTimeout(() => { $('copiar').textContent = 'Copiar'; }, 1200); }).catch(() => {}); };
+  $('limpiar').onclick = () => { if (cancionCargada) codigoInicial(cancionCargada); };
+  requestAnimationFrame(refrescar);
+  iniciar().catch((error) => { $('codigo').textContent = `// No se pudo leer musica/niveles.json: ${error.message}`; });
+
+  window.RaveroProbador = Object.freeze({ musica: () => musica, codigo: () => $('codigo').textContent });
+})();
+</script>
+</body>
+</html>

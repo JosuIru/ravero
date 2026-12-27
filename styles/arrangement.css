@@ -1,0 +1,1228 @@
+/* arrangement.css — ARRANGEMENT/TIMELINE completo: layout dock+panels, hub toolbar,
+   workspace welcome, ruler, pistas, clips y zoom. Pieza 21 de la modularización de
+   styles.css: carga tras pattern-bank.css, antes de styles.css (cascada intacta). */
+/* ============================================================================
+   ARRANGEMENT / TIMELINE SYSTEM
+   Sistema de línea de tiempo para organizar clips y pistas
+   ============================================================================ */
+
+/* ============================================================================
+   LAYOUT: ARRANGEMENT DOCK + PANELS AREA
+   El Arrangement está siempre visible arriba, los paneles debajo son scrollables
+   ============================================================================ */
+
+.app-main-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 !important; /* Overwrite default padding for new layout */
+  gap: 0 !important;
+}
+
+/* Dock del Arrangement - siempre visible arriba - HUB CENTRAL */
+.arrangement-dock {
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== HUB TOOLBAR ===== */
+.arrangement-hub-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, rgba(42, 247, 178, 0.08) 0%, transparent 100%);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.hub-toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-right: 4px;
+}
+
+.hub-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+  margin: 0 4px;
+}
+
+/* Botones del Hub */
+.hub-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hub-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.hub-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(42, 247, 178, 0.4);
+}
+
+.hub-btn-play.playing {
+  background: var(--accent);
+  color: var(--bg);
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+.hub-btn-record.recording {
+  background: var(--danger);
+  color: white;
+  animation: pulse-glow-red 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(42, 247, 178, 0.4); }
+  50% { box-shadow: 0 0 16px rgba(42, 247, 178, 0.6); }
+}
+
+@keyframes pulse-glow-red {
+  0%, 100% { box-shadow: 0 0 8px rgba(255, 93, 125, 0.4); }
+  50% { box-shadow: 0 0 16px rgba(255, 93, 125, 0.8); }
+}
+
+/* Botones de paneles en Hub */
+.hub-panel-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hub-panel-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hub-panel-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* BPM en Hub */
+.hub-bpm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hub-bpm label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hub-bpm input {
+  width: 60px;
+  padding: 6px 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.hub-bpm input:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 8px rgba(42, 247, 178, 0.3);
+}
+
+/* Botón colapsar en Hub */
+.hub-btn-collapse {
+  padding: 6px;
+  transition: transform 0.3s ease;
+}
+
+.arrangement-dock.collapsed .hub-btn-collapse svg {
+  transform: rotate(180deg);
+}
+
+/* Panel del Arrangement */
+.arrangement-dock .arrangement-panel {
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+}
+
+.arrangement-dock.collapsed .arrangement-panel {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .arrangement-hub-toolbar {
+    padding: 6px 12px;
+    gap: 8px;
+  }
+
+  .hub-toolbar-section.hub-panels {
+    display: none;
+  }
+
+  .hub-section-label {
+    display: none;
+  }
+
+  .hub-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+}
+}
+
+/* Botón de colapsar en el dock */
+.arrangement-dock #arrangementCollapseBtn {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.arrangement-dock.collapsed #arrangementCollapseBtn {
+  transform: rotate(180deg);
+}
+
+.arrangement-dock.collapsed .arrangement-content {
+  display: none !important;
+}
+
+.arrangement-dock.collapsed {
+  border-bottom-width: 1px;
+}
+
+/* ===== WORKSPACE WELCOME - Pantalla cuando no hay paneles abiertos ===== */
+.workspace-welcome {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: radial-gradient(ellipse at center, rgba(42, 247, 178, 0.03) 0%, transparent 70%);
+}
+
+.welcome-content {
+  text-align: center;
+  max-width: 500px;
+}
+
+.welcome-brand-logo {
+  display: block;
+  width: min(420px, 82vw);
+  height: auto;
+  margin: 4px auto 18px;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+}
+
+.welcome-icon {
+  margin-bottom: 20px;
+  color: var(--accent);
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.welcome-content h2 {
+  font-size: 1.8rem;
+  color: var(--text);
+  margin: 0 0 12px;
+  font-weight: 400;
+}
+
+.welcome-content p {
+  color: var(--muted);
+  margin: 0 0 24px;
+  font-size: 1rem;
+}
+
+.welcome-content strong {
+  color: var(--accent);
+}
+
+.welcome-quick-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.welcome-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.welcome-action-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(42, 247, 178, 0.2);
+}
+
+.welcome-action-btn svg {
+  opacity: 0.8;
+}
+
+.welcome-hint {
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.welcome-hint kbd {
+  display: inline-block;
+  padding: 3px 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+/* Ocultar welcome cuando hay panel drawer abierto */
+body.panel-open .workspace-welcome {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Área de paneles - OCULTA por defecto (paneles se abren desde Panel Dock) */
+.panels-area {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Mostrar panels-area solo en modo legacy (si se necesita) */
+body.show-all-panels .panels-area {
+  position: static;
+  visibility: visible;
+  pointer-events: auto;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Panel principal del arrangement */
+.arrangement-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+/* Arrangement siempre visible - no se oculta con tabs */
+.arrangement-always-visible {
+  display: flex !important;
+}
+
+.arrangement-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header con controles del arrangement */
+.arrangement-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Controles de play/loop/zoom */
+.arrangement-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrangement-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arrangement-controls button:hover {
+  background: rgba(154, 255, 228, 0.1);
+  border-color: var(--accent);
+}
+
+.arrangement-controls button.active {
+  background: rgba(42, 247, 178, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Toolbar del arrangement - Estilo GarageBand */
+.arrangement-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.arrangement-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.arrangement-toolbar-main {
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(154, 255, 228, 0.1);
+}
+
+/* Transport Section */
+.arrangement-transport-section {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-transport {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  font-size: 1.1rem !important;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-transport:hover {
+  transform: scale(1.1);
+}
+
+.btn-record {
+  color: #ff4444 !important;
+}
+
+.btn-record.active {
+  background: #ff4444 !important;
+  color: white !important;
+  animation: record-pulse 1s ease-in-out infinite;
+}
+
+@keyframes record-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 68, 68, 0); }
+}
+
+/* Loop Section */
+.arrangement-loop-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+/* Position Display */
+.arrangement-position-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 100px;
+}
+
+.arrangement-position-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+.arrangement-bpm-display {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* Mode Section */
+.arrangement-mode-section {
+  margin-left: auto;
+}
+
+/* Add Section */
+.arrangement-add-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Settings Section */
+.arrangement-settings-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.arrangement-snap select {
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.arrangement-snap select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.arrangement-toolbar .arrangement-transport {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Botones con texto en arrangement */
+.arrangement-controls button.btn-small {
+  width: auto;
+  min-width: 32px;
+  padding: 0 8px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.arrangement-length-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.arrangement-length-wrap input {
+  width: 50px;
+  padding: 4px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.arrangement-length-wrap input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.arrangement-loop-range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.arrangement-loop-range input {
+  width: 40px;
+  padding: 4px 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.arrangement-loop-range input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* Contenedor principal del timeline */
+.arrangement-timeline-container {
+  position: relative;
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  background: var(--bg);
+  min-height: 200px;
+}
+
+/* Regla de tiempo superior */
+.arrangement-ruler {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 24px;
+  padding-left: 180px; /* Alineado con arrangement-track-header */
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+
+/* Marcas de tiempo en la regla */
+.arrangement-ruler-mark {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid rgba(154, 255, 228, 0.2);
+  font-size: 0.65rem;
+  color: var(--muted);
+  padding-left: 4px;
+  padding-top: 4px;
+}
+
+/* Marcas principales cada 4 bars */
+.arrangement-ruler-mark.major {
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Contenedor de pistas */
+.arrangement-tracks {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: fit-content;
+  min-height: 150px;
+}
+
+/* Una pista individual */
+.arrangement-track {
+  display: flex;
+  align-items: stretch;
+  min-height: 80px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  transition: background 0.15s ease;
+}
+
+.arrangement-track:hover {
+  background: rgba(154, 255, 228, 0.03);
+}
+
+/* Drop target cuando se arrastra un loop */
+.arrangement-track.drop-target {
+  background: rgba(52, 152, 219, 0.15);
+  outline: 2px dashed var(--accent-2);
+  outline-offset: -2px;
+}
+
+.arrangement-track.selected {
+  background: rgba(42, 247, 178, 0.08);
+}
+
+/* Header de pista con controles estilo GarageBand */
+.arrangement-track-header {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  width: 180px;
+  min-width: 180px;
+  background: var(--bg-soft);
+  border-right: 1px solid var(--line);
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+.track-color-bar {
+  width: 4px;
+  min-width: 4px;
+  flex-shrink: 0;
+}
+
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  overflow: hidden;
+}
+
+.arrangement-track-name {
+  font-weight: 600;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  min-height: 16px;
+  line-height: 1.2;
+  padding-bottom: 2px;
+}
+
+/* Botones de control M/S/R */
+.track-controls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.track-btn {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Mute activo */
+.track-btn.track-mute.active {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: white;
+}
+
+/* Solo activo */
+.track-btn.track-solo.active {
+  background: #ffe135;
+  border-color: #ffe135;
+  color: #1a1a2e;
+}
+
+/* Record arm activo */
+.track-btn.track-record.active {
+  background: #ff3e3e;
+  border-color: #ff3e3e;
+  color: white;
+  animation: record-arm-pulse 1s ease-in-out infinite;
+}
+
+@keyframes record-arm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Play button por track */
+.track-btn.track-play {
+  background: rgba(42, 247, 178, 0.15);
+  border-color: rgba(42, 247, 178, 0.4);
+  color: #2af7b2;
+  font-size: 0.7rem;
+}
+
+.track-btn.track-play:hover {
+  background: rgba(42, 247, 178, 0.25);
+  border-color: #2af7b2;
+  box-shadow: 0 0 8px rgba(42, 247, 178, 0.4);
+}
+
+.track-btn.track-play.active {
+  background: #2af7b2;
+  border-color: #2af7b2;
+  color: #000;
+  animation: track-play-pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes track-play-pulse {
+  0% { box-shadow: 0 0 8px rgba(42, 247, 178, 0.5); }
+  100% { box-shadow: 0 0 15px rgba(42, 247, 178, 0.8); }
+}
+
+/* Sliders de volumen y pan */
+.track-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.track-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.track-slider-wrap .slider-label {
+  width: 22px;
+  font-size: 0.6rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.track-slider-wrap input[type="range"] {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.track-slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.track-slider-wrap input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.track-slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: none;
+}
+
+/* Botones de acciones (FX, Instrument) */
+.track-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.track-btn.track-fx,
+.track-btn.track-instrument {
+  width: auto;
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+
+.track-btn.track-fx:hover,
+.track-btn.track-instrument:hover,
+.track-btn.track-automation:hover {
+  background: rgba(154, 255, 228, 0.1);
+}
+
+.track-btn.track-automation.active {
+  background: rgba(0, 211, 255, 0.2);
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+/* Automation Lanes integradas en el arrangement */
+.arrangement-track-automation {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid var(--line);
+}
+
+.arrangement-automation-lane {
+  display: flex;
+  align-items: stretch;
+  min-height: 40px;
+  border-bottom: 1px solid rgba(154, 255, 228, 0.1);
+}
+
+.automation-lane-header {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 180px;
+  min-width: 180px;
+  padding: 4px 8px;
+  background: rgba(10, 25, 32, 0.9);
+  border-right: 1px solid var(--line);
+  font-size: 0.65rem;
+}
+
+.automation-lane-name {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.automation-lane-toggle {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.6rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.automation-lane-toggle:hover {
+  opacity: 1;
+}
+
+.automation-lane-canvas {
+  position: relative;
+  flex-grow: 1;
+  min-height: 40px;
+  background: rgba(0, 0, 0, 0.2);
+  cursor: crosshair;
+}
+
+.automation-lane-canvas svg {
+  width: 100%;
+  height: 100%;
+}
+
+.automation-point {
+  cursor: pointer;
+  transition: r 0.1s ease;
+}
+
+.automation-point:hover {
+  r: 6;
+}
+
+/* Área donde van los clips */
+.arrangement-track-clips {
+  position: relative;
+  flex-grow: 1;
+  min-height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 99px,
+    rgba(154, 255, 228, 0.06) 99px,
+    rgba(154, 255, 228, 0.06) 100px
+  );
+}
+
+/* Capa absoluta para clips del renderer modular (coexiste con arrangement-track-clips). */
+.arrangement-clips-layer {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.arrangement-clips-layer .arrangement-clip {
+  pointer-events: auto;
+}
+
+/* Un clip */
+.arrangement-clip {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  min-width: 20px;
+  padding: 4px 6px;
+  background: rgba(42, 247, 178, 0.25);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.68rem;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  z-index: 25;
+}
+
+.arrangement-clip:hover {
+  box-shadow: 0 3px 12px rgba(42, 247, 178, 0.4);
+  border-color: rgba(154, 255, 228, 0.5);
+}
+
+/* Clip seleccionado */
+.arrangement-clip.selected {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 2px rgba(42, 247, 178, 0.3), 0 4px 12px rgba(42, 247, 178, 0.4);
+  z-index: 2;
+}
+
+/* Clip silenciado */
+.arrangement-clip.muted {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+/* Label del clip */
+.arrangement-clip-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--bg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Línea vertical de playhead - z-index MUY alto para visibilidad */
+.arrangement-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: auto !important;
+  min-height: 100%;
+  width: 3px;
+  background: #ff3e7a;
+  box-shadow: 0 0 15px #ff3e7a, 0 0 25px rgba(255, 62, 122, 0.6);
+  z-index: 9999;
+  pointer-events: none;
+  transition: left 0.05s linear;
+  left: 0;
+}
+
+.arrangement-playhead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 12px solid #ff3e7a;
+  filter: drop-shadow(0 0 6px #ff3e7a);
+}
+
+/* Animación de brillo cuando está reproduciendo */
+.arrangement-playhead.playing {
+  animation: playhead-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes playhead-pulse {
+  0% { box-shadow: 0 0 15px #ff3e7a, 0 0 25px rgba(255, 62, 122, 0.6); }
+  100% { box-shadow: 0 0 20px #ff3e7a, 0 0 35px rgba(255, 62, 122, 0.8); }
+}
+
+/* Región de loop */
+.arrangement-loop-region {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 211, 255, 0.12);
+  border-left: 2px solid var(--accent-2, #00d3ff);
+  border-right: 2px solid var(--accent-2, #00d3ff);
+  pointer-events: auto;
+  cursor: move;
+  z-index: 15;
+}
+
+.loop-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: transparent;
+  cursor: ew-resize;
+  z-index: 16;
+}
+
+.loop-handle:hover {
+  background: rgba(0, 211, 255, 0.3);
+}
+
+.loop-handle-left {
+  left: -4px;
+}
+
+.loop-handle-right {
+  right: -4px;
+}
+
+/* Marcador de sección */
+.arrangement-marker {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: rgba(255, 93, 125, 0.85);
+  border-radius: 0 0 4px 4px;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  z-index: 15;
+  transition: transform 0.1s ease;
+}
+
+.arrangement-marker:hover {
+  transform: scale(1.05);
+}
+
+.arrangement-marker.intro {
+  background: rgba(93, 156, 255, 0.85);
+}
+
+.arrangement-marker.verse {
+  background: rgba(42, 247, 178, 0.85);
+}
+
+.arrangement-marker.chorus {
+  background: rgba(255, 169, 93, 0.85);
+}
+
+.arrangement-marker.bridge {
+  background: rgba(178, 93, 255, 0.85);
+}
+
+.arrangement-marker.outro {
+  background: rgba(255, 93, 125, 0.85);
+}
+
+/* Controles de zoom */
+.arrangement-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.arrangement-zoom button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arrangement-zoom button:hover {
+  background: rgba(154, 255, 228, 0.1);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.arrangement-zoom-level {
+  font-size: 0.7rem;
+  color: var(--muted);
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Zoom slider */
+.arrangement-zoom input[type="range"] {
+  width: 80px;
+  height: 4px;
+  background: var(--bg-soft);
+  border-radius: 2px;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.arrangement-zoom input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.arrangement-zoom input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}

@@ -1,0 +1,210 @@
+{
+  "name": "Metal Percussion (gong + golpes industriales reales CC0)",
+  "rootMidi": 36,
+  "license": "CC0 1.0 — VCSL Gong + Signature Sounds Metal Scrapes/Industrial Percussion (CC0) + cencerro de Virtuosity Drums (CC0)",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/metal-perc-f.wav",
+      "midi": 24,
+      "midiHigh": 28,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/metal-perc-fff.wav",
+      "midi": 29,
+      "midiHigh": 33,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-1.wav",
+      "midi": 34,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-2.wav",
+      "midi": 39,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-3.wav",
+      "midi": 44,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-4.wav",
+      "midi": 50,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-5.wav",
+      "midi": 55,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-6.wav",
+      "midi": 60,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-7.wav",
+      "midi": 66,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-8.wav",
+      "midi": 71,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-9.wav",
+      "midi": 76,
+      "midiHigh": 80,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-10.wav",
+      "midi": 81,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-11.wav",
+      "midi": 86,
+      "midiHigh": 91,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/ihit-12.wav",
+      "midi": 92,
+      "midiHigh": 96,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/cencerro-grave.wav",
+      "midi": 97,
+      "midiHigh": 101,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-1.wav",
+      "midi": 102,
+      "midiHigh": 102,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-2.wav",
+      "midi": 103,
+      "midiHigh": 103,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-3.wav",
+      "midi": 104,
+      "midiHigh": 104,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-4.wav",
+      "midi": 105,
+      "midiHigh": 105,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-5.wav",
+      "midi": 106,
+      "midiHigh": 106,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-6.wav",
+      "midi": 107,
+      "midiHigh": 107,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-7.wav",
+      "midi": 108,
+      "midiHigh": 108,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-8.wav",
+      "midi": 109,
+      "midiHigh": 109,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-9.wav",
+      "midi": 110,
+      "midiHigh": 110,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-10.wav",
+      "midi": 111,
+      "midiHigh": 111,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-11.wav",
+      "midi": 112,
+      "midiHigh": 112,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-12.wav",
+      "midi": 113,
+      "midiHigh": 113,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-13.wav",
+      "midi": 114,
+      "midiHigh": 114,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/metal-perc/chapa-14.wav",
+      "midi": 115,
+      "midiHigh": 115,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

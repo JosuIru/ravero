@@ -1,0 +1,82 @@
+/* Lo común de las páginas de juego de Ravero (2026-09-30). Cada página añade sus propios colores. */
+:root { --fondo: #0f1016; --panel: #181a23; --texto: #eceef5; --tenue: #9a9db0; --acento: #8fb4ff; --a-tiempo: #8fe3a1; --fallo: #e0566a; --proporcion: 1.6; }
+/* Los colores de los tambores: su juego aparece como «solo de batería» dentro de otros. */
+:root { --bombo: #ff7a59; --caja: #8fb4ff; --charles: #f2e38a; }
+* { box-sizing: border-box; }
+html { overscroll-behavior: none; }
+body { margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto); font: 15px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+a.volver { align-self: flex-start; color: var(--tenue); text-decoration: none; margin-bottom: 4px; }
+a.volver:hover { color: var(--texto); }
+h1 { font-size: 20px; margin: 0 0 8px; }
+canvas { width: min(820px, 100%); height: auto; background: var(--panel); border-radius: 12px; touch-action: none; display: block; }
+.barra-de-partida, .controles-tactiles { gap: 10px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+.barra-de-partida { display: flex; }
+.controles-tactiles { display: none; }
+.barra-de-partida button, .controles-tactiles button { font: 600 18px system-ui; border-radius: 12px; border: 1px solid #333747; background: #232634; color: var(--texto); touch-action: manipulation; user-select: none; cursor: pointer; }
+.barra-de-partida button { min-width: 44px; min-height: 40px; }
+.controles-tactiles button { min-width: 72px; min-height: 60px; padding: 0 16px; }
+.barra-de-partida button:active, .controles-tactiles button:active { background: #4c6fff; }
+@media (pointer: coarse) { .controles-tactiles { display: flex; } }
+.ayuda { color: var(--tenue); font-size: 13px; margin-top: 10px; text-align: center; max-width: 680px; }
+small { color: var(--tenue); text-align: center; max-width: 680px; margin-top: 6px; }
+
+/* PANTALLA COMPLETA: el lienzo ocupa la ventana entera guardando su proporción, lo demás se quita y
+   los botones flotan en las esquinas, medio transparentes, para no tapar el juego. */
+body.inmersivo { padding: 0; height: 100vh; height: 100dvh; min-height: 0; justify-content: center; overflow: hidden; background: #000; }
+body.inmersivo > :not(canvas):not(.barra-de-partida):not(.controles-tactiles):not(.panel-de-ayuda) { display: none; }
+body.inmersivo canvas { width: min(100vw, calc(100vh * var(--proporcion))); width: min(100vw, calc(100dvh * var(--proporcion))); border-radius: 0; }
+body.inmersivo .barra-de-partida { position: fixed; top: max(44px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); margin: 0; flex-direction: column; gap: 8px; opacity: 0.55; }
+body.inmersivo .controles-tactiles { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); margin: 0; justify-content: space-between; pointer-events: none; opacity: 0.6; }
+body.inmersivo .controles-tactiles button { pointer-events: auto; }
+/* Si el móvil no deja girar la pantalla sola (iPhone), en vertical el lienzo queda pequeño: se avisa. */
+@media (orientation: portrait) and (pointer: coarse) {
+  body.inmersivo::before { content: 'Gira el móvil: se ve mucho más grande'; position: fixed; top: max(14px, env(safe-area-inset-top)); left: 16px; right: 70px; color: var(--tenue); font-size: 14px; }
+}
+body.inmersivo { touch-action: none; }
+
+/* GRABAR y AYUDA (2026-10-01). El ⏺ se enciende en rojo mientras graba. */
+.barra-de-partida button.grabando { background: var(--fallo); border-color: var(--fallo); animation: grabando 1.2s ease-in-out infinite; }
+@keyframes grabando { 50% { opacity: 0.6; } }
+body.inmersivo .barra-de-partida button.grabando { opacity: 1; }
+.panel-de-ayuda { position: fixed; inset: 0; z-index: 20; background: rgba(5, 6, 10, 0.78); display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: max(16px, env(safe-area-inset-top)) 16px 24px; touch-action: pan-y; -webkit-user-select: text; user-select: text; }
+.panel-de-ayuda[hidden] { display: none; }
+.panel-de-ayuda .hoja { position: relative; width: min(620px, 100%); background: var(--panel); border: 1px solid #2a2d3b; border-radius: 14px; padding: 18px 20px 20px; line-height: 1.5; }
+.panel-de-ayuda h2 { margin: 0 44px 6px 0; font-size: 20px; }
+.panel-de-ayuda h3 { margin: 18px 0 6px; font-size: 15px; color: var(--acento); }
+.panel-de-ayuda p { margin: 0 0 8px; }
+.panel-de-ayuda .tenue { color: var(--tenue); font-size: 13px; }
+.panel-de-ayuda .dato { color: var(--tenue); }
+.panel-de-ayuda a { color: var(--acento); }
+.panel-de-ayuda .cerrar { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 10px; border: 1px solid #333747; background: #232634; color: var(--texto); font: 600 18px system-ui; cursor: pointer; }
+.panel-de-ayuda .opcion { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.panel-de-ayuda .opcion input { width: 20px; height: 20px; accent-color: var(--acento); }
+.panel-de-ayuda .accion { font: 600 15px system-ui; min-height: 40px; padding: 0 14px; margin: 0 8px 8px 0; border-radius: 10px; border: 1px solid #4c6fff; background: #2b3a78; color: var(--texto); cursor: pointer; }
+.panel-de-ayuda .accion.secundaria { border-color: #333747; background: #232634; }
+.panel-de-ayuda .calibracion[hidden] { display: none; }
+.panel-de-ayuda .toque { display: block; width: 100%; min-height: 110px; margin: 6px 0 8px; border-radius: 14px; border: 2px solid var(--acento); background: #1f2640; color: var(--texto); font: 700 18px system-ui; touch-action: manipulation; cursor: pointer; }
+.panel-de-ayuda .toque:active { background: #4c6fff; }
+/* Con seis botones, en un móvil apaisado la columna bajaba hasta los controles (tapaba «saltar»): en dos columnas. */
+@media (max-height: 520px) {
+  body.inmersivo .barra-de-partida { display: grid; grid-template-columns: repeat(2, auto); gap: 6px; }
+  body.inmersivo .barra-de-partida button { min-height: 38px; }
+}
+
+/* LA FICHA DEL JUGADOR (jugadores.js): un diálogo encima del lienzo, también en pantalla completa. */
+.ficha-fondo { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6, 7, 11, 0.72); }
+.ficha { width: min(440px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--panel); color: var(--texto); border-radius: 18px; padding: 20px; box-sizing: border-box; font: 15px system-ui, sans-serif; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); animation: ficha-entra 180ms cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes ficha-entra { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ficha { animation: none; } }
+.ficha h2 { margin: 0 0 14px; font-size: 22px; text-align: center; }
+.ficha-nombre { width: 100%; box-sizing: border-box; font: 600 20px system-ui, sans-serif; padding: 12px 14px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.06); color: var(--texto); text-align: center; }
+.ficha-nombre:focus { outline: none; border-color: var(--acento); }
+.ficha-nombre.falta { border-color: var(--fallo); }
+.ficha-muestra { width: 72px; height: 72px; margin: 14px auto 4px; border-radius: 50%; display: grid; place-items: center; font-size: 40px; }
+.ficha-etiqueta { margin: 12px 0 6px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tenue); }
+.ficha-fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.ficha-opcion { width: 44px; height: 44px; border-radius: 12px; border: 2px solid transparent; background: rgba(255, 255, 255, 0.07); font-size: 24px; cursor: pointer; padding: 0; }
+.ficha-opcion.elegida { border-color: var(--texto); transform: scale(1.08); }
+.ficha-color { border-radius: 50%; }
+.ficha-botones { display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end; flex-wrap: wrap; }
+.ficha-botones button { font: 600 15px system-ui, sans-serif; padding: 11px 16px; border-radius: 12px; border: 0; background: rgba(255, 255, 255, 0.1); color: var(--texto); cursor: pointer; }
+.ficha-botones .ficha-principal { background: var(--acento); color: #0f1016; }
+.ficha-botones .ficha-borrar { margin-right: auto; background: transparent; color: var(--fallo); }

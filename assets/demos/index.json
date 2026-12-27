@@ -1,0 +1,46 @@
+{
+  "generado": "2026-10-28T12:33:10.128Z",
+  "segundos": 30,
+  "demos": [
+    {
+      "clave": "techno",
+      "etiqueta": "Techno",
+      "archivo": "techno.ogg"
+    },
+    {
+      "clave": "drumandbass",
+      "etiqueta": "Drum & Bass",
+      "archivo": "drumandbass.ogg"
+    },
+    {
+      "clave": "celtic",
+      "etiqueta": "Atlántica",
+      "archivo": "celtic.ogg"
+    },
+    {
+      "clave": "flamenco",
+      "etiqueta": "Flamenco",
+      "archivo": "flamenco.ogg"
+    },
+    {
+      "clave": "arabic",
+      "etiqueta": "Maqam árabe",
+      "archivo": "arabic.ogg"
+    },
+    {
+      "clave": "balkan",
+      "etiqueta": "Balcánico",
+      "archivo": "balkan.ogg"
+    },
+    {
+      "clave": "orchestral",
+      "etiqueta": "Orquestal",
+      "archivo": "orchestral.ogg"
+    },
+    {
+      "clave": "jazz",
+      "etiqueta": "Jazz",
+      "archivo": "jazz.ogg"
+    }
+  ]
+}

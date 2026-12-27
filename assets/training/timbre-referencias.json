@@ -1,0 +1,359 @@
+{
+ "_meta": {
+  "bandas_hz": [
+   [
+    30,
+    60
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    100,
+    200
+   ],
+   [
+    200,
+    500
+   ],
+   [
+    500,
+    1000
+   ],
+   [
+    1000,
+    1600
+   ],
+   [
+    1600,
+    2500
+   ],
+   [
+    2500,
+    4000
+   ],
+   [
+    4000,
+    6000
+   ],
+   [
+    6000,
+    10000
+   ]
+  ],
+  "nota": "dB de cada banda sobre el total 30 Hz-10 kHz; generado por scripts/timbre/referencias.py"
+ },
+ "medley": {
+  "clarinete": {
+   "bandas": [
+    -26.9,
+    -35.4,
+    -15.26,
+    -3.81,
+    -4.5,
+    -8.84,
+    -12.81,
+    -18.88,
+    -29.07,
+    -41.71
+   ],
+   "movimiento": {
+    "desviacion": 4.67,
+    "arco_0_5_3hz": 54.46,
+    "vibrato_4_8hz": 17.49,
+    "aleteo_8_16hz": 13.59,
+    "salto_del_brillo": 0.017,
+    "temblor_cents": 4.59,
+    "cuadro_a_cuadro_cents": 2.0,
+    "parpadeo_db": 0.36
+   },
+   "clips": 400
+  },
+  "guitarra-distorsionada": {
+   "bandas": [
+    -34.52,
+    -14.62,
+    -8.58,
+    -5.56,
+    -7.42,
+    -10.15,
+    -7.9,
+    -10.45,
+    -17.51,
+    -32.2
+   ],
+   "movimiento": {
+    "desviacion": 9.85,
+    "arco_0_5_3hz": 51.8,
+    "vibrato_4_8hz": 21.2,
+    "aleteo_8_16hz": 12.98,
+    "salto_del_brillo": 0.088
+   },
+   "clips": 400
+  },
+  "flauta": {
+   "bandas": [
+    -26.36,
+    -31.68,
+    -25.93,
+    -7.35,
+    -3.65,
+    -5.4,
+    -11.07,
+    -19.49,
+    -32.1,
+    -36.8
+   ],
+   "movimiento": {
+    "desviacion": 5.89,
+    "arco_0_5_3hz": 48.2,
+    "vibrato_4_8hz": 21.35,
+    "aleteo_8_16hz": 15.86,
+    "salto_del_brillo": 0.031,
+    "temblor_cents": 5.29,
+    "cuadro_a_cuadro_cents": 2.0,
+    "parpadeo_db": 0.69
+   },
+   "clips": 400
+  },
+  "piano": {
+   "bandas": [
+    -22.64,
+    -14.64,
+    -9.17,
+    -3.64,
+    -5.32,
+    -10.44,
+    -17.22,
+    -24.26,
+    -33.31,
+    -40.1
+   ],
+   "movimiento": {
+    "desviacion": 1.55,
+    "arco_0_5_3hz": 52.93,
+    "vibrato_4_8hz": 19.18,
+    "aleteo_8_16hz": 12.79,
+    "salto_del_brillo": 0.006
+   },
+   "clips": 400
+  },
+  "saxo-tenor": {
+   "bandas": [
+    -37.38,
+    -31.73,
+    -11.53,
+    -3.91,
+    -6.72,
+    -9.28,
+    -10.88,
+    -10.05,
+    -20.21,
+    -28.73
+   ],
+   "movimiento": {
+    "desviacion": 10.49,
+    "arco_0_5_3hz": 56.93,
+    "vibrato_4_8hz": 17.27,
+    "aleteo_8_16hz": 11.32,
+    "salto_del_brillo": 0.092,
+    "temblor_cents": 5.32,
+    "cuadro_a_cuadro_cents": 2.0,
+    "parpadeo_db": 0.72
+   },
+   "clips": 400
+  },
+  "trompeta": {
+   "bandas": [
+    -53.88,
+    -52.39,
+    -42.51,
+    -9.95,
+    -5.88,
+    -4.31,
+    -7.19,
+    -11.58,
+    -20.85,
+    -28.45
+   ],
+   "movimiento": {
+    "desviacion": 9.78,
+    "arco_0_5_3hz": 50.2,
+    "vibrato_4_8hz": 22.48,
+    "aleteo_8_16hz": 12.58,
+    "salto_del_brillo": 0.084,
+    "temblor_cents": 4.2,
+    "cuadro_a_cuadro_cents": 2.0,
+    "parpadeo_db": 0.54
+   },
+   "clips": 400
+  },
+  "violin": {
+   "bandas": [
+    -25.79,
+    -34.32,
+    -35.1,
+    -5.26,
+    -4.78,
+    -9.21,
+    -9.86,
+    -9.22,
+    -17.78,
+    -21.88
+   ],
+   "movimiento": {
+    "desviacion": 12.03,
+    "arco_0_5_3hz": 45.27,
+    "vibrato_4_8hz": 24.57,
+    "aleteo_8_16hz": 17.68,
+    "salto_del_brillo": 0.098,
+    "temblor_cents": 4.37,
+    "cuadro_a_cuadro_cents": 2.0,
+    "parpadeo_db": 0.87
+   },
+   "clips": 400
+  }
+ },
+ "produccion": {
+  "guitarra-distorsionada": {
+   "bandas": [
+    -34.4,
+    -19.74,
+    -7.95,
+    -6.72,
+    -9.42,
+    -10.62,
+    -7.17,
+    -7.16,
+    -15.15,
+    -33.81
+   ],
+   "movimiento": {
+    "desviacion": 13.64,
+    "arco_0_5_3hz": 50.81,
+    "vibrato_4_8hz": 21.31,
+    "aleteo_8_16hz": 12.43,
+    "salto_del_brillo": 0.117
+   },
+   "clips": 400
+  },
+  "cuerdas": {
+   "bandas": [
+    -18.35,
+    -13.58,
+    -10.39,
+    -4.7,
+    -5.84,
+    -8.9,
+    -11.35,
+    -14.15,
+    -21.05,
+    -26.95
+   ],
+   "movimiento": {
+    "desviacion": 5.74,
+    "arco_0_5_3hz": 45.02,
+    "vibrato_4_8hz": 22.22,
+    "aleteo_8_16hz": 16.52,
+    "salto_del_brillo": 0.032,
+    "temblor_cents": 7.46,
+    "cuadro_a_cuadro_cents": 2.0,
+    "parpadeo_db": 1.25
+   },
+   "clips": 302
+  },
+  "bajo-club:deephouse": {
+   "bandas": [
+    -7.17,
+    -3.76,
+    -4.69,
+    -13.84,
+    -23.62,
+    -28.86,
+    -34.28,
+    -43.8,
+    -50.64,
+    -58.97
+   ],
+   "movimiento": {
+    "desviacion": 0.65,
+    "arco_0_5_3hz": 22.95,
+    "vibrato_4_8hz": 24.65,
+    "aleteo_8_16hz": 26.91,
+    "salto_del_brillo": 0.0
+   },
+   "clips": 207,
+   "pistas": 9
+  },
+  "bajo-club:house": {
+   "bandas": [
+    -5.22,
+    -3.44,
+    -6.73,
+    -15.19,
+    -25.72,
+    -30.8,
+    -37.05,
+    -44.66,
+    -53.77,
+    -59.74
+   ],
+   "movimiento": {
+    "desviacion": 0.57,
+    "arco_0_5_3hz": 20.63,
+    "vibrato_4_8hz": 23.79,
+    "aleteo_8_16hz": 28.13,
+    "salto_del_brillo": 0.0
+   },
+   "clips": 306,
+   "pistas": 12
+  },
+  "bajo-club:techhouse": {
+   "bandas": [
+    -5.97,
+    -2.65,
+    -8.27,
+    -13.58,
+    -20.51,
+    -26.96,
+    -34.3,
+    -44.8,
+    -55.62,
+    -58.85
+   ],
+   "movimiento": {
+    "desviacion": 0.2,
+    "arco_0_5_3hz": 27.22,
+    "vibrato_4_8hz": 24.27,
+    "aleteo_8_16hz": 24.14,
+    "salto_del_brillo": 0.0
+   },
+   "clips": 164,
+   "pistas": 8
+  },
+  "bajo-club:techno": {
+   "bandas": [
+    -7.95,
+    -7.43,
+    -4.26,
+    -6.36,
+    -16.5,
+    -23.19,
+    -24.79,
+    -16.89,
+    -28.51,
+    -56.53
+   ],
+   "movimiento": {
+    "desviacion": 2.69,
+    "arco_0_5_3hz": 28.42,
+    "vibrato_4_8hz": 23.71,
+    "aleteo_8_16hz": 24.93,
+    "salto_del_brillo": 0.0
+   },
+   "clips": 171,
+   "pistas": 9
+  }
+ }
+}

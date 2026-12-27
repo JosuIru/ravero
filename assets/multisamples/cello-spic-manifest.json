@@ -1,0 +1,1836 @@
+{
+ "name": "Cello spiccato (derivado del arco de U Iowa MIS — 3 capas, 2 tomas)",
+ "rootMidi": 59,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público: \"may be downloaded and used for any projects, without restrictions\") (derivado)",
+ "source": "scripts/build/derivar-articulaciones.py spiccato-cello sobre cello",
+ "__derivado": "NO es un spiccato muestreado: es el arco de Iowa recortado a un bote (caída −6/−20/−40 dB a +60/+300/+800 ms), dos tomas por nota. VSCO-2 solo tiene 13 notas de sección.",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_36_v1_rr1.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_36_v1_rr2.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_36_v2_rr1.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 15.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_36_v2_rr2.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 15.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_37_v1_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_37_v1_rr2.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_37_v2_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_37_v2_rr2.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_38_v0_rr1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -45.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_38_v0_rr2.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -45.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_38_v1_rr1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -17.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_38_v1_rr2.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -17.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_38_v2_rr1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -26.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_38_v2_rr2.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -26.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_39_v0_rr1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -44.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_39_v0_rr2.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -44.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_39_v2_rr1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 32.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_39_v2_rr2.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 32.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_40_v0_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -40.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_40_v0_rr2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -40.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_40_v1_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 44.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_40_v1_rr2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 44.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_40_v2_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 42.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_40_v2_rr2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 42.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_41_v0_rr1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_41_v0_rr2.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_41_v1_rr1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 14.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_41_v1_rr2.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 14.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_41_v2_rr1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_41_v2_rr2.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_42_v0_rr1.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 30.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_42_v0_rr2.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 30.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_42_v1_rr1.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_42_v1_rr2.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_42_v2_rr1.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_42_v2_rr2.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_43_v0_rr1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_43_v0_rr2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_43_v1_rr1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.0,
+   "gainMulCapa": 0.554
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_43_v1_rr2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.0,
+   "gainMulCapa": 0.554
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_43_v2_rr1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_43_v2_rr2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_44_v0_rr1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -24.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_44_v0_rr2.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -24.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_44_v1_rr1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 45.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_44_v1_rr2.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 45.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_44_v2_rr1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 29.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_44_v2_rr2.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 29.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_45_v0_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -44.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_45_v0_rr2.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -44.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_45_v2_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_45_v2_rr2.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_46_v0_rr1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 18.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_46_v0_rr2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 18.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_46_v1_rr1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 6.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_46_v1_rr2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 6.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_46_v2_rr1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -15.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_46_v2_rr2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -15.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_47_v0_rr1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 13.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_47_v0_rr2.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 13.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_47_v1_rr1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -12.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_47_v1_rr2.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -12.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_47_v2_rr1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 35.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_47_v2_rr2.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 35.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_48_v0_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 43.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_48_v0_rr2.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 43.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_48_v1_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 30.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_48_v1_rr2.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 30.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_48_v2_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_48_v2_rr2.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_49_v0_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_49_v0_rr2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_49_v1_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 17.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_49_v1_rr2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 17.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_49_v2_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_49_v2_rr2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_50_v0_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 30.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_50_v0_rr2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 30.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_50_v1_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_50_v1_rr2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_50_v2_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 16.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_50_v2_rr2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 16.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_51_v0_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -36.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_51_v0_rr2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -36.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_51_v1_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -9.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_51_v1_rr2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -9.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_51_v2_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_51_v2_rr2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_52_v0_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -37.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_52_v0_rr2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -37.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_52_v1_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 47.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_52_v1_rr2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 47.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_52_v2_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -22.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_52_v2_rr2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -22.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_53_v0_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_53_v0_rr2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_53_v1_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 33.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_53_v1_rr2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 33.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_53_v2_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 40.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_53_v2_rr2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 40.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_54_v0_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -31.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_54_v0_rr2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -31.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_54_v1_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 32.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_54_v1_rr2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 32.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_54_v2_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_54_v2_rr2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_55_v0_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 42.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_55_v0_rr2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 42.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_55_v1_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 17.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_55_v1_rr2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 17.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_55_v2_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_55_v2_rr2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_56_v0_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 26.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_56_v0_rr2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 26.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_56_v2_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_56_v2_rr2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_57_v0_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_57_v0_rr2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_57_v1_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_57_v1_rr2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_57_v2_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_57_v2_rr2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_58_v0_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 28.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_58_v0_rr2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 28.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_58_v1_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_58_v1_rr2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_58_v2_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -19.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_58_v2_rr2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -19.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_59_v0_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -18.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_59_v0_rr2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -18.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_59_v1_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -46.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_59_v1_rr2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -46.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_59_v2_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -48.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_59_v2_rr2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -48.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_60_v1_rr1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -23.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_60_v1_rr2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -23.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_60_v2_rr1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -31.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_60_v2_rr2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -31.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_61_v0_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.599
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_61_v0_rr2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.599
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_61_v1_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -48.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_61_v1_rr2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -48.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_61_v2_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -23.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_61_v2_rr2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -23.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_62_v0_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 24.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_62_v0_rr2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 24.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_62_v1_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -45.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_62_v1_rr2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -45.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_62_v2_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_62_v2_rr2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_63_v0_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_63_v0_rr2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_63_v1_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -6.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_63_v1_rr2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -6.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_63_v2_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_63_v2_rr2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_64_v0_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -8.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_64_v0_rr2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -8.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_64_v1_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -40.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_64_v1_rr2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -40.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_64_v2_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_64_v2_rr2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_65_v0_rr1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -17.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_65_v0_rr2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -17.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_65_v2_rr1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_65_v2_rr2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_66_v0_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 38.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_66_v0_rr2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 38.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_66_v1_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -18.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_66_v1_rr2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -18.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_66_v2_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 28.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_66_v2_rr2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 28.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_67_v0_rr1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 38.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_67_v0_rr2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 38.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_67_v1_rr1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 11.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_67_v1_rr2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 11.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_67_v2_rr1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 24.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_67_v2_rr2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 24.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_68_v2_rr1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 41.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_68_v2_rr2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 41.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_69_v0_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_69_v0_rr2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_69_v1_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 22.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_69_v1_rr2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 22.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_69_v2_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_69_v2_rr2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_70_v0_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -18.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_70_v0_rr2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -18.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_70_v1_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 15.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_70_v1_rr2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 15.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_70_v2_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_70_v2_rr2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_71_v0_rr1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 21.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_71_v0_rr2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 21.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_71_v1_rr1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 30.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_71_v1_rr2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 30.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_72_v0_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_72_v0_rr2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_72_v1_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 39.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_72_v1_rr2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 39.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_72_v2_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_72_v2_rr2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_73_v0_rr1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -34.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_73_v0_rr2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -34.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_73_v2_rr1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 36.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_73_v2_rr2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 36.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_74_v0_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 15.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_74_v0_rr2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 15.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_74_v2_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 25.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_74_v2_rr2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 25.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_75_v0_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 19.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_75_v0_rr2.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 19.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_76_v0_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -15.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_76_v0_rr2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -15.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_76_v2_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -11.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_76_v2_rr2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -11.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_77_v0_rr1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -46.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_77_v0_rr2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -46.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_77_v2_rr1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_77_v2_rr2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_78_v0_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_78_v0_rr2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_78_v2_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -24.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_78_v2_rr2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -24.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_79_v0_rr1.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -28.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_79_v0_rr2.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -28.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_79_v2_rr1.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_79_v2_rr2.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_80_v0_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -26.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_80_v0_rr2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -26.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_80_v2_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_80_v2_rr2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_81_v2_rr1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 34.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/cello-spic-iowa/cello-spic-iowa-iowa_81_v2_rr2.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 34.5
+  }
+ ],
+ "__sustituye": "Cello spiccato (VSCO-2 CE, sección — 2 capas, 2 tomas) — sustituido el 2026-10-21 por la derivación del arco de Iowa (44/46 notas cromáticas frente a 13-15 a tres semitonos). Anterior: Cello spiccato (VSCO-2 CE, sección — 2 capas, 2 tomas) — Philharmonia Orchestra: su licencia permite USAR los samples pe",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 2 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -5 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

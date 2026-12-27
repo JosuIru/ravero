@@ -1,0 +1,14 @@
+{
+  "nota": "Gestos que salen iguales en todas las canciones de un género y NO son fórmula: son el idioma o una decisión tomada con el usuario. formulas-entre-canciones.js los aparta del recuento. Cada fila: gesto (expresión regular sobre el nombre del gesto), genero opcional (alternativas separadas por |) y razón obligatoria.",
+  "idioma": [
+    { "gesto": "^ritmo:(chords|guitar_rhythm|keys):", "genero": "reggae|ska", "razon": "el skank: el acorde a contratiempo es el género, no un gesto de la canción (mapa del 11-19)" },
+    { "gesto": "^ritmo:guitar_rhythm:", "genero": "jazz|gypsyswing", "razon": "la guitarra rítmica a cuatro negras por compás es el acompañamiento de swing (mapa del 11-19)" },
+    { "gesto": "^ritmo:pad:", "razon": "un colchón es una nota tenida por compás: su «ritmo» es el mismo en cualquier canción y no es un gesto (primera pasada, 11-19: trance y blues)" },
+    { "gesto": "^ritmo:bass_synth:", "genero": "drumandbass", "razon": "el sub tenido una nota por compás debajo del reese: el movimiento lo lleva el reese, que sí cambia de canción a canción (mapa del 11-19)" },
+    { "gesto": "^rellenos:", "genero": "trance|hardtechno|psytrance|techno|goa|house|deephouse|techhouse|acid|minimal|industrial|gabber|hardcore|dark|drumandbass", "razon": "en el club el relleno en el último compás de la frase de ocho es la puntuación que anuncia el cambio (a la pista y al DJ); que caiga ahí en todas las canciones es el idioma (mapa del 11-19)" },
+    { "gesto": "^cuántos:break$", "genero": "trance", "razon": "el gran break único es el género (por eso trance se queda fuera de las rupturas de la forma; varía con los viajes)" },
+    { "gesto": "^duración:(peak|final)$", "genero": "celtic", "razon": "la tonada va en partes de ocho compases que se repiten: el pico dura una parte (16), como la vuelta de doce en blues" },
+    { "gesto": "^(duración:peak|cuántos:peak)$", "genero": "hiphop", "razon": "el estribillo (hook) de ocho compases, dos o tres por canción entre versos de dieciséis, es la forma del hiphop" },
+    { "gesto": "^duración:(peak|intro|final)$", "genero": "blues", "razon": "el blues va en vueltas de doce compases: el solo y los versos duran lo que dura la vuelta (forma-por-secciones.js)" }
+  ]
+}

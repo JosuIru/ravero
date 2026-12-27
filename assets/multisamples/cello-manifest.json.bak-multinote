@@ -1,0 +1,14 @@
+{
+  "name": "Cello",
+  "rootMidi": 55,
+  "files": [
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulC.C2B2.mono.wav", "midi": 36, "midiHigh": 47, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulG.G2Gb3.mono.wav", "midi": 43, "midiHigh": 54, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulC.C3C4.mono.wav", "midi": 48, "midiHigh": 60, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulD.D3Db4.mono.wav", "midi": 50, "midiHigh": 61, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulG.G3G4.mono.wav", "midi": 55, "midiHigh": 67, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulA.A3Ab4.mono.wav", "midi": 57, "midiHigh": 68, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulD.D4D5.mono.wav", "midi": 62, "midiHigh": 74, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/cello/Cello.arco.mf.sulA.A4A5.mono.wav", "midi": 69, "midiHigh": 81, "velLow": 1, "velHigh": 127 }
+  ]
+}

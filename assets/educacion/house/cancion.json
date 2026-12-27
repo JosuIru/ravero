@@ -1,0 +1,552 @@
+{
+ "clave": "house",
+ "nombre": "House",
+ "genero": "house",
+ "cara": "jackin",
+ "bpm": 124,
+ "escala": "minor",
+ "raizBase": 43,
+ "segundos": 64,
+ "pistas": {
+  "bass": "sub",
+  "instrument": "wt-pluck",
+  "theremin": "theremin",
+  "sawblade": "supersaw",
+  "pad": "pad",
+  "chords": "rhodes",
+  "synth_stab": "fm-epiano",
+  "lead": "pluck"
+ },
+ "compases": [
+  {
+   "numero": 1,
+   "segundo": 0,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 2,
+   "segundo": 1.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 3,
+   "segundo": 3.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 4,
+   "segundo": 5.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 5,
+   "segundo": 7.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 6,
+   "segundo": 9.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 7,
+   "segundo": 11.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 8,
+   "segundo": 13.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 9,
+   "segundo": 15.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 10,
+   "segundo": 17.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 11,
+   "segundo": 19.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 12,
+   "segundo": 21.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 13,
+   "segundo": 23.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 14,
+   "segundo": 25.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 15,
+   "segundo": 27.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 16,
+   "segundo": 29.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 17,
+   "segundo": 31.875,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 18,
+   "segundo": 33.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 19,
+   "segundo": 35.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 20,
+   "segundo": 37.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 21,
+   "segundo": 39.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 22,
+   "segundo": 41.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 23,
+   "segundo": 43.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 24,
+   "segundo": 45.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 25,
+   "segundo": 47.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 26,
+   "segundo": 49.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 27,
+   "segundo": 51.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 28,
+   "segundo": 53.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 29,
+   "segundo": 55.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 30,
+   "segundo": 57.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 31,
+   "segundo": 59.875,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 32,
+   "segundo": 61.875,
+   "fase": "groove",
+   "seccion": ""
+  }
+ ],
+ "grupos": [
+  {
+   "clave": "bateria",
+   "nombre": "Batería",
+   "archivo": "bateria.mp3",
+   "pistas": [
+    "kick",
+    "snare",
+    "hihat",
+    "clap"
+   ],
+   "instrumentos": [],
+   "energiaPorCompas": [
+    0.486,
+    0.478,
+    0.497,
+    0.515,
+    0.56,
+    0.53,
+    0.528,
+    0.519,
+    0.587,
+    0.553,
+    0.561,
+    0.561,
+    0.568,
+    0.569,
+    0.565,
+    0.585,
+    0.598,
+    0.827,
+    0.889,
+    0.904,
+    0.931,
+    0.94,
+    0.915,
+    0.94,
+    0.94,
+    0.966,
+    0.947,
+    0.969,
+    0.99,
+    0.953,
+    1,
+    0.963
+   ],
+   "suena": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 1,
+   "silencioso": false
+  },
+  {
+   "clave": "bajo",
+   "nombre": "Bajo",
+   "archivo": "bajo.mp3",
+   "pistas": [
+    "bass"
+   ],
+   "instrumentos": [
+    "sub"
+   ],
+   "energiaPorCompas": [
+    0.712,
+    0.531,
+    0.554,
+    0.609,
+    0.593,
+    0.419,
+    0.432,
+    0.44,
+    0.419,
+    0.444,
+    0.433,
+    0.45,
+    0.436,
+    0.421,
+    0.447,
+    0.459,
+    0.46,
+    0.941,
+    0.97,
+    0.922,
+    0.968,
+    0.957,
+    0.992,
+    0.92,
+    0.984,
+    0.959,
+    1,
+    0.914,
+    0.974,
+    0.959,
+    0.97,
+    0.893
+   ],
+   "suena": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 1,
+   "silencioso": false
+  },
+  {
+   "clave": "acompanamiento",
+   "nombre": "Acompañamiento",
+   "archivo": "acompanamiento.mp3",
+   "pistas": [
+    "instrument",
+    "chords",
+    "pad",
+    "synth_stab"
+   ],
+   "instrumentos": [
+    "wt-pluck",
+    "rhodes",
+    "pad",
+    "fm-epiano"
+   ],
+   "energiaPorCompas": [
+    0.87,
+    0.435,
+    0.024,
+    0.029,
+    0.029,
+    0.024,
+    0.029,
+    0.024,
+    0.024,
+    0.029,
+    0.9,
+    0.719,
+    0.865,
+    0.716,
+    1,
+    0.732,
+    0.724,
+    0.425,
+    0.538,
+    0.484,
+    0.251,
+    0.492,
+    0.554,
+    0.536,
+    0.261,
+    0.507,
+    0.584,
+    0.545,
+    0.299,
+    0.523,
+    0.574,
+    0.53
+   ],
+   "suena": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 1,
+   "silencioso": false
+  },
+  {
+   "clave": "melodia",
+   "nombre": "Melodía",
+   "archivo": "melodia.mp3",
+   "pistas": [
+    "lead",
+    "theremin",
+    "sawblade"
+   ],
+   "instrumentos": [
+    "pluck"
+   ],
+   "energiaPorCompas": [
+    0.653,
+    0.895,
+    0.733,
+    0.897,
+    0.897,
+    0.733,
+    0.897,
+    0.733,
+    0.733,
+    0.897,
+    0.733,
+    0.733,
+    0.897,
+    0.733,
+    0.897,
+    0.897,
+    0.733,
+    0.897,
+    0.733,
+    0.733,
+    0.897,
+    0.733,
+    0.733,
+    0.897,
+    0.733,
+    0.897,
+    0.897,
+    0.733,
+    0.897,
+    0.733,
+    0.786,
+    1
+   ],
+   "suena": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 1,
+   "silencioso": false
+  }
+ ],
+ "pistasSinGrupo": [],
+ "unionIgualAMezcla": false,
+ "diferenciaUnionMezclaDb": -29.4
+}

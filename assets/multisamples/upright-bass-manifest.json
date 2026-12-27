@@ -1,0 +1,213 @@
+{
+ "name": "Contrabajo Real PIZZICATO (U Iowa)",
+ "rootMidi": 24,
+ "velocityLayers": false,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_27.wav",
+   "midi": 27,
+   "midiHigh": 27,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_28.wav",
+   "midi": 28,
+   "midiHigh": 29,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass/upright-bass_30d.flac",
+   "midi": 30,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 30
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_31.wav",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_32.wav",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_33.wav",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_34.wav",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_47.wav",
+   "midi": 47,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_36.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_37.wav",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_38.wav",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_51.wav",
+   "midi": 51,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_52.wav",
+   "midi": 52,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_41.wav",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_42.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 12.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_43.wav",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_44.wav",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_45.wav",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_58.wav",
+   "midi": 58,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_48.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_49.wav",
+   "midi": 49,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass/upright-bass_51d.flac",
+   "midi": 51,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 52
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_53.wav",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_54.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_55.wav",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_56.wav",
+   "midi": 56,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass/upright-bass_58d.flac",
+   "midi": 58,
+   "velLow": 1,
+   "velHigh": 127,
+   "midiHigh": 58
+  },
+  {
+   "file": "assets/multisamples/ready-lite/upright-bass-pizz/pizz_59.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ],
+ "__nota": "Densificado 3 zonas via rubberband (densify-bank.py, hueco-max 2).",
+ "_notas": [
+  "2026-08-31: midis corregidos tras MEDIR el pitch real por autocorrelacion. Estas entradas declaraban una octava por debajo/encima de lo que suenan: al pedir esa nota el sampler las reproducia SIN transponer y salia un gallo de octava en mitad de la frase. Control: en el mismo banco, las muestras con nombre discrepante que SI median lo declarado se dejaron intactas."
+ ],
+ "license": "U Iowa MIS (dominio público, informal)",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo"
+}

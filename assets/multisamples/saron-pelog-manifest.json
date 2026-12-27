@@ -1,0 +1,105 @@
+{
+ "name": "Saron y demung (gamelan de Java, pelog de 7 notas, CC0)",
+ "rootMidi": 74,
+ "license": "CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas (afinación pelog propia: cada tecla en su ranura MIDI, sin corregir a 12-TET): Freesound 398 (tedthetrumpet); Freesound 29659 (tedthetrumpet); Freesound 399 (tedthetrumpet); Freesound 29660 (tedthetrumpet); Freesound 400 (tedthetrumpet); Freesound 29661 (tedthetrumpet); Freesound 401 (tedthetrumpet); Freesound 29662 (tedthetrumpet); Freesound 402 (tedthetrumpet); Freesound 29663 (tedthetrumpet); Freesound 403 (tedthetrumpet); Freesound 29664 (tedthetrumpet); Freesound 404 (tedthetrumpet); Freesound 29658 (tedthetrumpet)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-1.wav",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-2.wav",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-3.wav",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-4.wav",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-5.wav",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-6.wav",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/demung-7.wav",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-1.wav",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-2.wav",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-3.wav",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-4.wav",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-5.wav",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-6.wav",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/saron-pelog/saron-7.wav",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ]
+}

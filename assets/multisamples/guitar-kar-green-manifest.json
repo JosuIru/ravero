@@ -1,0 +1,2611 @@
+{
+  "name": "guitar-kar-green",
+  "license": "CC0 1.0 — Karoryfer Shinyguitar",
+  "source": "github.com/sfzinstruments/karoryfer.shinyguitar (LICENSE CC0 en assets/multisamples/raw/karoryfer-shinyguitar/Shinyguitar/LICENSE)",
+  "rootMidi": 64,
+  "velocityLayers": true,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_p_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_p_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 6.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_mf_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_mf_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_mf_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_mf_rr4.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_f_rr1.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_f_rr2.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_f_rr3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e3_f_rr4.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_p_rr1.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 16.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_p_rr2.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 16.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_mf_rr1.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 19.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_mf_rr2.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 18.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_mf_rr3.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 17.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_mf_rr4.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 17.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_f_rr1.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 16.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_f_rr2.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 14.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_f_rr3.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 15.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f3_f_rr4.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 14.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_p_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 25.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_p_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 26.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_mf_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 22.7,
+      "gainMul": 1.015
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_mf_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 25.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_mf_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 23.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_mf_rr4.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 24.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_f_rr1.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 28.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_f_rr2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 26.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_f_rr3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb3_f_rr4.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 25.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_p_rr1.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 14.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_p_rr2.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 15.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_mf_rr1.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_mf_rr2.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 14.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_mf_rr3.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 14.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_mf_rr4.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 15.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_f_rr1.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 16.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_f_rr2.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 16.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_f_rr3.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 17.5,
+      "gainMul": 1.016
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g3_f_rr4.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 15.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_p_rr1.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 13.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_p_rr2.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 13.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_mf_rr1.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 14.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_mf_rr2.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 14.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_mf_rr3.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 13.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_mf_rr4.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 14.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_f_rr1.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 14.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_f_rr2.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 13.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_f_rr3.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 13.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab3_f_rr4.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 14.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_p_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_p_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_mf_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_mf_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_mf_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_mf_rr4.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_f_rr1.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_f_rr2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_f_rr3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a3_f_rr4.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_p_rr1.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_p_rr2.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_mf_rr1.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_mf_rr2.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_mf_rr3.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_mf_rr4.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_f_rr1.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 13.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_f_rr2.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 14.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_f_rr3.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb3_f_rr4.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_p_rr1.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 11.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_p_rr2.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 9.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_mf_rr1.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_mf_rr2.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_mf_rr3.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_mf_rr4.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_f_rr1.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 12.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_f_rr2.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_f_rr3.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b3_f_rr4.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_p_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 8.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_p_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 8.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_mf_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_mf_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_mf_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_mf_rr4.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 8.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_f_rr1.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_f_rr2.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_f_rr3.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c4_f_rr4.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_p_rr1.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_p_rr2.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_mf_rr1.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_mf_rr2.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_mf_rr3.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 8.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_mf_rr4.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_f_rr1.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_f_rr2.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_f_rr3.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db4_f_rr4.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_p_rr1.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_p_rr2.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 5.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_mf_rr1.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_mf_rr2.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_mf_rr3.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_mf_rr4.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_f_rr1.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_f_rr2.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_f_rr3.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d4_f_rr4.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_p_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 7.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_p_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 7.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_mf_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_mf_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_mf_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_mf_rr4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_f_rr1.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_f_rr2.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_f_rr3.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb4_f_rr4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_p_rr1.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 14.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_p_rr2.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 12.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_mf_rr1.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_mf_rr2.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 8.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_mf_rr3.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_mf_rr4.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_f_rr1.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_f_rr2.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_f_rr3.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e4_f_rr4.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_p_rr1.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 8.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_p_rr2.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_mf_rr1.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_mf_rr2.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_mf_rr3.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_mf_rr4.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_f_rr1.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_f_rr2.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_f_rr3.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f4_f_rr4.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_p_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 6.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_p_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 6.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_mf_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_mf_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_mf_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_mf_rr4.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_f_rr1.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_f_rr2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_f_rr3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb4_f_rr4.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_p_rr1.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 9.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_p_rr2.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 9.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_mf_rr1.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_mf_rr2.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_mf_rr3.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_mf_rr4.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_f_rr1.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_f_rr2.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_f_rr3.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g4_f_rr4.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_p_rr1.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 10.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_p_rr2.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 10.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_mf_rr1.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.4,
+      "gainMul": 1.032
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_mf_rr2.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_mf_rr3.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_mf_rr4.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.4,
+      "gainMul": 0.924
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_f_rr1.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 12.8,
+      "gainMul": 1.039
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_f_rr2.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 12.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_f_rr3.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 11.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab4_f_rr4.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 11.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_p_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 11.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_p_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 11.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_mf_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_mf_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_mf_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_mf_rr4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 11.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_f_rr1.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_f_rr2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 11.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_f_rr3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 11.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a4_f_rr4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 11.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_p_rr1.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 10.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_p_rr2.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 10.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_mf_rr1.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 10.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_mf_rr2.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_mf_rr3.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_mf_rr4.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_f_rr1.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_f_rr2.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 10.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_f_rr3.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb4_f_rr4.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 9.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_p_rr1.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 6.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_p_rr2.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_mf_rr1.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_mf_rr2.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_mf_rr3.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_mf_rr4.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_f_rr1.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_f_rr2.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_f_rr3.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b4_f_rr4.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 5.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_p_rr1.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_p_rr2.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 10.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_mf_rr1.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_mf_rr2.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_mf_rr3.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_mf_rr4.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 8.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_f_rr1.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_f_rr2.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_f_rr3.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db5_f_rr4.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_p_rr1.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 8.7,
+      "gainMul": 0.97
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_p_rr2.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 9.2,
+      "gainMul": 1.031
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_mf_rr1.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_mf_rr2.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_mf_rr3.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 9.1,
+      "gainMul": 1.044
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_mf_rr4.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.9,
+      "gainMul": 0.95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_f_rr1.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_f_rr2.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_f_rr3.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d5_f_rr4.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_p_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 6.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_p_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_mf_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_mf_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_mf_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_mf_rr4.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_f_rr1.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_f_rr2.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_f_rr3.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb5_f_rr4.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_mf_rr1.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_mf_rr2.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_mf_rr3.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_mf_rr4.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_f_rr1.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_f_rr2.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_f_rr3.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e5_f_rr4.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_p_rr1.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 42,
+      "centsDeAfinacion": 7.0,
+      "gainMul": 0.913
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_p_rr2.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 42,
+      "gainMul": 1.095
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_mf_rr1.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_mf_rr2.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_mf_rr3.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_mf_rr4.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 43,
+      "velHigh": 84,
+      "gainMul": 1.097
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_f_rr1.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_f_rr2.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_f_rr3.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_f5_f_rr4.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_mf_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_mf_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_mf_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_mf_rr4.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_f_rr1.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 85,
+      "velHigh": 127,
+      "gainMul": 1.074
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_f_rr2.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_f_rr3.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_gb5_f_rr4.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_mf_rr1.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_mf_rr2.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_mf_rr3.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_mf_rr4.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": 6.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_f_rr1.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_f_rr2.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_f_rr3.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_g5_f_rr4.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_mf_rr1.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 43,
+      "velHigh": 84,
+      "gainMul": 0.998
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_mf_rr2.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_mf_rr3.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_mf_rr4.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 43,
+      "velHigh": 84,
+      "gainMul": 1.08
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_f_rr1.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_f_rr2.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_f_rr3.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_ab5_f_rr4.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_mf_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_mf_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_mf_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_mf_rr4.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_f_rr1.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_f_rr2.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_f_rr3.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_a5_f_rr4.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_mf_rr1.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_mf_rr2.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_mf_rr3.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_mf_rr4.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_f_rr1.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_f_rr2.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_f_rr3.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_bb5_f_rr4.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_p_rr1.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_p_rr2.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_mf_rr1.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_mf_rr2.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_mf_rr3.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_mf_rr4.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 43,
+      "velHigh": 84,
+      "gainMul": 1.042
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_f_rr1.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_f_rr2.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_f_rr3.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_b5_f_rr4.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_mf_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_mf_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_mf_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_mf_rr4.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 43,
+      "velHigh": 84,
+      "gainMul": 1.035
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_f_rr1.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_f_rr2.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_f_rr3.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_c6_f_rr4.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_mf_rr1.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_mf_rr2.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_mf_rr3.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_mf_rr4.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_f_rr1.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 85,
+      "velHigh": 127,
+      "gainMul": 1.038
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_f_rr2.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_f_rr3.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_db6_f_rr4.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_mf_rr1.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_mf_rr2.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_mf_rr3.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_mf_rr4.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_f_rr1.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_f_rr2.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_f_rr3.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_d6_f_rr4.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_mf_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_mf_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_mf_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_mf_rr4.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_f_rr1.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_f_rr2.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_f_rr3.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_eb6_f_rr4.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_mf_rr1.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": -5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_mf_rr2.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": -5.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_mf_rr3.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 43,
+      "velHigh": 84,
+      "centsDeAfinacion": -5.3,
+      "gainMul": 0.914
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_mf_rr4.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 43,
+      "velHigh": 84
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_f_rr1.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_f_rr2.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": -5.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_f_rr3.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": -6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-green/twang_e6_f_rr4.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 85,
+      "velHigh": 127,
+      "centsDeAfinacion": -6.2
+    }
+  ],
+  "__fuera": "2026-10-22: fuera la capa p de las notas agudas que pica por debajo de -38 dBFS (10 dB menos que la p de guitar-kar-black y 20 dB menos que la p de sus propias graves: a velocidad baja el agudo era inaudible; la capa mf cubre el hueco): twang_e5_p_rr1.flac (64, pico -45 dBFS); twang_gb5_p_rr1.flac (66, pico -40 dBFS); twang_g5_p_rr1.flac (67, pico -41 dBFS); twang_ab5_p_rr1.flac (68, pico -42 dBFS); twang_a5_p_rr1.flac (69, pico -46 dBFS); twang_bb5_p_rr1.flac (70, pico -40 dBFS); twang_c6_p_rr1.flac (72, pico -41 dBFS); twang_db6_p_rr1.flac (73, pico -43 dBFS); twang_d6_p_rr1.flac (74, pico -40 dBFS); twang_eb6_p_rr1.flac (75, pico -40 dBFS)"
+}

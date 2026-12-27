@@ -1,0 +1,44 @@
+{
+ "name": "Acoustic Drums",
+ "rootMidi": 36,
+ "type": "drums",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/drums-acoustic/kick.ogg",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/drums-acoustic/snare.ogg",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/drums-acoustic/clap.ogg",
+   "midi": 39,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/drums-acoustic/hihat-close.ogg",
+   "midi": 42,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/drums-acoustic/hihat-open.ogg",
+   "midi": 46,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ],
+ "license": "CC0 1.0 — Virtuosity Drums / Swirly Drums (Karoryfer)",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo"
+}

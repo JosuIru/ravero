@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitor del motor · Ravero</title>
+<meta name="description" content="Segunda pantalla: quién compone, quién vigila y quién baja el volumen en cada momento de la canción; qué suena, qué queda tapado, qué no llega y qué sobra.">
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:"Atkinson";src:url(assets/fonts/AtkinsonHyperlegible-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson";src:url(assets/fonts/AtkinsonHyperlegible-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Unica";src:url(assets/fonts/UnicaOne-Regular.woff2) format("woff2");font-display:swap}
+/* Paleta de sala a oscuras: tinta índigo de fondo (no negro), y un color por FAMILIA de
+   pista — el mismo en el río, en la lista y en los hallazgos, para que el ojo aprenda
+   "ámbar = ritmo" sin leer. Los tres estados de fallo tienen color propio y nada más lo usa. */
+:root{
+  --noche:#0d0f2e; --noche-2:#14173f; --noche-3:#1c2152; --hilo:#2a3068;
+  --texto:#e8e9f4; --tenue:#9ba1cb; --apagado:#5d6394;
+  --ritmo:#ffb04a; --grave:#ef4f86; --armonia:#46c2d8; --melodia:#f5df6e; --color:#a58bff;
+  --nollega:#ff5b5b; --sobra:#ff9b3d; --tapada:#7f86b8; --pisada:#e86bff;
+  --radio:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--noche);color:var(--texto);font:16px/1.5 "Atkinson",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--melodia);outline-offset:2px}
+
+.marco{display:grid;height:100vh;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto minmax(0,1fr) 148px;
+  grid-template-areas:"cabecera cabecera" "rio lateral" "rio pie"}
+body.escena .marco{grid-template-columns:minmax(0,1fr) 0;grid-template-rows:auto minmax(0,1fr) 0}
+body.escena .lateral,body.escena .pie{display:none}
+/* Incrustado en Ravero Imagen (?incrustado=1): la pantalla de la sala no lleva botones ni ventanas. */
+body.incrustado .derecha,body.incrustado .vacio button,body.incrustado .ficha,body.incrustado .marca,body.incrustado .otra{display:none!important}
+
+/* CABECERA: el nombre del género es la única tipografía de exhibición de la página. */
+.cabecera{grid-area:cabecera;display:flex;align-items:flex-end;gap:28px;padding:14px 22px 10px;border-bottom:1px solid var(--hilo);flex-wrap:nowrap}
+.derecha{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+@media (max-width:1100px){.cabecera{flex-wrap:wrap}.derecha{align-items:flex-start}}
+.genero{font-family:"Unica",sans-serif;font-size:56px;line-height:.9;letter-spacing:1px;margin:0;color:var(--texto);text-transform:lowercase}
+.cara{font-family:"Unica",sans-serif;font-size:24px;color:var(--tenue);margin-left:-14px;text-transform:lowercase}
+.datos{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:flex-end;flex:1;min-width:0}
+.dato{display:flex;flex-direction:column;min-width:52px}
+.dato b{font-size:26px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.dato span{font-size:13px;color:var(--tenue)}
+.seccion b{color:var(--melodia)}
+.energia{width:120px;height:8px;border-radius:4px;background:var(--noche-3);overflow:hidden;margin-top:9px}
+.energia i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--armonia),var(--melodia),var(--sobra));transition:width .5s}
+.mandos{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.mandos button{background:var(--noche-2);border:1px solid var(--hilo);border-radius:8px;padding:6px 11px;cursor:pointer;font-size:14px}
+.mandos button[aria-pressed="true"]{border-color:var(--melodia);color:var(--melodia)}
+.conexion{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--tenue)}
+.conexion i{width:10px;height:10px;border-radius:50%;background:var(--apagado)}
+.conexion.viva i{background:#5be3a0;box-shadow:0 0 10px #5be3a0}
+.conexion.demo i{background:var(--color);box-shadow:0 0 10px var(--color)}
+
+.rio{grid-area:rio;position:relative;min-height:0}
+.rio canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vacio{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:24px;color:var(--tenue)}
+.vacio h2{font-family:"Unica",sans-serif;font-weight:400;font-size:40px;color:var(--texto);margin:0 0 8px;text-transform:lowercase}
+.vacio p{max-width:56ch;margin:6px auto}
+.vacio button{margin-top:14px;background:var(--color);color:var(--noche);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+.rio.sin-datos .vacio{display:grid}
+
+.lateral{grid-area:lateral;border-left:1px solid var(--hilo);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.lateral h3,.pie h3{font-size:14px;font-weight:700;color:var(--tenue);margin:0 0 8px}
+.mando{padding:14px 16px;border-bottom:1px solid var(--hilo)}
+.cadena{display:grid;gap:6px}
+.eslabon{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:baseline;padding:5px 8px;border-radius:8px;background:var(--noche-2);transition:background .6s,box-shadow .6s}
+.eslabon .rol{font-size:13px;color:var(--tenue)}
+.eslabon .quien{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eslabon .que{grid-column:2;font-size:13px;color:var(--tenue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eslabon.encendido{background:var(--noche-3);box-shadow:inset 3px 0 0 var(--melodia)}
+.hallazgos{padding:14px 16px;overflow:auto;flex:1;min-height:0}
+.hallazgos .cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hallazgos .cabeza button{background:none;border:1px solid var(--hilo);border-radius:7px;padding:3px 9px;font-size:13px;cursor:pointer;color:var(--tenue)}
+.hallazgo{border-left:3px solid var(--tapada);padding:6px 10px;margin:0 0 8px;background:var(--noche-2);border-radius:0 8px 8px 0;cursor:pointer}
+.hallazgo[data-tipo="nollega"]{border-color:var(--nollega)}
+.hallazgo[data-tipo="sobra"]{border-color:var(--sobra)}
+.hallazgo[data-tipo="pisada"]{border-color:var(--pisada)}
+.hallazgo .titulo{font-weight:700;font-size:15px}
+.hallazgo .detalle{font-size:13px;color:var(--tenue)}
+.hallazgo .cuenta{float:right;font-size:13px;color:var(--tenue);font-variant-numeric:tabular-nums}
+.hallazgo.vivo{background:var(--noche-3)}
+.sin-hallazgos{color:var(--apagado);font-size:14px}
+
+.pie{grid-area:pie;border-top:1px solid var(--hilo);border-left:1px solid var(--hilo);padding:12px 16px;overflow:hidden;display:flex;flex-direction:column}
+.explica{font-size:15px;line-height:1.45;overflow:auto}
+.explica p{margin:0 0 6px}
+.explica .clave{color:var(--melodia);font-weight:700}
+
+/* La ficha de una pista: se abre al tocar su carril del río. */
+.ficha{position:absolute;left:16px;bottom:16px;width:min(440px,calc(100% - 32px));max-height:70%;overflow:auto;background:rgba(20,23,63,.96);border:1px solid var(--hilo);border-radius:var(--radio);padding:14px 16px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ficha.abierta{display:block}
+.ficha h4{margin:0 0 4px;font-size:20px}
+.ficha .cerrar{position:absolute;right:10px;top:8px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--tenue)}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;font-size:14px}
+.ficha dt{color:var(--tenue)}
+.ficha dd{margin:0;font-variant-numeric:tabular-nums}
+.ficha ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+
+.mandos .marcar{border-color:#fff;color:#fff;font-weight:700}
+.nota-cancion{display:inline-flex;align-items:center;gap:3px;margin-right:6px}
+.nota-cancion .pregunta{color:var(--tenue);font-size:13px;margin-right:2px}
+.nota-cancion button{min-width:28px;padding-left:6px;padding-right:6px}
+.nota-cancion button.puesta{background:#fff;color:var(--noche);border-color:#fff;font-weight:700}
+body.incrustado .nota-cancion{display:none!important}
+.marca{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:rgba(20,23,63,.98);border:1px solid #fff;border-radius:var(--radio);padding:14px 16px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.marca.abierta{display:block}
+.marca h4{margin:0 0 4px;font-size:18px}
+.marca p{margin:0 0 8px;color:var(--tenue);font-size:14px}
+.marca textarea{width:100%;background:var(--noche);color:var(--texto);border:1px solid var(--hilo);border-radius:8px;padding:8px;font:inherit;resize:vertical}
+.marca .acciones{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.marca .acciones button{background:var(--noche-2);border:1px solid var(--hilo);border-radius:8px;padding:6px 12px;cursor:pointer}
+.marca .acciones .principal{background:#fff;color:var(--noche);border-color:#fff;font-weight:700}
+.marca .resultado{margin:8px 0 0;color:var(--melodia)}
+.otra{position:absolute;right:16px;top:16px;width:min(340px,calc(100% - 32px));background:rgba(20,23,63,.97);border:1px solid var(--hilo);border-radius:var(--radio);padding:14px 16px;display:none;box-shadow:0 18px 50px rgba(0,0,0,.45);font-size:14px}
+.otra.abierta{display:block}
+.otra h4{margin:0 0 6px;font-size:17px}
+.otra .qr{background:#fff;border-radius:8px;padding:8px;margin:10px auto;width:220px}
+.otra .qr svg{display:block;width:100%;height:auto}
+.otra input{width:100%;background:var(--noche);color:var(--texto);border:1px solid var(--hilo);border-radius:6px;padding:6px;font:inherit;font-size:12px}
+.otra p{margin:6px 0;color:var(--tenue)}
+.otra .aviso{color:var(--sobra)}
+@media (max-width:900px){
+  .marco{grid-template-columns:1fr;grid-template-rows:auto minmax(300px,1fr) auto auto;grid-template-areas:"cabecera" "rio" "lateral" "pie";height:auto;min-height:100vh}
+  html,body{overflow:auto}
+  .lateral{border-left:0;border-top:1px solid var(--hilo);max-height:none}
+  .genero{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){.energia i,.eslabon{transition:none}}
+</style>
+</head>
+<body>
+<div class="marco">
+  <header class="cabecera">
+    <h1 class="genero" id="genero">ravero</h1>
+    <div class="cara" id="cara"></div>
+    <div class="datos">
+      <div class="dato seccion"><b id="seccion">—</b><span>sección</span></div>
+      <div class="dato"><b id="compas">—</b><span>compás</span></div>
+      <div class="dato"><b id="bpm">—</b><span>bpm</span></div>
+      <div class="dato"><b id="tono">—</b><span>tonalidad</span></div>
+      <div class="dato"><b id="acorde">—</b><span>acorde</span></div>
+      <div class="dato"><div class="energia"><i id="energia"></i></div><span>energía</span></div>
+    </div>
+    <div class="derecha">
+      <div class="mandos" role="group" aria-label="Vista">
+        <span class="nota-cancion" id="nota-cancion" role="group" aria-label="¿Te ha llegado esta canción?" title="¿Te ha llegado esta canción? Del 1 (nada) al 5 (me ha emocionado). Teclas 1-5. Se guarda con su género, cara y semilla para volver a oírla.">
+          <span class="pregunta">¿Te llega?</span><button data-nota="1">1</button><button data-nota="2">2</button><button data-nota="3">3</button><button data-nota="4">4</button><button data-nota="5">5</button>
+        </span>
+        <button id="btn-marcar" class="marcar" title="Algo suena raro: guarda el último minuto con tu nota (M)">Marcar</button>
+        <button id="btn-frecuencias" aria-pressed="false" title="Quién ocupa cada octava y dónde chocan (H)">Frecuencias</button>
+        <button id="btn-escena" aria-pressed="false" title="Solo el río, para proyectar (E)">Escena</button>
+        <button id="btn-aprender" aria-pressed="true" title="Explicaciones de cada papel (A)">Aprender</button>
+        <button id="btn-pausa" aria-pressed="false" title="Congelar el río para mirarlo (espacio)">Pausa</button>
+        <button id="btn-otra" aria-expanded="false" title="Ver este monitor en un móvil, una tele u otro ordenador">Otra pantalla</button>
+      </div>
+      <div class="conexion" id="conexion"><i></i><span>buscando Ravero…</span></div>
+    </div>
+  </header>
+
+  <main class="rio sin-datos" id="rio">
+    <canvas id="lienzo" aria-label="Río de pistas: cada banda es una pista, su grosor el volumen, cada chispa una nota"></canvas>
+    <div class="vacio">
+      <div>
+        <h2>esperando a que suene</h2>
+        <p id="vacio-como">Abre Ravero en otra pestaña de este navegador, en esta misma dirección, y dale al play. Esta pantalla se enciende sola.</p>
+        <p id="vacio-demo">Mientras tanto, la demostración enseña cómo se lee.</p>
+        <button id="btn-demo">Ver la demostración</button>
+      </div>
+    </div>
+    <section class="ficha" id="ficha" aria-live="polite"></section>
+    <section class="otra" id="otra" aria-live="polite"></section>
+    <form class="marca" id="marca" autocomplete="off">
+      <h4>¿Qué has oído?</h4>
+      <p>Se guarda el último minuto tal como estaba en el momento de pulsar, con tu nota.</p>
+      <textarea id="nota-marca" rows="3" placeholder="El solista desaparece · suena embarrado · el bajo no se oye…"></textarea>
+      <div class="acciones"><button type="button" id="btn-cancelar-marca">Cancelar</button><button type="submit" class="principal">Guardar marca</button></div>
+      <p class="resultado" id="resultado-marca" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <aside class="lateral">
+    <section class="mando">
+      <h3>Quién manda ahora</h3>
+      <div class="cadena" id="cadena"></div>
+    </section>
+    <section class="hallazgos">
+      <div class="cabeza"><h3>Lo que falla</h3><button id="btn-guardar" title="Descarga el informe de esta sesión (y lo deja en reports/ si el servidor de desarrollo está detrás)">Guardar informe</button></div>
+      <div id="lista-hallazgos"><p class="sin-hallazgos">Nada todavía. Aquí se apunta lo que no llega, lo tapado, lo que sobra y lo que se pisan dos.</p></div>
+    </section>
+  </aside>
+
+  <footer class="pie">
+    <h3 id="titulo-explica">Qué está pasando</h3>
+    <div class="explica" id="explica"></div>
+  </footer>
+</div>
+
+<script src="vendor/qrcode-generator.js"></script>
+<script src="monitor/monitor-familias.js"></script>
+<script src="monitor/monitor-datos.js"></script>
+<script src="monitor/monitor-diagnostico.js"></script>
+<script src="monitor/monitor-frecuencias.js"></script>
+<script src="monitor/monitor-rio.js"></script>
+<script src="monitor/monitor-taller.js"></script>
+<script src="monitor/monitor-demo.js"></script>
+<script src="monitor/monitor-arranque.js"></script>
+</body>
+</html>

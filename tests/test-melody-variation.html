@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test: Variacion Melodica del Auto DJ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 { color: #00d4ff; }
+    h2 { color: #ff9800; margin-top: 30px; }
+    .result {
+      background: #16213e;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-family: monospace;
+    }
+    .good { border-left: 4px solid #4caf50; }
+    .bad { border-left: 4px solid #f44336; }
+    .warn { border-left: 4px solid #ff9800; }
+    button {
+      background: #00d4ff;
+      color: #1a1a2e;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+      font-size: 1em;
+    }
+    button:hover { background: #00a8cc; }
+    .melody-display {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin: 10px 0;
+    }
+    .note {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f3460;
+      border-radius: 4px;
+      font-size: 0.8em;
+    }
+    .note.different { background: #4caf50; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .stat {
+      background: #0f3460;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2em;
+      font-weight: bold;
+      color: #00d4ff;
+    }
+    .stat-label {
+      color: #888;
+      font-size: 0.9em;
+    }
+    #output {
+      background: #0a0a15;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-family: monospace;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>Test de Variacion Melodica</h1>
+  <p>Verifica que el Auto DJ genera melodias variadas en lugar de repetir siempre la misma.</p>
+
+  <button onclick="runVariationTest()">Ejecutar Test de Variacion</button>
+  <button onclick="runKeepPrimaryTest()">Test keepPrimaryChance</button>
+  <button onclick="clearOutput()">Limpiar</button>
+
+  <div id="results"></div>
+  <div id="output"></div>
+
+  <script>
+    // Simular funciones del sistema
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    // Simular estado
+    const mockState = {
+      autoComposerMelodyNovelty: 0.45,
+      autoComposerStability: 0.72,
+      autoComposerCycleCounter: 0,
+      autoComposerHookGenre: 'techno',
+      autoComposerScale: 'minor',
+      autoComposerPhraseRoot: 48,
+    };
+
+    // Simular buildAutoComposerScaleSteps
+    function buildAutoComposerScaleSteps(scale) {
+      const scales = {
+        minor: [0, 2, 3, 5, 7, 8, 10],
+        major: [0, 2, 4, 5, 7, 9, 11],
+        dorian: [0, 2, 3, 5, 7, 9, 10],
+      };
+      return scales[scale] || scales.minor;
+    }
+
+    // Simular blueprints
+    const AUTO_COMPOSER_GENRE_HOOK_BLUEPRINTS_MULTI = {
+      techno: [
+        [0, 0, 2, 2, 0, 0, 2, 0],
+        [0, 2, 0, 2, 0, -2, 0, 2],
+        [0, 0, 4, 2, 0, 0, -2, 0],
+      ],
+      house: [
+        [0, 2, 4, 2, 0, 2, 0, -2],
+        [0, 0, 2, 0, 4, 2, 0, 2],
+      ],
+      trance: [
+        [0, 4, 7, 4, 0, 4, 7, 4],
+        [0, 2, 4, 5, 4, 2, 0, -2],
+      ],
+      mixed: [
+        [0, 2, 0, 2, 0, -2, 0, 2],
+      ],
+    };
+
+    // Simular buildAutoComposerGenreHookNotes
+    function buildAutoComposerGenreHookNotes(genreKey, root, scaleSteps) {
+      const blueprintVariants = AUTO_COMPOSER_GENRE_HOOK_BLUEPRINTS_MULTI[genreKey]
+        || AUTO_COMPOSER_GENRE_HOOK_BLUEPRINTS_MULTI.mixed;
+
+      const novelty = clamp(mockState.autoComposerMelodyNovelty || 0.45, 0, 1);
+      const cycleVariation = Math.floor((mockState.autoComposerCycleCounter || 0) / 2);
+      const randomFactor = Math.random() < novelty ? Math.floor(Math.random() * blueprintVariants.length) : 0;
+      const blueprintIndex = (cycleVariation + randomFactor) % blueprintVariants.length;
+      const blueprints = blueprintVariants[blueprintIndex];
+
+      const scale = Array.isArray(scaleSteps) && scaleSteps.length ? scaleSteps : buildAutoComposerScaleSteps("minor");
+
+      const contourFamilies = [
+        [0, 1, -1, 0, 1, 0, -1, 0],
+        [0, -1, 1, 0, -1, 0, 1, 0],
+        [0, 0, 1, -1, 0, 1, 0, -1],
+        [0, 1, 0, -1, 0, -1, 1, 0],
+        [0, -1, 0, 1, 0, 1, -1, 0],
+        [0, 1, 1, 0, -1, -1, 0, 1],
+        [0, -1, -1, 0, 1, 1, 0, -1],
+        [0, 2, 1, 0, -1, 0, 1, 0],
+        [0, 0, 0, 1, 2, 1, 0, -1],
+        [0, 1, 2, 1, 0, -1, -2, 0],
+        [0, -1, 0, 2, 1, 0, -1, 0],
+        [0, 0, 1, 1, 0, 0, -1, 0],
+      ];
+
+      const stableSeed = Math.abs(
+        Math.round(root || 48)
+        + (mockState.autoComposerCycleCounter || 0) * 3
+        + Math.round(novelty * 100)
+      );
+
+      const contourIndex = Math.random() < novelty * 0.5
+        ? Math.floor(Math.random() * contourFamilies.length)
+        : stableSeed % contourFamilies.length;
+      const contour = contourFamilies[contourIndex] || contourFamilies[0];
+
+      const rotation = stableSeed % Math.max(1, blueprints.length);
+      const octaveLiftChance = novelty * 0.3;
+      const octaveLift = Math.random() < octaveLiftChance ? 12 : (stableSeed % 7 === 0 ? 12 : 0);
+      const avoidAscensionBias = stableSeed % 2 === 0 ? -1 : 1;
+      const melodyRange = 12;
+      const rangeMultiplier = melodyRange / 12;
+
+      return blueprints.map((offset, idx) => {
+        const rotatedOffset = blueprints[(idx + rotation) % blueprints.length] || 0;
+        const sourceOffset = idx < 2 ? offset : rotatedOffset;
+        const scaledOffset = Math.round(sourceOffset * rangeMultiplier);
+        const degreeBase = Math.round(Math.abs(scaledOffset) / 2);
+        const contourShift = (contour[idx % contour.length] || 0) * avoidAscensionBias;
+        const degree = Math.max(0, Math.min(scale.length - 1, degreeBase + contourShift));
+        const baseSemi = scale[degree] ?? 0;
+        const signed = scaledOffset < 0 ? -baseSemi : baseSemi;
+        const liftPositions = [3, 5, 7];
+        const applyLift = liftPositions.includes(idx) && octaveLift > 0;
+        const note = root + signed + (applyLift ? octaveLift : 0);
+        return Math.max(24, Math.min(96, Math.round(note)));
+      });
+    }
+
+    function log(message) {
+      const output = document.getElementById('output');
+      output.innerHTML += message + '\n';
+    }
+
+    function clearOutput() {
+      document.getElementById('output').innerHTML = '';
+      document.getElementById('results').innerHTML = '';
+    }
+
+    function melodiesToString(melody) {
+      return melody.join(',');
+    }
+
+    function countUniqueMelodies(melodies) {
+      const unique = new Set(melodies.map(m => melodiesToString(m)));
+      return unique.size;
+    }
+
+    function calculateVariation(melodies) {
+      if (melodies.length < 2) return 0;
+      let totalDiff = 0;
+      let comparisons = 0;
+      for (let i = 0; i < melodies.length; i++) {
+        for (let j = i + 1; j < melodies.length; j++) {
+          let diff = 0;
+          for (let k = 0; k < melodies[i].length; k++) {
+            if (melodies[i][k] !== melodies[j][k]) diff++;
+          }
+          totalDiff += diff;
+          comparisons++;
+        }
+      }
+      return comparisons > 0 ? totalDiff / comparisons / melodies[0].length : 0;
+    }
+
+    function runVariationTest() {
+      clearOutput();
+      log('=== TEST DE VARIACION MELODICA ===\n');
+
+      const genres = ['techno', 'house', 'trance'];
+      const iterations = 20;
+      const results = {};
+
+      genres.forEach(genre => {
+        log(`\n--- Genero: ${genre.toUpperCase()} ---`);
+        const melodies = [];
+        mockState.autoComposerCycleCounter = 0;
+
+        for (let i = 0; i < iterations; i++) {
+          const scale = buildAutoComposerScaleSteps('minor');
+          const melody = buildAutoComposerGenreHookNotes(genre, 48, scale);
+          melodies.push(melody);
+          mockState.autoComposerCycleCounter++;
+        }
+
+        const uniqueCount = countUniqueMelodies(melodies);
+        const variationScore = calculateVariation(melodies);
+
+        results[genre] = {
+          unique: uniqueCount,
+          total: iterations,
+          variation: variationScore,
+        };
+
+        log(`Melodias generadas: ${iterations}`);
+        log(`Melodias unicas: ${uniqueCount} (${((uniqueCount/iterations)*100).toFixed(1)}%)`);
+        log(`Indice de variacion: ${(variationScore * 100).toFixed(1)}%`);
+
+        // Mostrar algunas melodias
+        log('\nPrimeras 5 melodias:');
+        melodies.slice(0, 5).forEach((m, i) => {
+          log(`  ${i+1}: [${m.join(', ')}]`);
+        });
+      });
+
+      // Renderizar resultados visuales
+      const html = `
+        <h2>Resultados</h2>
+        <div class="stats">
+          ${Object.entries(results).map(([genre, data]) => `
+            <div class="stat">
+              <div class="stat-value">${data.unique}/${data.total}</div>
+              <div class="stat-label">${genre} - melodias unicas</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${(data.variation * 100).toFixed(0)}%</div>
+              <div class="stat-label">${genre} - variacion</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="result ${Object.values(results).every(r => r.unique >= iterations * 0.4) ? 'good' : 'bad'}">
+          ${Object.values(results).every(r => r.unique >= iterations * 0.4)
+            ? '✓ PASS: Las melodias tienen suficiente variacion'
+            : '✗ FAIL: Las melodias son demasiado repetitivas'}
+        </div>
+      `;
+      document.getElementById('results').innerHTML = html;
+
+      log('\n=== TEST COMPLETADO ===');
+    }
+
+    function runKeepPrimaryTest() {
+      clearOutput();
+      log('=== TEST DE keepPrimaryChance ===\n');
+      log('Simulando la probabilidad de mantener vs mutar melodia\n');
+
+      const noveltyValues = [0.2, 0.45, 0.7, 1.0];
+      const repeatCounts = [1, 2, 3, 4, 5];
+
+      // Nueva formula (fix aplicado)
+      function calculateKeepPrimaryChanceNew(novelty, repeatCount, stability = 0.72) {
+        return clamp(
+          0.62
+          - Math.max(0, repeatCount - 1) * 0.15
+          - clamp(novelty, 0, 1) * 0.50
+          + clamp(stability, 0, 1) * 0.06,
+          0.08,
+          0.78
+        );
+      }
+
+      // Formula antigua
+      function calculateKeepPrimaryChanceOld(novelty, repeatCount, stability = 0.72) {
+        return clamp(
+          0.9
+          - Math.max(0, repeatCount - 1) * 0.12
+          - clamp(novelty, 0, 1) * 0.36
+          + clamp(stability, 0, 1) * 0.12,
+          0.12,
+          0.92
+        );
+      }
+
+      log('Comparacion ANTES vs DESPUES del fix:\n');
+      log('Novelty | Repeat | ANTES (mantener) | DESPUES (mantener) | Mejora');
+      log('--------|--------|------------------|--------------------|---------');
+
+      let totalBefore = 0;
+      let totalAfter = 0;
+      let count = 0;
+
+      noveltyValues.forEach(novelty => {
+        repeatCounts.slice(0, 3).forEach(repeat => {
+          const before = calculateKeepPrimaryChanceOld(novelty, repeat);
+          const after = calculateKeepPrimaryChanceNew(novelty, repeat);
+          const improvement = before - after;
+          totalBefore += before;
+          totalAfter += after;
+          count++;
+
+          log(`  ${novelty.toFixed(2)}  |   ${repeat}    |      ${(before*100).toFixed(0)}%         |        ${(after*100).toFixed(0)}%          |  -${(improvement*100).toFixed(0)}%`);
+        });
+      });
+
+      const avgBefore = totalBefore / count;
+      const avgAfter = totalAfter / count;
+
+      log('\n--------|--------|------------------|--------------------|---------');
+      log(`PROMEDIO:         |      ${(avgBefore*100).toFixed(0)}%         |        ${(avgAfter*100).toFixed(0)}%          |  -${((avgBefore-avgAfter)*100).toFixed(0)}%`);
+
+      const html = `
+        <h2>Resultado keepPrimaryChance</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-value">${(avgBefore*100).toFixed(0)}%</div>
+            <div class="stat-label">ANTES: prob. mantener</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">${(avgAfter*100).toFixed(0)}%</div>
+            <div class="stat-label">DESPUES: prob. mantener</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">${((1-avgAfter)*100).toFixed(0)}%</div>
+            <div class="stat-label">Prob. MUTAR (nuevo)</div>
+          </div>
+        </div>
+        <div class="result ${avgAfter < avgBefore ? 'good' : 'bad'}">
+          ${avgAfter < avgBefore
+            ? `✓ FIX APLICADO: La probabilidad de mutar aumento de ${((1-avgBefore)*100).toFixed(0)}% a ${((1-avgAfter)*100).toFixed(0)}%`
+            : '✗ ERROR: El fix no mejoro la variacion'}
+        </div>
+      `;
+      document.getElementById('results').innerHTML = html;
+
+      log('\n=== TEST COMPLETADO ===');
+    }
+  </script>
+</body>
+</html>

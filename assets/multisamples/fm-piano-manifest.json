@@ -1,0 +1,82 @@
+{
+  "name": "FM Piano (DX7)",
+  "license": "Royalty-free freewavesamples.com — hospedable en una web app, NO ofrecer 'para descarga'; atribución agradecida",
+  "source": "freewavesamples.com (etiquetas ID3 embebidas: 'Yamaha DX7 E. Piano 1 C3/C5' 2015, 'Ensoniq ESQ-1 FM Piano C4' 2019, Jason Champion)",
+  "__nota": "Densificado 2026-08-07: zonas cada 3 st via rubberband (pitch sin tocar duracion) desde las 3 muestras originales. Ver densify-fm-piano.py.",
+  "rootMidi": 60,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_48.flac",
+      "midi": 48,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 50,
+      "centsDeAfinacion": 8.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_51.flac",
+      "midi": 51,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 53,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_54.flac",
+      "midi": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56,
+      "centsDeAfinacion": 6.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_57.flac",
+      "midi": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_60.flac",
+      "midi": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 62,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_63.flac",
+      "midi": 63,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 65,
+      "centsDeAfinacion": 6.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_66.flac",
+      "midi": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 68,
+      "centsDeAfinacion": 5.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_69.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71,
+      "centsDeAfinacion": 6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/fm-piano/fm-piano_72.flac",
+      "midi": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 78,
+      "centsDeAfinacion": 5.7
+    }
+  ]
+}

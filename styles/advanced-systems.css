@@ -1,0 +1,1716 @@
+/* advanced-systems.css — sistemas transversales: estilos base fases 22-31, MIDI
+   learn (overlay/mappings/badge), snap to grid, timeline zoom, polirritmos,
+   curvas bezier de automation y time signature. Pieza 26: carga tras
+   features-misc.css, antes de styles.css (cascada intacta). */
+/* ============================================ */
+/* FASES 22-31: Estilos adicionales */
+/* ============================================ */
+
+/* Panel Comping */
+.takes-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.take-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 1px solid #2a2a4a;
+  cursor: pointer;
+}
+
+.take-item:hover {
+  background: #2a2a4a;
+}
+
+.take-item.active {
+  background: #00ff8830;
+  border-left: 3px solid #00ff88;
+}
+
+.take-rating {
+  color: #ffcc00;
+  margin-left: auto;
+}
+
+.comp-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.crossfade-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Step Sequencer Pro */
+.seq-controls, .euclidean-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.euclidean-controls input[type="number"] {
+  width: 50px;
+  background: #1a1a2e;
+  border: 1px solid #3a3a5a;
+  color: #fff;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.step-grid-pro {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 2px;
+}
+
+.step-pro {
+  aspect-ratio: 1;
+  background: #2a2a4a;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+}
+
+.step-pro.active {
+  background: #00ff88;
+}
+
+.step-pro .probability-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #ff6b6b;
+}
+
+/* Score Editor */
+.score-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#scoreCanvas {
+  background: #1a1a2e;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  width: 100%;
+}
+
+/* Spectral Editor */
+.spectral-toolbar {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.spectral-toolbar .separator {
+  width: 1px;
+  background: #3a3a5a;
+  margin: 0 10px;
+}
+
+#spectrogramCanvas {
+  background: #0a0a1a;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  width: 100%;
+  cursor: crosshair;
+}
+
+.spectral-info {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+  color: #888;
+  font-size: 12px;
+}
+
+/* Spatial Audio */
+#spatialCanvas {
+  background: #0a0a1a;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+}
+
+.spatial-controls {
+  margin-top: 10px;
+}
+
+.source-list {
+  max-height: 150px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.spatial-source-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px;
+  background: #2a2a4a;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+
+.listener-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Drum Kit Designer */
+.drum-kit-designer {
+  padding: 10px;
+}
+
+.kit-selector {
+  margin-bottom: 15px;
+}
+
+.drum-pieces {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.drum-piece {
+  background: #2a2a4a;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.piece-name {
+  font-weight: bold;
+  color: #00ff88;
+  margin-bottom: 10px;
+}
+
+.piece-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.piece-controls input[type="range"] {
+  width: 100%;
+}
+
+.kit-effects {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  padding: 10px;
+  background: #1a1a2e;
+  border-radius: 4px;
+}
+
+/* Modular Routing */
+.module-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#modularCanvas {
+  background: #0a0a1a;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+  width: 100%;
+  cursor: grab;
+}
+
+#modularCanvas:active {
+  cursor: grabbing;
+}
+
+/* Video Sync */
+.video-container {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#syncVideo {
+  background: #000;
+  border-radius: 4px;
+}
+
+.timecode-display {
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  color: #00ff88;
+  text-align: center;
+  padding: 10px;
+  background: #0a0a1a;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+#videoTimeline {
+  width: 100%;
+  height: 80px;
+  background: #1a1a2e;
+  border: 1px solid #3a3a5a;
+  border-radius: 4px;
+}
+
+.sync-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Tempo Detection */
+.tempo-drop-zone {
+  border: 2px dashed #3a3a5a;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  color: #888;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.tempo-drop-zone:hover, .tempo-drop-zone.dragover {
+  border-color: #00ff88;
+  color: #00ff88;
+}
+
+.tempo-result {
+  text-align: center;
+  padding: 20px;
+}
+
+.detected-bpm {
+  margin-bottom: 15px;
+}
+
+.bpm-value {
+  font-size: 64px;
+  font-weight: bold;
+  color: #00ff88;
+}
+
+.bpm-label {
+  font-size: 24px;
+  color: #888;
+  margin-left: 10px;
+}
+
+.tempo-confidence {
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.time-signature {
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.analyzing-indicator {
+  text-align: center;
+  padding: 20px;
+  color: #00ff88;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Freeze/Bounce */
+.freeze-section, .bounce-section {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #1a1a2e;
+  border-radius: 8px;
+}
+
+.freeze-section h4, .bounce-section h4 {
+  margin-bottom: 10px;
+  color: #00ff88;
+}
+
+.track-list {
+  max-height: 150px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: #2a2a4a;
+  border-radius: 4px;
+  margin-bottom: 5px;
+}
+
+.track-item.frozen {
+  background: #00ff8830;
+  border-left: 3px solid #00ff88;
+}
+
+.bounce-range {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.bounce-range input[type="number"] {
+  width: 60px;
+}
+
+.bounce-progress {
+  margin-top: 15px;
+}
+
+.progress-bar {
+  height: 20px;
+  background: #2a2a4a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff88, #00ccff);
+  width: 0%;
+  transition: width 0.3s;
+}
+
+#bounceProgressText {
+  display: block;
+  text-align: center;
+  margin-top: 5px;
+  color: #888;
+}
+
+/* Utilidades comunes */
+.feature-panel .tool-btn {
+  padding: 8px 12px;
+  background: #2a2a4a;
+  border: 1px solid #3a3a5a;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.feature-panel .tool-btn:hover {
+  background: #3a3a5a;
+}
+
+.feature-panel .tool-btn.active {
+  background: #00ff88;
+  color: #000;
+}
+
+/* ============================================ */
+/* MIDI LEARN SYSTEM                            */
+/* ============================================ */
+
+/* Control registrado para MIDI Learn */
+.midi-learnable {
+  position: relative;
+  cursor: pointer;
+}
+
+.midi-learnable::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border-radius: 50%;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: none;
+}
+
+.midi-learnable:hover::after {
+  background: var(--accent-2);
+  box-shadow: 0 0 6px var(--accent-2);
+}
+
+/* Control en modo learn activo */
+.midi-learn-active {
+  animation: midi-learn-pulse 0.8s ease-in-out infinite;
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+@keyframes midi-learn-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(42, 247, 178, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 15px 5px rgba(42, 247, 178, 0.3);
+  }
+}
+
+/* Control con mapping asignado */
+.midi-mapped::after {
+  background: var(--accent) !important;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* Overlay de MIDI Learn */
+.midi-learn-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.midi-learn-overlay-visible {
+  opacity: 1;
+}
+
+.midi-learn-overlay-content {
+  position: absolute;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(42, 247, 178, 0.2);
+}
+
+.midi-learn-pulse {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: midi-pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes midi-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.midi-learn-message {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 0.5rem;
+}
+
+.midi-learn-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Panel de MIDI Mappings */
+.midi-mappings-panel {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 380px;
+  max-height: 80vh;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  z-index: 9000;
+  opacity: 0;
+  transform: translateY(-50%) translateX(20px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.midi-mappings-panel.midi-panel-visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.midi-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--border);
+}
+
+.midi-panel-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.midi-panel-close-btn {
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.midi-panel-close-btn:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.midi-panel-section {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.midi-panel-section h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Lista de dispositivos MIDI */
+.midi-devices-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.midi-device-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.midi-device-item:hover {
+  border-color: var(--accent-2);
+}
+
+.midi-device-item.selected {
+  border-color: var(--accent);
+  background: rgba(42, 247, 178, 0.1);
+}
+
+.midi-device-item.disconnected {
+  opacity: 0.5;
+}
+
+.midi-device-icon {
+  font-size: 1.2rem;
+}
+
+.midi-device-name {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.midi-device-status {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.midi-device-item.connected .midi-device-status {
+  color: var(--accent);
+}
+
+/* Lista de mappings */
+.midi-mappings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.midi-mapping-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.midi-mapping-item:hover {
+  border-color: var(--accent-2);
+}
+
+.midi-mapping-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.midi-mapping-param {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.midi-mapping-cc {
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+}
+
+.midi-mapping-device {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.midi-mapping-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.midi-mapping-curve {
+  padding: 0.3rem 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.midi-mapping-delete-btn {
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.midi-mapping-delete-btn:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.midi-no-devices,
+.midi-no-mappings {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 0.5rem;
+}
+
+/* Footer del panel */
+.midi-panel-footer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.midi-panel-footer .btn {
+  flex: 1;
+  font-size: 0.75rem;
+}
+
+/* Badge de mappings MIDI */
+.midi-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  margin-left: 4px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 0.65rem;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+/* Indicador de actividad MIDI */
+#midiActivityIndicator {
+  width: 8px;
+  height: 8px;
+  background: var(--muted);
+  border-radius: 50%;
+  transition: background 0.1s ease;
+}
+
+#midiActivityIndicator.active {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ============================================ */
+/* SNAP TO GRID SYSTEM                          */
+/* ============================================ */
+
+.snap-grid-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  border-left: 1px solid var(--border);
+  margin-left: 0.5rem;
+}
+
+.snap-grid-select {
+  padding: 0.35rem 0.5rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+  min-width: 60px;
+}
+
+.snap-grid-select:hover {
+  border-color: var(--accent-2);
+}
+
+.snap-grid-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42, 247, 178, 0.2);
+}
+
+#snapGridToggle.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+#snapGridToggle:not(.active) {
+  opacity: 0.6;
+}
+
+.snap-grid-display {
+  font-size: 0.7rem;
+  color: var(--muted);
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Indicador visual cuando snap bypass está activo */
+body.snap-bypass-active .snap-grid-controls {
+  opacity: 0.5;
+}
+
+body.snap-bypass-active .snap-grid-controls::after {
+  content: 'BYPASS';
+  position: absolute;
+  font-size: 0.6rem;
+  color: var(--danger);
+  font-weight: 600;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+body.snap-bypass-active #snapGridToggle {
+  background: var(--danger) !important;
+  border-color: var(--danger) !important;
+}
+
+/* Grid lines en el timeline cuando snap está activo */
+body.snap-enabled .arrangement-grid,
+body.snap-enabled .piano-roll-grid {
+  --snap-grid-opacity: 0.15;
+}
+
+body:not(.snap-enabled) .arrangement-grid,
+body:not(.snap-enabled) .piano-roll-grid {
+  --snap-grid-opacity: 0.05;
+}
+
+/* ============================================ */
+/* TIMELINE ZOOM SYSTEM                         */
+/* ============================================ */
+
+:root {
+  --timeline-zoom-x: 1;
+  --timeline-zoom-y: 1;
+}
+
+.timeline-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  background: var(--bg-soft);
+  border-radius: 8px;
+  margin-left: auto;
+}
+
+.zoom-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.zoom-btn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.zoom-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.zoom-btn:active {
+  transform: scale(0.95);
+}
+
+.zoom-slider-wrap {
+  position: relative;
+  width: 80px;
+}
+
+.zoom-slider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: grab;
+  transition: transform 0.1s ease;
+}
+
+.zoom-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.zoom-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+}
+
+.zoom-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  border: none;
+  border-radius: 50%;
+  cursor: grab;
+}
+
+.zoom-slider-v {
+  width: 50px;
+}
+
+.zoom-value {
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+.zoom-presets {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.zoom-preset-btn {
+  padding: 0.3rem 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.zoom-preset-btn:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--bg);
+}
+
+.zoom-label-v {
+  font-size: 0.65rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.zoom-vertical-group {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+
+/* Estilos para el contenido del timeline con zoom */
+.arrangement-timeline,
+.piano-roll-canvas {
+  transform-origin: left top;
+  will-change: transform;
+}
+
+/* Track heights con zoom vertical */
+.arrangement-tracks {
+  --track-height-multiplier: 1;
+}
+
+.arrangement-track {
+  height: calc(60px * var(--track-height-multiplier));
+  transition: height 0.15s ease-out;
+}
+
+/* Indicador de zoom actual */
+.zoom-indicator {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  padding: 0.5rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.zoom-indicator.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive: ocultar controles de zoom en móvil */
+@media (max-width: 700px) {
+  .timeline-zoom-controls {
+    display: none;
+  }
+}
+
+/* ============================================ */
+/* POLIRRITMOS - Pattern Length System          */
+/* ============================================ */
+
+.pattern-length-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem;
+  margin: 0.25rem 0;
+}
+
+.pattern-length-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pattern-length-input {
+  width: 48px;
+  padding: 0.25rem 0.35rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  text-align: center;
+}
+
+.pattern-length-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42, 247, 178, 0.2);
+}
+
+.pattern-length-input::-webkit-inner-spin-button,
+.pattern-length-input::-webkit-outer-spin-button {
+  opacity: 1;
+  height: 20px;
+}
+
+.pattern-length-presets {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.pattern-length-preset {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pattern-length-preset:hover {
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+
+.pattern-length-preset.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.pattern-length-poly-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--accent-2);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pattern-length-poly-btn:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--bg);
+}
+
+/* Selector de valores polirrítmicos */
+.polyrhythm-selector {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--accent-2);
+  border-radius: 8px;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  max-width: 180px;
+}
+
+.polyrhythm-value-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.polyrhythm-value-btn:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--bg);
+}
+
+.polyrhythm-close-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.polyrhythm-close-btn:hover {
+  color: var(--danger);
+}
+
+/* Indicador de LCM para polirritmos */
+.pattern-lcm-indicator {
+  display: none;
+  padding: 0.35rem 0.75rem;
+  background: rgba(0, 211, 255, 0.15);
+  border: 1px solid var(--accent-2);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-2);
+  margin-bottom: 0.5rem;
+}
+
+.pattern-lcm-indicator.active {
+  display: inline-block;
+  animation: lcm-pulse 2s ease-in-out infinite;
+}
+
+@keyframes lcm-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Grid adaptativo para patrones extendidos */
+.steps.pattern-extended {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.steps.pattern-extended .step {
+  flex-shrink: 1;
+  min-width: 16px;
+}
+
+/* Marcas visuales para beats y compases */
+.step.beat-start {
+  border-left: 2px solid var(--accent);
+}
+
+.step.bar-start {
+  border-left: 3px solid var(--accent-2);
+  margin-left: 4px;
+}
+
+/* ============================================ */
+/* AUTOMATION BEZIER CURVES                     */
+/* ============================================ */
+
+.automation-lane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px 4px 0 0;
+}
+
+.automation-lane-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.automation-lane-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.automation-curve-select {
+  appearance: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.65rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.automation-curve-select:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.automation-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.automation-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.automation-btn.active {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--bg);
+}
+
+.automation-btn[title="Toggle Handles"] {
+  font-family: monospace;
+}
+
+/* Canvas de automation con cursor específico */
+.automation-canvas {
+  cursor: crosshair;
+}
+
+.automation-canvas.dragging {
+  cursor: grabbing;
+}
+
+.automation-canvas.show-handles {
+  cursor: pointer;
+}
+
+/* Tooltip de curva */
+.automation-curve-tooltip {
+  position: absolute;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem;
+  z-index: 1000;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  display: none;
+}
+
+.automation-curve-tooltip.visible {
+  display: block;
+}
+
+.automation-curve-tooltip-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.automation-curve-tooltip-value {
+  font-size: 0.7rem;
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Preview de curvas en selector */
+.automation-curve-preview {
+  width: 40px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.25rem;
+}
+
+/* ============================================ */
+/* TIME SIGNATURE SYSTEM                        */
+/* ============================================ */
+
+.time-signature-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.time-signature-select {
+  appearance: none;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.75rem;
+  padding-right: 1.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  cursor: pointer;
+  min-width: 60px;
+  text-align: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232af7b2' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.time-signature-select:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42, 247, 178, 0.15);
+}
+
+.time-signature-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(42, 247, 178, 0.25);
+}
+
+.time-signature-info {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  white-space: nowrap;
+}
+
+/* Indicador de agrupación de beats */
+.time-signature-grouping {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 0.25rem;
+}
+
+.time-signature-group-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-2);
+  border-radius: 50%;
+  opacity: 0.7;
+}
+
+.time-signature-group-sep {
+  width: 2px;
+  height: 10px;
+  background: var(--muted);
+  border-radius: 1px;
+  margin: 0 3px;
+}
+
+/* Indicador de compás compuesto (6/8, 9/8, etc) */
+.time-signature-compound-badge {
+  font-size: 0.55rem;
+  padding: 0.1rem 0.3rem;
+  background: rgba(0, 211, 255, 0.2);
+  border: 1px solid var(--accent-2);
+  border-radius: 3px;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-left: 0.25rem;
+}
+
+/* Time signature en modo edición */
+.time-signature-selector.editing {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(42, 247, 178, 0.3);
+}
+
+/* Visualización de beats en el grid según time signature */
+.step-grid[data-time-sig="3/4"] .step:nth-child(12n+1),
+.step-grid[data-time-sig="6/8"] .step:nth-child(6n+1),
+.step-grid[data-time-sig="5/4"] .step:nth-child(20n+1),
+.step-grid[data-time-sig="7/8"] .step:nth-child(7n+1) {
+  border-left: 3px solid var(--accent-2);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .time-signature-selector {
+    padding: 0.2rem 0.35rem;
+  }
+
+  .time-signature-select {
+    padding: 0.25rem 0.5rem;
+    padding-right: 1.5rem;
+    font-size: 0.75rem;
+    min-width: 50px;
+  }
+
+  .time-signature-info {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   FEATURE PANELS - Botones de apertura
+   ============================================================================ */
+
+.btn-feature {
+  background: linear-gradient(135deg, rgba(0, 211, 255, 0.15), rgba(42, 247, 178, 0.1)) !important;
+  border: 1px solid var(--accent-2) !important;
+  color: var(--accent-2) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 211, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-feature:hover {
+  background: linear-gradient(135deg, rgba(0, 211, 255, 0.25), rgba(42, 247, 178, 0.2)) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 0 12px rgba(0, 211, 255, 0.3);
+}
+
+.btn-feature:hover::before {
+  left: 100%;
+}
+
+/* ============================================================================
+   FEATURE PANELS - Paneles de características avanzadas
+   ============================================================================ */
+
+.feature-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-soft);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 60px rgba(42, 247, 178, 0.1);
+  z-index: 9000;
+  min-width: 400px;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+  animation: panel-appear 0.25s ease-out;
+}
+
+.feature-panel.hidden {
+  display: none;
+}
+
+/* Overlay de fondo para paneles */
+.feature-panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 8999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.feature-panel-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes panel-appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.feature-panel .panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(42, 247, 178, 0.15), rgba(0, 211, 255, 0.1));
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-panel .panel-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.feature-panel .close-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 93, 125, 0.2);
+  border-radius: 6px;
+  color: var(--danger);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature-panel .close-btn:hover {
+  background: var(--danger);
+  color: var(--bg);
+  transform: scale(1.05);
+}
+
+.feature-panel .panel-content {
+  padding: 1rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Panel Controls genéricos */
+.feature-panel label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-right: 0.35rem;
+}
+
+.feature-panel input[type="range"] {
+  accent-color: var(--accent);
+  height: 6px;
+  background: var(--bg);
+  border-radius: 3px;
+}
+
+.feature-panel input[type="number"],
+.feature-panel input[type="text"] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  width: 60px;
+}
+
+.feature-panel input[type="number"]:focus,
+.feature-panel input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42, 247, 178, 0.2);
+}
+
+.feature-panel select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.5rem;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.feature-panel select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.feature-panel button {
+  background: rgba(42, 247, 178, 0.15);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature-panel button:hover {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 12px rgba(42, 247, 178, 0.3);
+}
+
+.feature-panel button:active {
+  transform: scale(0.98);
+}
+
+.feature-panel canvas {
+  display: block;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+

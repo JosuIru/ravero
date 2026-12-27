@@ -1,0 +1,2013 @@
+/* panel-dock-tiers.css — sistema de paneles dock/drawer/flotante con su
+   responsive, piano roll estilo GarageBand (2ª tanda), clips audio/MIDI del
+   arrangement, modo debug/diagnostics, UI tiers (revelación progresiva),
+   jerarquía visual de botones y onboarding. Pieza 29 y ÚLTIMA de la
+   modularización: carga tras secondary-panels.css, antes de styles.css. */
+/* ============================================================================
+   PANELS AREA - Contenedor de paneles oculto (se clonan en drawer)
+   ============================================================================ */
+
+/* panels-area: oculto - los paneles se clonan en el drawer */
+.panels-area {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ============================================================================
+   PANEL DOCK - Barra lateral de acceso rápido a paneles
+   ============================================================================ */
+
+.panel-dock {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 6px;
+  background: rgba(7, 19, 26, 0.95);
+  border-left: 1px solid var(--line);
+  border-radius: 12px 0 0 12px;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.4);
+  max-height: 80vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.panel-dock::-webkit-scrollbar {
+  width: 4px;
+}
+
+.panel-dock::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.panel-dock-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-dock-section:last-child {
+  border-bottom: none;
+}
+
+.panel-dock-section-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 2px 8px;
+  letter-spacing: 0.5px;
+}
+
+.panel-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 56px;
+}
+
+.panel-dock-btn svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s ease;
+}
+
+.panel-dock-btn span {
+  font-size: 9px;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.panel-dock-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateX(-4px);
+}
+
+.panel-dock-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.panel-dock-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(42, 247, 178, 0.4);
+}
+
+.panel-dock-btn.active span {
+  opacity: 1;
+}
+
+/* ============================================================================
+   PANEL DRAWER - Panel desplegable
+   ============================================================================ */
+
+.panel-drawer {
+  position: fixed;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%) translateX(100%);
+  z-index: 450;
+  width: 400px;
+  max-width: calc(100vw - 100px);
+  max-height: 80vh;
+  background: rgba(7, 19, 26, 0.98);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(42, 247, 178, 0.15);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.panel-drawer.open {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modo especializado para paneles grandes como Piano Roll */
+.panel-drawer.drawer-mode-pianoroll {
+  right: 14px;
+  width: min(92vw, 1200px);
+  max-width: calc(100vw - 20px);
+  height: min(88vh, 900px);
+  max-height: min(88vh, 900px);
+}
+
+.panel-drawer.pinned {
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.5), 0 0 30px rgba(42, 247, 178, 0.3);
+}
+
+.panel-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--bg-soft) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+}
+
+.panel-drawer-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-drawer-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.panel-drawer-actions button {
+  padding: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.panel-drawer-actions button:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.panel-drawer-actions button.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.panel-drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.panel-drawer.drawer-mode-pianoroll .panel-drawer-content {
+  padding: 8px;
+  overflow: hidden;
+}
+
+.panel-drawer-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.panel-drawer-content::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+.panel-empty-state {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(8, 14, 18, 0.55);
+}
+
+.panel-empty-state p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Overlay para cerrar drawer */
+.panel-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.panel-drawer-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Cuando está pinned, no mostrar overlay */
+.panel-drawer.pinned ~ .panel-drawer-overlay {
+  display: none;
+}
+
+/* ============================================================================
+   PANEL FLOATING - Ventana flotante
+   ============================================================================ */
+
+.panel-floating {
+  position: fixed;
+  z-index: 600;
+  min-width: 300px;
+  min-height: 200px;
+  max-width: 90vw;
+  max-height: 80vh;
+  max-height: 80dvh;
+  background: rgba(7, 19, 26, 0.98);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(42, 247, 178, 0.2);
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  overflow: hidden;
+}
+
+.panel-floating-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, #00d3ff 100%);
+  cursor: move;
+  user-select: none;
+}
+
+.panel-floating-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.panel-floating-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.panel-floating-actions button {
+  padding: 4px 6px;
+  background: rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 4px;
+  color: var(--bg);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.panel-floating-actions button:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.panel-floating-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* ============================================================================
+   RESPONSIVE - Panel Dock en móvil
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .panel-dock {
+    position: fixed;
+    right: auto;
+    left: 0;
+    top: auto;
+    bottom: 60px;
+    transform: none;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    max-width: 100vw;
+    border-radius: 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 6px 10px;
+    gap: 2px;
+  }
+
+  .panel-dock-section {
+    flex-direction: row;
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+    padding: 0 6px;
+    gap: 2px;
+  }
+
+  .panel-dock-section:last-child {
+    border-right: none;
+  }
+
+  .panel-dock-section-label {
+    display: none;
+  }
+
+  .panel-dock-btn {
+    padding: 6px 8px;
+    min-width: auto;
+  }
+
+  .panel-dock-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .panel-dock-btn span {
+    display: none;
+  }
+
+  .panel-dock-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .panel-drawer {
+    right: 0;
+    top: auto;
+    bottom: 110px;
+    transform: translateY(100%);
+    width: 100%;
+    max-width: 100%;
+    max-height: min(68vh, 68dvh);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .panel-drawer.open {
+    transform: translateY(0);
+  }
+
+  .panel-drawer.drawer-mode-pianoroll {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    bottom: 8px;
+    border-radius: 12px;
+  }
+}
+
+
+/* ============================================================================
+ * PIANO ROLL - Editor de notas MIDI estilo GarageBand
+ * ============================================================================ */
+
+.piano-roll-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  background: var(--panel-bg, #1a1a2e);
+  border-bottom: 1px solid var(--line, #333);
+  flex-wrap: wrap;
+}
+
+.piano-roll-tools,
+.piano-roll-quantize,
+.piano-roll-zoom,
+.piano-roll-octaves,
+.piano-roll-actions,
+.piano-roll-scale {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.piano-roll-zoom label,
+.piano-roll-octaves label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.piano-roll-zoom .zoom-label,
+.piano-roll-octaves .zoom-label {
+  min-width: 40px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 2px 4px;
+}
+
+/* La etiqueta de octavas muestra un rango ("C2–C6"), más largo que un "100%". */
+.piano-roll-octaves .zoom-label {
+  min-width: 62px;
+}
+
+.piano-roll-container {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  background: #0d0d15;
+  position: relative;
+}
+
+.piano-roll-keyboard {
+  width: 60px;
+  flex-shrink: 0;
+  background: #1a1a2e;
+  border-right: 1px solid var(--line, #333);
+  position: sticky;
+  left: 0;
+  z-index: 10;
+}
+
+.piano-key {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4px;
+  font-size: 9px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.1s;
+}
+
+.piano-key.white {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.piano-key.black {
+  background: #333;
+  color: #aaa;
+}
+
+.piano-key.in-scale {
+  background: linear-gradient(90deg, rgba(0,255,170,0.3), transparent);
+}
+
+.piano-key:hover {
+  filter: brightness(1.2);
+}
+
+.piano-roll-grid {
+  position: relative;
+  background: #0d0d15;
+  min-width: 100%;
+}
+
+/* Modo alternativo: teclado horizontal arriba */
+.piano-roll-panel.orientation-horizontal .piano-roll-container {
+  flex-direction: column;
+  overflow: auto;
+}
+
+.piano-roll-panel.orientation-horizontal .piano-roll-keyboard {
+  width: auto;
+  min-height: 52px;
+  max-height: 70px;
+  border-right: none;
+  border-bottom: 1px solid var(--line, #333);
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: sticky;
+  top: 0;
+  left: auto;
+  z-index: 12;
+}
+
+.piano-roll-panel.orientation-horizontal .piano-key {
+  min-width: 30px;
+  width: 30px;
+  height: auto;
+  padding-right: 0;
+  justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  border-bottom: none;
+}
+
+.piano-roll-panel.orientation-horizontal .piano-key .key-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 8px;
+  line-height: 1;
+}
+
+.piano-roll-row {
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.piano-roll-row.in-scale {
+  background: rgba(0,255,170,0.08);
+}
+
+.piano-roll-row.black-key-row {
+  background: rgba(0,0,0,0.3);
+}
+
+.piano-roll-grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255,255,255,0.1);
+  pointer-events: none;
+}
+
+.piano-roll-grid-line.beat {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ========== NOTAS MIDI (Verdes) ========== */
+.piano-roll-note {
+  position: absolute;
+  background: linear-gradient(180deg, #00ff88 0%, #00cc66 100%);
+  border: 1px solid #00ff88;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: filter 0.1s, box-shadow 0.1s;
+  z-index: 5;
+  box-shadow: 0 1px 3px rgba(0,255,136,0.3);
+}
+
+.piano-roll-note:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 2px 8px rgba(0,255,136,0.5);
+}
+
+.piano-roll-note.selected {
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(255,255,255,0.5), 0 2px 8px rgba(0,255,136,0.5);
+  z-index: 6;
+}
+
+/* ========== NOTAS AUDIO (Azules) ========== */
+.piano-roll-note.audio-clip {
+  background: linear-gradient(180deg, #00aaff 0%, #0077cc 100%);
+  border-color: #00aaff;
+  box-shadow: 0 1px 3px rgba(0,170,255,0.3);
+}
+
+.piano-roll-note.audio-clip:hover {
+  box-shadow: 0 2px 8px rgba(0,170,255,0.5);
+}
+
+.piano-roll-note.audio-clip.selected {
+  box-shadow: 0 0 10px rgba(255,255,255,0.5), 0 2px 8px rgba(0,170,255,0.5);
+}
+
+/* ========== HANDLE DE RESIZE ========== */
+.piano-roll-note-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  background: rgba(255,255,255,0.2);
+  border-radius: 0 3px 3px 0;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.piano-roll-note:hover .piano-roll-note-resize-handle,
+.piano-roll-note.selected .piano-roll-note-resize-handle {
+  opacity: 1;
+}
+
+.piano-roll-note-resize-handle:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+/* ========== VELOCITY LANE ========== */
+.piano-roll-velocity-lane {
+  height: 60px;
+  background: #0d0d15;
+  border-top: 1px solid var(--line, #333);
+  position: relative;
+  margin-left: 60px;
+}
+
+.velocity-bar {
+  position: absolute;
+  background: linear-gradient(180deg, #ff6b6b 0%, #c0392b 100%);
+  border-radius: 2px 2px 0 0;
+  cursor: pointer;
+  transition: filter 0.1s;
+}
+
+.velocity-bar:hover {
+  filter: brightness(1.2);
+}
+
+.velocity-bar.selected {
+  background: linear-gradient(180deg, #ffd93d 0%, #f39c12 100%);
+  box-shadow: 0 0 6px rgba(255,217,61,0.5);
+}
+
+/* ========== ESTILOS POR TIPO DE INSTRUMENTO ========== */
+
+/* Percusión: notas cortas, colores cálidos */
+.piano-roll-note.instrument-drums,
+.piano-roll-note.instrument-percussion {
+  background: linear-gradient(180deg, #ff7043 0%, #d84315 100%);
+  border-color: #ff7043;
+  border-radius: 50%;
+}
+
+/* Cuerdas: notas largas, color dorado */
+.piano-roll-note.instrument-strings {
+  background: linear-gradient(180deg, #ffd700 0%, #b8860b 100%);
+  border-color: #ffd700;
+  border-radius: 4px;
+}
+
+/* Vientos: notas medias, color azul cielo */
+.piano-roll-note.instrument-winds,
+.piano-roll-note.instrument-brass {
+  background: linear-gradient(180deg, #87ceeb 0%, #4682b4 100%);
+  border-color: #87ceeb;
+}
+
+/* Piano/Keys: color púrpura */
+.piano-roll-note.instrument-piano,
+.piano-roll-note.instrument-keys {
+  background: linear-gradient(180deg, #9b59b6 0%, #6c3483 100%);
+  border-color: #9b59b6;
+}
+
+/* Bass: color verde oscuro */
+.piano-roll-note.instrument-bass {
+  background: linear-gradient(180deg, #27ae60 0%, #1e8449 100%);
+  border-color: #27ae60;
+}
+
+/* Synth: color cyan/magenta */
+.piano-roll-note.instrument-synth {
+  background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+  border-color: #00ffff;
+}
+
+/* ========== ESTADOS DE DRAG/RESIZE ========== */
+body.resizing-note,
+body.dragging-note {
+  cursor: ew-resize !important;
+  user-select: none;
+}
+
+body.dragging-note {
+  cursor: move !important;
+}
+
+/* Nota siendo redimensionada */
+.piano-roll-note.resizing {
+  opacity: 0.8;
+  border-style: dashed;
+}
+
+/* Ghost preview durante drag */
+.piano-roll-note.dragging {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ============================================================================
+ * ARRANGEMENT CLIPS - Tipos Audio vs MIDI
+ * ============================================================================ */
+
+.arrangement-clip {
+  position: absolute;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: filter 0.1s, box-shadow 0.1s;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  min-height: 44px;
+}
+
+.arrangement-clip:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.arrangement-clip.selected {
+  border: 2px solid #fff;
+  box-shadow: 0 0 12px rgba(255,255,255,0.5);
+}
+
+/* Clips MIDI (verdes) - Se adaptan al instrumento */
+.arrangement-clip.clip-midi {
+  background: linear-gradient(180deg, #00ff88 0%, #00cc66 100%);
+  border-color: #00ff88;
+}
+
+/* Clips Audio (azules) - Sonido fijo */
+.arrangement-clip.clip-audio {
+  background: linear-gradient(180deg, #00aaff 0%, #0077cc 100%);
+  border-color: #00aaff;
+}
+
+/* Contenido del clip */
+.clip-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px 8px;
+  flex: 1;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.clip-type-icon {
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.clip-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clip-track-instrument {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clip-kind-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.2;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.95);
+  white-space: nowrap;
+}
+
+.clip-row-top,
+.clip-row-bottom {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.clip-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 6px 3px;
+  background: rgba(0, 0, 0, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.clip-icon-svg {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.clip-icon-audio {
+  color: #7dd3ff;
+}
+
+.clip-icon-midi {
+  color: #91ffbf;
+}
+
+/* Handles de resize */
+.clip-resize-handle {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.clip-resize-handle.left {
+  left: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+.clip-resize-handle.right {
+  right: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.arrangement-clip:hover .clip-resize-handle {
+  opacity: 1;
+}
+
+.clip-resize-handle:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+/* Estilos por instrumento */
+.arrangement-clip.instrument-drums,
+.arrangement-clip.instrument-percussion {
+  background: linear-gradient(180deg, #ff7043 0%, #d84315 100%);
+  border-color: #ff7043;
+}
+
+.arrangement-clip.instrument-strings {
+  background: linear-gradient(180deg, #ffd700 0%, #b8860b 100%);
+  border-color: #ffd700;
+}
+
+.arrangement-clip.instrument-bass {
+  background: linear-gradient(180deg, #27ae60 0%, #1e8449 100%);
+  border-color: #27ae60;
+}
+
+.arrangement-clip.instrument-piano,
+.arrangement-clip.instrument-keys {
+  background: linear-gradient(180deg, #9b59b6 0%, #6c3483 100%);
+  border-color: #9b59b6;
+}
+
+.arrangement-clip.instrument-synth {
+  background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+  border-color: #00ffff;
+}
+
+.arrangement-clip.instrument-winds,
+.arrangement-clip.instrument-brass {
+  background: linear-gradient(180deg, #87ceeb 0%, #4682b4 100%);
+  border-color: #87ceeb;
+}
+
+.arrangement-clip.instrument-theremin {
+  background: linear-gradient(135deg, #ff00ff 0%, #8800ff 100%);
+  border-color: #ff00ff;
+}
+
+.arrangement-clip.instrument-sawblade {
+  background: linear-gradient(180deg, #ff5500 0%, #cc4400 100%);
+  border-color: #ff5500;
+}
+
+/* =====================================================
+   DEBUG / DIAGNOSTICS MODE
+   Toggle con Ctrl+Shift+D
+   ===================================================== */
+
+/* Elementos de desarrollo ocultos por defecto */
+.dev-only {
+  display: none !important;
+}
+
+/* Mostrar elementos de debug cuando está activo el modo debug */
+body.debug-mode .dev-only {
+  display: initial !important;
+}
+
+/* Override para elementos que deben ser block/flex */
+body.debug-mode .dev-only.dev-block {
+  display: block !important;
+}
+
+body.debug-mode .dev-only.dev-flex {
+  display: flex !important;
+}
+
+body.debug-mode .dev-only.dev-inline {
+  display: inline !important;
+}
+
+/* Indicador visual de modo debug activo */
+body.debug-mode::after {
+  content: "DEBUG MODE";
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  background: rgba(255, 100, 0, 0.85);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  z-index: 99999;
+  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Panel placeholder - ocultos hasta implementación */
+.panel-placeholder {
+  display: none !important;
+}
+
+/* =====================================================
+   UI TIERS - REVELACIÓN PROGRESIVA
+   Sistema de 3 niveles: essential, advanced, pro
+   Toggle: Click en indicador de tier en topbar
+   ===================================================== */
+
+/* Selector de tier en topbar */
+.ui-tier-selector {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--bg-soft);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+  z-index: 12050;
+  isolation: isolate;
+}
+
+.ui-tier-selector:hover {
+  background: rgba(42, 247, 178, 0.15);
+}
+
+.ui-tier-selector .tier-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.ui-tier-selector .tier-value {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+/* Colores según tier activo */
+body.ui-tier-essential .ui-tier-selector .tier-value {
+  background: rgba(76, 175, 80, 0.25);
+  color: #81c784;
+}
+
+body.ui-tier-advanced .ui-tier-selector .tier-value {
+  background: rgba(255, 193, 7, 0.25);
+  color: #ffd54f;
+}
+
+body.ui-tier-pro .ui-tier-selector .tier-value {
+  background: rgba(156, 39, 176, 0.25);
+  color: #ce93d8;
+}
+
+/* Ocultación por tier */
+/* En modo Essential: ocultar advanced y pro */
+body.ui-tier-essential [data-min-tier="advanced"],
+body.ui-tier-essential [data-min-tier="pro"] {
+  display: none !important;
+}
+
+/* En modo Advanced: ocultar solo pro */
+body.ui-tier-advanced [data-min-tier="pro"] {
+  display: none !important;
+}
+
+/* Essential: recorte estructural fuerte para flujo simple */
+body.ui-tier-essential #workspaceToolsPanel,
+body.ui-tier-essential .app-sidebar,
+body.ui-tier-essential #panelSidebarDock,
+body.ui-tier-essential #workspaceToolsToggleBtn,
+body.ui-tier-essential #panelDock,
+body.ui-tier-essential .quick-dock {
+  display: none !important;
+}
+
+body.ui-tier-essential .topbar .transport > * {
+  display: none !important;
+}
+
+body.ui-tier-essential .topbar .transport #playBtn,
+body.ui-tier-essential .topbar .transport #stopBtn,
+body.ui-tier-essential .topbar .transport #soundQualityTopbarBtn,
+body.ui-tier-essential .topbar .transport #songLibraryBtn,
+body.ui-tier-essential .topbar .transport #sessionMoodSelect,
+body.ui-tier-essential .topbar .transport #sleepTimerSelect,
+/* La puerta a las demás apps (apps.html) se ve también en el nivel esencial: es justo donde
+   está quien acaba de llegar y no sabe que existen la radio, dormir o el hilo musical. */
+body.ui-tier-essential .topbar .transport #appsTopbarLink {
+  display: inline-flex !important;
+}
+
+body.ui-tier-essential .quick-dock .quick-tab-btn,
+body.ui-tier-essential .quick-dock #dockSidebarToggle,
+body.ui-tier-essential .quick-dock #dockRecalibrateAudioBtn,
+body.ui-tier-essential .quick-dock #dockRandomBtn,
+body.ui-tier-essential .quick-dock #dockClearBtn,
+body.ui-tier-essential .quick-dock #dockPresetsBtn,
+body.ui-tier-essential .quick-dock #dockUndoBtn,
+body.ui-tier-essential .quick-dock #dockRedoBtn {
+  display: none !important;
+}
+
+body.ui-tier-essential .quick-dock .quick-dock-divider {
+  display: none !important;
+}
+
+body.ui-tier-essential .panel-dock-section[data-section="perform"] {
+  display: none !important;
+}
+
+body.ui-tier-essential .panel-dock-section[data-section="design"] {
+  display: none !important;
+}
+
+body.ui-tier-essential .panel-dock-btn[data-panel="master"],
+body.ui-tier-essential .panel-dock-btn[data-panel="pianoroll"],
+body.ui-tier-essential .panel-dock-btn[data-panel="harmony"],
+body.ui-tier-essential .panel-dock-btn[data-panel="aichat"],
+body.ui-tier-essential .panel-dock-btn[data-panel="theremin"],
+body.ui-tier-essential .panel-dock-btn[data-panel="sawblade"],
+body.ui-tier-essential .panel-dock-btn[data-panel="metering"] {
+  display: none !important;
+}
+
+body.ui-tier-essential .status-strip {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+body.ui-tier-essential .status-strip #workspaceToolsToggleBtn {
+  display: none !important;
+}
+
+body.ui-tier-essential .workspace-welcome {
+  display: none !important;
+}
+
+body.ui-tier-essential .panels-area > .workspace-panel {
+  display: none !important;
+}
+
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] {
+  display: block !important;
+}
+
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] #autoDjProControls,
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] #autoDjSimpleProToggleBtn,
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] #toggleAutoDjDiagBtn,
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] #autoDjToolbarModeBtn,
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] #autoDjMaintenanceBadge,
+body.ui-tier-essential .panels-area > .workspace-panel[data-panel="autodj"] #autoComposerSongFormCycleBtn {
+  display: none !important;
+}
+
+/* En modo Pro: mostrar todo (no se oculta nada) */
+
+/* Indicador visual de elementos ocultos por tier */
+body.ui-tier-essential .panel-section[data-min-tier="advanced"]::before,
+body.ui-tier-essential .panel-section[data-min-tier="pro"]::before,
+body.ui-tier-advanced .panel-section[data-min-tier="pro"]::before {
+  content: none;
+}
+
+/* Badge para elementos que requieren tier superior */
+[data-min-tier]::after {
+  content: none;
+}
+
+/* Badge visible solo en hover cuando el tier es inferior */
+body.ui-tier-essential [data-min-tier="advanced"]:not([style*="display: none"]):hover::after,
+body.ui-tier-essential [data-min-tier="pro"]:not([style*="display: none"]):hover::after {
+  content: attr(data-min-tier);
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 8px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--muted);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Menú desplegable de selección de tier */
+.ui-tier-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 0;
+  min-width: 160px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  z-index: 200000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.2s ease;
+}
+
+.ui-tier-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ui-tier-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ui-tier-menu-item:hover {
+  background: rgba(42, 247, 178, 0.1);
+}
+
+.ui-tier-menu-item.active {
+  background: rgba(42, 247, 178, 0.15);
+}
+
+.ui-tier-menu-item .tier-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.ui-tier-menu-item[data-tier="essential"] .tier-icon {
+  background: rgba(76, 175, 80, 0.25);
+  color: #81c784;
+}
+
+.ui-tier-menu-item[data-tier="advanced"] .tier-icon {
+  background: rgba(255, 193, 7, 0.25);
+  color: #ffd54f;
+}
+
+.ui-tier-menu-item[data-tier="pro"] .tier-icon {
+  background: rgba(156, 39, 176, 0.25);
+  color: #ce93d8;
+}
+
+.ui-tier-menu-item .tier-info {
+  flex: 1;
+}
+
+.ui-tier-menu-item .tier-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ui-tier-menu-item .tier-desc {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ui-tier-menu-item .tier-check {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  opacity: 0;
+}
+
+.ui-tier-menu-item.active .tier-check {
+  opacity: 1;
+}
+
+/* =====================================================
+   WELCOME - GENERAR BEAT ALEATORIO
+   ===================================================== */
+
+.welcome-generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, var(--accent, #00ffcc) 0%, var(--accent-alt, #00ccff) 100%);
+  color: var(--bg, #0a1a1f);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 255, 204, 0.3);
+  margin-bottom: 24px;
+}
+
+.welcome-generate-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(0, 255, 204, 0.5);
+}
+
+.welcome-generate-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.welcome-generate-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Animación de pulso para llamar la atención */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(0, 255, 204, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(0, 255, 204, 0.6);
+  }
+}
+
+.welcome-generate-btn {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.welcome-generate-btn:hover {
+  animation: none;
+}
+
+/* =====================================================
+   JERARQUÍA VISUAL DE BOTONES - 3 NIVELES
+   ===================================================== */
+
+/* NIVEL 1: PRIMARIO - Acciones principales (Play, Stop, Rec, Export)
+   Botones grandes, color de acento fuerte, alta prominencia */
+.btn-action-primary,
+#playBtn,
+#stopBtn,
+#recBtn,
+#exportBtn,
+#hubPlayBtn,
+#hubStopBtn,
+#hubRecordBtn {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-width: 2px;
+}
+
+#playBtn,
+#hubPlayBtn {
+  background: linear-gradient(135deg, #00cc88 0%, #00ffcc 100%);
+  border-color: #00ffcc;
+  color: #0a1a1f;
+  box-shadow: 0 2px 12px rgba(0, 255, 204, 0.3);
+}
+
+#playBtn:hover,
+#hubPlayBtn:hover {
+  box-shadow: 0 4px 20px rgba(0, 255, 204, 0.5);
+  transform: translateY(-1px);
+}
+
+#stopBtn,
+#hubStopBtn {
+  background: linear-gradient(135deg, #2a3a4a 0%, #1a2a3a 100%);
+  border-color: #4a5a6a;
+  color: #ffffff;
+}
+
+#recBtn,
+#hubRecordBtn {
+  background: linear-gradient(135deg, #cc3355 0%, #ff4466 100%);
+  border-color: #ff5577;
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(255, 68, 102, 0.3);
+}
+
+#exportBtn {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-color: #a78bfa;
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* NIVEL 2: SECUNDARIO - Controles de uso frecuente (Mute, Solo, BPM, Género)
+   Tamaño medio, color más tenue */
+.btn-action-secondary,
+.mini.mute,
+.mini.solo,
+.mini.lock,
+.track-btn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+
+/* NIVEL 3: TERCIARIO - Configuración avanzada (Diag, Debug, PDC, Recovery)
+   Tamaño pequeño, gris, baja opacidad */
+.btn-action-tertiary,
+.btn-tertiary,
+[id*="DiagBtn"],
+[id*="LogsBtn"],
+[id*="DebugBtn"],
+[id*="RecoveryBtn"],
+[id*="RecalibrateBtn"],
+[id*="TortureBtn"],
+[id*="PdcBtn"] {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  opacity: 0.75;
+  background: rgba(30, 40, 50, 0.6);
+  border-color: rgba(100, 120, 140, 0.4);
+  color: rgba(200, 210, 220, 0.8);
+}
+
+.btn-action-tertiary:hover,
+.btn-tertiary:hover,
+[id*="DiagBtn"]:hover,
+[id*="LogsBtn"]:hover,
+[id*="DebugBtn"]:hover,
+[id*="RecoveryBtn"]:hover,
+[id*="RecalibrateBtn"]:hover {
+  opacity: 1;
+  background: rgba(40, 55, 70, 0.8);
+  border-color: rgba(120, 140, 160, 0.6);
+}
+
+/* Tamaño de fuente diferenciado para headers y labels */
+.panel-header h2,
+.channel h2,
+.master h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.channel label,
+.master label,
+.auto-dj-grid label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* Valores y estados con monospace */
+.hint-mini,
+.panel-status-rail,
+[id*="Status"],
+[id*="Value"] {
+  font-family: "SF Mono", "Monaco", "Consolas", monospace;
+  font-size: 0.7rem;
+}
+
+/* =====================================================
+   ACCESIBILIDAD - WCAG AA
+   ===================================================== */
+
+/* Focus visible mejorado para navegación por teclado */
+:focus-visible {
+  outline: 2px solid #00ffcc;
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+.btn:focus-visible,
+.mini:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #00ffcc;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 204, 0.25);
+}
+
+/* Step buttons con focus visible */
+.step:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  z-index: 10;
+}
+
+/* Contraste mejorado para textos secundarios */
+.hint,
+.hint-mini,
+.panel-status-rail {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Skip link para navegación rápida (oculto hasta focus) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  padding: 12px 24px;
+  background: #00ffcc;
+  color: #0a1a1f;
+  font-weight: 700;
+  z-index: 99999;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Indicador de elemento activo en screen readers */
+[aria-current="true"],
+[aria-selected="true"] {
+  font-weight: 700;
+}
+
+/* Reducir movimiento para usuarios que lo prefieren */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+ * ARRANGEMENT - MOBILE TOUCH TARGETS (A11y)
+ * ============================================================================ */
+@media (max-width: 900px) {
+  .arrangement-track-header .track-controls {
+    gap: 6px;
+  }
+
+  .arrangement-track-header .track-btn {
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 0.75rem;
+  }
+
+  .arrangement-loop-region .loop-handle {
+    width: 14px;
+  }
+
+  .arrangement-loop-region .loop-handle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -15px;
+    right: -15px;
+  }
+}
+
+/* ============================================================================
+ * ARRANGEMENT - CANONICAL OVERRIDES (anti-conflict)
+ * Mantener este bloque al final para resolver duplicados heredados.
+ * ============================================================================ */
+.arrangement-timeline-container {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  background: var(--bg);
+  min-height: 220px;
+}
+
+.arrangement-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 24px;
+  padding-left: 180px;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+
+.arrangement-ruler-mark {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  font-size: 0.65rem;
+  padding-left: 4px;
+}
+
+.arrangement-tracks {
+  --track-height-multiplier: 1;
+  position: relative;
+  min-width: fit-content;
+}
+
+.arrangement-track {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(72px * var(--track-height-multiplier));
+  border-bottom: 1px solid var(--line);
+}
+
+.arrangement-track-header {
+  position: sticky;
+  left: 0;
+  /* Por encima de los clips (z-index 25-30): la cabecera sticky debe quedar
+     SIEMPRE sobre el carril al scrollear en horizontal; si no, los clips la
+     tapaban y no se podía pulsar mute/solo. Fondo opaco para ocluir los clips
+     que pasan por detrás. */
+  z-index: 40;
+  background: var(--bg);
+  width: 180px;
+  min-width: 180px;
+  display: flex;
+  align-items: stretch;
+  border-right: 1px solid var(--line);
+}
+
+.arrangement-track-clips,
+.track-lanes {
+  position: relative;
+  flex: 1;
+  min-height: 40px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent calc(60px * var(--zoom, 1) - 1px),
+    rgba(255, 255, 255, 0.03) calc(60px * var(--zoom, 1) - 1px),
+    rgba(255, 255, 255, 0.03) calc(60px * var(--zoom, 1))
+  );
+}
+
+.arrangement-clips-layer {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.arrangement-clips-layer .arrangement-clip {
+  pointer-events: auto;
+}
+
+.arrangement-clip {
+  position: absolute;
+  min-height: 36px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.arrangement-loop-region {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 30;
+}
+
+.arrangement-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Pattern Editor preview playhead */
+.pattern-editor-step.preview-playing {
+  outline: 2px solid #ff3e7a;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 2px rgba(255, 62, 122, 0.25), 0 0 14px rgba(255, 62, 122, 0.45);
+}
+
+/* Piano Roll en Panel Drawer: asegurar layout usable */
+.panel-drawer-content .piano-roll-panel {
+  display: flex !important;
+  flex-direction: column;
+  min-height: 460px;
+  max-height: none;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+
+.panel-drawer-content .piano-roll-container {
+  min-height: 420px;
+  flex: 1;
+  overflow: auto;
+}
+
+.panel-drawer-content .piano-roll-panel.panel-out-of-view {
+  content-visibility: visible;
+  contain-intrinsic-size: auto;
+}
+
+/* === CONTROLES DE MEZCLA DE GÉNEROS Y VARIACIÓN === */
+.genre-blend-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.genre-blend-slider input[type="range"] {
+  flex: 1;
+}
+
+.blend-value {
+  min-width: 36px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--accent, #00d4ff);
+  font-weight: 600;
+}
+
+/* Qué hace la mezcla ahora (reparto de papeles): «techno lleva el pulso · arabic canta». */
+.blend-rotulo {
+  flex-basis: 100%;
+  font-size: 10px;
+  color: var(--text-muted, #8aa);
+  font-weight: 400;
+  text-align: right;
+  line-height: 1.2;
+}
+.blend-rotulo:empty { display: none; }
+
+.auto-composer-variation-section {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  padding: 10px;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  margin-top: 8px;
+}
+
+.variation-header {
+  grid-column: 1 / -1;
+  margin: 0 0 6px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent, #00d4ff);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#autoComposerEvolveBtn.active {
+  background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+  color: #000;
+  animation: evolve-pulse 2s ease-in-out infinite;
+}
+
+@keyframes evolve-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(0, 212, 255, 0.4); }
+  50% { box-shadow: 0 0 12px rgba(0, 255, 136, 0.6); }
+}
+
+#autoComposerSecondaryGenre option[value="none"] {
+  font-style: italic;
+  color: #888;
+}
+
+/* ============================================================
+ * MOBILE RESPONSIVE OVERRIDES
+ * Fixes quirúrgicos para problemas reportados de adaptación móvil:
+ * - Grids fijos que desbordaban (16 steps, 8 reactor, 4-6 cols)
+ * - Fonts microscópicos (8-10px) ilegibles
+ * - Fixed elements bajo notch (safe-area-inset)
+ * - Toolbars con nowrap forzando overflow horizontal
+ * ============================================================ */
+
+@media (max-width: 600px) {
+  /* Grids con muchas columnas: forzar 2 cols max en móvil */
+  .reactor-grid,
+  .style-grid,
+  .genre-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .midi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .auto-dj-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Step grid de 16 pasos: permitir scroll horizontal controlado */
+  .steps {
+    min-width: min(100%, 480px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .steps .step {
+    min-width: 28px;
+    min-height: 36px;
+    scroll-snap-align: start;
+  }
+
+  /* Labels microscópicos: elevar a 11px minimo (legible en mobile) */
+  .hub-section-label,
+  .panel-dock-section-label {
+    font-size: 11px !important;
+  }
+
+  /* Touch targets: minimum 40×40 para botones principales */
+  button.mini,
+  button.channel-btn,
+  button.preset-item {
+    min-height: 36px;
+    min-width: 36px;
+  }
+
+  /* Toolbars que usaban nowrap: permitir wrap en móvil */
+  .workspace-row {
+    white-space: normal !important;
+    flex-wrap: wrap;
+  }
+
+  /* Automation mini-row: label + slider apilados en móvil */
+  .automation-mini-row {
+    grid-template-columns: 1fr !important;
+    gap: 4px;
+  }
+
+  /* Paneles con min-width fijo desbordando */
+  .mixer-panel,
+  .arrangement-panel,
+  .channel {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+}
+
+/* Safe-area-inset para iPhone notch/Dynamic Island */
+@supports (padding: max(0px)) {
+  .tools-side-dock {
+    top: max(110px, env(safe-area-inset-top, 110px)) !important;
+    left: max(10px, env(safe-area-inset-left, 10px)) !important;
+  }
+  body {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .mobile-sidebar,
+  .panel-dock {
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+  }
+}
+
+/* iOS Safari: evitar zoom automático al focus en inputs */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="number"],
+  input[type="range"],
+  select,
+  textarea {
+    font-size: 16px; /* <16px fuerza zoom en iOS */
+  }
+}
+
+/* ============================================================
+   ONBOARDING WIZARD (src/ui/onboarding-wizard.js)
+   El wizard inyecta este markup pero su CSS nunca se escribió → el
+   modal salía sin estilo (position: static) y se colaba como texto
+   suelto al fondo de la página. Tema Neon Grid. z-index 50000:
+   por encima de la app (~17k) y por debajo de toasts/críticos (99999+).
+   ============================================================ */
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(2, 8, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: onboardingFadeIn 0.25s ease;
+}
+
+.onboarding-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(42, 247, 178, 0.12);
+  animation: onboardingCardIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.onboarding-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.onboarding-header h2 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.onboarding-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.onboarding-step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.onboarding-step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.onboarding-step-dot.active {
+  width: 24px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(42, 247, 178, 0.6);
+}
+.onboarding-step-dot.completed {
+  background: var(--accent-soft);
+}
+
+.onboarding-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.onboarding-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.onboarding-feature-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.onboarding-feature-text h3 {
+  margin: 0 0 3px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.onboarding-feature-text p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.onboarding-skip {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: color 0.2s ease;
+}
+.onboarding-skip:hover {
+  color: var(--text);
+}
+
+/* Pasos tipo "highlight": spotlight sobre un elemento + tooltip flotante.
+   El JS fija left/top/width/height inline (coords de viewport) → position: fixed. */
+.onboarding-highlight {
+  position: fixed;
+  z-index: 50000;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(2, 8, 12, 0.7), 0 0 18px rgba(42, 247, 178, 0.5);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+.onboarding-tooltip {
+  position: fixed;
+  z-index: 50001;
+  max-width: 320px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(42, 247, 178, 0.1);
+}
+
+@keyframes onboardingFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes onboardingCardIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .onboarding-card { padding: 20px 18px; border-radius: 14px; }
+  .onboarding-header h2 { font-size: 1.25rem; }
+}

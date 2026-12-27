@@ -1,0 +1,41 @@
+{
+  "channels.volume": [
+    "src/autocomposer/sync-genre-instruments.js",
+    "src/autodj/seed-mix-profile.js",
+    "src/core/track-audio-channel-control.js"
+  ],
+  "autoComposerGenre": [
+    "src/autocomposer/apply-genre-immediate.js"
+  ],
+  "busPreGain": [
+    "src/autodj/update-bus-pregains.js",
+    "src/core/ensure-drums-audible-routing.js"
+  ],
+  "bpm": [
+    "app.js",
+    "src/arrangement/apply-automation-value.js",
+    "src/arrangement/arrangement-templates.js",
+    "src/autocomposer/apply-genre-immediate.js",
+    "src/autocomposer/apply-sonify-patch.js",
+    "src/autocomposer/autocomposer-mood-tempo-controls.js",
+    "src/autocomposer/genre-blend.js",
+    "src/autocomposer/reroll-song-variation.js",
+    "src/autocomposer/run-bar.js",
+    "src/autocomposer/set-tempo-lock-bpm.js",
+    "src/autocomposer/tempo-que-respira.js",
+    "src/autodj/generate-full-song.js",
+    "src/autodj/simple-recipe.js",
+    "src/core/compatibility-bridge.js",
+    "src/core/genre-transition.js",
+    "src/core/sync-tempo-ui-transport.js",
+    "src/core/tauri-remote-control.js",
+    "src/export/render-ahead-probe.js",
+    "src/motor/motor.js",
+    "src/music/harmony-engine.js",
+    "src/persistence/apply-preset.js",
+    "src/subsystems/automation-subsystem.js",
+    "src/ui/arrangement-controls.js",
+    "src/ui/autodj-controls.js",
+    "src/ui/workspace-controls.js"
+  ]
+}

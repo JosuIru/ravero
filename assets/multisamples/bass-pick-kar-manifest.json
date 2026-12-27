@@ -1,0 +1,317 @@
+{
+ "name": "Bajo a púa (Karoryfer babyblue, f/ff)",
+ "rootMidi": 43,
+ "velocityLayers": true,
+ "license": "CC0 1.0",
+ "source": "Karoryfer Black and Blue Basses v1.002 (CC0-1.0) — github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_23_v0_rr1.flac",
+   "midi": 23,
+   "midiHigh": 23,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_23_v1_rr1.flac",
+   "midi": 23,
+   "midiHigh": 23,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_25_v0_rr1.flac",
+   "midi": 25,
+   "midiHigh": 25,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_25_v1_rr1.flac",
+   "midi": 25,
+   "midiHigh": 25,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_27_v0_rr1.flac",
+   "midi": 27,
+   "midiHigh": 27,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_27_v1_rr1.flac",
+   "midi": 27,
+   "midiHigh": 27,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_29_v0_rr1.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_29_v1_rr1.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_31_v0_rr1.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_31_v1_rr1.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_33_v0_rr1.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": 6.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_33_v1_rr1.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_35_v0_rr1.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_35_v1_rr1.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_37_v0_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_37_v1_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_39_v0_rr1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_39_v1_rr1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_41_v0_rr1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_41_v1_rr1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_43_v0_rr1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_43_v1_rr1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_45_v0_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_45_v1_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_47_v0_rr1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -7.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_47_v1_rr1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_49_v0_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_49_v1_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_51_v0_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -7.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_51_v1_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_53_v0_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -10.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_53_v1_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_55_v0_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 0,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_55_v1_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_57_v0_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_57_v1_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_59_v0_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -8.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_59_v1_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_61_v0_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -13.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_61_v1_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": -16.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_63_v0_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 0,
+   "velHigh": 63,
+   "centsDeAfinacion": -14.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-pick-kar/bass-pick-kar_63_v1_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": -14.2
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+  "name": "harp",
+  "license": "CC0 1.0 — VCSL Concert Harp",
+  "source": "VCSL Chordophones/Composite Chordophones/Concert Harp (KSHarp_*), prefijo KSHarp_ quitado; 22 ficheros con nombre idéntico al repo, A2_mf1 verificado por correlación de audio 0,974 (2026-09-07); los *_NNd.flac son densificados a partir de ellos",
+  "rootMidi": 60,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/harp/E1_f1.wav",
+      "midi": 28,
+      "midiHigh": 30,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/G1_f1.wav",
+      "midi": 31,
+      "midiHigh": 32,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_33d.flac",
+      "midi": 33,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 34,
+      "centsDeAfinacion": -23.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/B1_mf1.wav",
+      "midi": 35,
+      "midiHigh": 37,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -15.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/D2_f1.wav",
+      "midi": 38,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/F2_f1.wav",
+      "midi": 41,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -5.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_43d.flac",
+      "midi": 43,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 44,
+      "centsDeAfinacion": -5.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/A2_mf1.wav",
+      "midi": 45,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/C3_mf3.wav",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_50d.flac",
+      "midi": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/E3_mf1.wav",
+      "midi": 52,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/G3_mf1.wav",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_57d.flac",
+      "midi": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 58
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/B3_mf1.wav",
+      "midi": 59,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -8.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/D4_mf1.wav",
+      "midi": 62,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -10.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/F4_mf1.wav",
+      "midi": 65,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_67d.flac",
+      "midi": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_70d.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71,
+      "centsDeAfinacion": -9.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/C5_f1.wav",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -9.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 75,
+      "centsDeAfinacion": -10.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/E5_mf1.wav",
+      "midi": 76,
+      "midiHigh": 78,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -6.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/G5_mf1.wav",
+      "midi": 79,
+      "midiHigh": 80,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_81d.flac",
+      "midi": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 82
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/B5_mf1.wav",
+      "midi": 83,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/D6_mf1.wav",
+      "midi": 86,
+      "midiHigh": 88,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/F6_mf1.wav",
+      "midi": 89,
+      "midiHigh": 90,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -5.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/harp_91d.flac",
+      "midi": 91,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/A6_mf1.wav",
+      "midi": 93,
+      "midiHigh": 94,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -17.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/B6_mf1.wav",
+      "midi": 95,
+      "midiHigh": 97,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": -9.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/D7_f1.wav",
+      "midi": 98,
+      "midiHigh": 100,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -7.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/harp/F7_f1.wav",
+      "midi": 101,
+      "midiHigh": 105,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -26.7
+    }
+  ],
+  "__nota": "py, hueco-max 3). F6_mf1.wav declaraba 88 y F6 es midi 89 (nombre = verdad, 2026-08-07). Densificado 9 zonas via rubberband (densify-bank.py, hueco-max 3)."
+}

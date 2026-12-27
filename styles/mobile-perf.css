@@ -1,0 +1,116 @@
+/* mobile-perf.css — optimizaciones de rendimiento móvil (animaciones fuera,
+   playing-mode sin efectos, reduced-motion). Pieza 19 de la modularización de
+   styles.css: carga tras donations.css, antes de styles.css (cascada intacta). */
+/* ====== OPTIMIZACIONES DE RENDIMIENTO PARA MÓVIL ====== */
+@media (max-width: 820px), (pointer: coarse) {
+  /* Desactivar animaciones pesadas en móvil */
+  .step,
+  .channel,
+  .workspace-panel,
+  .btn {
+    transition: none !important;
+  }
+
+  /* Reducir sombras y efectos de glow */
+  .step.on,
+  .btn.active,
+  .workspace-panel {
+    box-shadow: none !important;
+  }
+
+  /* Desactivar backdrop-filter (muy costoso en móvil) */
+  .workspace-panel,
+  .modal-content,
+  .dropdown-menu {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Simplificar gradientes */
+  .master-grid,
+  .mixer-grid {
+    background: var(--bg-soft) !important;
+  }
+
+  /* Reducir complejidad de las grillas */
+  .step-grid {
+    gap: 2px !important;
+  }
+
+  /* Ocultar elementos no esenciales */
+  .meter-labels,
+  .performance-hud-detail {
+    display: none !important;
+  }
+
+  /* Mantener sticky funcional en cabeceras internas */
+  .workspace-panel {
+    contain: style;
+  }
+
+  .step-grid {
+    contain: layout;
+  }
+
+  .channel {
+    contain: layout style;
+  }
+
+  /* Reducir compositing layers */
+  .step,
+  .btn,
+  button {
+    will-change: auto !important;
+  }
+
+  /* Content-visibility para paneles fuera de pantalla */
+  .workspace-panel.collapsed {
+    content-visibility: hidden;
+    contain-intrinsic-size: 0 200px;
+  }
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .visualizer-canvas {
+    display: none !important;
+  }
+}
+
+/* Modo reproducción - desactiva efectos para ahorrar CPU */
+body.playing-mode {
+  /* Desactivar todas las transiciones de hover */
+  --hover-assist-scale: 1 !important;
+  --hover-assist-scale-soft: 1 !important;
+}
+
+/* Durante reproducción: desactivar animaciones de hover excepto en modales/paneles */
+body.playing-mode *:hover {
+  transition: none !important;
+}
+
+/* No aplicar transform: none a modales que necesitan translate para centrarse */
+body.playing-mode button:hover,
+body.playing-mode .btn:hover,
+body.playing-mode input:hover,
+body.playing-mode select:hover,
+body.playing-mode .step:hover,
+body.playing-mode .mini:hover {
+  transform: none !important;
+}
+
+body.playing-mode [data-tooltip]::after,
+body.playing-mode [data-tooltip]::before,
+body.playing-mode .tooltip {
+  display: none !important;
+}
+

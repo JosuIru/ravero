@@ -1,0 +1,12 @@
+Percusión latina auxiliar (claves, cowbell, güiro)
+==================================================
+Fuente: Virtuosity Drums (Versilian Studios + Karoryfer)
+https://github.com/sfzinstruments/virtuosity_drums
+Licencia: Creative Commons CC0 1.0 (dominio público, sin atribución obligatoria).
+Subconjunto (round-robin de una velocidad por pieza) convertido a mp3 para la capa
+de percusión latina del AutoDJ (salsa/latin). Descargado 2026-06-17.
+
+2ª tanda (2026-07-03), misma fuente y licencia CC0 1.0 (Virtuosity Drums):
+timbales 13"/14" (timbale-hi/timbale-lo), maracas (LShaker), cabasa y agogó
+hi/lo. 4 round-robin por pieza, vl medio-fuerte, peak-normalizados a -1.5 dB.
+Script: scripts/ingest/virtuosity-latin-aux-extra.sh

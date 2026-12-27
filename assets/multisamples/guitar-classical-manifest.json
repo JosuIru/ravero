@@ -1,0 +1,468 @@
+{
+ "name": "Guitarra clásica (FreePats Spanish Classical Guitar, CC0)",
+ "rootMidi": 60,
+ "velocityLayers": 1,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-G1-31.wav",
+   "midi": 31,
+   "midiMin": 24,
+   "midiHigh": 31,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Gs1-32.wav",
+   "midi": 32,
+   "midiMin": 32,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-A1-33.wav",
+   "midi": 33,
+   "midiMin": 33,
+   "midiHigh": 33,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-As1-34.wav",
+   "midi": 34,
+   "midiMin": 34,
+   "midiHigh": 34,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-B1-35.wav",
+   "midi": 35,
+   "midiMin": 35,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-C2-36.wav",
+   "midi": 36,
+   "midiMin": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Cs2-37.wav",
+   "midi": 37,
+   "midiMin": 37,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-D2-38.wav",
+   "midi": 38,
+   "midiMin": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Ds2-39.wav",
+   "midi": 39,
+   "midiMin": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-E2-40.wav",
+   "midi": 40,
+   "midiMin": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-F2-41.wav",
+   "midi": 41,
+   "midiMin": 41,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 9.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-G2-43.wav",
+   "midi": 43,
+   "midiMin": 42,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 10.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-A2-45.wav",
+   "midi": 45,
+   "midiMin": 44,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-B2-47.wav",
+   "midi": 47,
+   "midiMin": 46,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 9.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-C3-48.wav",
+   "midi": 48,
+   "midiMin": 48,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-D3-50.wav",
+   "midi": 50,
+   "midiMin": 49,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-E3-52.wav",
+   "midi": 52,
+   "midiMin": 51,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-F3-53.wav",
+   "midi": 53,
+   "midiMin": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 5.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Fs3-54.wav",
+   "midi": 54,
+   "midiMin": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-G3-55.wav",
+   "midi": 55,
+   "midiMin": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Gs3-56.wav",
+   "midi": 56,
+   "midiMin": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 9.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-A3-57.wav",
+   "midi": 57,
+   "midiMin": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 10.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-As3-58.wav",
+   "midi": 58,
+   "midiMin": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 14.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-B3-59.wav",
+   "midi": 59,
+   "midiMin": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 13.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-C4-60.wav",
+   "midi": 60,
+   "midiMin": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 9.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Cs4-61.wav",
+   "midi": 61,
+   "midiMin": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 18.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-D4-62.wav",
+   "midi": 62,
+   "midiMin": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 9.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Ds4-63.wav",
+   "midi": 63,
+   "midiMin": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 11.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-E4-64.wav",
+   "midi": 64,
+   "midiMin": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-F4-65.wav",
+   "midi": 65,
+   "midiMin": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Fs4-66.wav",
+   "midi": 66,
+   "midiMin": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-G4-67.wav",
+   "midi": 67,
+   "midiMin": 67,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-A4-69.wav",
+   "midi": 69,
+   "midiMin": 68,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-As4-70.wav",
+   "midi": 70,
+   "midiMin": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-B4-71.wav",
+   "midi": 71,
+   "midiMin": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 14.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-C5-72.wav",
+   "midi": 72,
+   "midiMin": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 11.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Cs5-73.wav",
+   "midi": 73,
+   "midiMin": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-D5-74.wav",
+   "midi": 74,
+   "midiMin": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 11.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Ds5-75.wav",
+   "midi": 75,
+   "midiMin": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-E5-76.wav",
+   "midi": 76,
+   "midiMin": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-F5-77.wav",
+   "midi": 77,
+   "midiMin": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Fs5-78.wav",
+   "midi": 78,
+   "midiMin": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-G5-79.wav",
+   "midi": 79,
+   "midiMin": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-Gs5-80.wav",
+   "midi": 80,
+   "midiMin": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-A5-81.wav",
+   "midi": 81,
+   "midiMin": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-As5-82.wav",
+   "midi": 82,
+   "midiMin": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-B5-83.wav",
+   "midi": 83,
+   "midiMin": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-flamenca/gtr-C6-84.wav",
+   "midi": 84,
+   "midiMin": 84,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 7.4
+  }
+ ],
+ "license": "CC0 1.0 — FreePats Spanish Classical Guitar 2019-06-18 (cc0.txt embebido)",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo",
+ "source": "mismas muestras que guitar-flamenca: es la MISMA guitarra. Se comparten los archivos a propósito — una sola descarga en el navegador.",
+ "__sustituye": "Philharmonia classical/spanish guitar (retirada 2026-09-16 por licencia: no redistribuible as is). Se pierden las 3 capas de velocidad del banco viejo: el CC0 disponible es de una sola capa."
+}

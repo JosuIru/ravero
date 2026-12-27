@@ -1,0 +1,168 @@
+{
+ "name": "Gayageum (cítara coreana de 12 cuerdas, CC0)",
+ "rootMidi": 60,
+ "license": "CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas: Freesound 24551 (spt3125); Freesound 24552 (spt3125); Freesound 24553 (spt3125); Freesound 24554 (spt3125); Freesound 24555 (spt3125); Freesound 24556 (spt3125); Freesound 24557 (spt3125); Freesound 24558 (spt3125); Freesound 24559 (spt3125); Freesound 24560 (spt3125); Freesound 24561 (spt3125); Freesound 24562 (spt3125); Freesound 24563 (spt3125); Freesound 24564 (spt3125); Freesound 24565 (spt3125); Freesound 24566 (spt3125); Freesound 24567 (spt3125); Freesound 24568 (spt3125); Freesound 24569 (spt3125); Freesound 24570 (spt3125); Freesound 24571 (spt3125); Freesound 24572 (spt3125); Freesound 24573 (spt3125)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-36.wav",
+   "midi": 36,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-38.wav",
+   "midi": 38,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-40.wav",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-41.wav",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-43.wav",
+   "midi": 43,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-45.wav",
+   "midi": 45,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-47.wav",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-48.wav",
+   "midi": 48,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-50.wav",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-52.wav",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-53.wav",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-55.wav",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-57.wav",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-59.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-60.wav",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-62.wav",
+   "midi": 62,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-64.wav",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-65.wav",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-67.wav",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-69.wav",
+   "midi": 69,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-71.wav",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-72.wav",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gayageum/gayageum-74.wav",
+   "midi": 74,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ]
+}

@@ -1,0 +1,788 @@
+{
+ "name": "Tuba (War Tuba, Karoryfer CC0 — 27 notas cromáticas, 3 capas)",
+ "rootMidi": 42,
+ "velocityLayers": true,
+ "license": "CC0 1.0 — Karoryfer Samples, War Tuba (tuba de Jakub Lewicki, grabada por D. Smolken)",
+ "source": "scripts/build/build-banco-por-nombre.py assets/multisamples/raw/war-tuba/Samples",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_29_v0.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.212426,
+   "loopEnd": 0.421701,
+   "gainMulCapa": 0.535
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_29_v1.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.171995,
+   "loopEnd": 0.413696,
+   "gainMulCapa": 0.598
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_29_v2.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_30_v0.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.307732,
+   "loopEnd": 0.632698
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_30_v1.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.353084,
+   "loopEnd": 0.635986
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_30_v2.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_31_v0.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.379705,
+   "loopEnd": 0.705261
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_31_v1.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.218277,
+   "loopEnd": 0.525873
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_31_v2.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_32_v0.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.484762,
+   "loopEnd": 0.87034
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_32_v1.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.337891,
+   "loopEnd": 0.492834
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_32_v2.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.35619,
+   "loopEnd": 0.666803
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_33_v0.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.31932,
+   "loopEnd": 0.538639
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_33_v1.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.334943,
+   "loopEnd": 0.644104,
+   "centsDeAfinacion": -5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_33_v2.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.16,
+   "loopEnd": 0.514649,
+   "centsDeAfinacion": 46.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_34_v0.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.535442,
+   "loopEnd": 0.756825,
+   "centsDeAfinacion": 13.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_34_v1.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.334104,
+   "loopEnd": 0.675828,
+   "centsDeAfinacion": 7.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_34_v2.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.51415,
+   "loopEnd": 0.786236,
+   "centsDeAfinacion": 15.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_35_v0.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.708435,
+   "loopEnd": 0.901882,
+   "centsDeAfinacion": 7.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_35_v1.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.552698,
+   "loopEnd": 0.97356
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_35_v2.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.572177,
+   "loopEnd": 0.846553,
+   "centsDeAfinacion": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_36_v0.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.310431,
+   "loopEnd": 0.55263,
+   "centsDeAfinacion": 20.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_36_v1.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.18551,
+   "loopEnd": 0.44381,
+   "centsDeAfinacion": 12.3,
+   "gainMulCapa": 0.698
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_36_v2.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.605873,
+   "loopEnd": 0.801995,
+   "centsDeAfinacion": 22.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_37_v0.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.374444,
+   "loopEnd": 0.779592
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_37_v1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.313401,
+   "loopEnd": 0.531565,
+   "centsDeAfinacion": -14.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_37_v2.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.526939,
+   "loopEnd": 0.756032,
+   "centsDeAfinacion": 12.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_38_v0.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.123515,
+   "loopEnd": 0.57102,
+   "centsDeAfinacion": 8.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_38_v1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.498027,
+   "loopEnd": 0.71585
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_38_v2.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.267664,
+   "loopEnd": 0.509025,
+   "centsDeAfinacion": 28.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_39_v0.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.39,
+   "loopEnd": 0.569478
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_39_v1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.341066,
+   "loopEnd": 0.609229,
+   "centsDeAfinacion": 11.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_39_v2.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.388413,
+   "loopEnd": 0.691746,
+   "centsDeAfinacion": 29.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_40_v0.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.261088,
+   "loopEnd": 0.504172
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_40_v1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.388776,
+   "loopEnd": 0.630385,
+   "centsDeAfinacion": 8.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_40_v2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.342653,
+   "loopEnd": 0.536757
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_41_v0.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.279161,
+   "loopEnd": 0.646576
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_41_v1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.3222,
+   "loopEnd": 0.716803,
+   "centsDeAfinacion": -22.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_41_v2.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.346508,
+   "loopEnd": 0.624966,
+   "centsDeAfinacion": -23.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_42_v0.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.28,
+   "loopEnd": 0.527324,
+   "centsDeAfinacion": 9.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_42_v1.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.600612,
+   "loopEnd": 0.818231,
+   "centsDeAfinacion": -13.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_42_v2.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.334512,
+   "loopEnd": 0.603469,
+   "centsDeAfinacion": 6.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_43_v0.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.520272,
+   "loopEnd": 0.682313,
+   "centsDeAfinacion": 13.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_43_v1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.521633,
+   "loopEnd": 0.724331,
+   "centsDeAfinacion": 11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_43_v2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.191587,
+   "loopEnd": 0.468277,
+   "centsDeAfinacion": -7.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_44_v0.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.324286,
+   "loopEnd": 0.576122,
+   "centsDeAfinacion": -9.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_44_v1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.149705,
+   "loopEnd": 0.411814,
+   "centsDeAfinacion": -13.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_44_v2.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.569093,
+   "loopEnd": 0.811429,
+   "centsDeAfinacion": -8.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_45_v0.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.272313,
+   "loopEnd": 0.681995
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_45_v1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.346122,
+   "loopEnd": 0.665102
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_45_v2.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.108005,
+   "loopEnd": 0.342063,
+   "centsDeAfinacion": 15.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_46_v0.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.425102,
+   "loopEnd": 0.70161,
+   "centsDeAfinacion": -11.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_46_v1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.278594,
+   "loopEnd": 0.598277,
+   "centsDeAfinacion": -11.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_46_v2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.422971,
+   "loopEnd": 0.742449,
+   "centsDeAfinacion": -11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_47_v0.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.22,
+   "loopEnd": 0.533583,
+   "centsDeAfinacion": 15.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_47_v1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.314943,
+   "loopEnd": 0.615986,
+   "centsDeAfinacion": -7.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_47_v2.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.207687,
+   "loopEnd": 0.532902
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_48_v0.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.571746,
+   "loopEnd": 0.89585,
+   "centsDeAfinacion": -14.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_48_v1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.206327,
+   "loopEnd": 0.556667,
+   "centsDeAfinacion": -30.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_48_v2.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.402449,
+   "loopEnd": 0.658458,
+   "centsDeAfinacion": -25.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_49_v0.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.411043,
+   "loopEnd": 0.693469,
+   "centsDeAfinacion": -5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_49_v1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.343175,
+   "loopEnd": 0.625351
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_49_v2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.162789,
+   "loopEnd": 0.49746,
+   "centsDeAfinacion": -13.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_50_v0.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.17873,
+   "loopEnd": 0.369751
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_50_v1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.294898,
+   "loopEnd": 0.54898,
+   "centsDeAfinacion": -12.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_50_v2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.138095,
+   "loopEnd": 0.447052,
+   "centsDeAfinacion": -14.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_51_v0.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.207755,
+   "loopEnd": 0.470771
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_51_v1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.325442,
+   "loopEnd": 0.587029,
+   "centsDeAfinacion": 13.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_51_v2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.160794,
+   "loopEnd": 0.434308,
+   "centsDeAfinacion": 18.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_52_v0.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.186145,
+   "loopEnd": 0.402971,
+   "centsDeAfinacion": 13.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_52_v1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.368231,
+   "loopEnd": 0.616621
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_52_v2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.336122,
+   "loopEnd": 0.560408
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_53_v0.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.378571,
+   "loopEnd": 0.702857
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_53_v1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.242857,
+   "loopEnd": 0.585147,
+   "centsDeAfinacion": 8.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_53_v2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.372857,
+   "loopEnd": 0.606848,
+   "centsDeAfinacion": 6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_54_v0.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.474082,
+   "loopEnd": 0.737166,
+   "centsDeAfinacion": 12.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_54_v1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.36585,
+   "loopEnd": 0.687664,
+   "centsDeAfinacion": 14.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_54_v2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.500816,
+   "loopEnd": 0.769184,
+   "centsDeAfinacion": 12.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_55_v0.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.56,
+   "loopEnd": 0.77483
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_55_v1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.537778,
+   "loopEnd": 0.731134,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/tuba-cc0-loop/tuba-cc0_55_v2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.261995,
+   "loopEnd": 0.527324
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 78 con bucle, 3 sin sostenido suficiente (copiados tal cual)",
+ "__sustituye": "Tuba (War Tuba, Karoryfer CC0 — 27 notas cromáticas, 3 capas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04.",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 3 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -5 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

@@ -1,0 +1,101 @@
+{
+  "name": "kalimba",
+  "license": "CC0 1.0 — FreePats Kalimba",
+  "source": "FreePats Kalimba 2019-07-23 — freepats.zenvoid.org/Ethnic/kalimba.html; 8/8 ficheros originales idénticos (correlación 1,0) a samples/*.wav del pack Kalimba-SFZ-20190723; los *_NNd.flac son densificados a partir de ellos",
+  "rootMidi": 60,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/F3_01.wav",
+      "midi": 53,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/kalimba_55d.flac",
+      "midi": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 57
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/kalimba_58d.flac",
+      "midi": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59,
+      "centsDeAfinacion": -22.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/1_01.wav",
+      "midi": 60,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -22.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/2_01.wav",
+      "midi": 63,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/3_01.wav",
+      "midi": 65,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/4_01.wav",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -12.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/5_01.wav",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -9.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/kalimba_70d.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71,
+      "centsDeAfinacion": -9.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/6_01.wav",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": -23.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/kalimba/7_01.wav",
+      "midi": 73,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "centsDeAfinacion": 18.9
+    }
+  ],
+  "__nota": "Midis REMAPEADOS 2026-08-07 por medicion (autocorrelacion + producto armonico, control cello 0,08 st): el mapa anterior estaba hasta 6 st desviado. Densificado 3 zonas via rubberband (densify-bank.py, hueco-max 3)."
+}

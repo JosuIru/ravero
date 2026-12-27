@@ -1,0 +1,156 @@
+{
+  "name": "Conga Percussion",
+  "license": "CC0 1.0 — FreePats World Percussion (material de VCSL)",
+  "source": "FreePats World Percussion 2020-09-05 (conga: hecha a partir de VCSL) — freepats.zenvoid.org/Percussion/world-and-rare-percussion.html; 15/15 ficheros idénticos (correlación 1,0) a samples/{Conga,LowConga,HighConga,MutedConga,MutedLowConga}/*.flac del pack WorldPercussion-SFZ+FLAC-20200905, con la carpeta como prefijo",
+  "rootMidi": 62,
+  "type": "percussion",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/conga/LowConga_v3_01_01.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/LowConga_v3_01_02.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/LowConga_v3_02_01.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/LowConga_v3_01_01.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/LowConga_v3_01_02.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/LowConga_v3_02_01.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/MutedLowConga_v3_01_01.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/MutedLowConga_v3_01_02.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/MutedLowConga_v3_02_01.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/Conga_v2_01_01.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/Conga_v2_01_02.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/Conga_v2_02_01.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/Conga_v2_01_01.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/Conga_v2_01_02.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/Conga_v2_02_01.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/HighConga_v2_01_01.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/HighConga_v2_01_02.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/HighConga_v2_02_01.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/MutedConga_High_v2_01_01.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/MutedConga_High_v2_01_02.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/conga/MutedConga_High_v2_02_01.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

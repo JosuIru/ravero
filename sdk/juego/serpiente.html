@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · serpiente al pulso</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>:root { --serpiente: #8fe3a1; --fruta: #f2a86b; --dorada: #f2e38a; --muro: #3a3e52; --rejilla: #1f2230; --trampolin: #6fd6ff; --agujero: #b99bff; --pala: #8fb4ff; --capsula: #f2e38a; --fuego: #ffb054; }</style>
+</head>
+<body>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>Serpiente al pulso</h1>
+  <canvas id="lienzo" width="780" height="540" aria-label="Serpiente: cada fruta suma música"></canvas>
+  <p class="ayuda">En el móvil, inclínalo hacia donde quieras ir («nivelar» toma tu postura como plana) o desliza el dedo · flechas o WASD (puedes adelantar giros) · P pausa · R de nuevo · F pantalla completa</p>
+  <small id="credito">Cargando música…</small>
+
+<script src="ravero-adaptativo.js"></script>
+<script src="jugadores.js"></script>
+<script src="juegos-comun.js"></script>
+<script src="instrumento.js"></script>
+<script src="escenarios.js"></script>
+<script src="sensores-movil.js"></script>
+<script src="serpiente.js"></script>
+<script src="rompeladrillos.js"></script>
+<script src="tambores.js"></script>
+<script src="eco.js"></script>
+</body>
+</html>

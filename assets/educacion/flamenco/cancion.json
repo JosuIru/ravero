@@ -1,0 +1,350 @@
+{
+ "clave": "flamenco",
+ "nombre": "Flamenco",
+ "genero": "flamenco",
+ "cara": "fandango",
+ "bpm": 81,
+ "escala": "phrygian",
+ "raizBase": 48,
+ "segundos": 64,
+ "pistas": {
+  "bass": "upright-bass",
+  "instrument": "guitar-flamenca",
+  "theremin": "theremin",
+  "sawblade": "supersaw",
+  "lead": "guitar-spanish",
+  "guitar_rhythm": "guitar-spanish"
+ },
+ "compases": [
+  {
+   "numero": 1,
+   "segundo": 0,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 2,
+   "segundo": 3.409,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 3,
+   "segundo": 7.045,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 4,
+   "segundo": 10.682,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 5,
+   "segundo": 14.318,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 6,
+   "segundo": 17.955,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 7,
+   "segundo": 21.591,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 8,
+   "segundo": 25.227,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 9,
+   "segundo": 28.864,
+   "fase": "intro",
+   "seccion": ""
+  },
+  {
+   "numero": 10,
+   "segundo": 32.5,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 11,
+   "segundo": 36.136,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 12,
+   "segundo": 39.773,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 13,
+   "segundo": 43.409,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 14,
+   "segundo": 47.045,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 15,
+   "segundo": 50.682,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 16,
+   "segundo": 54.318,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 17,
+   "segundo": 57.955,
+   "fase": "groove",
+   "seccion": ""
+  },
+  {
+   "numero": 18,
+   "segundo": 61.591,
+   "fase": "groove",
+   "seccion": ""
+  }
+ ],
+ "grupos": [
+  {
+   "clave": "bateria",
+   "nombre": "Batería",
+   "archivo": "bateria.mp3",
+   "pistas": [
+    "kick",
+    "snare",
+    "hihat",
+    "clap"
+   ],
+   "instrumentos": [],
+   "energiaPorCompas": [
+    0.801,
+    0.038,
+    0.038,
+    0.038,
+    0.038,
+    0.038,
+    0.038,
+    0.038,
+    0.038,
+    0.038,
+    0.949,
+    0.946,
+    0.948,
+    0.94,
+    0.928,
+    0.988,
+    0.916,
+    1
+   ],
+   "suena": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 11,
+   "silencioso": false
+  },
+  {
+   "clave": "bajo",
+   "nombre": "Bajo",
+   "archivo": "bajo.mp3",
+   "pistas": [
+    "bass"
+   ],
+   "instrumentos": [
+    "upright-bass"
+   ],
+   "energiaPorCompas": [
+    0.31,
+    0.301,
+    0.365,
+    0.381,
+    0.381,
+    0.338,
+    0.285,
+    0.396,
+    0.321,
+    0.402,
+    0.755,
+    1,
+    0.938,
+    0.781,
+    0.627,
+    0.972,
+    0.709,
+    0.823
+   ],
+   "suena": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 1,
+   "silencioso": false
+  },
+  {
+   "clave": "acompanamiento",
+   "nombre": "Acompañamiento",
+   "archivo": "acompanamiento.mp3",
+   "pistas": [
+    "instrument",
+    "guitar_rhythm"
+   ],
+   "instrumentos": [
+    "guitar-flamenca",
+    "guitar-spanish"
+   ],
+   "energiaPorCompas": [
+    1,
+    0.308,
+    0.375,
+    0.322,
+    0.42,
+    0.218,
+    0.257,
+    0.259,
+    0.338,
+    0.165,
+    0.305,
+    0.358,
+    0.269,
+    0.318,
+    0.332,
+    0.369,
+    0.293,
+    0.413
+   ],
+   "suena": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 1,
+   "silencioso": false
+  },
+  {
+   "clave": "melodia",
+   "nombre": "Melodía",
+   "archivo": "melodia.mp3",
+   "pistas": [
+    "lead",
+    "theremin",
+    "sawblade"
+   ],
+   "instrumentos": [
+    "guitar-spanish"
+   ],
+   "energiaPorCompas": [
+    0.661,
+    0.082,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.535,
+    0.918,
+    0.868,
+    0.86,
+    0.707,
+    0.823,
+    0.737,
+    1
+   ],
+   "suena": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "entraEnElCompas": 11,
+   "silencioso": false
+  }
+ ],
+ "pistasSinGrupo": [],
+ "unionIgualAMezcla": true,
+ "diferenciaUnionMezclaDb": -103.2
+}

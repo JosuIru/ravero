@@ -1,0 +1,80 @@
+# PROPUESTA DE REFERENCIAS DE CLUB PARA EL DETECTOR (2026-11-09). Mismo formato que referencias-youtube.txt
+# (género|nombre-de-archivo|búsqueda): cuando el usuario la apruebe, se pegan las líneas elegidas allí y
+# `npm run referencias:bajar <género>` las baja (90 s de la mitad, a referencias/<género>/, gitignorado:
+# solo análisis privado, nada se versiona ni se publica). Criterio: producción de referencia del género y
+# nada de listas de éxitos ni EDM de festival; clásicos y sellos respetados, mezclas con pegada y graves
+# de verdad. Las que ya están en referencias/ no se repiten. ~8 por género → 60-80 canciones.
+#
+# HOUSE (Chicago/NY clásico y house de sello)
+house|classic-mr-fingers-can-you-feel-it|Mr Fingers Can You Feel It
+house|classic-frankie-knuckles-your-love|Frankie Knuckles Your Love
+house|kerri-chandler-rain|Kerri Chandler Rain
+house|moodymann-shades-of-jae|Moodymann Shades of Jae
+house|theo-parrish-falling-up|Theo Parrish Falling Up Carl Craig remix
+house|masters-at-work-the-ha-dance|Masters At Work The Ha Dance
+house|omar-s-psychotic-photosynthesis|Omar S Psychotic Photosynthesis
+house|floating-points-vacuum-boogie|Floating Points Vacuum Boogie
+# DEEP HOUSE
+deephouse|larry-heard-the-sun-cant-compare|Larry Heard The Sun Can't Compare
+deephouse|pepe-bradock-deep-burnt|Pépé Bradock Deep Burnt
+deephouse|st-germain-rose-rouge|St Germain Rose Rouge
+deephouse|motor-city-drum-ensemble-raw-cuts-2|Motor City Drum Ensemble Raw Cuts 2
+deephouse|dj-koze-pick-up|DJ Koze Pick Up
+deephouse|john-talabot-destiny|John Talabot Destiny
+# TECH HOUSE
+techhouse|mr-g-transient|Mr G Transient
+techhouse|paul-woolford-erotic-discourse|Paul Woolford Erotic Discourse
+techhouse|dubfire-ribcage|Dubfire Ribcage
+techhouse|loco-dice-seeing-through-shadows|Loco Dice Seeing Through Shadows
+techhouse|cassy-toy-tonics|Cassy Toy Tonics
+# TECHNO (Detroit, Berlín, UK)
+techno|jeff-mills-the-bells|Jeff Mills The Bells
+techno|robert-hood-minus|Robert Hood Minus
+techno|basic-channel-phylyps-trak|Basic Channel Phylyps Trak
+techno|surgeon-la-real|Surgeon La Real
+techno|ben-klock-subzero|Ben Klock Subzero
+techno|marcel-dettmann-quicksand|Marcel Dettmann Quicksand
+techno|donato-dozzy-k|Donato Dozzy K
+techno|blawan-why-they-hide-their-bodies|Blawan Why They Hide Their Bodies Under My Garage
+# HARD TECHNO (sellos actuales, no «hardstyle»)
+hardtechno|regal-the-last-drop|Regal The Last Drop
+hardtechno|dax-j-the-invisible-man|Dax J The Invisible Man
+hardtechno|perc-look-what-your-love-has-done|Perc Look What Your Love Has Done To Me
+hardtechno|ancient-methods-first-method|Ancient Methods First Method
+hardtechno|paula-temple-colonized|Paula Temple Colonized
+# MINIMAL
+minimal|ricardo-villalobos-dexter|Ricardo Villalobos Dexter
+minimal|robert-hood-the-pace|Robert Hood The Pace
+minimal|richie-hawtin-minus-orange|Richie Hawtin Minus Orange
+minimal|akufen-deck-the-house|Akufen Deck The House
+minimal|rhadoo-pangea|Rhadoo Pangea
+minimal|zip-untitled-perlon|Zip Perlon
+# TRANCE (clásico de Fráncfort/Goa-trance temprano/progresivo de calidad, no uplifting de estadio)
+trance|jam-and-spoon-stella|Jam & Spoon Stella
+trance|hardfloor-mahogany-roots|Hardfloor Mahogany Roots
+trance|humate-love-stimulation|Humate Love Stimulation Paul van Dyk Löve Mix
+trance|cygnus-x-the-orange-theme|Cygnus X The Orange Theme
+trance|age-of-love-watch-out-for-stella|Age of Love Age of Love Jam & Spoon mix
+trance|sasha-xpander|Sasha Xpander
+trance|john-digweed-heaven-scent|Bedrock Heaven Scent
+# PSYTRANCE (full-on, dark, forest: sellos de referencia)
+psytrance|hallucinogen-lsd|Hallucinogen LSD
+psytrance|astrix-deep-jungle-walk|Astrix Deep Jungle Walk
+psytrance|talamasca-made-in-trance|Talamasca Made in Trance
+psytrance|xenomorph-cassandras-nightmare|Xenomorph Cassandra's Nightmare
+psytrance|derango-tumult|Derango Tumult
+psytrance|electric-universe-online-information|Electric Universe Online Information
+psytrance|shpongle-divine-moments-of-truth|Shpongle Divine Moments of Truth
+# GOA (1994-1999)
+goa|man-with-no-name-floor-essence|Man With No Name Floor Essence
+goa|etnica-vimana|Etnica Vimana
+goa|cosmosis-howling-at-the-moon|Cosmosis Howling at the Moon
+goa|the-infinity-project-stimuli|The Infinity Project Stimuli
+goa|pleiadians-maia|Pleiadians Maia
+# ACID
+acid|dj-pierre-box-energy|DJ Pierre Box Energy
+acid|luke-vibert-i-love-acid|Luke Vibert I Love Acid
+acid|tin-man-no-new-violence|Tin Man No New Violence
+acid|aphex-twin-analogue-bubblebath|Aphex Twin Analogue Bubblebath
+acid|ceephax-acid-crew-mediterranean-acid|Ceephax Acid Crew Mediterranean Acid
+acid|mike-dred-machine-codes|Mike Dred Machine Codes

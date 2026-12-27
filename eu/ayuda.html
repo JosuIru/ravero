@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="eu" data-idioma-fijo="eu">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laguntza · Ravero</title>
+<script src="idioma-ravero.js"></script>
+<meta name="description" content="Raveroren erabiltzaile-gida: nola hasi, interfazea, AutoDJ eta generoak, abestiak sortzea eta arazoak konpontzea.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#05080a;--bg-soft:#0b1216;--panel:#0e1a20;--text:#d7e5e3;--text-dim:#7aa39a;--accent:#2af7b2;--borde:#17303a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:rgba(5,8,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde);padding:14px 22px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header .marca{font-size:19px;font-weight:700;letter-spacing:.5px;color:var(--accent)}
+header .sub{color:var(--text-dim);font-size:14px;flex:1;min-width:180px}
+header .volver{border:1px solid var(--borde);border-radius:7px;padding:6px 13px;font-size:14px;white-space:nowrap}
+header .volver:hover{border-color:var(--accent);text-decoration:none}
+.envoltorio{display:grid;grid-template-columns:255px minmax(0,1fr);gap:34px;max-width:1160px;margin:0 auto;padding:26px 22px 80px}
+nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+nav h2{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:seccion}
+nav li{counter-increment:seccion;margin:1px 0}
+nav a{display:block;padding:7px 11px;border-radius:7px;font-size:14.5px;color:var(--text);border-left:2px solid transparent}
+nav a::before{content:counter(seccion);color:var(--text-dim);font-size:12px;margin-right:9px}
+nav a:hover{background:var(--bg-soft);border-left-color:var(--accent);text-decoration:none}
+main{min-width:0}
+section{margin:0 0 46px;padding:0 0 34px;border-bottom:1px solid var(--borde)}
+section:last-child{border-bottom:0}
+h2{font-size:27px;margin:8px 0 14px;color:var(--accent);scroll-margin-top:88px}
+h3{font-size:19px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--text-dim)}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:23px}
+li{margin:5px 0}
+code{background:var(--panel);border:1px solid var(--borde);border-radius:5px;padding:1px 6px;font-size:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+pre{background:var(--panel);border:1px solid var(--borde);border-radius:9px;padding:13px 15px;overflow-x:auto}
+pre code{background:none;border:0;padding:0}
+blockquote{margin:13px 0;padding:9px 15px;border-left:3px solid var(--accent);background:var(--bg-soft);color:var(--text-dim)}
+strong{color:#eafff8}
+.tabla-envoltorio{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:340px;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--text-dim);font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 60px;color:var(--text-dim);font-size:14px}
+@media (max-width:860px){.envoltorio{grid-template-columns:1fr;gap:18px;padding-top:18px}nav{position:static;max-height:none;border-bottom:1px solid var(--borde);padding-bottom:14px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="marca">Ravero</span>
+  <span class="sub">Erabiltzailearen gida</span>
+  <a class="volver" href="index.html">← Itzuli aplikaziora</a>
+</header>
+<div class="envoltorio">
+  <nav>
+    <h2>Edukia</h2>
+    <ol>
+      <li><a href="eu/ayuda.html#inicio-rapido">Hasiera azkarra</a></li>
+      <li><a href="eu/ayuda.html#interfaz">Interfazea eta panelak</a></li>
+      <li><a href="eu/ayuda.html#flujos-de-trabajo">Lan-fluxuak</a></li>
+      <li><a href="eu/ayuda.html#autodj-generos">AutoDJa eta generoak</a></li>
+      <li><a href="eu/ayuda.html#como-funciona-el-motor">Nola dabilen motorra barrutik</a></li>
+      <li><a href="eu/ayuda.html#arrangement-pianoroll-clips">Arrangement, Piano Roll eta klipak</a></li>
+      <li><a href="eu/ayuda.html#master-mezcla-calidad">Masterra, nahasketa eta kalitatea</a></li>
+      <li><a href="eu/ayuda.html#herramientas-utilidades-menus">Tresnak, utilitateak eta menuak</a></li>
+      <li><a href="eu/ayuda.html#samples-instrumentos">Instrumentuak eta soinuak</a></li>
+      <li><a href="eu/ayuda.html#guardar-compartir">Gorde eta partekatu</a></li>
+      <li><a href="eu/ayuda.html#sesiones">Saioak: gorde, berrartu, jarri eta lema eraman</a></li>
+      <li><a href="eu/ayuda.html#troubleshooting">Arazoak konpontzea</a></li>
+      <li><a href="eu/ayuda.html#catalogo-generos">Generoen katalogoa</a></li>
+    </ol>
+  </nav>
+  <main>
+    <section>
+<h2 id="inicio-rapido">Hasiera azkarra</h2>
+<p>Ravero musika sortzailearen estazio bat da: abestiak generoaren arabera konposatzen ditu denbora errealean, eta edozein unetan parte hartzen uzten dizu, ezer ukitu gabe entzutetik hasi eta notaz nota editatzeraino.</p>
+<p>Ez dago ezer instalatu beharrik. Nabigatzailean ireki, eta martxan da.</p>
+<h3 id="lehen-bi-minutuak">Lehen bi minutuak</h3>
+<ol>
+<li>Sakatu <strong>Play</strong>. Nabigatzaileak audioa jotzeko baimena eskatzen badu, onartu.</li>
+<li>Aktibatu <strong>AutoDJ</strong>. Hemendik aurrera, musika berez konposatzen da.</li>
+<li>Aukeratu <strong>genero</strong> bat. Hasi izaera argiko batekin: housea, rocka, flamenkoa edo ambienta.</li>
+<li><strong>Itxaron esaldi bat edo bi</strong> epaitu aurretik. Genero batzuek sarrera geldoak dituzte, eta hamar segundora oraindik ez dute erakutsi zer diren.</li>
+<li>Mugitu <strong>intentsitatea</strong> eta <strong>egonkortasuna</strong>, musika igotzeko edo baretzeko.</li>
+</ol>
+<p>Horrekin badaukazu etengabeko musika. Gainerako guztia aukerakoa da.</p>
+<h3 id="ezagutu-beharreko-kontrolak">Ezagutu beharreko kontrolak</h3>
+<ul>
+<li><strong>Zuriune-barra</strong>: play eta stop.</li>
+<li><strong>Panikoa</strong>: audio guztia kolpean mozten du. Erabili soinuren bat trabatuta geratzen bada.</li>
+<li><strong>Mute / Solo</strong>: pista bat isilarazten edo bakartzen du. Geruza bakoitzak zer egiten duen ulertzeko modurik azkarrena da.</li>
+<li><strong>?</strong> panel bakoitzean: bloke horren laguntza irekitzen du.</li>
+<li><strong>Tutorial gidatua</strong>: interfazean zehar urratsez urrats eramaten zaitu, laguntza-paneletik.</li>
+</ul>
+<h3 id="irizpidez-entzun">Irizpidez entzun</h3>
+<p>Genero bat baloratu behar baduzu, eman denbora eta entzun ibilbide osoa:</p>
+<ul>
+<li><strong>Arabiarra</strong> taqsim aske batekin has daiteke, ia perkusiorik gabe.</li>
+<li><strong>Loa</strong> generoak ez du bateriarik, ezta baxu nabarmenik ere: halakoa da berez, ez da akatsa.</li>
+<li><strong>Ambient</strong> eta <strong>Grabitaterik gabe</strong> generoek giro-geruzekin lan egiten dute, eta geruza horiek ez dira nahasgailuan pista arrunt gisa agertzen.</li>
+<li><strong>Elektronika</strong> groovean eta dropean epaitu behar da, ez lehen konpasetan.</li>
+</ul>
+<p>Abesti batek sarrera, garapena, klimaxa eta agurra ditu. Hamar segundoz epaitzea film bat kreditu-tituluengatik epaitzea bezala da.</p>
+<h3 id="zerbait-entzuten-ez-bada">Zerbait entzuten ez bada</h3>
+<p>Ezer baino lehen, begiratu pistaren bat <strong>Solo</strong> moduan dagoen edo bolumen orokorra baxu dagoen. Isilune gehienak horregatik izaten dira. Bestela, <a href="eu/ayuda.html#troubleshooting">Arazoak konpontzea</a> atalean dituzu ohiko kasuak.</p>
+    </section>
+    <section>
+<h2 id="interfaz">Interfazea eta panelak</h2>
+<p>Appak paneletan antolatzen du lana. Panel bakoitzak <code>?</code> botoi bat du, bere testuinguruko dokumentazioa saiotik irten gabe irekitzen duena.</p>
+<h3 id="goiko-barra">Goiko barra</h3>
+<p>Entzuteko behar duzun gauza bakarra da. Ezkerretik eskuinera:</p>
+<ul>
+<li><strong>Saioa</strong>: <code>Play</code>, <code>Stop</code>, <code>Auto DJ</code>, desegin/berregin, <strong>BPM</strong> graduatzailea eta <strong>master bolumenarena</strong>.</li>
+<li><strong>Sistema</strong>: <code>Tutoriala</code> (urratsez urratseko ibilbide gidatua), <code>Eskuliburua</code> (gida hau), 🎧 (soinu-kalitatea), 🎵 (abestien liburutegia), <code>Instalatu</code> (nabigatzaileak appa instalatzen uzten badu bakarrik agertzen da) eta audioaren osasun-adierazlea.</li>
+</ul>
+<p><code>Dev</code> botoia garapen modua aktibo dagoenean bakarrik ikusten da; ez da ezertarako behar erabilera arruntean.</p>
+<h3 id="lan-eremuko-panelak">Lan-eremuko panelak</h3>
+<ul>
+<li><code>Mixer</code> eta <code>Pisten Kudeatzailea</code>: urratsak, pistak, mute/solo, patroiak eta aldakuntzak.</li>
+<li><code>Master FX</code>: busak, bolumen orokorra, sidechaina, eszenak, panikoa eta errendimendua.</li>
+<li><code>Auto DJ</code>: generoaren araberako sorkuntza, intentsitatea, forma, trantsizioak eta dramaturgia.</li>
+<li><code>Instrumentua</code>: teklatua, presetak, akordeak, arpegiadorea eta mikrofonoaren samplerra.</li>
+<li><code>Theremin</code> eta <code>Musika Zerra</code>: eskuz jotzen diren instrumentu adierazkorrak.</li>
+<li><code>Bisualizatzailea</code>: musikari erantzuten dion eszena bisuala.</li>
+<li><code>Markov</code>: patroien aldakuntza probabilistikoa.</li>
+<li><code>Estilo Gida</code>: estilo-gidak, helburuak eta azterketa modua.</li>
+<li><code>Live Kontrola</code> eta <code>MIDI</code>: kanpoko kontrola, mapaketak, erlojua eta lasterbideak.</li>
+<li><code>Harmonia</code>: akordeak, eskala eta teoriako laguntzak.</li>
+<li><code>Soinu Lab</code>: mapaketa abstraktuak, droneak eta tinbrearen esplorazioa.</li>
+<li><code>Neurketa</code>, <code>Multibanda</code>, <code>Freeverb</code>, <code>Automatizazioa</code>: neurketa eta efektuak.</li>
+<li><code>Esportatu</code>, <code>Pro MIDI</code>, <code>Arrangement</code>, <code>Piano Roll</code>: ekoizpena eta irteera.</li>
+</ul>
+<p>Mapa osoa, tresna aurreratu guztiekin, hemen dago: <a href="eu/ayuda.html#herramientas-utilidades-menus">Tresnak, utilitateak eta menuak</a>.</p>
+<h3 id="interfazearen-mailak">Interfazearen mailak</h3>
+<p><code>UI</code> hautagailuak iragazten du zenbat kontrol ikusten diren aldi berean. Ez ditu funtzioak itzaltzen: ezkutatu egiten ditu.</p>
+<ul>
+<li><strong>Oinarrizkoa</strong>: entzuteko eta jotzeko gutxienekoa.</li>
+<li><strong>Aurreratua</strong>: ekoizpenaren eta kontrolaren arteko oreka. Balio lehenetsia da.</li>
+<li><strong>Pro</strong>: edizio- eta diagnostiko-azalera handiena.</li>
+</ul>
+<p>Haren ondoan, <code>Ikuspegia</code> (Osoa / Trinkoa / Step-ak Bakarrik) eta <code>Fluxua</code> (Sortu / Konfiguratu / Orekatua, eta Ekoizpena / Zuzenean / Edizioa) hautagailuek eremua berrantolatzen dute, egiten ari zarenaren arabera.</p>
+<h3 id="laguntza-appean-bertan">Laguntza appean bertan</h3>
+<ul>
+<li><strong>Tooltipak</strong>: sagua gainetik pasatzean agertzen diren laguntza laburrak. <code>Argibideak On</code> botoiarekin aktibatzen dira, eta xehetasun-maila <code>Argibideak</code> hautagailuan aukeratzen da (Oinarrizkoa edo Pro).</li>
+<li><strong>Paneleko <code>?</code></strong>: bloke horren testuinguruko dokumentazioa.</li>
+<li><strong><code>Tutoriala</code></strong>: interfazean zeharreko ibilbide gidatua.</li>
+<li><strong><code>Eskuliburua</code></strong>: gida oso hau.</li>
+</ul>
+<p>Interfazea <strong>gaztelaniaz, ingelesez eta euskaraz</strong> dago (<code>Hizkuntza</code> hautagailua). Hobeto irakurtzeko, <code>Kontraste handia</code> eta <code>Gaia</code> hautagailua dituzu (Default / Hi-Contrast / Studio Dim).</p>
+    </section>
+    <section>
+<h2 id="flujos-de-trabajo">Lan-fluxuak</h2>
+<p>Gida honek «zer egin orain» galderari erantzuten dio, helburuaren arabera. Appak azalera asko ditu, baina saio gehienak zazpi fluxutan sartzen dira.</p>
+<h3 id="genero-bat-entzun">Genero bat entzun</h3>
+<ol>
+<li>Ireki appa eta sakatu <code>Play</code>.</li>
+<li>Aktibatu <code>Auto DJ</code>.</li>
+<li>Aukeratu generoa, giroa eta intentsitatea.</li>
+<li>Itxaron sarrera igaro arte, generoak hasiera geldoa badu.</li>
+<li>Ireki <code>Soinu-kalitatea</code> (🎧), balantzea eta masterra alderatu nahi badituzu.</li>
+</ol>
+<p>Zerbait isilik dagoela badirudi, begiratu lehenik errazena: mute/solo, busaren bolumena, sarrera-fasea, eta ea generoa aldatu berri den eta oraindik instrumentuak kargatzen ari den.</p>
+<h3 id="hainbat-genero-kateatu">Hainbat genero kateatu</h3>
+<ol>
+<li><code>Auto DJ</code> panelean, bilatu <strong>Erreprodukzio-zerrenda</strong>.</li>
+<li>Gehitu estiloak <code>➕ Gehitu estiloa…</code> botoiarekin. <strong>Abesti bat estiloko</strong> entzuten da.</li>
+<li>Aukeratu ordena (<code>Sekuentziala</code> edo <code>Ausazkoa</code>) eta trantsizioa (<code>Leuna</code>, <code>Mozketa lehorra</code> edo <code>Fusioa</code>).</li>
+<li>Sakatu <code>▶ Jo zerrenda</code>. <code>🔁 Begizta</code> aktibatuta, amaitzean berriro hasten da.</li>
+</ol>
+<p>Zerrendarik gabe, AutoDJak bere kabuz txandakatzen ditu generoak.</p>
+<h3 id="abesti-bat-sortu">Abesti bat sortu</h3>
+<ol>
+<li>Erabili <code>Kontrol-zentroa</code> &gt; <code>Estudio-fokua</code>.</li>
+<li>Sartu <code>Sortu</code> atalean.</li>
+<li>Aktibatu <code>Auto DJ</code> hasierako egitura eraikitzeko.</li>
+<li>Erabili <code>Arrangement</code> blokeak ordenatzeko.</li>
+<li>Zuzendu esaldiak <code>Piano Roll</code> panelean.</li>
+<li>Izoztu edo esportatu <code>Freeze/Bounce</code> bidez, zati batek jada funtzionatzen duenean.</li>
+<li>Gorde 🎵 liburutegian, jotzen jarraitu aurretik: ikusi <a href="eu/ayuda.html#guardar-compartir">Gorde eta partekatu</a>.</li>
+</ol>
+<p>Arau praktikoa: lehenik forma, gero xehetasuna. Ibilbidea izan aurretik tinbrea doitzen baduzu, erraza da begizta polit batekin baina abestirik gabe amaitzea.</p>
+<h3 id="zuzenean-jo">Zuzenean jo</h3>
+<ol>
+<li>Erabili <code>Zuzenean</code> edo <code>Zuzenean Pro</code> profila.</li>
+<li>Aktibatu <code>Bisualen zaintza</code>, <code>Auto-doikuntza</code> eta <code>Auto Snapshot</code>.</li>
+<li>Erabili <code>Live Kontrola</code> makroetarako, MIDIrako, eszenetarako eta neurketarako.</li>
+<li>Izan beti eskura <code>Panic</code> (<code>Shift+P</code>).</li>
+<li>Ez ireki tresna astunik une kritiko batean jotzen ari zarela.</li>
+</ol>
+<p>Zuzenean, egonkortasunak irabazten dio fintasunari. Aldaketa artistiko handiak eszena gisa prestatzen dira (<code>Shift+A</code>, <code>Shift+B</code>, <code>Shift+C</code>).</p>
+<h3 id="soinua-diseinatu">Soinua diseinatu</h3>
+<ol>
+<li>Erabili <code>Soinu-diseinua</code> eszena.</li>
+<li>Egin lan <code>Instrumentua</code>, <code>Theremin</code>, <code>Musika Zerra</code> eta <code>Soinu Lab</code> panelekin eta efektuekin.</li>
+<li>Erabili <code>Samples</code> benetako testura bila bazabiltza.</li>
+<li>Grabatu edo izoztu, keinu baliagarri bat aurkitzen duzunean.</li>
+</ol>
+<p>Hemen helburua ez da abesti bat amaitzea, nortasuna duen materiala sortzea baizik.</p>
+<h3 id="audioa-diagnostikatu">Audioa diagnostikatu</h3>
+<ol>
+<li>Begiratu nabigatzailearen kontsola: <code>404</code>, <code>bank_without_valid_zones</code>, samplerraren erroreak edo planifikatzailearen abisuak.</li>
+<li>Erabili <code>Soinu-kalitatea</code> masterrerako eta balantzerako.</li>
+<li><code>Kontrol-zentroa</code> &gt; <code>Osotasuna</code> atalean, diagnostikatu arrangementa, MIDIa, patroiak eta bideak.</li>
+<li>Esportatu argazki bat (snapshota), ezer hondatuta dagoela erabaki aurretik.</li>
+</ol>
+<p>Ez nahastu diseinua eta akatsa: Loa, Ambient eta Grabitaterik gabe generoek agian ez dute bateriarik eta baxu nabarmenik izango, <strong>nahita</strong>.</p>
+<h3 id="esportatu-edo-partekatu">Esportatu edo partekatu</h3>
+<ol>
+<li>Erabili <code>Master</code>, limitatzailearen aurretik zentzuzko tarte bat uzteko.</li>
+<li>Erabili <code>Freeze/Bounce</code> itxita dauden zatietarako.</li>
+<li>Azken irteerarako, erabili <code>Esportatu</code> edo 🎵 liburutegiko <code>WAV</code> botoia.</li>
+<li>Gorde argazki bat edozein aldaketa suntsitzaileren aurretik.</li>
+</ol>
+<p>Xehetasunak hemen daude: <a href="eu/ayuda.html#guardar-compartir">Gorde eta partekatu</a>.</p>
+<h3 id="kode-aldaketa-bat-prestatu">Kode-aldaketa bat prestatu</h3>
+<p>Biltegiaren gainean lan egiten baduzu bakarrik, ez argitaratutako appean:</p>
+<ol>
+<li>Aurkitu modulua, arduraren arabera, <code>docs/desarrollo/arquitectura.md</code> fitxategian.</li>
+<li>Irakurri aldaketak ukitzen duen erabiltzaile-orria.</li>
+<li>Egin aldaketa txiki bat.</li>
+<li>Exekutatu <code>npm run check</code> eta gero <code>npm test</code>.</li>
+<li>Audioa edo generoak ukitzen baditu, exekutatu balidatzaile espezifikoa ere.</li>
+<li>Entzun lokalean, ontzat eman aurretik.</li>
+</ol>
+    </section>
+    <section>
+<h2 id="autodj-generos">AutoDJa eta generoak</h2>
+<p>AutoDJa Raveroren bihotza da: abesti osoak konposatzen ditu generoaren arabera, bata bestearen atzetik, errepikatu gabe. Ez ditu begiztak kateatzen: abesti bat idazten du, bere forma, tonalitate eta instrumentazioarekin, jo egiten du, eta gero beste bat idazten du, desberdina.</p>
+<h3 id="zer-erabakitzen-duen-zure-ordez">Zer erabakitzen duen zure ordez</h3>
+<ul>
+<li>Generoaren berezko <strong>tempoa</strong>.</li>
+<li><strong>Forma</strong>: sarrera, groovea, garapena, klimaxa, breaka eta agurra.</li>
+<li><strong>Instrumentuak</strong>, errealak edo sintetizatuak, estiloak eskatzen duenaren arabera.</li>
+<li>Bateriaren, baxuaren, akordeen, paden, leadaren eta giro-geruzen <strong>patroiak</strong>.</li>
+<li><strong>Nahasketa eta masterra</strong>, genero bakoitzari egokituta.</li>
+<li><strong>Abestien arteko aldakuntza</strong>: tonalitatea, eskala, melodia eta laguntza aldatzen ditu, genero bereko bi abesti klonatuta entzun ez daitezen.</li>
+<li><strong>Idazkera</strong>: gaia, modulazioa, erritmo harmonikoa, harmonia kromatikoa eta kontrapuntua, generoaren arabera. Ikusi <a href="eu/ayuda.html#nola-dago-idatzita-abesti-bat">Nola dago idatzita abesti bat</a>.</li>
+</ul>
+<h3 id="nola-dago-idatzita-abesti-bat">Nola dago idatzita abesti bat</h3>
+<p>Tempoa, forma eta instrumentuak aukeratzeaz gain, motorrak konpositore baten baliabideekin idazten du abesti bakoitza. Guztiak ez dira genero guztietan entzuten —bakoitza generoaren hizkerari dagokion lekuan aktibatzen da— eta guztiek berez funtzionatzen dute; zerrenda hau, zer entzuten ari zaren jakin dezazun da.</p>
+<ul>
+<li><strong>Eraldatuta itzultzen den gaia.</strong> Abesti bakoitzak motibo bat du. Sarreran aurreratzen da, groovean aurkezten da, buildean zatikatu eta igo egiten da, klimaxean luzatuta eta erregistro altuan itzultzen da, breakean oihartzun bakartu gisa geratzen da eta amaieran gogorarazten da. Buildean, bigarren zatikatzea <strong>alderantzikatuta</strong> doa (igotzen zena jaitsi egiten da), eta breakean oihartzuna buruz behera ateratzen da bi abestitik behin: motibo bera da eta, aldi berean, beste zerbait.</li>
+<li><strong>Modulazioa.</strong> Abestiak etxeko tonalitate bat du. Genero batzuetan, atal jakin bat ahaidetutako tonalitate batera joaten da eta <strong>itzuli</strong> egiten da: zubia edo breaka subdominantera, dominantera edo tonu erlatibora. Popean, rockean eta trancean **azken igoera** ere gerta daiteke (tonu bat gorago azken zatian, itzulerarik gabe). Ez dute modulatzen musika modalak (arabiarra, indiarra, flamenkoa, zelta, balkaniarra, Erdi Arokoa), klubeko elektronikak, ezta giro-musikak ere: hor tonika finkoa da hizkera.</li>
+<li><strong>Erritmo harmonikoa.</strong> Akordeak ez dira beti abiadura berean aldatzen. Rockean, popean, soulean, funkean, reggaean edo bluesean, ahapaldiak bi konpaseko atsedena hartzen du akorde bakoitzean, eta leloa konpaseko akorde batera doa; banda-genero guztietan, atal bakoitzeko azken bi konpasek kadentziarantz azeleratzen dute. Jazza, bossa eta latindar musika beti doaz konpaseko akorde batean.</li>
+<li><strong>Bigarren mailako dominanteak.</strong> Jazzean, bossa novan eta soulean harmonia ez da diatonikoa soilik: I-VI7-ii-V turnarounda, <em>rhythm changes</em> delakoaren zubiko dominanteen zikloa, bossaren II7-bII7-I (dominantearen dominantea eta haren tritono-ordezkoa) eta gospelaren III7 agertzen dira. Compingak dominantearen hirugarren maiorra jotzen du eta bakarlariak errespetatu egiten du nota luzeetan; igarotze-notek talka txikia egin dezakete, hori bebopa baita.</li>
+<li><strong>Kontrapuntua.</strong> Musika klasikoan, orkestralean, zinemakoan eta Erdi Arokoan, bigarren atrilak ez du bakarlaria bikoizten: berezko ahotsa da. 1. eta 3. pultsuetan sartzen da, bakarlariak nota luzeei eusten dienean mugitzen da, eta bakarlaria korrika doanean berak eusten die; kontrako mugimendua nahiago du eta kontsonantzian erortzen da (hirugarrena, seigarrena, bosgarrena, zortziduna) denbora indartsuetan, bosgarren eta zortzidun paralelorik gabe. Hirugarren bat gorago distiratzen duten zurezko haize-instrumentuek eta zortzidunari eusten dion hari-sekzioak bikoizten jarraitzen dute: hori bai, orkestrazioa da.</li>
+<li><strong>Interpretearen esaldikatzea.</strong> Haize-instrumentuek arnasa hartzen dute eta esaldiz esaldi jotzen dute; akordeoiak eta harmoniumak, hauspoarekin; arkuak lotu egiten du; hari pultsatuak hurrengo notaraino durundatzen du, eta hatz batek ere ez du bi aldiz berdin sakatzen; pianoak pedala darama, eta organoak lotu egiten du, hori baita duen adierazpen bakarra. Hau instrumentuaren arabera erabakitzen da, ez generoaren arabera: bakarlaria bankuko benetako esaldi batetik ateratzen denean ere balio du.</li>
+<li><strong>Pianistaren eskuak.</strong> Laguntzak <strong>ahotsak gidatzen ditu</strong>: akorde batetik hurrengora, nota bakoitza ahalik eta gutxien mugitzen da (Dm7tik G7ra nota bakarra aldatzen da), akorde osoa bere oinarrizko notara jauzi egin beharrean. Rockean, popean, soulean, countryan eta bluesean pianoak <strong>bi eskuz</strong> jotzen du: ezkerrak oinarria jartzen du (zortzidunak, boom-chick, boogie edo sinkopa, generoaren arabera) eta eskuinak akordea bere patroiarekin (beltzak edo kortxeak, akorde hautsia, stabak kontratenpoetan), goiko nota pixka bat indartsuago duela, laguntzaren ezkutuko melodia baita. Instrumentua pianoa denean bakarrik: organo batek edo clavinet batek ez dute horrelako bi eskurik.</li>
+<li><strong>Bateria-jotzailearen eskuak.</strong> Crasha fillaren ondoko <strong>konpasaren 1ean</strong> ebazten da, eta atal bakoitzaren sarreran (leloaren atea); ahapaldian, fill batean bai eta hurrengoan ez. Leloan, eskua hi-hatetik <strong>ridera</strong> pasatzen da (kortxeetan) eta oinak 2a eta 4a markatzen ditu; ahapaldira itzultzean, hata itzultzen da. Atal-sarrerako backbeatak <strong>flama</strong> darama. Eta bateriak gorputz bat du: gehienez ere eskuko bi kolpe urrats bakoitzeko; crasha edo toma badago, hataren eskua da mugitzen dena. Kaxaren mamu-kolpeak (<em>ghost notes</em>) berez ateratzen dira, konpas batean bai eta hurrengoan ez.</li>
+<li><strong>Baxu-jotzailearen eskuak.</strong> Noten artean <strong>dead note</strong> direlakoak daude —kolpe itzalia, hatz lodiaren kolpe hutsa— funkean, soulean, reggaean eta discoan, baxua hariduna denean bakarrik (808 batek ez du halakorik). Eta genero bakoitzak bere erara artikulatzen du: reggaea labur eta lodi, duba eutsita, funka pikatuta, soula eta jazza lotuta; irudi bera genero batekoa edo bestekoa dirudi, zenbat irauten duen.</li>
+<li><strong>Gitarra-jotzailearen eskuak.</strong> Akordeak <strong>rasgueo</strong> bidez jotzen dira: azazkalak hariak bata bestearen atzetik zeharkatzen ditu, beherantz kolpe indartsuetan eta gorantz kontratenpoetan (reggaean, dena gorantz: <em>chank</em> delakoa). Kolpe bakoitzak **sei haritan eta lau trastetan sartu** behar du; akorde bat hatzekin ezin bada jarri, gitarra-jotzaile batek bezala konpontzen da, zortzidun bat jaitsiz edo sobera dagoen ahotsa kenduz. Eta bakarlaria <strong>notara iristen da</strong>: laugarrenetik bosgarrenera tonu bateko benda bluesean eta rockean, jotzen duen bitartean igotzen den hirugarren neutroa, esaldi-sarrerako slidea countryan eta soulean. Eta <strong>pedala</strong> zapaltzen du: anplia garbi doa ahapaldian, drive gehiagorekin leloan eta are gehiagorekin soloan; distortsioa keinu gisa, ez kolore finko gisa.</li>
+<li><strong>Kick afinatua.</strong> Elektronikan, bonboaren isatsa tonikaren notan lurreratzen da (30 eta 60 Hz artean): kicka akordearen notarik baxuena da, ez tonalitatetik kanpoko kolpe bat. Trantsitorioa —kolpea bera— ez da afinatzen. Bandako benetako kitek ez dute afinazioa aldatzen abestiz abesti.</li>
+<li><strong>Berezko konpasa.</strong> Balkaniarra, flamenkoa, zelta eta arabiarra ez doaz laukoan. Ikusi <a href="eu/ayuda.html#catalogo-generos">Laukoan ez doazen konpasak</a>.</li>
+</ul>
+<h3 id="zer-erabakitzen-duzun-zuk">Zer erabakitzen duzun zuk</h3>
+<ul>
+<li><strong>Generoa</strong>, edo generoen nahasketa.</li>
+<li><strong>Intentsitatea</strong> eta <strong>egonkortasuna</strong>: zenbat energia eta zenbat aldakuntza.</li>
+<li><strong>Giroa</strong>, generoak onartzen duenean.</li>
+<li>Edozein pista: isilarazi, bakartu, piano rollean editatu edo zuk gainean jo dezakezu.</li>
+</ul>
+<p>Ezer ukitu gabe jotzen utz dezakezu, edo gainean jotzeko laguntza-banda gisa erabili.</p>
+<h3 id="kontrolak">Kontrolak</h3>
+<p><code>Auto DJ</code> panelean, goitik behera:</p>
+<ul>
+<li><strong>Genero Auto</strong>: estiloa. <code>🎲 Auto</code> aukerak generoak txandakatzen ditu eta <code>🎨 Mixed</code> aukerak bi konbinatzen ditu.</li>
+<li><strong>🎨 Nahastu honekin</strong> eta <strong>Nahasketa</strong> graduatzailea: bigarren genero bat gainjartzen du, zuk aukeratutako proportzioan (% 30 lehenespenez).</li>
+<li><strong>Generoarekiko leialtasuna</strong>: <code>Normala</code>, <code>Altua</code> edo <code>Zorrotza</code> (lehenetsia). Motorrari generoaren hizkeratik zenbat ateratzen uzten zaion: <code>Zorrotza</code> aukerarekin, instrumentuak eta bankuak generokoetara mugatzen dira eta ez da ondoko estiloen tinbrerik sartzen.</li>
+<li><strong>Egitura</strong>: abestiaren forma. <code>Auto</code> aukerak generoari uzten dio aukeratzen, baina txantiloi bat behartu dezakezu (Festival EDM, Deep House Journey, Techno Peak-Time, Rock Anthem, Reggae Dub, Arabic Journey…). <code>Shift+F</code> lasterbideak banan-banan pasatzen ditu.</li>
+<li><strong>Auto DJ Pro modua</strong>: <code>Leuna</code>, <code>Club</code> (lehenetsia) edo <code>Oldarkorra</code>. Motorra trantsizioekin zenbat ausartzen den aldatzen du.</li>
+<li><strong>Intentsitate automatikoa</strong> eta <strong>Energia</strong>, <code>Calm</code>, <code>Groove</code>, <code>Peak</code> eta <code>Build</code> botoi azkarrekin.</li>
+<li><strong>🎚 Giroa eta sinadura moduak</strong>: errezetak okertzen ditu (Emozionala, Festibala) edo genero-gurutzaketa hautatu bat aktibatzen du (Trance zelta, Erritual industriala, Atlantiko iluna).</li>
+<li><strong>Erreprodukzio-zerrenda</strong>: zure setlista, abesti bat estiloko. Ikusi <a href="eu/ayuda.html#flujos-de-trabajo">Lan-fluxuak</a>.</li>
+<li><strong>Egonkortasuna</strong>: BPM blokeoa, trantsizio-FXak, soinu egonkorra, zuzeneko seta, ultra egonkorra… Saio luze bat hondatu ez dadin dauden babesak dira.</li>
+<li><strong>Testu-agindua</strong> (aukerakoa, Pro maila): deskribatu nahi duzuna esaldi batean, adibidez «techno iluna kick indartsuekin».</li>
+</ul>
+<h3 id="generoak">Generoak</h3>
+<p>70 genero baino gehiago daude hautagailuan, gehi <code>🎲 Auto</code> (generoak txandakatzen ditu) eta <code>🎨 Mixed</code> (bi konbinatzen ditu). Bakoitzak bere fitxa du <a href="eu/ayuda.html#catalogo-generos">Generoen katalogoan</a>, bere tempoarekin, eskalekin eta abesti-formekin.</p>
+<p>Goitibeherako zerrendan familiaka multzokatuta agertzen dira, ordena honetan (<code>🎲 Auto</code> eta <code>🎨 Mixed</code> beti goi-goian geratzen dira):</p>
+<p><strong>Klubeko elektronika</strong> — House, Techno, Tech House, Deep House, Hard Techno, Minimal, Acid, Trance, Goa / Psy, Psytrance, EDM, Synthwave.</p>
+<p><strong>Bass eta gogorra</strong> — Drum &amp; Bass, Jungle, Breakbeat, Dubstep, Gabber, Hardcore, Industrial, Dark Ritual.</p>
+<p><strong>Urbanoa</strong> — HipHop, Trap, Drill, Reggaeton, Afrobeats, Raggamuffin.</p>
+<p><strong>Rocka eta bandak</strong> — Rock, Hard Rock, Punk, Metal, Grunge, Funk Rock, Pop.</p>
+<p><strong>Sustraiak eta groovea</strong> — Jazz, Blues, Soul, Funk, Bossa Nova, Salsa, Latin, Reggae, Ska, Akustikoa 🎸 (haren fitxak <em>Kantautorea</em> du izena).</p>
+<p><strong>Mundukoak</strong> — Flamenkoa, Atlantikoa 🍀 (zelta), Balkaniarra / Aksak 🎺, Balkan Beats, Gypsy Swing, Arabiarra, India 🪷, Natibo amerikarra, Asian Dub, Erdi Arokoa, World.</p>
+<p><strong>Orkestra eta zinema</strong> — Klasikoa 🎻, Orkestrala, Zinematikoa.</p>
+<p><strong>Giroak</strong> — Ambient, New Age, Chillout, Lo-Fi, Grabitaterik gabe 🌌, Loa 😴, Orbita 🛰, Palinpsestoa 📜, Palinpsesto Hard 🪓.</p>
+<p><strong>Genero birtualak</strong>: <code>😴 Loa</code> eta <code>🛰 Orbita</code> ez dira berez genero bereiziak: <code>🌌 Grabitaterik gabe</code> generoaren bi aldaera dira, beren errezeta, eskala eta tempoarekin. Gauza bera <code>🪓 Palinpsesto Hard</code>, <code>📜 Palinpsestoa</code> generoari dagokionez.</p>
+<h3 id="genero-bat-irizpidez-entzun">Genero bat irizpidez entzun</h3>
+<p>Genero bat ondo ebatzita dagoen baloratu nahi baduzu, entzun abesti oso bat eta erreparatu honi:</p>
+<ul>
+<li><strong>Nortasuna</strong>: instrumentuak eta erritmoa generokoak dira, ala beste edozein generotakoak izan litezke?</li>
+<li><strong>Ibilbidea</strong>: abestia norabait doa, ala begizta lau bat da?</li>
+<li><strong>Motiboa</strong>: ba al dago ezagutzeko moduko ideiarik, itzultzen denik?</li>
+<li><strong>Arnasa</strong>: geruza guztiek batera hitz egiten dute etengabe, ala txandakatu egiten dira?</li>
+<li><strong>Balantzea</strong>: baxuak, bateriak, melodiak eta giroak beren lekua dute, ala zerbaitek gainerakoa estaltzen du?</li>
+<li><strong>Aniztasuna</strong>: genero bereko bi abesti jarraian, desberdin entzuten dira?</li>
+</ul>
+<h3 id="generoak-nahastu">Generoak nahastu</h3>
+<p>Raverok konbinazioak onartzen ditu. Batzuk nahita prestatutako gurutzaketak dira, eta beste batzuk libreki nahastetik ateratzen dira. Emaitzak ez du beti funtzionatzen, eta hori ere jokoaren parte da.</p>
+<h4 id="zer-egiten-duen-nahasketaren-graduatzaileak">Zer egiten duen nahasketaren graduatzaileak</h4>
+<p>Ez da bi abestiren arteko crossfade bat. Graduatzaileak bi efektu ditu aldi berean, eta komeni da ulertzea, ez baitoaz norabide berean:</p>
+<ul>
+<li><strong>Nork agintzen duen erabakitzen du.</strong> % 50etik behera, oinarria lehen generoa da; % 50etik aurrera, bigarrenerantz makurtzen da.</li>
+<li><strong>Zenbat fusio dagoen erabakitzen du.</strong> Gurutzaketaren indarra **% 50ean bertan da handiena<strong>, bi munduak presente daudela, eta </strong>hutsa da muturretan**, hor berriro genero garbi bat baitaukazu. % 10eko nahasketa bat ia ez da entzuten: hibridoa entzuteko, erdigunera hurbildu behar da.</li>
+</ul>
+<h4 id="motorrak-aparte-tratatzen-dituen-gurutzaketak">Motorrak aparte tratatzen dituen gurutzaketak</h4>
+<p>Bi generoak mundu desberdinetatik datozenean —<strong>banda edo genero akustiko bat</strong> alde batetik, eta <strong>elektroniko bat</strong> bestetik— ez da interpolatzera mugatzen: geruzakako hibrido bat muntatzen du, baxua, bateria, sidechaina eta instrumentuak bi munduen artean banatuz. Mundu arabiarreko eta indiarreko generoek eta natibo amerikarrak mundu akustiko gisa kontatzen dute hemen; beraz, «arabiarra + elektronika» bide honetatik sartzen da, eta sub elektronikoa eta ponpaketa heredatzen ditu.</p>
+<p>Mundu bereko bi generoren artean (bi elektroniko, bi banda) nahasketa errazagoa da: tonua interpolatzen du eta melodia-sorgailua txandakatuz doa.</p>
+<h4 id="sinadura-moduak-hiru-gurutzaketa-hautatu">Sinadura moduak: hiru gurutzaketa hautatu</h4>
+<p><strong>🎚 Giroa eta sinadura moduak</strong> atalean hiru konbinazio daude, jada doituta eta proportzioa eskuz aukeratuta:</p>
+<ul>
+<li><strong>Trance zelta</strong> — trancea, zelta % 45ean: trancearen hook itzulkorra doinu modalaren gainean.</li>
+<li><strong>Erritual industriala</strong> — industriala, arabiarra % 40an: perkusio metalikoa eta horma sintetikoa maqamaren mundu modalaren gainean.</li>
+<li><strong>Atlantiko iluna</strong> — zelta, dark generoa % 35ean, giro emozionalean: folk atlantikoa itzalarekin, doinu geldoak eta deitoreak presenteago dituela.</li>
+</ul>
+<p>Hiru horietatik kanpo ez dago «funtzionatzen duten» bikoteen zerrendarik: edozein konbinazio da posible, eta belarriz probatu behar da.</p>
+    </section>
+    <section>
+<h2 id="como-funciona-el-motor">Nola dabilen motorra barrutik</h2>
+<p>Ravero ez da abesti-banku bat, ezta aldakuntzak dituen begizta bat ere: pieza-multzo bat da, eta pieza bakoitzak, bere denbora-eskalan, erabakitzen du zer entzungo den hurrengo konpasean. Kapitulu honek pieza horiei izena jartzen die, eta genero-familia bakoitzean lana nola banatzen duten kontatzen du. Ez dago haiek ezagutu beharrik entzuteko, baina lagungarriak dira genero batek zergatik egiten duen egiten duena ulertzeko eta diagnostiko-panela (◉ botoia) irakurtzeko.</p>
+<h3 id="lau-erloju">Lau erloju</h3>
+<p>Motorrak lau une desberdinetan erabakitzen du:</p>
+<ul>
+<li><strong>Saioa.</strong> AutoDJa abiaraztean, gauak forma bat du: beroketa, ordu gorena eta itxiera, eta tarte bakoitzak bere energia eta bere genero-taldea ditu.</li>
+<li><strong>Abestia.</strong> Abesti berri bat hasten den bakoitzean, zozketan ateratzen dira haren <em>aldaera</em> (errezeta: tempoa, energia, progresioa, asmoa), eskala eta tonika, bakarlariaren instrumentua, emozioa, arkuaren forma eta, genero batzuetan, modulazio bat edo aurrez neurtutako ustekabe bat.</li>
+<li><strong>Atala.</strong> Sarrera, groovea, builda, klimaxa, breaka eta outroa: bakoitzean aldatu egiten dira energia, notak dituzten geruzak eta protagonista.</li>
+<li><strong>Konpasa.</strong> Konpas bakoitzean hurrengoaren notak idazten dira, nor isilduko den erabakitzen da, bolumenak doitzen dira eta ekoizpen-keinuak abiarazten dira.</li>
+</ul>
+<h3 id="nork-erabakitzen-duen-zuzendariak">Nork erabakitzen duen (zuzendariak)</h3>
+<ul>
+<li><strong>Abestiaren premisak</strong> goi-mailako erabaki bat hartzen du: moldaketa soil bat, erdira arte sartzen ez den banda bat, itzaltzen den amaiera bat. Banda- eta mundu-familietan bakarrik jarduten du; klubeko elektronika eta giroak geruzen pilaketatik bizi dira, eta ez dute premisarik onartzen.</li>
+<li><strong>Abestiaren planak</strong> benetako forma irakurtzen du eta aurrez finkatzen du atal bakoitzak zer esan nahi duen. Egile moduan, zuk finka ditzakezu emozioa eta asmoa.</li>
+<li><strong>Zuzendari artistikoak</strong> aldaeraren asmoa (intimoa, jaikoa, erraietakoa, hipnotikoa) rubato, dentsitate eta laztasun bihurtzen du.</li>
+<li><strong>Emozio-motorrak</strong> emozio bat zozkatzen du abestiko, ezagutzen dituen hamabosten artean (poza, tristura, amorrua, erasokortasuna, maitasuna, nostalgia, harridura, baretasuna, itxaropena), generoaren paletatik, eta horrekin eskala, tempoa, dinamika eta artikulazioa okertzen ditu. <strong>Zuzendari emozionalak</strong> konpasez konpas argitaratzen du besteek kontsultatzen duten tentsio-, dentsitate- eta memoria-kurba.</li>
+<li><strong>Musika-zuzendariak</strong> erabakitzen du, generoaren eta atalaren arabera, nork hitz egiten duen, nork erantzuten duen, nork laguntzen duen eta nor isiltzen den.</li>
+<li><strong>Konpas-zuzendariak</strong> laukoan ez doazen konpasen barruan agintzen du (buleria, aksaka): bakarlariaren zein eraso geratzen diren bizirik.</li>
+<li><strong>Efektu-zuzendariak</strong> erabakitzen du noiz abiarazten den keinu bakoitza (riserra, baxuen mozketa, jaurtitako oihartzuna), formaren arabera, ez ausaz.</li>
+<li><strong>Zuzendaritza serioa</strong> tinbrearen ate orokor bat da: sabaia jartzen die synthen distirari, erresonantziari eta unisonoari, ezerk ez dezan feria-barraka baten antzik izan.</li>
+<li><strong>Bakarlariaren periodoari</strong> esker, bakarlariak errepikatu, aldatu eta atseden hartzen du (A, A′, B, atsedena), konpas bakoitzean esaldi berri bat asmatu beharrean.</li>
+</ul>
+<h3 id="nork-agintzen-duen-harmonian">Nork agintzen duen harmonian</h3>
+<p>Familiaren araberakoa da. <strong>Banda</strong>-generoetan bandaren konpositoreak agintzen du, eta hark eramaten du progresioa konpasez konpas, ahapaldiaren eta leloaren memoriarekin. <strong>Elektronikan</strong>, <strong>urbanoan</strong> eta <strong>giroetan</strong> generoko progresio-multzo batek agintzen du; aldaerak hortik aukeratzen du berea, eta izoztuta geratzen da abesti osorako. Genero <strong>modaletan</strong> (arabiarra, indiarra, balkaniarra, flamenkoa) maqamak edo moduak agintzen du, eta ez dago mendebaldeko progresiorik. Horren gainean, abestiko behin eta leku egokian, hauek sar daitezke: une-akordea (submediantea klimaxean), plan tonala (itzulera duen modulazio bat) eta transgresioa (nahita hautsitako itxaropen bat).</p>
+<p>Bi arauk guztientzat balio dute: melodia pentatonikan edo bluesean joan daiteke, baina akordeak ama-eskalan pilatzen dira; eta denbora indartsuan akordeko nota entzuten da.</p>
+<h3 id="nork-idazten-dituen-notak-konpositoreak-eta-musikariak">Nork idazten dituen notak (konpositoreak eta musikariak)</h3>
+<p>Hiru motor handi eta hizkera jakineko sorgailu asko daude. <strong>Bandaren konpositoreak</strong> akordeak, riffak eta egitura idazten ditu banda-generoetan. <strong>Konpositore sinbolikoak</strong> corpusetatik ikasitako melodia eta bateria jartzen ditu. <strong>Baxu-lerroen sorgailuak</strong> ia genero guztietako baxua idazten du, bakoitzaren hizkeran: walkinga jazzean, tumbaoa salsan, zortzidunak rockean, kontratenpoa elektronikan.</p>
+<p>Haien gainean, familia bakoitzak bere musikariak ditu:</p>
+<ul>
+<li><strong>Klubeko elektronika</strong>: melodia elektronikoaren sorgailu bat bakarlariarentzat, trancearen padak eta arpegioak, housearen staba, eta technoan suba kontratenpoan, bere testura-ohearekin. Acidak bere 303 lerroa du. Goak, drum and bassak eta dubstepak eskuz idatzitako esaldien banku bat ere erabiltzen dute.</li>
+<li><strong>Dark</strong>: pad ilunaren ostinatoa da motorra, hil-kanpaiak harietan jotzen du eta aldaera bakoitzak bere bakarlaria dakar.</li>
+<li><strong>Urbanoa</strong>: goiko ahotsak melodia du izena, beatak darama pisua, eta arpegio urbanoak eta boom-bap begiztak laguntzen dute.</li>
+<li><strong>Rock-banda</strong>: gitarra erritmikoa chugarekin, bakarlari pentatonikoa, notei eusten dien Hammonda, bikoizten duen bigarren gitarra.</li>
+<li><strong>Musika beltzeko eta popeko banda</strong>: bi eskuko pianoa, jazzaren compinga pianoan eta gitarran, funkaren chanka, bluesaren boogiea, countryaren eta poparen rasgueoa, solo-txandak taldean.</li>
+<li><strong>Jamaikarra</strong>: skanka, bubble organoa, Hammond-geruza eta reggaearen haize-instrumentuak, etengabe jotzen, riddim batean bezala.</li>
+<li><strong>Latinoa</strong>: montunoa, bossaren batida, salsaren moña, tinbalak.</li>
+<li><strong>Modala eta etnikoa</strong>: maqamaren sorgailua, heterofoniarekin (bakarlaria bere erara bikoizten duen neya), flamenkoaren falseta bere rasgueoarekin, benetako doinu zeltak, metal balkaniarren oom-paha eta erantzuna, antzinako dronea.</li>
+<li><strong>Orkestrala eta zinema</strong>: orkestra-sorgailua, benetako kontrapuntua egiten duen bigarren atril batekin, Albertiren baxua eta bloke klasikoak.</li>
+<li><strong>Giroak</strong> (ambient, new age, chillout, lo-fi): pad luzeak, bi eskuko pianoa new agean, Bachengandik ikasitako baxu bat.</li>
+<li><strong>Grabitaterik gabe familia</strong>: agertu eta badoan melodia mamutsu bat, nota eutsiak padean, akordeetan eta harietan, Lurretik mugetarainoko bidaia bat, joan-etorrian zortzi minutu irauten duena, Loa generoaren sehaska eta Orbita generoaren lau abestiko misioa.</li>
+<li><strong>Palinpsestoa</strong>: abestien artean irauten duen corpus bat; bakarlariak bertatik aipatu eta zuzendu egiten du.</li>
+</ul>
+<p>Inongo musikarik ez badu pista bat eskatzen, moldaketaren hazi-notak edo sekuentziadorearen patroia geratzen dira. Diagnostiko-panelak &quot;PatternFallback&quot; asko erakusten badu pista nagusi batean, genero horrek hizkera-hutsune bat du.</p>
+<h3 id="nork-erabakitzen-duen-nor-isildu-gobernadoreak">Nork erabakitzen duen nor isildu (gobernadoreak)</h3>
+<ul>
+<li><strong>Ataleko geruza-planak</strong> esaten du zein pista melodikok dituzten notak fase bakoitzean.</li>
+<li><strong>Planaren motorrak</strong> bermatzen du planak bizirik nahi dituen geruzek beti klip bat izatea.</li>
+<li><strong>Dentsitate-gobernadoreak</strong> urrats bakoitzeko ahots kopurua zaintzen du, eta konpas honetan nor isilduko den erabakitzen du.</li>
+<li><strong>Salbuespenezko hondo-geruzak</strong> pada itzaltzen du, hondo-geruza generoa bera den familia eta faseetan izan ezik.</li>
+<li><strong>Rolen araberako balantzeak</strong> perkusioa, baxua, protagonista eta hondo-geruza nahasketaren helburu-taulak markatzen dituen dezibelio-distantzietara eramaten ditu, poliki; **fasez faseko arnasak** bolumen melodikoak mugitzen ditu konpasez konpas. Batek ere ez du zuk mugitu berri duzun fader bat zapaltzen.</li>
+</ul>
+<h3 id="nork-zaintzen-duen-zaindariak">Nork zaintzen duen (zaindariak)</h3>
+<p>Bi mota daude. <strong>Zuzenean</strong>: akatsen sarea (errore bat ez da jada arrastorik gabe desagertzen), saturazio-monitorea bere zaindariarekin (masterra sabaiari itsasten bazaio, doikuntza orokor bat jaisten du), azken brick-walla, generoen arteko sonoritate-gobernadorea (DJaren faderra mugan), instrumentuen osasun-zaindaria (banku okerra duen bakarlari bat sendatzen du) eta mugikorrerako eta PC ahuletarako errendimendu-zaindariak. Hori guztia ◉ panelean ikusten da.</p>
+<p><strong>Kode-aldaketa bakoitzaren aurretik</strong>: ehun egiaztapen automatiko baino gehiago, jada ondo entzuten dena hondatzea eragozten dutenak. Besteak beste: deklaratutako instrumentu batek pista izatea eta pista batek instrumentua izatea, bandako pistarik ez geratzea zero bolumenera kondenatuta, baxuen lana beste bati uzten bazaio hartzailea existitzea, melodia eta riffak eskala berean egotea, aldaera bakoitzak asmo bat izatea, inork ez zapaltzea erabiltzailearen faderra, eta konpositore sinbolikoaren, baxu-sorgailuaren eta eskala-ebazlearen irteera izozten duten hiru golden file.</p>
+<h3 id="nola-elkarreragiten-duten-familia-bakoitzean">Nola elkarreragiten duten familia bakoitzean</h3>
+<ul>
+<li><strong>Klubeko elektronika</strong>: harmonia progresio-multzotik, paden eta arpegioen pilaketa, premisarik gabe; pada atal handietan erretiratzen da, bakarlariaren periodoak leada biltzen du, eta efektu-zuzendariak eta buildaren arrapalak eramaten dute dramaturgia. Technoak, minimalak eta gogorrek ez dute gairik hartzen, nahita: mailukadatik bizi dira.</li>
+<li><strong>Banda</strong>: bandaren konpositoreak agintzen du akordea, premisa aktibo dago, instrumentu bakoitzaren eskuek artikulatzen dute, eta solo-txandak eta kadentzia daude atalen amaieran.</li>
+<li><strong>Jamaikarra</strong>: banda premisarik gabe, geruza finkoak; dramaturgia dubak jartzen du.</li>
+<li><strong>Urbanoa</strong>: beatak agintzen du gatetik kanpo, melodia hookean sartzen da.</li>
+<li><strong>Modala eta etnikoa</strong>: maqamak agintzen du, heterofonia akordeen ordez, konpas-zuzendaria berezko konpasetarako, modulaziorik gabe.</li>
+<li><strong>Orkestrala eta zinema</strong>: benetako kontrapuntua, premisa aktibo; zuzendariak agintzen du moldaketaren betoen gainetik.</li>
+<li><strong>Giroak</strong>: hondo-geruza nortasunez, premisarik eta gairik gabe.</li>
+<li><strong>Grabitaterik gabe eta haren ondorengoak</strong>: motor mamutsu propioa eta erloju absolutu bidezko bidaia; Orbitak familiaren arauak hausten ditu, bere tempo, kit eta misioarekin.</li>
+</ul>
+    </section>
+    <section>
+<h2 id="arrangement-pianoroll-clips">Arrangement, Piano Roll eta klipak</h2>
+<p><code>Arrangement</code> panelak patroiak eta motor sortzaileak abesti-egitura bihurtzen ditu. <code>Piano Roll</code> panelean notak eta esaldiak zuzen ditzakezu. Klipak dira materiala ordenatzeko unitate praktikoa.</p>
+<p>Honetatik ezer ez da behar entzuteko: edizio-geruza da, AutoDJak konposatzen duenean esku hartu nahi duzunerako.</p>
+<h3 id="arrangement">Arrangement</h3>
+<p>Erabili honetarako:</p>
+<ul>
+<li>sarrera, gorputza, igoera, breaka, klimaxa eta irteera ordenatzeko;</li>
+<li>klipak mugitzeko;</li>
+<li>atalak abiarazteko;</li>
+<li>egitura begirada batean berrikusteko;</li>
+<li>begiztatik abestira pasatzeko.</li>
+</ul>
+<p>Arrangementaren guneak garraio-kontrolak, panel nagusietarako sarbidea eta eragiketa teknikoetarako JSON sarrera bat ditu.</p>
+<h3 id="piano-roll">Piano Roll</h3>
+<p>Erabili honetarako:</p>
+<ul>
+<li>notak editatzeko;</li>
+<li>melodiak zuzentzeko;</li>
+<li>iraupenak doitzeko;</li>
+<li>motiboak garbitzeko;</li>
+<li>baxuegi edo altuegi dauden erregistroak berrikusteko.</li>
+</ul>
+<p>Genero batean notak falta direla iruditzen bazaizu, piano rolla da konposizio-akats bat (ez dago notarik idatzita) eta instrumentu-akats bat (notak badaude, baina ez dira entzuten) bereizteko modurik azkarrena.</p>
+<h3 id="klipak">Klipak</h3>
+<p>Klip bat ideia melodiko, erritmiko edo harmoniko bat izan daiteke. Ohitura onak:</p>
+<ul>
+<li>klip laburrak grooveetarako;</li>
+<li>klip ertainak motiboetarako;</li>
+<li>klip luzeak padetarako edo girorako;</li>
+<li>izen argiak, esportatu edo izoztu behar baduzu;</li>
+<li>abesti osoa begizta bakar baten mende ez uztea.</li>
+</ul>
+<h3 id="freeze-bounce">Freeze/Bounce</h3>
+<p><code>Freeze/Bounce</code> tresnak jada funtzionatzen duen pista baten audioa finkatzen du. CPUaren karga arintzen du, eta ondorengo aldaketa sortzaileek hartualdi on bat suntsitzea saihesten du.</p>
+<p>Erabili hauen aurretik:</p>
+<ul>
+<li>proba astunak;</li>
+<li>esportatzea;</li>
+<li>samplerra aldatzea;</li>
+<li>saio luzeak;</li>
+<li>A/B alderaketak.</li>
+</ul>
+<h3 id="json-sarrera">JSON sarrera</h3>
+<p>JSON sarrera utilitate tekniko bat da, arrangementaren datuak eskuz sartzeko edo zuzentzeko. Saioa garrantzitsua bada zuretzat, gorde argazki bat (snapshota) aurretik: azpian ez dago sarerik.</p>
+    </section>
+    <section>
+<h2 id="master-mezcla-calidad">Masterra, nahasketa eta kalitatea</h2>
+<p><code>Master FX</code> panelean biltzen dira nahasketa orokorra, busak, berreskuratzea, eszenak eta errendimendua. Hara jo behar duzu appa ozenegi, lurperatuta, desorekatuta edo ezegonkor entzuten denean.</p>
+<h3 id="busak">Busak</h3>
+<p>Musika guztia bi busetatik pasatzen da masterrera iritsi aurretik:</p>
+<ul>
+<li><strong>Drums</strong>: bonboa, kaxa, hi-hata eta txaloak.</li>
+<li><strong>Music</strong>: baxua, harmonia, leadak, padak, instrumentuak eta geruza tonalak.</li>
+<li><strong>Master</strong>: azken irteera; hor daude EQ orokorra, konpresorea eta limitatzailea.</li>
+</ul>
+<p>Kontuz tranpa batekin berrikusten ari zarenean: <strong>entzuten den guztia ez da nahasgailuko pista bat</strong>. Giro-genero batzuek bide propioa duten geruzak pizten dituzte; beraz, fader guztiak behean izan eta zerbait entzuten jarrai dezakezu. Benetan bakartu nahi baduzu, itzali iturria, ez faderra.</p>
+<h3 id="kontrol-kritikoak">Kontrol kritikoak</h3>
+<ul>
+<li><strong>Master bolumena</strong>: maila orokorra.</li>
+<li><strong>Konpresioa</strong>: kolpea eta kontrol dinamikoa.</li>
+<li><strong>Sidechaina</strong>: bonboaren, baxuaren eta musikaren arteko erlazioa.</li>
+<li><strong>EQ orokorra</strong>: kolore orokorra.</li>
+<li><strong>Sabaia / limitatzailea</strong>: saturazioaren aurkako babesa.</li>
+<li><strong>Panikoa</strong> (<code>Shift+P</code>): hondar-soinua kolpean mozten du.</li>
+<li><strong>Argazkiak</strong> (snapshotak): berreskuratze-puntuak.</li>
+</ul>
+<h3 id="soinu-kalitatea">Soinu-kalitatea</h3>
+<p>🎧 <code>Soinu-kalitatea</code> botoiak masterraren ikuskatzailea eta A/B konparatzailea irekitzen ditu. Honetarako balio du:</p>
+<ul>
+<li>saturazioa edo gehiegizko maila antzemateko;</li>
+<li>bi egoera alderatzeko;</li>
+<li>energia bandaz banda berrikusteko;</li>
+<li>geruza bat lurperatuta edo burrunbaka dagoen jakiteko;</li>
+<li>moldaketa batek arnasa hartzen duela egiaztatzeko.</li>
+</ul>
+<p>Ez du entzutea ordezkatzen. Zunda bat da, ez epaile absolutu bat.</p>
+<h3 id="ohiko-arazoak">Ohiko arazoak</h3>
+<ul>
+<li><strong>Baxuak burrunba egiten du</strong>: jaitsi suba edo baxua, eta berrikusi sidechaina eta konpentsazio-irabazia.</li>
+<li><strong>Padak lurperatuta geratzen dira</strong>: kendu gorputza baxuari, edo igo musika-busaren erdikoak.</li>
+<li><strong>Leadak gogaitzen du</strong>: jaitsi distira, presentzia edo altuak.</li>
+<li><strong>Masterra zapalduta entzuten da</strong>: jaitsi konpresioa, saturazioa edo konpentsazio-irabazia.</li>
+<li><strong>Gelditzean hondar-audioa geratzen da</strong>: erabili <code>Panic</code>, eta berrikusi droneak, erreberberazio luzeak eta giro-geruzak.</li>
+</ul>
+<h3 id="gomendatutako-fluxua">Gomendatutako fluxua</h3>
+<ol>
+<li>Doitu bolumenak muturreko konpresiorik gabe.</li>
+<li>Utzi tartea limitatzailearen aurretik.</li>
+<li>Entzun 30 eta 60 segundo artean, ez lehen konpasa bakarrik.</li>
+<li>Alderatu <code>Soinu-kalitatea</code> erabiliz.</li>
+<li>Gorde argazki bat egoera ona denean.</li>
+</ol>
+    </section>
+    <section>
+<h2 id="herramientas-utilidades-menus">Tresnak, utilitateak eta menuak</h2>
+<p>Orri hau apparen mapa praktikoa da: zer dagoen menu bakoitzean, zer egiten duen kontrol-zentroak, eta zein zati diren egunerokoak, zuzenekoak, estudiokoak edo mantentze-lanetakoak.</p>
+<p>Musika entzun besterik ez baduzu nahi, ez duzu hemengo ezer behar: nahikoa duzu <code>Play</code>, <code>Auto DJ</code> eta genero-hautagailuarekin.</p>
+<h3 id="goiko-barra-2">Goiko barra</h3>
+<p><strong>Saioa:</strong></p>
+<ul>
+<li><code>Play</code>: erreprodukzio orokorra abiarazten du.</li>
+<li><code>Stop</code>: garraioa eta ilara nagusiak gelditzen ditu.</li>
+<li><code>Auto DJ</code>: generoaren araberako sorkuntza automatikoa aktibatu edo desaktibatzen du.</li>
+<li>Desegin / berregin: <code>Ctrl+Z</code> eta <code>Ctrl+Y</code>.</li>
+<li><strong>BPM</strong>: saioaren tempoa. AutoDJa aktibo dagoenean, genero bakoitzak berea ezartzen du, BPM blokeoa aktibatzen ez baduzu behintzat.</li>
+<li><strong>Master bolumena</strong>.</li>
+</ul>
+<p><strong>Sistema:</strong></p>
+<ul>
+<li><code>Tutoriala</code>: interfazean zeharreko ibilbide gidatua, urratsez urrats.</li>
+<li><code>Eskuliburua</code>: gida hau.</li>
+<li><code>Instalatu</code>: appa instalatzen du (PWA). Nabigatzaileak onartzen badu bakarrik agertzen da.</li>
+<li>🎧 <code>Soinu-kalitatea</code>: masterraren ikuskatzailea eta A/B konparatzailea.</li>
+<li>🎵 <code>Abestiak</code>: gordetako abestien liburutegia. Ikusi <a href="eu/ayuda.html#guardar-compartir">Gorde eta partekatu</a>.</li>
+<li>❤ Dohaintza egin: proiektuari laguntzeko.</li>
+<li><strong>Audioa: …</strong>: audioaren osasun-adierazlea; sakatzean Errendimendua irekitzen du.</li>
+<li><code>Dev</code>: ezkutuko kontrol teknikoak. Garapen modua aktibo dagoenean bakarrik.</li>
+</ul>
+<h3 id="kontrol-zentroa">Kontrol-zentroa</h3>
+<p><code>Kontrol-zentroa</code> botoiak panel operatibo handia irekitzen du, ekintzen bilatzailearekin, eszenaren laburpenarekin eta ondorengo atalekin.</p>
+<h4 id="eszena">Eszena</h4>
+<p><strong>Profilak</strong> — testuinguru orokorra, xehetasunik ukitu aurretik:</p>
+<ul>
+<li><code>Zuzenean</code>: latentzia baxua eta CPU ertaina.</li>
+<li><code>Zuzenean Pro</code>: zuzenekoa, efektu eta bisual gehiagorekin.</li>
+<li><code>Estudioa</code>: kalitate handiena; efektu gehiago eta latentzia gehiago.</li>
+<li><code>Mugikorra</code>: kontsumo txikia.</li>
+</ul>
+<p><strong>Eszena azkarrak:</strong></p>
+<ul>
+<li><code>Zuzeneko minimoa</code>: ikusten den azalera murrizten du, jendaurrean jotzeko.</li>
+<li><code>Estudio-fokua</code>: appa ekoizpenean eta nahasketan biltzen du.</li>
+<li><code>Soinu-diseinua</code>: tinbre-, laborategi- eta modulazio-tresnak erakusten ditu.</li>
+</ul>
+<h4 id="ikuspegia-eta-ui">Ikuspegia eta UI</h4>
+<ul>
+<li><code>Osoa</code> / <code>Trinkoa</code> / <code>Step-ak Bakarrik</code>: zenbat interfaze ikusten den.</li>
+<li><code>Sortu</code> / <code>Konfiguratu</code> / <code>Orekatua</code>: lan-fluxua.</li>
+<li><code>Ekoizpena</code> / <code>Zuzenean</code> / <code>Edizioa</code>: lan-eremuaren modua.</li>
+<li><code>Pro Modua</code>: kontrolen xehetasuna handitzen du.</li>
+<li><code>UI</code>: Oinarrizkoa, Aurreratua (lehenetsia) edo Pro.</li>
+<li><code>Argibideak On</code> eta <code>Argibideak</code> (Oinarrizkoa / Pro): tooltipak eta haien xehetasun-maila.</li>
+<li><code>Hizkuntza</code>: Español, English edo Euskara.</li>
+<li><code>Fokua</code>: zarata bisuala murrizten du.</li>
+<li><code>Hover Assist</code> eta <code>Hover</code> (Leuna / Ertaina / Indartsua / Max): sagua gainetik pasatzean jasotzen duzun laguntza.</li>
+<li><code>Kontraste handia</code> eta <code>Gaia</code> (Default / Hi-Contrast / Studio Dim): irisgarritasuna eta irakurketa.</li>
+</ul>
+<h4 id="saioa-eta-edizioa">Saioa eta edizioa</h4>
+<ul>
+<li><code>Konpasa</code>: 4/4, 3/4, 2/4, 5/4, 6/4, 7/4, 6/8, 9/8, 12/8, 7/8, 5/8 eta 11/8.</li>
+<li><code>Snap</code>: edizioa saretari lotzen dio. <code>Alt</code> sakatuta, aldi baterako saihesten da.</li>
+<li><strong>Snap balioa</strong>: konpas 1, 1/2, 1/4, 1/8, 1/16, 1/32, hirukoteak (T) eta balio puntudunak (D).</li>
+<li><code>Joan MIDIra</code>: mapaketen, erlojuaren eta MIDI Learnen panelera jauzi egiten du.</li>
+</ul>
+<h4 id="nabigazioa-eta-panelak">Nabigazioa eta panelak</h4>
+<ul>
+<li><code>Joan Masterrera</code>, <code>Joan Errendimendura</code>, <code>Joan Instrumentura</code>, <code>Joan Laborategira</code>.</li>
+<li><code>Masterra ikusgai</code>, <code>Instrumentua ikusgai</code>, <code>Laborategia ikusgai</code>: bloke handiak ezkutatu edo erakusten dituzte.</li>
+</ul>
+<h4 id="errendimendua">Errendimendua</h4>
+<ul>
+<li><code>Monitorea</code>: errendimendu-panela.</li>
+<li><code>HUD</code>: egoeraren gainjartze azkarra.</li>
+<li><code>Auto-doikuntza</code>: karga sistemaren presioaren arabera doitzen uzten dio appari.</li>
+<li><code>Kalitatea</code> / <code>CPU</code>: audioari lehentasuna ematen dio, edo ekipo ahulak arintzen ditu.</li>
+<li><code>Birkalibratu audioa</code>: latentzia eta sinkronia berriro ebaluatzen ditu.</li>
+<li><code>Bisualen zaintza</code>: bisualak mugatzen ditu, audioari eragiten ari badira.</li>
+<li><code>Auto Snapshot</code>: egoera babesten du ekintza arriskutsuen aurretik.</li>
+<li><code>Saio luzea</code>: egonkortasun iraunkorra lehenesten du.</li>
+<li><code>Perf profila</code>: Ultra, Balanced edo Eco.</li>
+<li><code>Audio modua</code>: Auto, Live, Studio edo Eco.</li>
+</ul>
+<h4 id="layout">Layout</h4>
+<ul>
+<li><code>Reset Layout</code>: oinarrizko antolaketa itzultzen du.</li>
+<li><code>Layout Slot L1/L2/L3</code>: ikuspegiak gordetzeko hiru tarte.</li>
+<li><code>Gorde hasiera</code> / <code>Aplikatu hasiera</code>: appa zein eszena bisualekin abiatzen den zehazten du.</li>
+<li><code>Save Layout</code>, <code>Load Layout</code>, <code>Clear Layout</code>.</li>
+</ul>
+<h4 id="osotasuna-eta-konponketa">Osotasuna eta konponketa</h4>
+<p>Atal hau mantentze-lanetarako da: ez du ezer estetikorik aldatzen, barne-egoera txukuntzen du.</p>
+<ul>
+<li><code>Run All Safe Repairs</code>: konponketa seguru guztiak exekutatzen ditu.</li>
+<li><code>Export Snapshot</code>: egoera kritikoaren diagnostiko bat esportatzen du.</li>
+<li><code>Arrangement Diagnose/Repair</code>: klip baliogabeak, indizeak eta cachea.</li>
+<li><code>MIDI Diagnose/Repair</code>: hautsitako erreferentziak, umezurtzak eta birsor daitezkeen klipak.</li>
+<li><code>Pattern Bank Diag/Repair</code>: hautsita edo deslerrokatuta dagoen patroi-bankua.</li>
+<li><code>Pattern Workspace Diag/Repair</code>: patroien egoera bisuala, bankuarekin alderatuta.</li>
+<li><code>Routing Inspect/Repair</code>: busak, bidalketak eta bideen biltegiratzea.</li>
+<li><code>Compact</code> eta <code>Clear Log</code>: ikuspegi trinkoa eta erregistroaren garbiketa.</li>
+</ul>
+<p>Musikako zerbait hondatuta dagoela erabaki aurretik, klipetan, patroietan edo bideetan portaera arraroa ikusten baduzu, pasatu diagnostiko espezifikoa eta esportatu argazkia.</p>
+<h3 id="tresna-aurreratuak">Tresna aurreratuak</h3>
+<p>Panel espezializatuak irekitzen dituzte:</p>
+<ul>
+<li><code>Comping</code>: hartualdien eta erreien kudeaketa.</li>
+<li><code>Step Seq Pro</code>: sekuentziazio aurreratua, swinga eta patroi euklidestarrak.</li>
+<li><code>Score Editor</code>: edizioa partituran.</li>
+<li><code>Spectral</code>: edizio espektrala.</li>
+<li><code>Spatial 3D</code>: soinuak espazioan kokatzea.</li>
+<li><code>Drum Kit</code>: kiten diseinua.</li>
+<li><code>Modular</code>: bideratze modularra.</li>
+<li><code>Video Sync</code>: bideoarekin sinkronizatzea.</li>
+<li><code>Tempo Detect</code>: tempoa detektatzea.</li>
+<li><code>Freeze/Bounce</code>: pistak izoztea edo audioa esportatzea.</li>
+<li><code>Samples</code>: laginen esploratzailea.</li>
+<li><code>Session</code>: abiaraz daitezkeen klipak.</li>
+<li><code>Templates</code>: proiektu-txantiloiak.</li>
+<li><code>Stem AI</code>: stemen bereizketa.</li>
+</ul>
+<p>Tresna hauetako batzuk estudiorako edo prototipo mailako azalerak dira. Lan egonkorrerako, eman lehentasuna hauei: <code>Auto DJ</code>, <code>Arrangement</code>, <code>Mixer</code>, <code>Master FX</code>, <code>Samples</code> eta <code>Freeze/Bounce</code>.</p>
+<h3 id="lan-eremuko-panelak-2">Lan-eremuko panelak</h3>
+<ul>
+<li><code>Pisten Kudeatzailea</code>: pistak, urratsak, mute/solo, patroiak eta aldakuntzak.</li>
+<li><code>Master FX</code>: busak, nahasketa orokorra, sidechaina, errendimendua eta berreskuratzea.</li>
+<li><code>Auto DJ</code>: motor sortzailearen generoa, asmoa, moldaketa, bilakaera eta arazketa.</li>
+<li><code>Live Kontrola</code>: kanpoko kontrola, neurketa, diagnostikoa, eszena azkarrak eta lasterbideak.</li>
+<li><code>Estilo Gida</code>: gidak, helburuak, azterketa eta estiloaren aplikazioa.</li>
+<li><code>Instrumentua</code>: sintesia, mikrofonoaren samplerra, teklatua eta klipa.</li>
+<li><code>Theremin</code>: etengabeko azalera adierazkorra.</li>
+<li><code>Musika Zerra</code>: marruskadurazko instrumentu adierazkorra.</li>
+<li><code>Bisualizatzailea</code>: musikari erantzuten dion eszena, multimedia eta pantaila osoa.</li>
+<li><code>Markov</code>: patroien sorkuntza probabilistikoa.</li>
+<li><code>Soinu Lab</code>: mapaketa abstraktuak, dronea eta tinbrearen esplorazioa.</li>
+<li><code>MIDI</code>: mapaketak, erlojua, learn eta kanpoko kontrola.</li>
+<li><code>Harmonia</code>: akordeak, eskala, teoria eta laguntza harmonikoak.</li>
+<li><code>AI Agentea</code> / <code>AI Chat</code>: laguntza sortzailea eta teknikoa saioaren barruan.</li>
+<li><code>Freeverb</code>, <code>Automatizazioa</code>, <code>Neurketa</code>, <code>Multibanda</code>: efektuak, automatizazioa eta neurketa.</li>
+<li><code>Esportatu</code>, <code>Pro MIDI</code>, <code>Arrangement</code>, <code>Piano Roll</code>, <code>Recording</code>, <code>Loops</code>: ekoizpena eta irteera.</li>
+<li><code>Smart Instrument</code>, <code>Drummer AI</code>, <code>Amp</code>, <code>Pedalboard</code>: instrumentuak eta prozesatze espezializatua.</li>
+</ul>
+<h3 id="fluxu-menuak">Fluxu-menuak</h3>
+<ul>
+<li><code>Mix</code>: mixerra, pistak eta masterra.</li>
+<li><code>Produzitu</code>: arrangementa, piano rolla eta AutoDJa.</li>
+<li><code>Diseinu</code>: instrumentua, theremina, zerra, laborategia eta bisualak.</li>
+<li><code>Jokatu</code>: MIDIa, errendimendua, esportazioa, neurketa eta utilitateak.</li>
+</ul>
+<p>Arau praktikoa: musika <strong>entzun</strong> nahi baduzu, sartu <code>Produzitu</code> eta <code>Auto DJ</code> bidez; soinua <strong>zuzendu</strong> nahi baduzu, <code>Mix</code> eta <code>Soinu-kalitatea</code> bidez; zerbaitek <strong>erantzuten ez badu</strong>, <code>Kontrol-zentroa</code> &gt; <code>Osotasuna</code> bidez.</p>
+<h3 id="teklatuko-lasterbideak">Teklatuko lasterbideak</h3>
+<p>Oinarrizkoak:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Lasterbidea</th><th>Ekintza</th></tr></thead>
+<tbody>
+<tr><td><code>Space</code></td><td>Play / Stop</td></tr>
+<tr><td><code>Ctrl/Cmd+Z</code></td><td>Desegin</td></tr>
+<tr><td><code>Ctrl/Cmd+Y</code> edo <code>Ctrl+Shift+Z</code></td><td>Berregin</td></tr>
+<tr><td><code>Shift+P</code></td><td>Panikoa: hondar-soinua mozten du</td></tr>
+<tr><td><code>1</code> … <code>5</code></td><td>Bonboa, kaxa, hi-hata, baxua eta txaloak isilarazten ditu</td></tr>
+<tr><td><code>Esc</code></td><td>Trabatuta geratu diren teklatuko notak askatzen ditu</td></tr>
+</tbody></table></div>
+<p>Eszenak eta makroak:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Lasterbidea</th><th>Ekintza</th></tr></thead>
+<tbody>
+<tr><td><code>Shift+A</code> / <code>Shift+B</code> / <code>Shift+C</code></td><td>Kargatu A, B edo C eszena</td></tr>
+<tr><td><code>Shift+V</code> / <code>Shift+N</code></td><td>Kargatu A edo B makroa</td></tr>
+<tr><td><code>Shift+Q</code> / <code>Shift+W</code></td><td>Armatu makroa / jo makroa</td></tr>
+<tr><td><code>Shift+Z</code> / <code>Shift+X</code></td><td>Humanizatu / alderantzikatu makroa</td></tr>
+<tr><td><code>Shift+T</code></td><td>Grabazioa</td></tr>
+</tbody></table></div>
+<p>Patroiak eta sorkuntza:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Lasterbidea</th><th>Ekintza</th></tr></thead>
+<tbody>
+<tr><td><code>Shift+F</code></td><td>AutoDJaren abesti-forma aldatzen du</td></tr>
+<tr><td><code>Shift+M</code></td><td>Mutatu patroiak</td></tr>
+<tr><td><code>Shift+R</code></td><td>Berrezarri patroiak</td></tr>
+<tr><td><code>Shift+E</code></td><td>Aktibatu edo desaktibatu bilakaera</td></tr>
+<tr><td><code>Shift+G</code></td><td>Hurrengo estilo-gida</td></tr>
+<tr><td><code>Shift+D</code></td><td>Aplikatu drone erritualista</td></tr>
+<tr><td><code>Shift+L</code> / <code>Shift+H</code></td><td>Erreaktorearen latcha / erreaktorearen kolpea</td></tr>
+</tbody></table></div>
+<p>Nabigazioa:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Lasterbidea</th><th>Ekintza</th></tr></thead>
+<tbody>
+<tr><td><code>Alt+1</code> … <code>Alt+6</code></td><td>Fokuratu Mixer, Master, Instrumentua, Lab, Theremin, Bisualizatzailea</td></tr>
+<tr><td><code>Alt+D</code></td><td>Erakutsi edo ezkutatu kontrol-zentroa</td></tr>
+<tr><td><code>Alt+P</code></td><td>Atera fokuratutako panela aparteko leiho batera</td></tr>
+<tr><td><code>Alt+Shift+↑</code> / <code>Alt+Shift+↓</code></td><td>Zabaldu edo tolestu fokuratutako panelaren atalak</td></tr>
+<tr><td><code>Shift+O</code> / <code>Shift+I</code></td><td>Theremin: aktibatu / pantaila osoa</td></tr>
+<tr><td><code>Shift+U</code></td><td>Bisualizatzailea pantaila osoan</td></tr>
+<tr><td><code>Ctrl+Shift+D</code></td><td>Arazketa modua</td></tr>
+</tbody></table></div>
+<p>Ordenagailuaren teklatuarekin jotzen duzunean, nota-teklek lehentasuna dute lasterbideen gainetik, eta <code>Z</code> eta <code>X</code> teklek zortziduna jaitsi eta igotzen dute (mapa klasikoarekin).</p>
+<p>Lasterbide hauek guztiak <strong>editagarriak</strong> dira <code>Live Kontrola</code> &gt; <code>Lasterbideak eta laguntza</code> atalean: tekla bat kapturatzen da, ekintza bati esleitzen zaio, eta profila esportatu eta inportatu daiteke.</p>
+    </section>
+    <section>
+<h2 id="samples-instrumentos">Instrumentuak eta soinuak</h2>
+<p>Raverok bi mundu nahasten ditu: <strong>instrumentu sintetizatuak</strong>, motorrak berak sortuak, eta <strong>instrumentu errealak</strong>, benetako instrumentuen grabazioak, notaz nota joak.</p>
+<h3 id="instrumentu-errealak">Instrumentu errealak</h3>
+<p>Biolin, oud, tronpeta edo piano erreal bat ez da instrumentua imitatzen ari den synth bat: ehunka grabazio dira, bat nota eta eraso-intentsitate bakoitzeko. Horregatik, nota leun bat ez da indartsu bat bezala entzuten, benetako instrumentuan bezalaxe.</p>
+<p>Genero bakoitzak bereak aukeratzen ditu. Flamenkoak gitarra espainiarra eskatzen du, zeltak fiddle bat, salsak metal-sekzio bat.</p>
+<h4 id="zein-genero-jotzen-diren-benetako-banda-baten-moduan">Zein genero jotzen diren benetako banda baten moduan</h4>
+<p>Hamasei genero ez dira pista solteak dituen sekuentziadore baten moduan sortzen, <strong>benetako banda</strong> baten moduan baizik: rocka, hard rocka, punka, metala, grungea, funk rocka, funka, bluesa, jazza, soula, popa, reggaea, ska, salsa, latina eta bossa nova. Horietan instrumentuak grabazioak dira, sarrerak eta isiluneak musikari batzuek banatuko lituzketen bezala banatzen dira, eta moldaketa atalez atal aldatzen da, bloke bera errepikatu beharrean.</p>
+<p>Horregatik, gainera, genero horiek gehiago tardatzen dute lehen aldiz abiatzen, eta mugikorrean gehiago nabaritzen dira: bankuak kargatu behar dira lehen nota entzun aurretik.</p>
+<h4 id="errealak-sintetizatuak-edo-biak">Errealak, sintetizatuak, edo biak</h4>
+<p>Banaketa ez da generoen araberakoa, <strong>pisten</strong> araberakoa baizik. Abesti berak baxua eta bateria sintetizatuak eta bakarlaria grabatua izan ditzake, eta katalogoak erakusten du: genero bakoitzeko bakarlariaren paletan elkarrekin bizi dira instrumentu-izenak (<code>violin</code>, <code>oud</code>, <code>trumpet</code>, <code>accordion</code>: benetako bankuak) eta sintesi-presetak (<code>supersaw</code>, <code>acid</code>, <code>pluck</code>, <code>distorted</code>). Ikusi <a href="eu/ayuda.html#catalogo-generos">Bakarlariaren tinbrea abesti bakoitzean aldatzen da</a>.</p>
+<p>Genero elektronikoak ia sintesi hutsa dira, diseinuz; mundukoak eta akustikoak, ia dena grabazioa; eta hibridoek —asian dub, balkan beats, gypsy swing— bi gauzak daramatzate aldi berean, nahita: nahasketa hori generoa <em>bera</em> da.</p>
+<h3 id="zergatik-tardatzen-duen-batzuetan">Zergatik tardatzen duen batzuetan</h3>
+<p>Grabazio horiek astunak dira. Genero berri batean sartzean, Raverok atzeko planoan kargatzen ditu haren instrumentuak, eta lehentasuna ematen dio musikari eusten dionari: lehenik baxua eta oinarria, gero xehetasunak.</p>
+<p>Segundo horietan instrumentu bat pobreago entzuten dela edo agertzen ez dela nabari dezakezu. Berez konpontzen da karga amaitu bezain laster. Konexio geldoa baduzu, eman abesti oso bat tinbrea epaitu aurretik.</p>
+<h3 id="soinua-aukeratu">Soinua aukeratu</h3>
+<ul>
+<li><strong>Instrumentua</strong> panelean zuk zeuk jo dezakezu, ordenagailuaren teklatuarekin edo MIDI teklatu batekin.</li>
+<li><strong>Presetek</strong> soinuaren izaera osoa aldatzen dute.</li>
+<li><strong>Mikrofonoaren samplerrak</strong> zure mikroak jasotzen duena grabatzen du eta jotzeko moduko instrumentu bihurtzen du.</li>
+<li><strong>Theremin</strong> eta <strong>Musika Zerra</strong> saguarekin edo webcamarekin jotzen dira, etengabeko glissandoarekin.</li>
+</ul>
+<h3 id="instrumentuak-eta-generoak">Instrumentuak eta generoak</h3>
+<p>Instrumentu guztiak ez dira genero guztietara egokitzen, eta Raverok kontuan hartzen du: ez du flamenko-gitarrarik jarriko techno batean, ezta supersaw bat hari-laukote batean ere. Nahasketa horiek nahi badituzu, egin eskuz instrumentuaren paneletik: hor zuk agintzen duzu.</p>
+<h3 id="instrumentu-bat-gaizki-entzuten-bada">Instrumentu bat gaizki entzuten bada</h3>
+<ul>
+<li>Itxaron kargatzen amaitu arte, batez ere generoz aldatu ondoren.</li>
+<li>Egiaztatu ez dagoela muturreko erregistro batean: oso baxuan edo oso altuan, benetako edozein bankuk kalitatea galtzen du.</li>
+<li>Abesti oso bat igaro ondoren desafinatuta edo metaliko entzuten jarraitzen badu, benetako akats bat da. Idatzi generoa eta instrumentua.</li>
+</ul>
+    </section>
+    <section>
+<h2 id="guardar-compartir">Gorde eta partekatu</h2>
+<p>AutoDJak ez du errepikatzen: abesti bat amaitzean, beste bat idazten du. Bat gustatzen bazaizu, gorde joan aurretik.</p>
+<h3 id="abestien-liburutegia">Abestien liburutegia</h3>
+<p>Goiko barrako 🎵 botoiak <strong>Abestiak</strong> irekitzen du. Hortik:</p>
+<ul>
+<li><strong><code>Gorde unekoa</code></strong>: jotzen ari den abestia gordetzen du. Izena hutsik uzten baduzu, generoa eta data erabiltzen ditu.</li>
+<li><strong><code>WAV</code></strong>: une horretan kargatuta dagoena audiora errenderizatzen du.</li>
+<li><strong><code>Inportatu</code></strong>: abesti bat kargatzen du <code>.json</code> fitxategi batetik.</li>
+<li>Lerro bakoitzean: ⭐ gogoko gisa markatu, kargatu, <code>.json</code> gisa deskargatu edo ezabatu.</li>
+</ul>
+<p>Gordetzen dena abesti <strong>gauzatua</strong> da: klipak, notak eta nahasketa. Ez da berriro sortzen den hazi bat; beraz, berdin entzuten da kargatzen duzun bakoitzean.</p>
+<blockquote>Abesti bat kargatzean, AutoDJa itzali egiten da. Nahita da: piztuta jarraituko balu,</blockquote>
+<blockquote>gainean idatziko luke konpas gutxitan. Aktibatu berriro, hortik aurrera eboluzionatzea nahi</blockquote>
+<blockquote>duzunean.</blockquote>
+<p>Abestiak zure nabigatzailean bizi dira (IndexedDB), ez zerbitzari batean. Webgunearen datuak ezabatzen badituzu, haiekin batera joango dira: deskargatu galdu nahi ez duzunaren <code>.json</code> fitxategia.</p>
+<h3 id="bi-bertsio-alderatu">Bi bertsio alderatu</h3>
+<p>Gorde abesti bat, aldatu nahi duzuna, gorde berriro eta alderatu biak 🎧 <code>Soinu-kalitatea</code> panelean, A/B konparatzailea baitu. Modu zintzoa da jakiteko aldaketa batek zerbait hobetu duen, ala ozenago bihurtu besterik ez duen egin.</p>
+<h3 id="audioa-esportatu">Audioa esportatu</h3>
+<ul>
+<li>Liburutegiko <strong><code>WAV</code></strong>: kargatuta dagoenaren irteera azkarra.</li>
+<li><strong><code>Freeze/Bounce</code></strong>: pista jakin batzuk izozten ditu. Baliagarria da jada funtzionatzen duen zati bat ixteko, eta bide batez CPUa arintzen du.</li>
+<li><strong><code>Esportatu</code></strong>: azken irteeraren panela, aukera gehiagorekin.</li>
+</ul>
+<p>Esportatu aurretik, pasatu <code>Master FX</code> paneletik eta utzi tartea limitatzailearen aurretik: ikusi <a href="eu/ayuda.html#master-mezcla-calidad">Masterra, nahasketa eta kalitatea</a>.</p>
+<h3 id="argazkiak-snapshotak">Argazkiak (snapshotak)</h3>
+<p>Argazkiak <strong>saioaren egoeraren</strong> berreskuratze-puntuak dira, ez abestiak. <code>Master FX</code> panelean eta <code>Kontrol-zentroa</code> &gt; <code>Osotasuna</code> atalean daude. Gorde bat edozein aldaketa suntsitzaileren aurretik, eta aktibatu <code>Auto Snapshot</code> zuzenean jo behar baduzu.</p>
+<h3 id="appa-instalatu">Appa instalatu</h3>
+<p>Nabigatzaileak onartzen badu, <code>Instalatu</code> botoia agertzen da goiko barran: Ravero aplikazio bihurtzen du, bere ikonoarekin eta helbide-barrarik gabe. App bera izaten jarraitzen du, eta gordetako abestiek hor jarraitzen dute.</p>
+    </section>
+    <section>
+<h2 id="sesiones">Saioak: gorde, berrartu, jarri eta lema eraman</h2>
+<p>Raveroko saio bakoitza paregabea da, eta zurea: jotzen duen bitartean egiten duzuna (abestia saltatu, energia igo, lema mugitu, emozioak markatu, beste genero batekin nahastu) apuntatu egiten da. Horregatik, saio bat <strong>berriro entzun</strong> daiteke, utzi zenuen tokian <strong>berrartu</strong>, edo <strong>beste leku batera eraman</strong> eta han jarri.</p>
+<p>Dena Raveroren hasierako orrian dago, bi tiraderatan: <strong>🧭 LEMA</strong> eta <strong>🗂️ SAIOAK</strong>. Mugikorreko aginteak gauza bera egiten du, eta erosoago, baina ez da beharrezkoa.</p>
+<h3 id="lema">Lema</h3>
+<p>Bost ardatz, musika <strong>generoz aldatu gabe</strong> okertzen dutenak: estilo bakoitzak bere burua izaten jarraitzen du, baina zure erara. Datorrenean nabaritzen da (hurrengo abestian, hurrengo atalean), ez kolpean.</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Ardatza</th><th>Zer aldatzen du</th></tr></thead>
+<tbody>
+<tr><td><strong>argia ↔ iluna</strong></td><td>zein emozio ateratzen diren: poza, maitasuna edo itxaropena alde batera; tristura, amorrua edo nostalgia bestera</td></tr>
+<tr><td><strong>lasaia ↔ goraino</strong></td><td>energia (betiko energia-graduatzaile bera da)</td></tr>
+<tr><td><strong>biluzia ↔ betea</strong></td><td>zenbat lagunek jotzen duten atal bakoitzean: geruza bat gutxiago edo bat gehiago</td></tr>
+<tr><td><strong>makina ↔ organikoa</strong></td><td>zein generotara txandakatzen den AutoDJa: kluba eta elektronika, edo banda, akustikoa eta mundukoak</td></tr>
+<tr><td><strong>betikoa ↔ harritu nazazu</strong></td><td>ustekabea altu dagoenean, batzuetan urruneko genero batera egiten du salto, ondoko batera joan beharrean</td></tr>
+</tbody></table></div>
+<p>Azpian <strong>saioaren emozioak</strong> daude. Bat edo batzuk markatzen badituzu, saioa horien artean bakarrik txandakatzen da. Bat ere ez baduzu markatzen, genero bakoitzak berea aukeratzen du, argia ↔ iluna ardatzak okertuta.</p>
+<p><strong>Esan</strong> ere egin diezaiokezu, oraingoz gaztelaniaz: «más oscuro» (ilunago), «más lleno» (beteago), «más desnudo» (biluziago), «más orgánico» (organikoago), «más electrónico» (elektronikoago), «sorpréndeme» (harritu nazazu), «más de lo mismo» (gauza bera gehiago).</p>
+<p><strong>Raverok ere ikasten du zer gustatzen zaizun, zuk esan gabe.</strong> Abesti bat lehen konpasetan saltatzea «ez» bat da, eta osorik jotzen uztea, «bai» leun bat. Horrekin, saltatzen dituzun aldaerak eta generoak gutxiago ateratzen dira, eta jotzen uzten dituzunak, gehiago. 👍 eta 👎 botoiek gehiago balio dute.</p>
+<h3 id="saioak">Saioak</h3>
+<p><strong>🗂️ SAIOAK</strong> tiraderan:</p>
+<ul>
+<li><strong>Saio hau.</strong> Jarri izena eta sakatu <strong>💾 Gorde</strong>. Haren <strong>🔗 Esteka</strong> kopiatu, <strong>▦ QR</strong> bat atera edo <code>.ravero</code> <strong>⬇️ Fitxategia</strong> deskargatu dezakezu.</li>
+<li><strong>↩ Berrartu azkena.</strong> Azken aldiko saioa utzi zenuen abestian irekitzen du, zure lema, energia eta emozioekin, eta saio berean apuntatzen jarraitzen du. Abestiz abesti berrartzen da, ez konpas baten erditik: drop baten erdian sartzea ez da ondo entzuten.</li>
+<li><strong>Aurrez prestatuak.</strong> Izena eta ibilbidea dituzten saioak: <em>Igande geldoa</em>, <em>Industria-nabea</em>, <em>Ilunabarra hondartzan</em>, <em>Lagun-afaria</em>, <em>Munduan zehar</em>, <em>Klub-gaua</em> eta <em>Lo egiteko</em>. Bakoitzak tarteak ditu (zenbat minutu, zein generoren artean, zein energia eta emoziorekin), eta azken tartean berez geldi daiteke.</li>
+<li><strong>Nire saioak.</strong> Gorde dituzunak. <strong>▶ Entzun</strong> botoiak hasieratik jartzen du, jo zuen bezala; <strong>↩ Berrartu</strong> botoiak amaitu zen tokitik jarraitzen du.</li>
+</ul>
+<h4 id="saio-bat-berriro-entzun-eta-agintea-hartu">Saio bat berriro entzun eta agintea hartu</h4>
+<p><strong>▶ Entzun</strong> sakatzean, saioa izan zen bezala entzuten da: abesti berak, eta zure keinuak leku berean. <strong>Zerbait ukitu bezain laster</strong> (botoi bat, lema, energia) <strong>agintea hartzen duzu</strong>: hortik aurrera zuk jarraitzen duzu, eta egiten duzuna <strong>zure bertsio</strong> gisa geratzen da. Jatorrizkoa ez da ukitzen.</p>
+<h4 id="jarri-zure-saioa-beste-leku-batean">Jarri zure saioa beste leku batean</h4>
+<ol>
+<li>Etxean, gorde saioa edo aukeratu aurrez prestatutako bat.</li>
+<li>Atera haren <strong>▦ QR</strong> kodea, edo kopiatu <strong>🔗 Esteka</strong>.</li>
+<li>Lekuko ordenagailuan, ireki esteka (edo apuntatu kamera QRera). Etxean bezalaxe entzungo da.</li>
+<li>Eraman agintearekin: desbideratzen duzuna bertsio berri gisa geratzen da («… · nire bertsioa»).</li>
+</ol>
+<p>Estekak <strong>barruan</strong> darama saioa, konprimituta: ez dago ezer zerbitzari batera igo beharrik. Keinu asko eta asko dituen saio bat agian ez da QR batean sartuko; orduan, erabili <code>.ravero</code> fitxategia.</p>
+<blockquote><strong>Berdin, benetan.</strong> Saio berak erabaki berak hartzen ditu edozein gailutan: abestiak, aldaerak,</blockquote>
+<blockquote>formak, akordeak eta notak. Bi salbuespen daude. Potentzia oso justuko gailu batek bi konpasetik</blockquote>
+<blockquote>bat konposatzen du; beraz, abesti hori desbideratu egiten da gailu horretan. Eta saio arrunt</blockquote>
+<blockquote>bateko lehen abestia estudioan zegoenetik abiatzen da; beraz, baliteke berdin ez errepikatzea.</blockquote>
+<blockquote>Esteka edo QR bidez irekitako saioak eta aurrez prestatuak garbi hasten dira, eta hasieratik</blockquote>
+<blockquote>berdin errepikatzen dira. Saio bat irekitzean, zure lemak eta gordetako gustuek ez dute kontatzen: saio</blockquote>
+<blockquote>horrek bereak dakartza.</blockquote>
+<h3 id="agintearekin">Agintearekin</h3>
+<ul>
+<li><strong>Zuzenean</strong> atalean, <strong>🧭 Lema</strong> txartelak bost ardatzak eta emozioak ditu. Masterrak eta laguntzaileek erabil dezakete.</li>
+<li><strong>Bozkatu</strong> atalean, gonbidatuek <strong>🙌 Bultzatu saioa</strong> dute: bakoitzak ardatz bati alde batera tiratzen dio. Pisu txikia du, eta berez itzaltzen da minutu bat inguruan; beraz, aretoak saioa koloreztatzen du, baina ez du berekin eramaten. Barratxo batek erakusten du aretoak norantz tiratzen duen. Masterrak erabakitzen du zein ardatz bultza daitezkeen.</li>
+<li>Bakoitzak egiten duena saioan apuntatuta geratzen da, bere ezizenarekin.</li>
+</ul>
+<h3 id="non-gordetzen-den">Non gordetzen den</h3>
+<p>Dena zure nabigatzailean bizi da: uneko saioa, aurrekoa, zure saioak (60 arte), zure lema eta zure gustuez ikasitakoa. Webgunearen datuak ezabatzen badituzu, haiekin batera joango dira. Deskargatu galdu nahi ez duzunaren <code>.ravero</code> fitxategia.</p>
+    </section>
+    <section>
+<h2 id="troubleshooting">Arazoak konpontzea</h2>
+<p>Ohiko kasuak, arruntenetik bakanenera. Ia guztiak ezer teknikorik ukitu gabe konpontzen dira.</p>
+<h3 id="ez-da-ezer-entzuten">Ez da ezer entzuten</h3>
+<ol>
+<li><strong>Play</strong> sakatuta dago? Nabigatzaileak audioa blokeatzen du orriarekin zerbait egiten duzun arte.</li>
+<li>Ba al dago pistaren bat <strong>Solo</strong> moduan? Orduan, beste guztia isilarazita dago.</li>
+<li>Berrikusi <strong>bolumen orokorra</strong> Master panelean eta sistemaren bolumena.</li>
+<li>Generoz aldatu berri baduzu, sarreran egon daiteke. Eman konpas batzuk.</li>
+<li>Aurreko ezerk ez badu balio, sakatu <strong>Panikoa</strong> eta eman berriro Play-ri: audio-motorra berrabiarazten du.</li>
+</ol>
+<h3 id="pista-jakin-bat-isilik-dago">Pista jakin bat isilik dago</h3>
+<ul>
+<li>Egiaztatu haren <strong>Mute</strong> eta gainerakoen <strong>Solo</strong>.</li>
+<li>Instrumentu horrek jotzen ez duen atal bat izan daiteke: lead bat breakean nahita isiltzen da.</li>
+<li>Genero batzuek ez dituzte pista guztiak erabiltzen. Loa generoak ez du bateriarik; Ambientek ia ez du baxurik.</li>
+</ul>
+<h3 id="soinua-eten-egiten-da-edo-etenka-entzuten-da">Soinua eten egiten da edo etenka entzuten da</h3>
+<p>Normalean ekipoak potentzia nahikorik ez duelako izaten da, batez ere fitxa asko irekita daudenean.</p>
+<ul>
+<li>Itxi beste fitxa astunak.</li>
+<li>Itxi <strong>Bisualizatzailea</strong> edo jaitsi kalitate bisuala.</li>
+<li>Mugikorrean, onartu kontsumo txikiko modua, abisua agertzen bada.</li>
+</ul>
+<h3 id="mugikorrean-geldo-doa">Mugikorrean geldo doa</h3>
+<p>Ravero mugikorrean badabil, baina asko eskatzen du. Itxi atzeko planoko appak, ez erabili bisualizatzailea eta ez ireki hainbat panel batera. Telefonoa berotzen bada, appak bere kabuz murrizten du karga.</p>
+<h3 id="loa-generoak-ez-du-erritmorik">Loa generoak ez du erritmorik</h3>
+<p>Zuzena da: Loa generoak sakontasuna eta gailurrik eza bilatzen ditu, ez beata. Pultsua nahi baduzu, edozein genero elektronikok edo bandakok emango dizu.</p>
+<h3 id="arabiarra-ia-isilik-hasten-da">Arabiarra ia isilik hasten da</h3>
+<p>Taqsimean egon daiteke: sarrera aske bat, tempo finkorik gabea, ouda edo neya eta ia perkusiorik gabe. Generoaren berezko hizkera da. Perkusioa geroago sartzen da.</p>
+<h3 id="generoz-aldatu-naiz-eta-aurrekoak-jotzen-jarraitzen-du">Generoz aldatu naiz eta aurrekoak jotzen jarraitzen du</h3>
+<p>Aldaketak musika-une egoki baten zain egoten da, esaldia erditik ez mozteko; beraz, konpas batzuk tardatzen ditu. Askoz gehiago luzatzen bada, sakatu <strong>Panikoa</strong> eta eman berriro Play-ri.</p>
+<h3 id="azken-aldaketak-ez-dira-agertzen">Azken aldaketak ez dira agertzen</h3>
+<p>Nabigatzaileak aplikazioaren kopia bat gordetzen du. Behartu <strong>karga oso</strong> bat <code>Ctrl+Shift+R</code> sakatuz (edo <code>Cmd+Shift+R</code> Mac batean).</p>
+<h3 id="instrumentu-bat-arraro-edo-desafinatuta-entzuten-da">Instrumentu bat arraro edo desafinatuta entzuten da</h3>
+<p>Instrumentu errealak zatika kargatzen dira. Generoz aldatu eta berehala, segundo batzuetan erdi kargatutako banku batekin jo dezake. Abesti oso baten ondoren berdin jarraitzen badu, akats bat da: kontatu, generoa eta instrumentua adieraziz.</p>
+    </section>
+    <section>
+<h2 id="catalogo-generos">Generoen katalogoa</h2>
+<p>Oraingoz gaztelaniaz bakarrik: <a href="ayuda.html?idioma=es#catalogo-generos">Generoen katalogoa</a> · <a id="creditos-samples" href="ayuda.html?idioma=es#creditos-samples">Instrumentuen kredituak</a>.</p>
+    </section>
+  </main>
+</div>
+<footer>
+  Zerbait ez dator bat pantailan ikusten duzunarekin? Aplikazioa maiz aldatzen da: abisatu eta zuzenduko dugu.
+</footer>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

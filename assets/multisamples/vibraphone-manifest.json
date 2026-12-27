@@ -1,0 +1,126 @@
+{
+  "name": "Vibraphone (soft mallets)",
+  "rootMidi": 72,
+  "license": "CC0 1.0 \u2014 Versilian VCSL Vibraphone",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_41.wav",
+      "midi": 53,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_55d.flac",
+      "midi": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_45.wav",
+      "midi": 57,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_48.wav",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_52.wav",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_55.wav",
+      "midi": 67,
+      "midiHigh": 68,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_69d.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_59.wav",
+      "midi": 71,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_62.wav",
+      "midi": 74,
+      "midiHigh": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_65.wav",
+      "midi": 77,
+      "midiHigh": 78,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_79d.flac",
+      "midi": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_69.wav",
+      "midi": 81,
+      "midiHigh": 83,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_72.wav",
+      "midi": 84,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 87
+    },
+    {
+      "file": "assets/multisamples/ready-lite/vibraphone/vibraphone_76.wav",
+      "midi": 88,
+      "midiHigh": 92,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ],
+  "__nota": "vibraphone_41.wav: declaraba 48 y suena a 53 (unica anomala de 11) \u2014 corregida 2026-08-07. Densificado 5 zonas via rubberband (densify-bank.py, hueco-max 3)."
+}

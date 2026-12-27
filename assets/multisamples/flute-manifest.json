@@ -1,0 +1,147 @@
+{
+ "name": "Flute (Soprano Recorder, VCSL CC0)",
+ "rootMidi": 84,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-C4.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.655714,
+   "loopEnd": 1.65619,
+   "centsDeAfinacion": 7.3,
+   "brilloDb": 6.0,
+   "centsDeAtaque": -1.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-D4.flac",
+   "midi": 74,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.64483,
+   "loopEnd": 1.645306,
+   "centsDeAfinacion": 5.0,
+   "brilloDb": -1.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-E4.flac",
+   "midi": 76,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.298889,
+   "loopEnd": 1.298435,
+   "centsDeAfinacion": 9.6,
+   "brilloDb": -0.8,
+   "centsDeAtaque": 3.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-Fs4.flac",
+   "midi": 78,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 1.198073,
+   "loopEnd": 2.197664,
+   "centsDeAfinacion": 6.9,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-Gs4.flac",
+   "midi": 80,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 1.100726,
+   "loopEnd": 2.100952,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-As4.flac",
+   "midi": 82,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 1.044921,
+   "loopEnd": 2.044649,
+   "brilloDb": 3.1,
+   "centsDeAtaque": 7.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-C5.flac",
+   "midi": 84,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.714762,
+   "loopEnd": 1.714853,
+   "brilloDb": 3.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-D5.flac",
+   "midi": 86,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.33229,
+   "loopEnd": 1.33161,
+   "brilloDb": 6.0,
+   "centsDeAtaque": 6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-E5.flac",
+   "midi": 88,
+   "midiHigh": 89,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 1.005918,
+   "loopEnd": 2.005488,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-Fs5.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-G5.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 1.356984,
+   "loopEnd": 2.356871,
+   "centsDeAtaque": 6.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-As5.flac",
+   "midi": 94,
+   "midiHigh": 95,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 1.201156,
+   "loopEnd": 2.201179,
+   "centsDeAtaque": 11.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/flute-loop/Recorder-C6.flac",
+   "midi": 96,
+   "midiHigh": 108,
+   "velLow": 1,
+   "velHigh": 127,
+   "loopStart": 0.869524,
+   "loopEnd": 1.699501,
+   "centsDeAfinacion": 6.5,
+   "centsDeAtaque": 12.5
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40.0 ms): 12 con bucle, 1 sin sostenido suficiente (copiados tal cual)",
+ "license": "CC0 1.0 — VCSL Soprano Recorder",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo",
+ "__brillo": "brilloDb por archivo: scripts/build/igualar-brillo-por-muestra.py (2026-11-12)"
+}

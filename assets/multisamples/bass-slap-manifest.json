@@ -1,0 +1,141 @@
+{
+ "name": "Bajo Electrico Slap: pulgar + pop (FluidR3 GM, MIT)",
+ "__licencia": "FluidR3 GM por Frank Wen, licencia MIT. Redistribucion permitida conservando el aviso de copyright (ver LICENSE.txt del banco).",
+ "license": "MIT",
+ "source": "FluidR3 GM (Frank Wen) — presets 36 Slap Bass y 37 Pop Bass",
+ "rootMidi": 36,
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_28.flac",
+   "midi": 28,
+   "midiHigh": 28,
+   "velLow": 1,
+   "velHigh": 99,
+   "gainMulCapa": 0.672
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_28.flac",
+   "midi": 28,
+   "midiHigh": 28,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_30.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_30.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_32.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_32.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_34.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 100,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_35.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_36.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 99,
+   "gainMulCapa": 0.612
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_36.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_39.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_39.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_41.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_41.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_43.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 99
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_43.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 100,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/slap_48.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 99,
+   "centsDeAfinacion": 7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-slap-fluid/pop_48.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 100,
+   "velHigh": 127
+  }
+ ],
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 2 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -4 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

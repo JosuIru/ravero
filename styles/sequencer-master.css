@@ -1,0 +1,303 @@
+/* sequencer-master.css — rejilla de steps, panel máster (master-grid/bus-inline),
+   automatización (lanes/mini), utility-grid, toggles de sección colapsables y
+   performance-grid/logs. SEXTA pieza de la modularización de styles.css: carga
+   DESPUÉS de hud-docks.css y ANTES de styles.css (cascada intacta). */
+.step {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(157, 248, 226, 0.16);
+  border-radius: 5px;
+  background: var(--step-off);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.step:hover {
+  transform: scale(1.06);
+}
+
+.step.on {
+  background: linear-gradient(140deg, #0fd6ff, #2af7b2);
+}
+
+.step.playhead {
+  outline: 2px solid #f7ffd3;
+}
+
+.master {
+  margin-top: 18px;
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.master-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.bus-inline {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.automation-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.automation-lane-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.automation-step {
+  --automation-level: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(157, 248, 226, 0.2);
+  border-radius: 6px;
+  background:
+    linear-gradient(to top, rgba(42, 247, 178, 0.7) 0%, rgba(42, 247, 178, 0.7) calc(var(--automation-level) * 100%), transparent calc(var(--automation-level) * 100%), transparent 100%),
+    rgba(18, 40, 48, 0.7);
+  cursor: crosshair;
+  padding: 0;
+}
+
+.automation-step.has-value {
+  border-color: rgba(157, 248, 226, 0.45);
+}
+
+.automation-step.playhead {
+  outline: 2px solid #f7ffd3;
+}
+
+.automation-overview {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+}
+
+.automation-mini-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.automation-mini-label {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(14, 36, 44, 0.75);
+  color: var(--text);
+  font-size: 0.72rem;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.automation-mini-label.active {
+  border-color: #9df8e2;
+  box-shadow: inset 0 0 0 1px rgba(157, 248, 226, 0.32);
+}
+
+.automation-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.automation-mini-step {
+  --automation-level: 0;
+  width: 100%;
+  height: 16px;
+  border: 1px solid rgba(157, 248, 226, 0.18);
+  border-radius: 4px;
+  background:
+    linear-gradient(to top, rgba(42, 247, 178, 0.56) 0%, rgba(42, 247, 178, 0.56) calc(var(--automation-level) * 100%), transparent calc(var(--automation-level) * 100%), transparent 100%),
+    rgba(16, 34, 42, 0.66);
+  padding: 0;
+}
+
+.automation-mini-step.playhead {
+  outline: 1px solid #f7ffd3;
+}
+
+.utility-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-width: 0;
+}
+
+#recoveryStatus {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+#uiTierSelect {
+  min-width: 118px;
+}
+
+.master-section-toggle {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(154, 255, 228, 0.24);
+  background: rgba(9, 28, 36, 0.74);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.master-section-toggle:hover {
+  border-color: #98ffe3;
+}
+
+.master-section-toggle .master-section-chevron {
+  transition: transform 0.16s ease;
+}
+
+.master-section-toggle.collapsed .master-section-chevron {
+  transform: rotate(-90deg);
+}
+
+.workspace-section-toggle {
+  margin-top: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(154, 255, 228, 0.2);
+  background: rgba(9, 24, 33, 0.62);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.workspace-section-toggle:hover {
+  border-color: rgba(152, 255, 227, 0.8);
+}
+
+.workspace-section-toggle .workspace-section-chevron {
+  transition: transform 0.16s ease;
+}
+
+.workspace-section-toggle.collapsed .workspace-section-chevron {
+  transform: rotate(-90deg);
+}
+
+.master-grid.collapsed,
+.utility-grid.collapsed,
+.performance-grid.collapsed,
+.auto-dj-lab.collapsed,
+.live-control-grid.collapsed,
+.meter-grid.collapsed,
+.pdc-grid.collapsed {
+  display: none !important;
+}
+
+[data-workspace-section-body].collapsed {
+  display: none !important;
+}
+
+.performance-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  align-items: end;
+  min-width: 0;
+}
+
+.performance-diagnostics {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+}
+
+.monitor-hub-tabs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.monitor-hub-group {
+  display: grid;
+  gap: 6px;
+}
+
+.performance-diagnostics .hint-mini {
+  margin: 0;
+}
+
+.performance-grid.diag-collapsed .performance-diagnostics {
+  display: none;
+}
+
+body.ui-tier-essential .master .utility-grid,
+body.ui-tier-essential .master .live-control-grid,
+body.ui-tier-essential .master .meter-grid,
+body.ui-tier-essential .master .pdc-grid {
+  display: none !important;
+}
+
+body.ui-tier-essential .master [data-master-section-toggle="utility"],
+body.ui-tier-essential .master [data-master-section-toggle="live"],
+body.ui-tier-essential .master [data-master-section-toggle="meters"],
+body.ui-tier-essential .master [data-master-section-toggle="pdc"] {
+  display: none !important;
+}
+
+body:not(.ui-tier-pro) .master .live-control-grid,
+body:not(.ui-tier-pro) .master .pdc-grid {
+  display: none !important;
+}
+
+body:not(.ui-tier-pro) .master [data-master-section-toggle="live"],
+body:not(.ui-tier-pro) .master [data-master-section-toggle="pdc"] {
+  display: none !important;
+}
+
+#performanceStatus {
+  margin: 0;
+  grid-column: 1 / -1;
+}
+
+.performance-logs {
+  margin: 0;
+  grid-column: 1 / -1;
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  border: 1px solid rgba(154, 255, 228, 0.22);
+  border-radius: 10px;
+  background: rgba(7, 21, 28, 0.72);
+  color: #c8f4e8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1.38;
+  white-space: pre-wrap;
+}
+

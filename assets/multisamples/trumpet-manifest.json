@@ -1,0 +1,1062 @@
+{
+ "name": "Trompeta Real (U Iowa MIS — 3 capas pp/mf/ff)",
+ "license": "Dominio público (informal) — U Iowa MIS",
+ "source": "assets/multisamples/raw/trumpet-uiowa (Trumpet.novib.ff.*.aiff, nomenclatura U Iowa), capas de velocidad procesadas en ingesta",
+ "rootMidi": 60,
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_52_pp.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42,
+   "earOk": true,
+   "loopStart": 1.460249,
+   "loopEnd": 2.452721,
+   "centsDeAfinacion": -6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_53_pp.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.225624,
+   "loopEnd": 3.222245,
+   "centsDeAfinacion": -10.0,
+   "gainMulCapa": 0.64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_54_pp.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.319592,
+   "loopEnd": 2.31322,
+   "centsDeAfinacion": -17.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_55_pp.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.808934,
+   "loopEnd": 2.806848,
+   "centsDeAfinacion": -13.4,
+   "gainMulCapa": 0.676
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_56_pp.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.773447,
+   "loopEnd": 2.77356,
+   "centsDeAfinacion": -22.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_57_pp.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.457619,
+   "loopEnd": 3.45576,
+   "centsDeAfinacion": -20.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_58_pp.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.704354,
+   "loopEnd": 1.703016,
+   "centsDeAfinacion": -27.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_59_pp.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.157347,
+   "loopEnd": 3.154558
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_60_pp.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.931429,
+   "loopEnd": 2.928526
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_61_pp.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.390317,
+   "loopEnd": 3.389229,
+   "centsDeAfinacion": -11.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_62_pp.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.216531,
+   "loopEnd": 3.216054
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_63_pp.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.433401,
+   "loopEnd": 3.430975,
+   "centsDeAfinacion": -12.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_64_pp.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.509592,
+   "loopEnd": 1.50619,
+   "centsDeAfinacion": -13.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_65_pp.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.083447,
+   "loopEnd": 3.082902,
+   "centsDeAfinacion": -19.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_66_pp.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.536667,
+   "loopEnd": 2.534331,
+   "centsDeAfinacion": -9.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_67_pp.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.482063,
+   "loopEnd": 2.481678,
+   "centsDeAfinacion": -7.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_68_pp.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.175261,
+   "loopEnd": 3.176054,
+   "centsDeAfinacion": -6.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_69_pp.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.478299,
+   "loopEnd": 3.477143,
+   "centsDeAfinacion": -5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_70_pp.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.677438,
+   "loopEnd": 3.677347
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_71_pp.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.684354,
+   "loopEnd": 3.683628
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_72_pp.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.697619,
+   "loopEnd": 3.697982
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_73_pp.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.018299,
+   "loopEnd": 2.017619
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_74_pp.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.642721,
+   "loopEnd": 1.64322,
+   "centsDeAfinacion": 7.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_75_pp.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.340159,
+   "loopEnd": 2.339546,
+   "centsDeAfinacion": 18.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_76_pp.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.19127,
+   "loopEnd": 3.191338,
+   "centsDeAfinacion": 7.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_77_pp.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.774286,
+   "loopEnd": 2.773628,
+   "centsDeAfinacion": 8.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_78_pp.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.845578,
+   "loopEnd": 3.845578,
+   "centsDeAfinacion": 21.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_79_pp.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.074127,
+   "loopEnd": 3.07381,
+   "centsDeAfinacion": 9.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_80_pp.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.532948,
+   "loopEnd": 3.533447,
+   "centsDeAfinacion": 14.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_81_pp.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.051882,
+   "loopEnd": 3.051678,
+   "centsDeAfinacion": 14.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_82_pp.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.944308,
+   "loopEnd": 1.943696,
+   "centsDeAfinacion": 16.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_83_pp.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.793719,
+   "loopEnd": 2.793129,
+   "centsDeAfinacion": 14.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_84_pp.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.445714,
+   "loopEnd": 3.445533,
+   "centsDeAfinacion": 13.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_85_pp.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.879683,
+   "loopEnd": 2.87907,
+   "centsDeAfinacion": -9.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_86_pp.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.818503,
+   "loopEnd": 1.818118,
+   "centsDeAfinacion": -8.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_87_pp.flac",
+   "midi": 87,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 85,
+   "loopStart": 2.783968,
+   "loopEnd": 3.784354,
+   "centsDeAfinacion": 10.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_52_mf.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.613016,
+   "loopEnd": 1.609252,
+   "centsDeAfinacion": 8.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_53_mf.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.609501,
+   "loopEnd": 2.606531
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_54_mf.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.16873,
+   "loopEnd": 2.166349,
+   "centsDeAfinacion": -24.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_55_mf.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.712426,
+   "loopEnd": 2.710476,
+   "centsDeAfinacion": -5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_56_mf.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.775397,
+   "loopEnd": 1.773923,
+   "centsDeAfinacion": -19.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_57_mf.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.123651,
+   "loopEnd": 2.123583,
+   "centsDeAfinacion": -15.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_58_mf.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.288367,
+   "loopEnd": 1.283832,
+   "centsDeAfinacion": -22.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_59_mf.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.26,
+   "loopEnd": 1.25678,
+   "centsDeAfinacion": -8.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_60_mf.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.717914,
+   "loopEnd": 2.715669,
+   "centsDeAfinacion": -6.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_61_mf.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.807052,
+   "loopEnd": 1.80415,
+   "centsDeAfinacion": -14.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_62_mf.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.754422,
+   "loopEnd": 2.753991
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_63_mf.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.864218,
+   "loopEnd": 1.863651,
+   "centsDeAfinacion": -16.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_64_mf.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.61,
+   "loopEnd": 2.607574,
+   "centsDeAfinacion": -9.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_65_mf.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.310317,
+   "loopEnd": 1.307438,
+   "centsDeAfinacion": -15.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_66_mf.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.763197,
+   "loopEnd": 2.76068,
+   "centsDeAfinacion": -9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_67_mf.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.784422,
+   "loopEnd": 2.78415,
+   "centsDeAfinacion": -12.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_68_mf.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.927166,
+   "loopEnd": 2.927778,
+   "centsDeAfinacion": -10.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_69_mf.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.592313,
+   "loopEnd": 2.590045,
+   "centsDeAfinacion": -11.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_70_mf.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.474649,
+   "loopEnd": 1.473469,
+   "centsDeAfinacion": -9.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_71_mf.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 2.106054,
+   "loopEnd": 3.105692
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_72_mf.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.046667,
+   "loopEnd": 2.046009,
+   "centsDeAfinacion": -6.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_73_mf.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.284898,
+   "loopEnd": 2.283832
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_74_mf.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.310136,
+   "loopEnd": 2.309637,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_75_mf.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.325079,
+   "loopEnd": 2.32551,
+   "centsDeAfinacion": 15.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_76_mf.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.380476,
+   "loopEnd": 2.380544,
+   "centsDeAfinacion": 15.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_77_mf.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.247143,
+   "loopEnd": 2.246961,
+   "centsDeAfinacion": 9.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_78_mf.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.833968,
+   "loopEnd": 1.832834,
+   "centsDeAfinacion": 6.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_79_mf.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 2.203175,
+   "loopEnd": 3.202766,
+   "centsDeAfinacion": 12.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_80_mf.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.917551,
+   "loopEnd": 1.917755
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_81_mf.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 2.456009,
+   "loopEnd": 3.455102,
+   "centsDeAfinacion": -12.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_82_mf.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.386961,
+   "loopEnd": 2.385465
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_83_mf.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.739796,
+   "loopEnd": 1.740295
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_84_mf.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 1.57,
+   "loopEnd": 2.570363,
+   "centsDeAfinacion": -5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_85_mf.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 2.825215,
+   "loopEnd": 3.825057,
+   "centsDeAfinacion": -23.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_86_mf.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 43,
+   "velHigh": 85,
+   "loopStart": 0.761678,
+   "loopEnd": 1.761134,
+   "centsDeAfinacion": -13.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_52_ff.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.675397,
+   "loopEnd": 2.672993,
+   "centsDeAfinacion": 5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_53_ff.flac",
+   "midi": 53,
+   "midiHigh": 41,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.71161,
+   "loopEnd": 2.709819
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_54_ff.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 86,
+   "velHigh": 127,
+   "earOk": true,
+   "loopStart": 2.315374,
+   "loopEnd": 3.311293,
+   "centsDeAfinacion": -12.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_55_ff.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.728367,
+   "loopEnd": 3.727279,
+   "centsDeAfinacion": -6.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_56_ff.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.811134,
+   "loopEnd": 1.812313,
+   "centsDeAfinacion": -15.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_57_ff.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.164875,
+   "loopEnd": 2.164172,
+   "centsDeAfinacion": -14.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_58_ff.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.430363,
+   "loopEnd": 3.431247,
+   "centsDeAfinacion": -10.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_59_ff.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.347392,
+   "loopEnd": 2.344558,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_60_ff.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.616667,
+   "loopEnd": 2.613651,
+   "centsDeAfinacion": 7.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_61_ff.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.385714,
+   "loopEnd": 3.3861
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_62_ff.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.513333,
+   "loopEnd": 3.513492,
+   "centsDeAfinacion": 7.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_63_ff.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.811338,
+   "loopEnd": 2.809093
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_64_ff.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.251247,
+   "loopEnd": 3.249592
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_65_ff.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.293787,
+   "loopEnd": 3.294331,
+   "centsDeAfinacion": -7.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_66_ff.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.137619,
+   "loopEnd": 3.135125
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_67_ff.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.992857,
+   "loopEnd": 2.992132,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_68_ff.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.107324,
+   "loopEnd": 3.106553
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_69_ff.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.78102,
+   "loopEnd": 1.781474,
+   "centsDeAfinacion": 7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_70_ff.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.907029,
+   "loopEnd": 1.907188,
+   "centsDeAfinacion": 6.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_71_ff.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.133401,
+   "loopEnd": 2.132109,
+   "centsDeAfinacion": 10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_72_ff.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.224286,
+   "loopEnd": 3.223923,
+   "centsDeAfinacion": 6.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_73_ff.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 0.479297,
+   "loopEnd": 1.478163
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_74_ff.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.674354,
+   "loopEnd": 3.675147,
+   "centsDeAfinacion": 9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_75_ff.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.399683,
+   "loopEnd": 3.400431,
+   "centsDeAfinacion": 26.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_76_ff.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.853469,
+   "loopEnd": 2.853333,
+   "centsDeAfinacion": 15.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_77_ff.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.567166,
+   "loopEnd": 3.564966,
+   "centsDeAfinacion": 17.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_78_ff.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.050703,
+   "loopEnd": 3.049637,
+   "centsDeAfinacion": 9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_79_ff.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.129683,
+   "loopEnd": 3.129048,
+   "centsDeAfinacion": 5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_80_ff.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.795578,
+   "loopEnd": 2.795283
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_81_ff.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.322676,
+   "loopEnd": 2.323175
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_82_ff.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.120748,
+   "loopEnd": 2.120703
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_83_ff.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.580612,
+   "loopEnd": 3.580771,
+   "centsDeAfinacion": 11.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_84_ff.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.354762,
+   "loopEnd": 2.355102
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_85_ff.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.758073,
+   "loopEnd": 3.757392,
+   "centsDeAfinacion": -7.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_86_ff.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 2.301247,
+   "loopEnd": 3.301179
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-loop/trumpet_87_ff.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 86,
+   "velHigh": 127,
+   "loopStart": 1.76127,
+   "loopEnd": 2.761474,
+   "centsDeAfinacion": 12.6
+  }
+ ],
+ "_notas": [
+  "2026-08-31: trumpet_87_pp declaraba midi 75 y trumpet_53_ff declaraba 41; medido con autocorrelacion suenan a 86.7 y 53.0 (control: 52/54/55/56 coinciden a ±0.1). Eran un GALLO DE OCTAVA en mitad de la frase. Corregidos a 87 y 53, que es su zona real y donde encajan como capa pp y ff. La zona 41 queda vacia pero esta fuera del rango de reproduccion (midiMin 52)."
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40.0 ms): 107 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 2 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -4 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

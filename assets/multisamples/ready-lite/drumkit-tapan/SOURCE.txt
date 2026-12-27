@@ -1,0 +1,5 @@
+Tapan/davul: maza grave y vara fina.
+
+Sintetizado por modos (scripts/build/generar-percusion-modal.py, 2026-09-09).
+Licencia: propia del proyecto (ISC), como el kit de club. Semilla 1971: reproducible.
+3 bandas de velocidad x 2 round-robin, 44,1 kHz / 16 bit / estereo.

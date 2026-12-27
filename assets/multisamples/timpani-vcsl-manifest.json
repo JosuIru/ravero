@@ -1,0 +1,221 @@
+{
+ "name": "Timpani (VCSL, CC0)",
+ "license": "CC0 1.0 — VCSL Timpani 1 / Hit (LICENSE.txt copiado)",
+ "source": "github.com/sgossner/VCSL Membranophones/Struck Membranophones/Timpani 1/Hit — 5 tambores × 3 capas (v2/v3/v4) × 2 round-robin; FLAC mono 44,1 kHz. Altura por tambor = TONO PRINCIPAL (modo 11, el pico espectral dominante, que es la nota nominal de un timbal): 90/180/211/247/282 Hz → F2, F#3, G#3, B3, C#4 (41/54/56/59/61). La autocorrelación daba subarmónicos (46-70 Hz) por la inarmonicidad: no fiarse de ella en timbales. Sustituye al timpani de freewavesamples (Korg M3R sintético) el 2026-09-07",
+ "rootMidi": 54,
+ "type": "percussion",
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani1_Hit_v2_rr1_Sum.flac",
+   "midi": 41,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani1_Hit_v2_rr2_Sum.flac",
+   "midi": 41,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani1_Hit_v3_rr3_Sum.flac",
+   "midi": 41,
+   "midiHigh": 53,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani1_Hit_v3_rr4_Sum.flac",
+   "midi": 41,
+   "midiHigh": 53,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani1_Hit_v4_rr1_Sum.flac",
+   "midi": 41,
+   "midiHigh": 53,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani1_Hit_v4_rr2_Sum.flac",
+   "midi": 41,
+   "midiHigh": 53,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani2_Hit_v2_rr1_Sum.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani2_Hit_v2_rr2_Sum.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani2_Hit_v3_rr1_Sum.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani2_Hit_v3_rr2_Sum.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani2_Hit_v4_rr1_Sum.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani2_Hit_v4_rr2_Sum.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani3_Hit_v2_rr1_Sum.flac",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani3_Hit_v2_rr2_Sum.flac",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani3_Hit_v3_rr1_Sum.flac",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani3_Hit_v3_rr2_Sum.flac",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani3_Hit_v4_rr1_Sum.flac",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani3_Hit_v4_rr2_Sum.flac",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani4_Hit_v2_rr1_Sum.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani4_Hit_v2_rr2_Sum.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani4_Hit_v3_rr1_Sum.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani4_Hit_v3_rr2_Sum.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani4_Hit_v4_rr1_Sum.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani4_Hit_v4_rr2_Sum.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani5_Hit_v2_rr1_Sum.flac",
+   "midi": 61,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani5_Hit_v2_rr2_Sum.flac",
+   "midi": 61,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 50
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani5_Hit_v3_rr1_Sum.flac",
+   "midi": 61,
+   "midiHigh": 68,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani5_Hit_v3_rr2_Sum.flac",
+   "midi": 61,
+   "midiHigh": 68,
+   "velLow": 51,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani5_Hit_v4_rr1_Sum.flac",
+   "midi": 61,
+   "midiHigh": 68,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/timpani-vcsl/Timpani5_Hit_v4_rr2_Sum.flac",
+   "midi": 61,
+   "midiHigh": 68,
+   "velLow": 96,
+   "velHigh": 127
+  }
+ ],
+ "__nivel": "2026-10-22: Timpani1 v2 (capa suave del Fa2) picaba a -43 dBFS, 13 dB por debajo de la capa suave de los otros cuatro tambores (-24/-30): un golpe suave en el grave desaparecía. Subidos +12 dB los dos round-robin (ffmpeg volume=12dB)."
+}

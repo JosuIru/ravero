@@ -1,0 +1,1 @@
+VSCO-2 CE CC0 (github sgossner/VSCO-2-CE) Woodwinds/Flute/susvib — nombres VSCO una octava abajo (C4 archivo = C5 real, verificado por autocorrelación)

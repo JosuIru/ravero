@@ -1,0 +1,74 @@
+{
+  "name": "Salterio (VCSL, pulsado)",
+  "license": "CC0 1.0 — VCSL",
+  "source": "VCSL Bowed Psaltery: 11/11 nombres de fichero idénticos al árbol del repo (verificado 2026-09-07)",
+  "rootMidi": 84,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_A#3_Main_Pluck_rr1.wav",
+      "midi": 70,
+      "midiLow": 70,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_C4_Main_Pluck_rr1.wav",
+      "midi": 72,
+      "midiLow": 72,
+      "midiHigh": 73
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_D4_Main_Pluck_rr1.wav",
+      "midi": 74,
+      "midiLow": 74,
+      "midiHigh": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_E4_Main_Pluck_rr2.wav",
+      "midi": 76,
+      "midiLow": 76,
+      "midiHigh": 77
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_F#4_Main_Pluck_rr1.wav",
+      "midi": 78,
+      "midiLow": 78,
+      "midiHigh": 79
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_G#4_Main_Pluck_rr3.wav",
+      "midi": 80,
+      "midiLow": 80,
+      "midiHigh": 81
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_A#4_Main_Pluck_rr1.wav",
+      "midi": 82,
+      "midiLow": 82,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_C5_Main_Pluck_rr1.wav",
+      "midi": 84,
+      "midiLow": 84,
+      "midiHigh": 85
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_D5_Main_Pluck_rr1.wav",
+      "midi": 86,
+      "midiLow": 86,
+      "midiHigh": 87
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_E5_Main_Pluck_rr1.wav",
+      "midi": 88,
+      "midiLow": 88,
+      "midiHigh": 89
+    },
+    {
+      "file": "assets/multisamples/ready-lite/psaltery/BowedPsaltery_F#5_Main_Pluck_rr3.wav",
+      "midi": 90,
+      "midiLow": 90,
+      "midiHigh": 92
+    }
+  ]
+}

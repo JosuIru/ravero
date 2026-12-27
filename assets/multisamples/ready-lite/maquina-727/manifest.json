@@ -1,0 +1,82 @@
+{
+ "maquina": "727",
+ "piezas": {
+  "bongo": [
+   [
+    "bongo-v1-1.wav"
+   ],
+   [
+    "bongo-v2-1.wav"
+   ],
+   [
+    "bongo-v3-1.wav"
+   ]
+  ],
+  "conga": [
+   [
+    "conga-v1-1.wav"
+   ],
+   [
+    "conga-v2-1.wav"
+   ],
+   [
+    "conga-v3-1.wav"
+   ]
+  ],
+  "tom-hi": [
+   [
+    "tom-hi-v1-1.wav"
+   ],
+   [
+    "tom-hi-v2-1.wav"
+   ],
+   [
+    "tom-hi-v3-1.wav"
+   ]
+  ],
+  "tom-lo": [
+   [
+    "tom-lo-v1-1.wav"
+   ],
+   [
+    "tom-lo-v2-1.wav"
+   ],
+   [
+    "tom-lo-v3-1.wav"
+   ]
+  ],
+  "cowbell": [
+   [
+    "cowbell-v1-1.wav"
+   ],
+   [
+    "cowbell-v2-1.wav"
+   ],
+   [
+    "cowbell-v3-1.wav"
+   ]
+  ],
+  "maracas": [
+   [
+    "maracas-v1-1.wav"
+   ],
+   [
+    "maracas-v2-1.wav"
+   ],
+   [
+    "maracas-v3-1.wav"
+   ]
+  ],
+  "guiro": [
+   [
+    "guiro-v1-1.wav"
+   ],
+   [
+    "guiro-v2-1.wav"
+   ],
+   [
+    "guiro-v3-1.wav"
+   ]
+  ]
+ }
+}

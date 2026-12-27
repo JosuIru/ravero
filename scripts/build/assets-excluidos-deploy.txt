@@ -1,0 +1,157 @@
+# CARPETAS FUENTE QUE NO SUENAN — excluidas del paquete de hosting (2026-08-13).
+# Son las "carpetas huérfanas" de `npm run audit:estiramiento`: fuentes originales
+# que quedaron tras trocear/hornear (los manifests apuntan a *-split/*-baked/*-phil)
+# o material abandonado. Ningún manifest ni código las referencia — ~935 MB que se
+# subían al hosting sin sonar jamás. Siguen en assets/ local como material fuente.
+# OJO: el auditor listaba 25; TRES eran falsas huérfanas (bass-electric-cc0,
+# bass-electric-real, finger-cymbals — sus manifests SÍ las usan; bug del auditor,
+# curado el mismo día). CORRECCIÓN 2026-09-04: bass-electric-real NO era una falsa
+# huérfana. Su manifest existe pero nadie lo CARGA (ver la nota de licencia al final
+# de este fichero): rescatarlo aquí mantuvo 482 MB no redistribuibles en el hosting
+# durante meses. Verificación dura antes de tocar esta lista:
+#   python3 - (cruzar files de TODOS los manifests contra estas rutas)
+# FALSAS HUÉRFANAS, SEGUNDA TANDA (2026-08-26): banjo, celesta, clavinet y musicbox
+# estaban aquí PERO sus manifests (banjo/celesta/clavinet/musicbox-manifest.json)
+# apuntan a ready-lite/<banco>/ — en el hosting daban 404 por nota ('clavinet 404
+# a chorro' en consola). Mismo bug del auditor que las 3 de la cabecera. Los -gm
+# hermanos SÍ son huérfanos (0 manifests) y se quedan.
+# Si un banco vuelve a usarse, quítalo de aquí y re-sincroniza.
+# Usar con: rsync -a --delete --delete-excluded --exclude-from=este-archivo assets/ web-deploy/assets/
+# MATERIAL FUENTE (2026-08-23): `raw/` son los zips y WAV originales de los que se
+# construyen los bancos (Philharmonia, VSCO-2, Karoryfer, U Iowa, FreePats…). NUNCA suena:
+# los manifests apuntan siempre a ready-lite/. Se colaba entero en el paquete de hosting —
+# 4,2 GB de los 5,6 GB del deploy, con un zip de 1 GB dentro. Verificado antes de excluir:
+# 0 de 3570 rutas de muestra de los 86 manifests apuntan aquí, y ningún .js/.html la cita.
+multisamples/raw/
+# PACKS ZIP LEGADO (2026-08-23): 8 zip de febrero (92 MB) con bancos que hoy se sirven
+# descomprimidos desde ready-lite/. Ningún .js/.html menciona "packs/" ni ".zip" —
+# el subsistema `producer-packs` es otra cosa (UI de packs de producción, sin fetch).
+multisamples/packs/
+
+multisamples/ready-lite/banjo-gm/
+multisamples/ready-lite/cello/
+multisamples/ready-lite/cello-split/
+multisamples/ready-lite/clarinet/
+multisamples/ready-lite/french-horn/
+multisamples/ready-lite/guitar-classical/
+multisamples/ready-lite/guitar-spanish/
+multisamples/ready-lite/sax-phil/
+multisamples/ready-lite/sitar/
+multisamples/ready-lite/transverse-flute/
+multisamples/ready-lite/trombone/
+multisamples/ready-lite/trumpet/
+multisamples/ready-lite/trumpet-vsco/
+multisamples/ready-lite/violin/
+
+# EXCLUSIÓN POR LICENCIA, NO POR PESO (2026-09-04). Aquí está el fallo fino: en la
+# cabecera de este mismo fichero, `bass-electric-real` figura como "FALSA HUÉRFANA
+# — su manifest SÍ la usa", y por eso se rescató de la lista y se siguió subiendo.
+# Cierto que un manifest la cita: bass-electric-manifest.json. Pero ESE manifest
+# está muerto — ningún .js lo carga, porque el motor migró a Growlybass CC0 hace
+# meses (src/config/instruments-real.js, banco "bass-electric"). Un manifest
+# huérfano estaba protegiendo de la poda a 482 MB que nadie sirve.
+#
+# Y no es sólo peso: el readme del propio banco (Rickenbacker 4001, Project16)
+# dice "You are not allowed to use this product in a sampling library or in a
+# related product". Ravero sirve los .wav por HTTP → no puede publicarse, ni
+# siquiera en un despliegue gratuito. Ver PROVENANCE.md, nota de riesgo 1.
+#
+# Lección para la próxima poda: "lo cita un manifest" NO basta para salvar una
+# carpeta. Hay que comprobar que ALGUIEN CARGA ese manifest.
+# Vigilado por scripts/validate/deploy-sin-material-bloqueado.js (npm run check).
+multisamples/ready-lite/bass-electric-real/
+multisamples/bass-electric-manifest.json
+
+# SUSTITUIDOS 2026-09-07 (ver PROVENANCE.md): bancos retirados por licencia o procedencia.
+# rhodes = jRhodes3d CC BY-NC (no comercial) → ahora epiano-wurli-gs; drums-808 y djembe
+# sin procedencia → drums-808-fp y djembe-fs; timpani (freewavesamples, sintético) →
+# timpani-vcsl; banjo-baked (FluidR3 GM) → banjo-ganjo. Sus manifests viejos siguen en el
+# repo solo como historial: ningún banco de instruments-real.js los carga.
+multisamples/ready-lite/rhodes/
+multisamples/ready-lite/drums-808/
+multisamples/ready-lite/djembe/
+multisamples/ready-lite/timpani/
+multisamples/ready-lite/banjo-baked/
+
+# SUSTITUIDOS POR SUS LOOPS HORNEADOS (2026-09-09, scripts/build/hornear-loops.py): los
+# manifests de sax, ney, tuba, trompa, trombón, clarinete, travesera, panflute, gaita, flauta,
+# trompeta, violín solista, viola, cello, contrabajo, violín y violín con sordina apuntan ya a
+# ready-lite/<banco>-loop/ (misma muestra, costura del bucle fundida). Verificado al escribir
+# esta lista: 0 de los manifests cita estas carpetas. Siguen en local como fuente.
+multisamples/ready-lite/sax-tuned/
+multisamples/ready-lite/ney/
+multisamples/ready-lite/tuba-phil/
+multisamples/ready-lite/french-horn-phil/
+multisamples/ready-lite/trombone-uiowa/
+multisamples/ready-lite/clarinet-uiowa/
+multisamples/ready-lite/transverse-flute-uiowa/
+multisamples/ready-lite/panflute/
+multisamples/ready-lite/panflute-gm/
+multisamples/ready-lite/bagpipe/
+multisamples/ready-lite/flute/
+multisamples/ready-lite/trumpet-uiowa/
+multisamples/ready-lite/violin-lead-phil/
+multisamples/ready-lite/viola-phil/
+multisamples/ready-lite/cello-phil/
+multisamples/ready-lite/double-bass-phil/
+multisamples/ready-lite/violin-split/
+multisamples/ready-lite/violin-sord-phil/
+
+# TERCERA TANDA DE FALSAS HUÉRFANAS (2026-09-09, consola del usuario en el hosting).
+# celesta-gm, clavinet-gm, musicbox-gm y sitar-gm salen de esta lista: los manifests que el
+# motor CARGA (celesta/clavinet/musicbox/sitar-manifest.json, vía manifestUrl en
+# instruments-real.js) apuntan a ESAS carpetas, no a las hermanas sin sufijo. La corrección
+# del 2026-08-26 rescató las de nombre corto —que existen y nadie carga— y dejó excluidas las
+# que de verdad suenan: mismo bug del clavinet, resuelto en la carpeta equivocada.
+# Licencia MIT (FluidR3 GM, Frank Wen) y ~1 MB entre las cuatro.
+# Verificación hecha antes de tocar la lista, la que pide la cabecera: se cruzaron los 87
+# manifests con manifestUrl contra el disco y contra web-deploy/. Estos cuatro eran los ÚNICOS
+# que el motor carga y no llegaban al hosting.
+
+# RETIRADO POR LICENCIA (2026-09-16), la tanda grande. Philharmonia permite USAR sus
+# samples pero prohíbe venderlos o ponerlos "as is" a disposición de nadie; Ravero los
+# servía crudos por HTTP, que es exactamente eso. Mismo criterio que retiró el
+# Rickenbacker el 2026-09-04, aplicado por fin donde llevaba dos años sin aplicarse.
+# Y oud/ney salían de ArabTurk.sf2, un sf2 huérfano sin licencia real.
+# Sustituidos por VSCO-2 CE, Weresax y FreePats (todo CC0) — ver PROVENANCE.md y
+# scripts/build/sustituir-philharmonia.sh. Vigilado por check:licenciadeploy.
+multisamples/ready-lite/violin-lead-loop/
+multisamples/ready-lite/violin-lead-phil/
+multisamples/ready-lite/violin-pizz-phil/
+multisamples/ready-lite/violin-sord-loop/
+multisamples/ready-lite/violin-sord-phil/
+multisamples/ready-lite/violin-trem-phil/
+multisamples/ready-lite/violin-trill-phil/
+multisamples/ready-lite/violin-spic-phil/
+multisamples/ready-lite/viola-loop/
+multisamples/ready-lite/viola-phil/
+multisamples/ready-lite/cello-loop/
+multisamples/ready-lite/cello-phil/
+multisamples/ready-lite/cello-spic-phil/
+multisamples/ready-lite/cello-split/
+multisamples/ready-lite/double-bass-loop/
+multisamples/ready-lite/double-bass-phil/
+multisamples/ready-lite/sax-loop/
+multisamples/ready-lite/sax-phil/
+multisamples/ready-lite/sax-tuned/
+multisamples/ready-lite/tuba-loop/
+multisamples/ready-lite/tuba-phil/
+multisamples/ready-lite/french-horn-loop/
+multisamples/ready-lite/french-horn-phil/
+multisamples/ready-lite/french-horn-swell-phil/
+multisamples/ready-lite/trumpet-stab-phil/
+multisamples/ready-lite/guitar-spanish-split/
+multisamples/ready-lite/oud/
+multisamples/ready-lite/ney/
+multisamples/ready-lite/ney-loop/
+# PIANO FM ANTERIOR (2026-12-27): tres muestras de freewavesamples.com (hospedables, pero no se pueden ofrecer
+# "para descarga"). El banco `fm-piano` suena ahora con ready-lite/piano-fm/, calculado por
+# scripts/build/generar-piano-fm.py sin material de terceros. La carpeta vieja queda en local como referencia.
+multisamples/ready-lite/fm-piano/
+multisamples/fm-piano-manifest.json
+# MODELO Y CORPUS DE ACORDES (2026-12-26): Ravero ya no los pide (las progresiones van congeladas en
+# src/config/chord-ngram-sampler.js) y llevan estadísticas de Chordonomicon, de licencia sin aclarar.
+# Los corpus de entrenamiento y lo ingerido tampoco los pide nadie en la web: solo guitar-voicings.json.
+models/chord-ngram-v1.json
+training/chord-corpus.json
+training/ingested/

@@ -1,0 +1,133 @@
+{
+  "name": "Sitar (FluidR3, MIT)",
+  "license": "MIT — FluidR3 GM SoundFont (Frank Wen)",
+  "source": "extraído de FluidR3 GM (LICENSE.txt en assets/multisamples/ready-lite/sitar-gm/), horneado por scripts/audit/bake-gm-loops.py",
+  "__licencia": "FluidR3 GM por Frank Wen, licencia MIT (ver LICENSE.txt del banco). Alturas tomadas de los GENERADORES del soundfont, no de los nombres.",
+  "rootMidi": 72,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_52.flac",
+      "midi": 52,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 54
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_55.flac",
+      "midi": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_57d.flac",
+      "midi": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_60.flac",
+      "midi": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 61
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_64.flac",
+      "midi": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 66
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_67d.flac",
+      "midi": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_69d.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_72.flac",
+      "midi": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 73
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_76.flac",
+      "midi": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_79d.flac",
+      "midi": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_81d.flac",
+      "midi": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_84.flac",
+      "midi": 84,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 85
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 88
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_89d.flac",
+      "midi": 89,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 90,
+      "centsDeAfinacion": 6.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/sitar-baked/sitar_91.flac",
+      "midi": 91,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 96,
+      "centsDeAfinacion": 5.9
+    }
+  ],
+  "__nota": "Densificado 9 zonas via rubberband (densify-bank.py, hueco-max 3). Densificado 9 zonas via rubberband (densify-bank.py, hueco-max 3).",
+  "__horneado": "2026-08-13: loop points del SF2 + decaimiento τ=0,9s (bake-sitar-loops.py)"
+}

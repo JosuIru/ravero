@@ -1,0 +1,174 @@
+{
+  "name": "Folk Harp (Celtic harp, VCSL CC0)",
+  "rootMidi": 60,
+  "license": "CC0 1.0 \u2014 Versilian Community Sample Library (Folk Harp)",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_48.wav",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_50d.flac",
+      "midi": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_52.wav",
+      "midi": 52,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_54d.flac",
+      "midi": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 55
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_56.wav",
+      "midi": 56,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_58d.flac",
+      "midi": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_60.wav",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_64.wav",
+      "midi": 64,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_66d.flac",
+      "midi": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 67
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_68.wav",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_70d.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_72.wav",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_76.wav",
+      "midi": 76,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_78d.flac",
+      "midi": 78,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 79
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_80.wav",
+      "midi": 80,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_82d.flac",
+      "midi": 82,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_84.wav",
+      "midi": 84,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 87
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_88.wav",
+      "midi": 88,
+      "midiHigh": 89,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folk-harp_90d.flac",
+      "midi": 90,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 91
+    },
+    {
+      "file": "assets/multisamples/ready-lite/folk-harp/folkharp_92.wav",
+      "midi": 92,
+      "midiHigh": 100,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    }
+  ],
+  "__nota": "Densificado 11 zonas via rubberband (densify-bank.py, hueco-max 2)."
+}

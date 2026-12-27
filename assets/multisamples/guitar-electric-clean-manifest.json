@@ -1,0 +1,136 @@
+{
+  "name": "Electric Guitar Clean",
+  "rootMidi": 52,
+  "license": "CC0 1.0 — FreePats FSBS direct (clean DI) electric guitar",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_36.wav",
+      "midi": 36,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_40.wav",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 6.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_41.wav",
+      "midi": 41,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_45.wav",
+      "midi": 45,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_48.wav",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_50.wav",
+      "midi": 50,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_52.wav",
+      "midi": 52,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_55.wav",
+      "midi": 55,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_59.wav",
+      "midi": 59,
+      "midiHigh": 60,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_61.wav",
+      "midi": 61,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_64.wav",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_67.wav",
+      "midi": 67,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_71.wav",
+      "midi": 71,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_74.wav",
+      "midi": 74,
+      "midiHigh": 76,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_77.wav",
+      "midi": 77,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_80.wav",
+      "midi": 80,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_82.wav",
+      "midi": 82,
+      "midiHigh": 84,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-electric-clean/eguitar-clean_85.wav",
+      "midi": 85,
+      "midiHigh": 96,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

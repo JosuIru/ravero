@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hilo musical</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/textos-web.js). -->
+  <script src="idioma-ravero.js"></script>
+  <meta name="description" content="Música para tu local que cambia sola según la hora: tranquila por la mañana, con más ritmo por la tarde.">
+  <meta name="theme-color" content="#050a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Hilo musical · Ravero">
+  <meta property="og:description" content="Música para tu local que cambia sola según la hora. No se repite y no es repertorio de ningún artista.">
+  <meta property="og:url" content="https://gailu.net/desarrollo/ngmixer/hilo-musical.html">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!--
+    HILO MUSICAL POR FRANJAS (2026-09-24). Prototipo para enseñar a un local: se elige qué
+    estilo suena a cada hora y se abre la radio con ?franjas=8:chillout,12:jazz,…; el vigía de
+    src/export/radio-por-url.js cambia de género al cruzar cada hora. La programación se guarda
+    en este navegador (localStorage) solo como comodidad: la verdad está en el enlace, que es lo
+    que se guarda en la tablet del local o se comparte.
+    Los géneros ofrecidos son claves del motor comprobadas contra el selector de index.html; si
+    se añade uno, comprobarlo igual (el setter del motor no valida).
+  -->
+  <style>
+    :root {
+      --fondo: #050a0d; --panel: rgba(8, 24, 32, 0.85); --linea: rgba(42, 247, 178, 0.22);
+      --texto: #eafff8; --apagado: #7eb8aa; --acento: #2af7b2; --peligro: #ff5d7d;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: radial-gradient(900px 500px at 50% -150px, #0e2a2a 0%, var(--fondo) 60%) fixed, var(--fondo);
+      color: var(--texto); font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.5;
+      min-height: 100vh; padding: 40px 16px;
+    }
+    main { max-width: 600px; margin: 0 auto; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 8vw, 2.8rem); margin: 0 0 8px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin: 28px 0 10px; color: var(--apagado); }
+    .entradilla { color: var(--apagado); margin: 0 0 8px; }
+    .plantillas { display: flex; flex-wrap: wrap; gap: 8px; }
+    .boton { font: inherit; font-weight: 600; border-radius: 999px; padding: 10px 16px; border: 1px solid var(--acento); cursor: pointer; text-decoration: none; background: transparent; color: var(--acento); }
+    .boton-principal { background: var(--acento); color: #042018; }
+    .boton-pequeno { padding: 6px 12px; font-size: 0.85rem; }
+    .franjas { display: flex; flex-direction: column; gap: 8px; }
+    .franja { display: grid; grid-template-columns: 96px 1fr 40px; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 10px; }
+    select { font: inherit; color: var(--texto); background: #0a1419; border: 1px solid var(--linea); border-radius: 10px; padding: 8px; width: 100%; min-width: 0; }
+    .quitar { font: inherit; background: transparent; color: var(--peligro); border: 1px solid transparent; border-radius: 10px; cursor: pointer; font-size: 1.1rem; height: 38px; }
+    .quitar:focus-visible, .boton:focus-visible, select:focus-visible { outline: 2px solid var(--texto); outline-offset: 1px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .ahora { color: var(--apagado); margin: 16px 0 0; }
+    .ahora strong { color: var(--texto); }
+    .estado { color: var(--apagado); font-size: 0.9rem; min-height: 1.4em; margin: 8px 0 0; overflow-wrap: anywhere; }
+    .nota { color: var(--apagado); font-size: 0.85rem; margin-top: 26px; }
+    .volver { display: inline-block; margin-top: 16px; color: var(--apagado); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Hilo musical</h1>
+    <p class="entradilla">Música para tu local que cambia sola según la hora. Elige qué suena en cada franja, dale a poner y déjalo sonando.</p>
+
+    <h2>Empieza por una plantilla</h2>
+    <div class="plantillas" id="plantillas"></div>
+
+    <h2>Tu programación</h2>
+    <div class="franjas" id="franjas"></div>
+    <div class="acciones">
+      <button class="boton boton-pequeno" id="boton-anadir" type="button">+ Añadir franja</button>
+    </div>
+    <p class="ahora" id="ahora"></p>
+
+    <div class="acciones">
+      <a class="boton boton-principal" id="boton-poner" href="#">▶ Poner el hilo musical</a>
+      <button class="boton" id="boton-copiar" type="button">Copiar enlace</button>
+    </div>
+    <p class="estado" id="estado"></p>
+
+    <h2>Registro de emisión</h2>
+    <p class="entradilla" id="resumen-registro"></p>
+    <div class="acciones">
+      <button class="boton boton-pequeno" id="boton-descargar-registro" type="button">Descargar registro (CSV)</button>
+      <button class="boton boton-pequeno" id="boton-borrar-registro" type="button">Borrar registro</button>
+    </div>
+
+    <p class="nota">La música la compone Ravero en el momento, en este mismo aparato: no se repite y no es repertorio de ningún artista. Deja la pantalla encendida o la tablet enchufada: si el navegador se duerme, la música se para.</p>
+    <a class="volver" href="apps.html">← Todas las apps</a>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const generosParaLocales = [
+        ['chillout', 'Chill out'], ['lofi', 'Lo-fi'], ['ambient', 'Ambient'], ['newage', 'New age'],
+        ['acustico', 'Acústico'], ['bossanova', 'Bossa nova'], ['jazz', 'Jazz'], ['soul', 'Soul'],
+        ['funk', 'Funk'], ['reggae', 'Reggae'], ['latin', 'Latino'], ['flamenco', 'Flamenco'],
+        ['celtic', 'Atlántica'], ['classical', 'Clásica'], ['deephouse', 'Deep house'], ['house', 'House'],
+        ['pop', 'Pop'], ['techno', 'Techno'],
+      ];
+      const nombreDeGenero = Object.fromEntries(generosParaLocales);
+
+      const plantillas = {
+        'Cafetería': [[8, 'acustico'], [11, 'bossanova'], [14, 'jazz'], [18, 'soul'], [21, 'lofi']],
+        'Bar de tarde': [[12, 'jazz'], [17, 'funk'], [20, 'deephouse'], [23, 'house']],
+        'Tienda': [[10, 'chillout'], [13, 'pop'], [17, 'deephouse']],
+        'Gimnasio': [[7, 'house'], [12, 'funk'], [17, 'techno']],
+        'Consulta y spa': [[8, 'ambient'], [14, 'newage']],
+      };
+      const claveDeGuardado = 'ravero.hiloMusical.franjas';
+
+      const contenedorDeFranjas = document.getElementById('franjas');
+      const lineaAhora = document.getElementById('ahora');
+      const botonPoner = document.getElementById('boton-poner');
+      const lineaEstado = document.getElementById('estado');
+
+      let programacion = leerProgramacionGuardada() || plantillas['Cafetería'].map(([hora, genero]) => ({ hora, genero }));
+
+      function leerProgramacionGuardada() {
+        try {
+          const guardada = JSON.parse(localStorage.getItem(claveDeGuardado) || 'null');
+          if (!Array.isArray(guardada)) return null;
+          const valida = guardada.filter((franja) => Number.isInteger(franja.hora) && nombreDeGenero[franja.genero]);
+          return valida.length ? valida : null;
+        } catch (error) { return null; }
+      }
+
+      function guardarProgramacion() {
+        try { localStorage.setItem(claveDeGuardado, JSON.stringify(programacion)); } catch (error) { /* sin storage: vale el enlace */ }
+      }
+
+      function programacionOrdenada() {
+        // Una sola franja por hora: si se repite, gana la última escrita.
+        const porHora = new Map();
+        programacion.forEach((franja) => porHora.set(franja.hora, franja.genero));
+        return Array.from(porHora, ([hora, genero]) => ({ hora, genero })).sort((franjaA, franjaB) => franjaA.hora - franjaB.hora);
+      }
+
+      function enlaceDeLaRadio() {
+        const franjasTexto = programacionOrdenada().map((franja) => franja.hora + ':' + franja.genero).join(',');
+        return 'index.html?renderprobe=1&franjas=' + encodeURIComponent(franjasTexto);
+      }
+
+      function generoQueSuenaAhora() {
+        const ordenada = programacionOrdenada();
+        if (!ordenada.length) return null;
+        const horaActual = new Date().getHours();
+        let vigente = ordenada[ordenada.length - 1];
+        ordenada.forEach((franja) => { if (franja.hora <= horaActual) vigente = franja; });
+        return vigente;
+      }
+
+      function crearSelector(opciones, valorElegido, etiquetaAccesible) {
+        const selector = document.createElement('select');
+        selector.setAttribute('aria-label', etiquetaAccesible);
+        opciones.forEach(([valor, texto]) => {
+          const opcion = document.createElement('option');
+          opcion.value = String(valor);
+          opcion.textContent = texto;
+          selector.appendChild(opcion);
+        });
+        selector.value = String(valorElegido);
+        return selector;
+      }
+
+      const opcionesDeHora = Array.from({ length: 24 }, (_valor, hora) => [hora, String(hora).padStart(2, '0') + ':00']);
+
+      function pintar() {
+        contenedorDeFranjas.innerHTML = '';
+        programacion.forEach((franja, indice) => {
+          const fila = document.createElement('div');
+          fila.className = 'franja';
+          const selectorDeHora = crearSelector(opcionesDeHora, franja.hora, 'Desde qué hora');
+          selectorDeHora.addEventListener('change', () => { franja.hora = Number(selectorDeHora.value); cambio(); });
+          const selectorDeGenero = crearSelector(generosParaLocales, franja.genero, 'Estilo');
+          selectorDeGenero.addEventListener('change', () => { franja.genero = selectorDeGenero.value; cambio(); });
+          const botonQuitar = document.createElement('button');
+          botonQuitar.className = 'quitar';
+          botonQuitar.type = 'button';
+          botonQuitar.textContent = '✕';
+          botonQuitar.setAttribute('aria-label', 'Quitar esta franja');
+          botonQuitar.disabled = programacion.length <= 1;
+          botonQuitar.addEventListener('click', () => { programacion.splice(indice, 1); cambio(true); });
+          fila.append(selectorDeHora, selectorDeGenero, botonQuitar);
+          contenedorDeFranjas.appendChild(fila);
+        });
+        const vigente = generoQueSuenaAhora();
+        lineaAhora.innerHTML = '';
+        if (vigente) {
+          lineaAhora.append('Ahora mismo sonaría ');
+          const destacado = document.createElement('strong');
+          destacado.textContent = nombreDeGenero[vigente.genero];
+          lineaAhora.append(destacado, ' (franja de las ' + String(vigente.hora).padStart(2, '0') + ':00).');
+        }
+        botonPoner.href = enlaceDeLaRadio();
+      }
+
+      function cambio(repintarFilas) {
+        guardarProgramacion();
+        lineaEstado.textContent = '';
+        if (repintarFilas) { pintar(); return; }
+        botonPoner.href = enlaceDeLaRadio();
+        const vigente = generoQueSuenaAhora();
+        if (vigente) lineaAhora.querySelector('strong').textContent = nombreDeGenero[vigente.genero];
+      }
+
+      const contenedorDePlantillas = document.getElementById('plantillas');
+      Object.entries(plantillas).forEach(([nombreDePlantilla, franjasDePlantilla]) => {
+        const boton = document.createElement('button');
+        boton.className = 'boton boton-pequeno';
+        boton.type = 'button';
+        boton.textContent = nombreDePlantilla;
+        boton.addEventListener('click', () => {
+          programacion = franjasDePlantilla.map(([hora, genero]) => ({ hora, genero }));
+          cambio(true);
+          lineaEstado.textContent = 'Plantilla «' + nombreDePlantilla + '» cargada. Cámbiala a tu gusto.';
+        });
+        contenedorDePlantillas.appendChild(boton);
+      });
+
+      document.getElementById('boton-anadir').addEventListener('click', () => {
+        const ultimaHora = programacion.length ? Math.max(...programacion.map((franja) => franja.hora)) : 8;
+        programacion.push({ hora: Math.min(23, ultimaHora + 2), genero: 'chillout' });
+        cambio(true);
+      });
+
+      document.getElementById('boton-copiar').addEventListener('click', async () => {
+        const enlaceCompleto = new URL(enlaceDeLaRadio(), document.baseURI).toString();
+        try {
+          await navigator.clipboard.writeText(enlaceCompleto);
+          lineaEstado.textContent = 'Enlace copiado. Guárdalo en la tablet del local: abre siempre esta programación.';
+        } catch (error) {
+          lineaEstado.textContent = 'Copia este enlace: ' + enlaceCompleto;
+        }
+      });
+
+      // REGISTRO DE EMISIÓN: lo escribe src/export/registro-de-emision.js mientras suena el hilo
+      // (mismo origen → mismo localStorage). Es la prueba de qué sonó en el local: una fila por
+      // canción. Aquí solo se cuenta, se descarga y se borra.
+      const claveDelRegistro = 'ravero.registroDeEmision';
+      const resumenDelRegistro = document.getElementById('resumen-registro');
+      const botonBorrarRegistro = document.getElementById('boton-borrar-registro');
+      let borradoPendienteDeConfirmar = false;
+
+      function leerRegistro() {
+        try {
+          const filas = JSON.parse(localStorage.getItem(claveDelRegistro) || '[]');
+          return Array.isArray(filas) ? filas : [];
+        } catch (error) { return []; }
+      }
+
+      function pintarResumenDelRegistro() {
+        const filas = leerRegistro();
+        if (!filas.length) {
+          resumenDelRegistro.textContent = 'Todavía no hay nada apuntado. Cada canción que suene con el hilo musical queda anotada aquí, con su hora.';
+          return;
+        }
+        const primeraFecha = new Date(filas[0].hora).toLocaleDateString(window.IdiomaRavero.region);
+        const ultimaFecha = new Date(filas[filas.length - 1].hora).toLocaleDateString(window.IdiomaRavero.region);
+        resumenDelRegistro.textContent = filas.length + ' canciones anotadas, del ' + primeraFecha + ' al ' + ultimaFecha + '. Guárdalo: sirve para demostrar qué música sonó en tu local.';
+      }
+
+      document.getElementById('boton-descargar-registro').addEventListener('click', () => {
+        const columnas = ['hora', 'genero', 'cancion', 'cara', 'build', 'enlace'];
+        const comoCampo = (valor) => {
+          const texto = String(valor == null ? '' : valor);
+          return /[",\n]/.test(texto) ? '"' + texto.replace(/"/g, '""') + '"' : texto;
+        };
+        const lineas = [columnas.join(',')].concat(leerRegistro().map((fila) => columnas.map((columna) => comoCampo(fila[columna])).join(',')));
+        const enlaceDeDescarga = document.createElement('a');
+        enlaceDeDescarga.href = URL.createObjectURL(new Blob([lineas.join('\n') + '\n'], { type: 'text/csv' }));
+        enlaceDeDescarga.download = 'registro-de-emision-' + new Date().toISOString().slice(0, 10) + '.csv';
+        enlaceDeDescarga.click();
+        setTimeout(() => URL.revokeObjectURL(enlaceDeDescarga.href), 1000);
+      });
+
+      // Sin window.confirm (bloquea la página): el primer clic pide confirmación en el propio botón.
+      botonBorrarRegistro.addEventListener('click', () => {
+        if (!borradoPendienteDeConfirmar) {
+          borradoPendienteDeConfirmar = true;
+          botonBorrarRegistro.textContent = '¿Seguro? Pulsa otra vez para borrar';
+          setTimeout(() => { borradoPendienteDeConfirmar = false; botonBorrarRegistro.textContent = 'Borrar registro'; }, 4000);
+          return;
+        }
+        try { localStorage.removeItem(claveDelRegistro); } catch (error) { /* sin storage: nada que borrar */ }
+        borradoPendienteDeConfirmar = false;
+        botonBorrarRegistro.textContent = 'Borrar registro';
+        pintarResumenDelRegistro();
+      });
+
+      pintar();
+      pintarResumenDelRegistro();
+    })();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Máquina de ritmo «606» sintetizada offline por scripts/build/generar-maquinas-de-ritmo.py (mesa-mezclas, licencia del proyecto). Modelos propios de circuito y conversor; sin material de terceros.

@@ -1,0 +1,23 @@
+{
+  "descripcion": "Instrumentos declarados en GENRE_TRACK_INSTRUMENTS que ningún track del blueprint acaba usando. Deuda conocida: no bloquea, pero no debe crecer.",
+  "conocidos": [
+    "bossanova.arp=marimba",
+    "cinematic.arp=harp",
+    "classical.arp=harp",
+    "classical.organ=pipe-organ",
+    "gabber.lead=distorted",
+    "gabber.pad=darkpad",
+    "hardcore.pad=darkpad",
+    "hardtechno.arp=electro-arp",
+    "hardtechno.pad=darkpad",
+    "industrial.lead=distorted",
+    "industrial.pad=darkpad",
+    "ingravidez.arp=harp",
+    "jungle.arp=pluck",
+    "lofi.chords=guitar-spanish",
+    "minimal.chords=rhodes",
+    "minimal.pad=rhodes",
+    "orchestral.arp=harp",
+    "ska.arp=rhodes"
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "name": "Banjo (ganjo, CC0)",
+  "license": "CC0 1.0 — sfzinstruments/ganjo (LICENSE.txt copiado)",
+  "source": "github.com/sfzinstruments/ganjo — banjo real, zonas y round-robin tomados de ganjo.sfz; FLAC mono 44,1 kHz. Sustituye al banjo del FluidR3 GM (6 notas horneadas) el 2026-09-07. AFINACIÓN CORREGIDA por muestra (2026-09-07): el banco venía ~+45 cents agudo de forma sistemática (medido por producto armónico); cada muestra se ha reafinado a su raíz declarada con asetrate (ver __retune_cents)",
+  "rootMidi": 62,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Ds3.flac",
+      "midi": 39,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -24,
+      "centsDeAfinacion": 8.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_E3.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -41
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_F3.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -41,
+      "centsDeAfinacion": 9.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs3.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 48.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs3_2.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 48.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_G3.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs3.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 40.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs3_2.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 37.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_A3.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -48
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_A3_2.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -29
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As3.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -38,
+      "centsDeAfinacion": 6.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B3.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 45.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Cs4.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -41
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Cs4_2.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -41
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_D4.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Ds4.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_E4.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -43
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_F4.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs4_2.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs4_3.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -37
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs4_5.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs4_6.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Fs4_7.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -37
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_G4.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -52,
+      "centsDeAfinacion": 5.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_G4_2.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -27,
+      "centsDeAfinacion": -7.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs4.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -46,
+      "centsDeAfinacion": 8.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs4_2.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -30
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs4_3.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -52
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs4_4.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs4_5.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -43,
+      "centsDeAfinacion": 9.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs4_6.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -43,
+      "centsDeAfinacion": 9.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_A4.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -27,
+      "centsDeAfinacion": -13.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_A4_2.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_A4_3.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -28
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_2.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -34,
+      "centsDeAfinacion": 6.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_3.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -29,
+      "centsDeAfinacion": -12.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_4.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_5.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -48
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_6.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_7.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_8.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_9.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_10.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As4_11.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B4.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -36
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B4_2.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B4_3.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -41
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B4_4.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -37
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B4_5.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -37
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_C5.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 41.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Cs5.flac",
+      "midi": 61,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -41
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Ds5_2.flac",
+      "midi": 63,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -22,
+      "centsDeAfinacion": -5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_G5.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "centsDeAfinacion": 14.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs5.flac",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -29
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_Gs5_2.flac",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -51,
+      "centsDeAfinacion": -10.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_As5.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__retune_cents": -46
+    },
+    {
+      "file": "assets/multisamples/ready-lite/banjo-ganjo/Banjo_Common_B5.flac",
+      "midi": 71,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

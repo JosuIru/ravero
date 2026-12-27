@@ -1,0 +1,52 @@
+{
+  "ignorePatterns": ["vendor/"],
+  "root": true,
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "worker": true
+  },
+  "parserOptions": {
+    "ecmaVersion": "latest",
+    "sourceType": "script"
+  },
+  "extends": "eslint:recommended",
+  "globals": {
+    "AudioContext": "readonly",
+    "webkitAudioContext": "readonly"
+  },
+  "rules": {
+    "no-console": "off",
+    "no-undef": "off",
+    "no-empty": ["warn", { "allowEmptyCatch": true }],
+    "no-unused-vars": ["warn", { "args": "none", "varsIgnorePattern": "^_" }],
+    "no-prototype-builtins": "off",
+    "no-control-regex": "off",
+
+    "no-case-declarations": "warn",
+    "no-extra-boolean-cast": "warn",
+    "no-useless-escape": "warn",
+    "no-inner-declarations": "warn",
+    "no-constant-condition": ["warn", { "checkLoops": false }],
+    "no-fallthrough": "warn",
+
+    "no-use-before-define": ["error", { "functions": false, "classes": false, "variables": false }],
+    "no-redeclare": "error",
+    "no-dupe-keys": "error",
+    "no-dupe-args": "error",
+    "no-dupe-else-if": "error",
+    "no-func-assign": "error",
+    "no-import-assign": "error",
+    "no-self-assign": "error",
+    "no-self-compare": "error",
+    "no-unsafe-negation": "error",
+    "no-unreachable": "error",
+    "no-cond-assign": ["error", "except-parens"],
+    "no-constant-binary-expression": "error",
+    "use-isnan": "error",
+    "valid-typeof": "error",
+    "for-direction": "error",
+    "no-compare-neg-zero": "error",
+    "no-async-promise-executor": "error"
+  }
+}

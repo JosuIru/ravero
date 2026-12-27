@@ -1,0 +1,268 @@
+{
+  "descripcion": "Línea base de check-llega-al-altavoz: lo que ya NO llega al altavoz y se sabe, con su motivo. cupo = pérdidas por banco y dispositivo (escritorio: todo; móvil: solo notas y capas). tablas = claves de configuración que no resuelven a nada vivo. Falla con lo nuevo o si una pérdida crece.",
+  "cupo": {
+    "movil:bass-electric": {
+      "notas": 0,
+      "capas": 36,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (24) — hallazgo 2026-11-14"
+    },
+    "movil:bass-finger-kar": {
+      "notas": 0,
+      "capas": 36,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (24) — hallazgo 2026-11-14"
+    },
+    "movil:bass-pick-kar": {
+      "notas": 0,
+      "capas": 18,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (24) — hallazgo 2026-11-14"
+    },
+    "movil:cello": {
+      "notas": 0,
+      "capas": 67,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:clarinet": {
+      "notas": 0,
+      "capas": 92,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:double-bass": {
+      "notas": 0,
+      "capas": 58,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:fm-piano": {
+      "notas": 0,
+      "capas": 26,
+      "motivo": "DECISIÓN 2026-12-27: en el móvil suenan todas las notas con menos capas de fuerza. Cada muestra son 6 s estéreo (~2 MB en memoria): con las 26 capas que faltan serían unos 83 MB en vez de 51 para un piano de acompañamiento. En escritorio entra entero"
+    },
+    "movil:french-horn": {
+      "notas": 0,
+      "capas": 51,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:french-horn-swell": {
+      "notas": 0,
+      "capas": 35,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:glass": {
+      "notas": 6,
+      "capas": 0,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (14) — hallazgo 2026-11-14"
+    },
+    "movil:guitar-acoustic-steel": {
+      "notas": 0,
+      "capas": 45,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (24) — hallazgo 2026-11-14"
+    },
+    "movil:guitar-electric": {
+      "notas": 0,
+      "capas": 14,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:guitar-electric-clean": {
+      "notas": 0,
+      "capas": 61,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:ney": {
+      "notas": 1,
+      "capas": 0,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (14) — hallazgo 2026-11-14"
+    },
+    "movil:piano-acoustic": {
+      "notas": 0,
+      "capas": 86,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:pipe-organ": {
+      "notas": 0,
+      "capas": 21,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (24) — hallazgo 2026-11-14"
+    },
+    "movil:renaissance-organ": {
+      "notas": 13,
+      "capas": 0,
+      "motivo": "DECISIÓN: 14 en móvil «hasta medir el arranque» (56,7 MB entero), comentario de TOPE_POR_BANCO"
+    },
+    "movil:sax-stac": {
+      "notas": 3,
+      "capas": 14,
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: tope [20, 40] del 09-16; el manifest tiene 23 notas"
+    },
+    "movil:sax-tenor": {
+      "notas": 0,
+      "capas": 23,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:saz": {
+      "notas": 3,
+      "capas": 0,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (14) — hallazgo 2026-11-14"
+    },
+    "movil:strings-ensemble": {
+      "notas": 2,
+      "capas": 24,
+      "motivo": "SIN DECIDIR: sin tope propio en TOPE_POR_BANCO, cupo del ternario de reserva (24) — hallazgo 2026-11-14"
+    },
+    "movil:transverse-flute": {
+      "notas": 3,
+      "capas": 32,
+      "motivo": "DECISIÓN: 36 en móvil (TOPE_POR_BANCO); pierde 3 notas de 39"
+    },
+    "movil:transverse-flute-recta": {
+      "notas": 3,
+      "capas": 32,
+      "motivo": "DECISIÓN 11-14 (a9b613dd7): «36 en móvil, como la travesera»; pierde 3 notas de 39"
+    },
+    "movil:trombone": {
+      "notas": 0,
+      "capas": 66,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:trumpet": {
+      "notas": 0,
+      "capas": 70,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:tuba": {
+      "notas": 0,
+      "capas": 54,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:upright-bass": {
+      "notas": 5,
+      "capas": 0,
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: sin tope propio; la rama `bankKey === \"upright-bass\"` le da 20 en móvil para 25 notas"
+    },
+    "movil:viola": {
+      "notas": 0,
+      "capas": 60,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:violin": {
+      "notas": 0,
+      "capas": 56,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:violin-pizz": {
+      "notas": 0,
+      "capas": 25,
+      "motivo": "DECISIÓN 2026-11-14: tope [33, 67]; en móvil todas las notas y una toma por nota, como el resto de la cuerda"
+    },
+    "movil:violin-sord": {
+      "notas": 0,
+      "capas": 54,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:violin-trem": {
+      "notas": 0,
+      "capas": 45,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    },
+    "movil:violin-trill": {
+      "notas": 0,
+      "capas": 65,
+      "motivo": "DECISIÓN: tope móvil propio en TOPE_POR_BANCO; el reductor conserva TODAS las notas y recorta capas (cobertura antes que dinámica, build-sampler-lite-file-list)"
+    }
+  },
+  "tablas": {
+    "AUTO_COMPOSER_INSTRUMENT_BANK_TUNING:oboe": {
+      "hallazgo": "\"oboe\" no es banco real (src/core/instrument-tuning.js): su afinado de mezcla no se aplica",
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: no hay banco real oboe"
+    },
+    "CORRECCION_POR_BANCO:bagpipe": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"bagpipe\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:clarinet": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"clarinet\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "RESIDUO: receta de la carpeta vieja; el clarinete vivo (clarinet-loop) usa clarinet-uiowa por alias desde c6fd26f7f. Candidata a poda."
+    },
+    "CORRECCION_POR_BANCO:flute": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"flute\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:french-horn": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"french-horn\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:french-horn-phil": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"french-horn-phil\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:french-horn-swell-phil": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"french-horn-swell-phil\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:ney": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"ney\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: el banco ney apunta hoy a panflute-manifest (carpeta panflute-loop); la receta se midió sobre otro material"
+    },
+    "CORRECCION_POR_BANCO:transverse-flute": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"transverse-flute\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:transverse-flute-uiowa": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"transverse-flute-uiowa\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:trombone": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"trombone\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:trombone-uiowa": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"trombone-uiowa\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:trumpet": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"trumpet\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:trumpet-uiowa": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"trumpet-uiowa\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "CORRECCION_POR_BANCO:trumpet-vsco": {
+      "hallazgo": "ninguna carpeta ready-lite/<x>/ de un banco vivo se llama \"trumpet-vsco\" ni tiene alias hacia ella: la receta no se aplica",
+      "motivo": "A PROPÓSITO (11-14, medido con el banco de timbre contra Medley; ver CORRECCION_DE_CARPETA_DE_BUCLE en timbre-correction.js): sus bancos viven en <x>-loop/ y reponer la receta de julio empeora la trompeta (1,78 → 2,64 dB) y no mejora la travesera (5,59 → 5,46, salto de brillo 0,20 → 0,25); trombón y gaita sin jurado; las trompas de Iowa (horn-iowa) nunca tuvieron entrada. La receta queda sin uso."
+    },
+    "PERFILES:piano-acoustic-1capa": {
+      "hallazgo": "\"piano-acoustic-1capa\" no es banco real (src/audio/resonancia-simpatica.js): su resonancia simpática no se aplica",
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: no hay spec con esa clave; perfil sobrante"
+    },
+    "REAL_BANK_PLAYBACK_PROFILE:violin-lead-phil": {
+      "hallazgo": "\"violin-lead-phil\" no es banco real: su clamp/gainMul no se aplica",
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: banco retirado el 2026-09-16; perfil sobrante"
+    },
+    "TOPE_POR_BANCO:piano-acoustic-1capa": {
+      "hallazgo": "\"piano-acoustic-1capa\" no es clave de INSTRUMENT_REAL_SAMPLER_BANKS: el tope no se aplica a nada",
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: no hay spec con esa clave; entrada sobrante"
+    },
+    "TOPE_POR_BANCO:violin-lead-phil": {
+      "hallazgo": "\"violin-lead-phil\" no es clave de INSTRUMENT_REAL_SAMPLER_BANKS: el tope no se aplica a nada",
+      "motivo": "SIN DECIDIR — hallazgo 2026-11-14: banco retirado el 2026-09-16 (instruments-real.js); entrada sobrante"
+    },
+    "rama del cupo:bass-electric": {
+      "hallazgo": "la rama `bankKey === \"bass-electric\"` no decide nada (su manifest declara capas: la rama multicapa lo captura antes)",
+      "motivo": "LETRA MUERTA CONOCIDA: el propio cargador lo documenta («se dejan como están a propósito»: lo que se oye y se validó es lo que decide TOPE_POR_BANCO o la rama multicapa). Candidata a poda sin cambio de sonido."
+    },
+    "rama del cupo:cello": {
+      "hallazgo": "la rama `bankKey === \"cello\"` no decide nada (TOPE_POR_BANCO lo captura antes)",
+      "motivo": "LETRA MUERTA CONOCIDA: el propio cargador lo documenta («se dejan como están a propósito»: lo que se oye y se validó es lo que decide TOPE_POR_BANCO o la rama multicapa). Candidata a poda sin cambio de sonido."
+    },
+    "rama del cupo:piano-acoustic": {
+      "hallazgo": "la rama `bankKey === \"piano-acoustic\"` no decide nada (TOPE_POR_BANCO lo captura antes)",
+      "motivo": "LETRA MUERTA CONOCIDA: el propio cargador lo documenta («se dejan como están a propósito»: lo que se oye y se validó es lo que decide TOPE_POR_BANCO o la rama multicapa). Candidata a poda sin cambio de sonido."
+    },
+    "rama del cupo:trumpet": {
+      "hallazgo": "la rama `bankKey === \"trumpet\"` no decide nada (TOPE_POR_BANCO lo captura antes)",
+      "motivo": "LETRA MUERTA CONOCIDA: el propio cargador lo documenta («se dejan como están a propósito»: lo que se oye y se validó es lo que decide TOPE_POR_BANCO o la rama multicapa). Candidata a poda sin cambio de sonido."
+    },
+    "rama del cupo:violin": {
+      "hallazgo": "la rama `bankKey === \"violin\"` no decide nada (TOPE_POR_BANCO lo captura antes)",
+      "motivo": "LETRA MUERTA CONOCIDA: el propio cargador lo documenta («se dejan como están a propósito»: lo que se oye y se validó es lo que decide TOPE_POR_BANCO o la rama multicapa). Candidata a poda sin cambio de sonido."
+    }
+  }
+}

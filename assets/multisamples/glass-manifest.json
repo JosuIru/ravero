@@ -1,0 +1,165 @@
+{
+  "name": "glass",
+  "license": "CC0 1.0 — FreePats Glass",
+  "source": "FreePats Glass (glasses of water) 2019-12-27 — freepats.zenvoid.org/ChromaticPercussion/glass.html; 20/20 ficheros idénticos (correlación de audio 1,0) a samples/*.flac del pack Glass-SFZ+FLAC-20191227, transcodificados a WAV",
+  "rootMidi": 72,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/glass/As4-B4_01.wav",
+      "midi": 69,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/B4_01.wav",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/C5_01.wav",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/Cs5_01.wav",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/D5_01.wav",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/Ds5_01.wav",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/E5_01.wav",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/F5_01.wav",
+      "midi": 77,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/Fs5_01.wav",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/G5_01.wav",
+      "midi": 79,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/Gs5_01.wav",
+      "midi": 80,
+      "midiHigh": 80,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/A5_01.wav",
+      "midi": 81,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/As5_01.wav",
+      "midi": 82,
+      "midiHigh": 82,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/B5_01.wav",
+      "midi": 83,
+      "midiHigh": 83,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/C6_01.wav",
+      "midi": 84,
+      "midiHigh": 84,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/Cs6_01.wav",
+      "midi": 85,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/D6_01.wav",
+      "midi": 86,
+      "midiHigh": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/Ds6_01.wav",
+      "midi": 87,
+      "midiHigh": 87,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/E6_01.wav",
+      "midi": 88,
+      "midiHigh": 88,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/glass/F6_01.wav",
+      "midi": 89,
+      "midiHigh": 93,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    }
+  ]
+}

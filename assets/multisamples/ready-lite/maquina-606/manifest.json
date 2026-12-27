@@ -1,0 +1,94 @@
+{
+ "maquina": "606",
+ "piezas": {
+  "kick": [
+   [
+    "kick-v1-1.wav",
+    "kick-v1-2.wav"
+   ],
+   [
+    "kick-v2-1.wav",
+    "kick-v2-2.wav"
+   ],
+   [
+    "kick-v3-1.wav",
+    "kick-v3-2.wav"
+   ]
+  ],
+  "snare": [
+   [
+    "snare-v1-1.wav",
+    "snare-v1-2.wav"
+   ],
+   [
+    "snare-v2-1.wav",
+    "snare-v2-2.wav"
+   ],
+   [
+    "snare-v3-1.wav",
+    "snare-v3-2.wav"
+   ]
+  ],
+  "hihat": [
+   [
+    "hihat-v1-1.wav",
+    "hihat-v1-2.wav"
+   ],
+   [
+    "hihat-v2-1.wav",
+    "hihat-v2-2.wav"
+   ],
+   [
+    "hihat-v3-1.wav",
+    "hihat-v3-2.wav"
+   ]
+  ],
+  "hihat-open": [
+   [
+    "hihat-open-v1-1.wav",
+    "hihat-open-v1-2.wav"
+   ],
+   [
+    "hihat-open-v2-1.wav",
+    "hihat-open-v2-2.wav"
+   ],
+   [
+    "hihat-open-v3-1.wav",
+    "hihat-open-v3-2.wav"
+   ]
+  ],
+  "crash": [
+   [
+    "crash-v1-1.wav"
+   ],
+   [
+    "crash-v2-1.wav"
+   ],
+   [
+    "crash-v3-1.wav"
+   ]
+  ],
+  "tom-hi": [
+   [
+    "tom-hi-v1-1.wav"
+   ],
+   [
+    "tom-hi-v2-1.wav"
+   ],
+   [
+    "tom-hi-v3-1.wav"
+   ]
+  ],
+  "tom-lo": [
+   [
+    "tom-lo-v1-1.wav"
+   ],
+   [
+    "tom-lo-v2-1.wav"
+   ],
+   [
+    "tom-lo-v3-1.wav"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Ukulele (CC0)",
+  "rootMidi": 60,
+  "license": "CC0 1.0 — thgrund/samples-ukulele (Ortega lizard)",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/ukulele/uke_c4_hard.wav",
+      "midi": 60,
+      "midiHigh": 62,
+      "velLow": 85,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ukulele/ukulele_63d.flac",
+      "midi": 63,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ukulele/ukulele_66d.flac",
+      "midi": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ukulele/ukulele_69d.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/ukulele/uke_c5_hard.wav",
+      "midi": 72,
+      "midiHigh": 84,
+      "velLow": 85,
+      "velHigh": 127
+    }
+  ],
+  "__nota": "Densificado 3 zonas via rubberband (densify-bank.py, hueco-max 3)."
+}

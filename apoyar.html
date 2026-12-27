@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Apoyar Ravero</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/textos-web.js). -->
+  <script src="idioma-ravero.js"></script>
+  <meta name="description" content="Ravero es gratis, sin cuenta y sin anuncios. Si te acompaña, puedes ayudar a que siga sonando.">
+  <meta name="theme-color" content="#050a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Apoyar Ravero">
+  <meta property="og:description" content="Música que se compone sola mientras suena. Gratis, sin cuenta y sin anuncios. Ayuda a que siga sonando.">
+  <meta property="og:url" content="https://gailu.net/desarrollo/ngmixer/apoyar.html">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!-- EL ÚNICO SITIO DE LAS DONACIONES (2026-12-24): sustituye a la ventana del Estudio, que en el móvil no existía.
+       El resto de páginas enlaza aquí; las direcciones de Bitcoin siguen también en legal.html. -->
+  <style>
+    :root { --fondo: #050a0d; --panel: #0a1419; --linea: #17343a; --texto: #eafff8; --apagado: #8fc2b5; --acento: #2af7b2; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 1.08rem/1.6 'Space Grotesk', system-ui, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 32px 20px 40px; }
+    .marca img { display: block; width: 170px; height: auto; }
+    h1, h2 { font-family: 'Syne', sans-serif; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 8vw, 3.4rem); margin: 44px 0 18px; }
+    h2 { font-size: 1.35rem; margin: 48px 0 12px; }
+    p { margin: 0 0 14px; }
+    .suave { color: var(--apagado); }
+    .acciones { display: grid; gap: 12px; margin-top: 28px; }
+    .boton { display: block; width: 100%; padding: 15px 20px; border-radius: 10px; border: 1px solid var(--linea); background: var(--panel); color: var(--texto); font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+    .boton:hover { border-color: var(--acento); }
+    .boton.principal { background: var(--acento); border-color: var(--acento); color: #042018; font-size: 1.15rem; padding: 19px 20px; }
+    .boton small { display: block; font-weight: 500; font-size: .88rem; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+    ul { margin: 0; padding-left: 1.2em; }
+    li { margin-bottom: 8px; }
+    li::marker { color: var(--acento); }
+    details { margin-top: 12px; border: 1px solid var(--linea); border-radius: 10px; padding: 13px 18px; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 16px 0 8px; }
+    code { display: block; overflow-wrap: anywhere; font: .9rem/1.5 ui-monospace, monospace; color: var(--apagado); margin-bottom: 8px; }
+    .compartir { margin-top: 16px; }
+    footer { margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--linea); color: var(--apagado); font-size: .94rem; }
+    main p a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="marca" href="index.html"><img src="assets/brand/ravero-wordmark.png" alt="Ravero"></a>
+
+    <h1>Ayuda a que Ravero siga sonando</h1>
+    <p>Ravero compone música mientras la escuchas. Es gratis, sin cuenta y sin anuncios.</p>
+    <p class="suave">Es un proyecto de Código Despierto, que crea software y contenidos abiertos. Tu apoyo hace posible mantenerlos en marcha y crear los siguientes. Cualquier cantidad ayuda, y si no puedes, no pasa nada: dale al play igual.</p>
+
+    <div class="acciones">
+      <a class="boton principal" href="https://ko-fi.com/codigodespierto" target="_blank" rel="noopener">Apoyar en Ko-fi<small>Una vez o cada mes</small></a>
+      <a class="boton" href="https://www.paypal.com/paypalme/codigodespierto" target="_blank" rel="noopener">Apoyar con PayPal</a>
+    </div>
+    <details>
+      <summary>Prefiero Bitcoin</summary>
+      <p>Dirección habitual (SegWit)</p>
+      <code id="direccionSegwit">bc1qjnva46wy92ldhsv4w0j26jmu8c5wm5cxvgdfd7</code>
+      <button class="boton" type="button" data-copia="direccionSegwit">Copiar dirección</button>
+      <p>Dirección Taproot</p>
+      <code id="direccionTaproot">bc1p29l9vjelerljlwhg6dhr0uldldus4zgn8vjaecer0spj7273d7rss4gnyk</code>
+      <button class="boton" type="button" data-copia="direccionTaproot">Copiar dirección</button>
+    </details>
+
+    <h2>Para qué sirve</h2>
+    <ul>
+      <li>Dedicar tiempo a Ravero: estilos, instrumentos y mejoras.</li>
+      <li>Crear nuevas herramientas con la misma idea.</li>
+      <li>Que pueda sumarse más gente.</li>
+      <li>Mantenerlo todo abierto y en marcha.</li>
+    </ul>
+
+    <h2>Otros proyectos</h2>
+    <p><a href="https://coleccion-nuevo-ser.gailu.net/" target="_blank" rel="noopener">Colección Nuevo Ser</a>: una biblioteca interactiva sobre conciencia, filosofía y transformación social, creada entre humano e IA.</p>
+
+    <h2>También ayuda, y no cuesta nada</h2>
+    <p>Pásaselo a alguien a quien le vaya a gustar. Es como más crece Ravero.</p>
+    <button class="boton compartir" type="button" id="compartir">Compartir Ravero</button>
+
+    <footer>
+      <p>Gracias por estar al otro lado. Código Despierto.</p>
+      <p>Las aportaciones son voluntarias y no desbloquean nada: Ravero es igual para todos. <a href="legal.html">Legal y licencias</a></p>
+    </footer>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      function confirmarEn(boton, texto) {
+        const textoOriginal = boton.dataset.texto || (boton.dataset.texto = boton.textContent);
+        boton.textContent = texto;
+        setTimeout(() => { boton.textContent = textoOriginal; }, 2500);
+      }
+      async function copiar(texto, boton, aviso) {
+        try { await navigator.clipboard.writeText(texto); confirmarEn(boton, aviso); }
+        catch (error) { console.warn('[apoyar] copiar:', error); confirmarEn(boton, 'No se ha podido copiar'); }
+      }
+      for (const boton of document.querySelectorAll('[data-copia]')) {
+        boton.addEventListener('click', () => copiar(document.getElementById(boton.dataset.copia).textContent.trim(), boton, 'Copiada'));
+      }
+      const botonCompartir = document.getElementById('compartir');
+      botonCompartir.addEventListener('click', async () => {
+        const direccion = new URL('./', document.baseURI).href;
+        if (!navigator.share) return copiar(direccion, botonCompartir, 'Enlace copiado');
+        try { await navigator.share({ title: 'Ravero', text: 'Eliges un estilo y Ravero compone la música mientras suena.', url: direccion }); }
+        catch (error) { if (error.name !== 'AbortError') copiar(direccion, botonCompartir, 'Enlace copiado'); }
+        return undefined;
+      });
+    })();
+  </script>
+  <script src="menu-ravero.js" defer></script>
+</body>
+</html>

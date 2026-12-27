@@ -1,0 +1,22 @@
+{
+  "generado": "2026-09-25T02:30:35.774Z",
+  "motor": "node --como-la-app",
+  "canciones": [
+    {
+      "clave": "rock",
+      "nombre": "Rock",
+      "genero": "rock",
+      "cara": "powerpop",
+      "bpm": 117,
+      "escala": "major"
+    },
+    {
+      "clave": "flamenco",
+      "nombre": "Flamenco",
+      "genero": "flamenco",
+      "cara": "fandango",
+      "bpm": 81,
+      "escala": "phrygian"
+    }
+  ]
+}

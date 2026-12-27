@@ -1,0 +1,231 @@
+{
+  "name": "guitar-kar-jazz",
+  "license": "CC0 1.0 — Karoryfer Shinyguitar",
+  "source": "github.com/sfzinstruments/karoryfer.shinyguitar (LICENSE CC0 en assets/multisamples/raw/karoryfer-shinyguitar/Shinyguitar/LICENSE)",
+  "rootMidi": 63,
+  "velocityLayers": true,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/db2_vl4_rr1_2.flac",
+      "midi": 37,
+      "midiHigh": 38,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_39d.flac",
+      "midi": 39,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 39,
+      "centsDeAfinacion": 5.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/e2_vl4_rr1_2.flac",
+      "midi": 40,
+      "midiHigh": 41,
+      "velLow": 97,
+      "velHigh": 127,
+      "centsDeAfinacion": 5.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/gb2_vl4_rr1_2.flac",
+      "midi": 42,
+      "midiHigh": 43,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_44d.flac",
+      "midi": 44,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/a2_vl4_rr1_2.flac",
+      "midi": 45,
+      "midiHigh": 46,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_47d.flac",
+      "midi": 47,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/c3_vl4_rr1_2.flac",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_50d.flac",
+      "midi": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 50,
+      "centsDeAfinacion": -8.0
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/eb3_vl4_rr1_2.flac",
+      "midi": 51,
+      "midiHigh": 52,
+      "velLow": 97,
+      "velHigh": 127,
+      "centsDeAfinacion": -8.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_53d.flac",
+      "midi": 53,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 53
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/gb3_vl4_rr1_2.flac",
+      "midi": 54,
+      "midiHigh": 55,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_56d.flac",
+      "midi": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/a3_vl4_rr1_2.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_59d.flac",
+      "midi": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 60
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_61d.flac",
+      "midi": 61,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 62
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/eb4_vl4_rr1_2.flac",
+      "midi": 63,
+      "midiHigh": 64,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_65d.flac",
+      "midi": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/gb4_vl4_rr1_2.flac",
+      "midi": 66,
+      "midiHigh": 67,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_68d.flac",
+      "midi": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/a4_vl4_rr1_2.flac",
+      "midi": 69,
+      "midiHigh": 70,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_71d.flac",
+      "midi": 71,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/c5_vl4_rr1_2.flac",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/eb5_vl4_rr1_2.flac",
+      "midi": 75,
+      "midiHigh": 76,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_77d.flac",
+      "midi": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 77
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/gb5_vl4_rr1_2.flac",
+      "midi": 78,
+      "midiHigh": 79,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_80d.flac",
+      "midi": 80,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/a5_vl4_rr1_2.flac",
+      "midi": 81,
+      "midiHigh": 82,
+      "velLow": 97,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/guitar-kar-jazz_83d.flac",
+      "midi": 83,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/guitar-kar-jazz/c6_vl4_rr1_2.flac",
+      "midi": 84,
+      "midiHigh": 84,
+      "velLow": 97,
+      "velHigh": 127
+    }
+  ],
+  "__nota": "Densificado 15 zonas via rubberband (densify-bank.py, hueco-max 2)."
+}

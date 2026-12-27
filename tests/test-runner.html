@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON GRID MIXER - Test Runner</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      padding: 20px;
+      margin: 0;
+    }
+    h1 { color: #00d4ff; margin-bottom: 10px; }
+    .test-suite {
+      background: #16213e;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+    .test-suite h2 {
+      color: #ff9800;
+      margin: 0 0 10px 0;
+      font-size: 1.1em;
+    }
+    .test {
+      padding: 8px 12px;
+      margin: 5px 0;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .test.pass { background: rgba(76, 175, 80, 0.2); border-left: 3px solid #4caf50; }
+    .test.fail { background: rgba(244, 67, 54, 0.2); border-left: 3px solid #f44336; }
+    .test.pending { background: rgba(255, 152, 0, 0.2); border-left: 3px solid #ff9800; }
+    .status { font-weight: bold; }
+    .pass .status { color: #4caf50; }
+    .fail .status { color: #f44336; }
+    .pending .status { color: #ff9800; }
+    .summary {
+      background: #0f3460;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+    .summary span { margin-right: 20px; }
+    .summary .passed { color: #4caf50; }
+    .summary .failed { color: #f44336; }
+    .error-details {
+      font-size: 0.85em;
+      color: #ff6b6b;
+      margin-top: 5px;
+      padding-left: 15px;
+    }
+    button {
+      background: #00d4ff;
+      color: #1a1a2e;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    button:hover { background: #00a8cc; }
+    #output {
+      background: #0a0a15;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-family: monospace;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>NEON GRID MIXER - Test Runner</h1>
+  <p>Tests de verificacion para modulos del sistema</p>
+
+  <button onclick="runAllTests()">Ejecutar Todos los Tests</button>
+  <button onclick="clearResults()">Limpiar</button>
+
+  <div id="results"></div>
+  <div id="summary" class="summary" style="display:none;"></div>
+  <div id="output"></div>
+
+  <!-- Cargar modulos a testear -->
+  <script src="../src/core/musical-motifs.js"></script>
+  <script src="../src/core/creativity-engine.js"></script>
+  <script src="../src/core/enhanced-markov.js"></script>
+  <script src="../src/core/genetic-patterns.js"></script>
+
+  <script>
+    // Framework de tests simple
+    const testResults = { passed: 0, failed: 0, tests: [] };
+
+    function log(message) {
+      const output = document.getElementById('output');
+      output.innerHTML += message + '<br>';
+      console.log(message);
+    }
+
+    function assert(condition, message) {
+      if (!condition) throw new Error(message || 'Assertion failed');
+    }
+
+    function assertEqual(actual, expected, message) {
+      if (actual !== expected) {
+        throw new Error(`${message || 'Assertion failed'}: expected ${expected}, got ${actual}`);
+      }
+    }
+
+    function assertType(value, type, message) {
+      if (typeof value !== type) {
+        throw new Error(`${message || 'Type assertion failed'}: expected ${type}, got ${typeof value}`);
+      }
+    }
+
+    function assertArray(value, message) {
+      if (!Array.isArray(value)) {
+        throw new Error(`${message || 'Array assertion failed'}: value is not an array`);
+      }
+    }
+
+    async function runTest(name, testFn) {
+      const result = { name, status: 'pending', error: null };
+      try {
+        await testFn();
+        result.status = 'pass';
+        testResults.passed++;
+        log(`✓ ${name}`);
+      } catch (error) {
+        result.status = 'fail';
+        result.error = error.message;
+        testResults.failed++;
+        log(`✗ ${name}: ${error.message}`);
+      }
+      testResults.tests.push(result);
+      return result;
+    }
+
+    function renderResults() {
+      const container = document.getElementById('results');
+      const suites = {};
+
+      testResults.tests.forEach(test => {
+        const suiteName = test.name.split(':')[0] || 'General';
+        if (!suites[suiteName]) suites[suiteName] = [];
+        suites[suiteName].push(test);
+      });
+
+      let html = '';
+      for (const [suite, tests] of Object.entries(suites)) {
+        html += `<div class="test-suite"><h2>${suite}</h2>`;
+        tests.forEach(test => {
+          const testName = test.name.includes(':') ? test.name.split(':').slice(1).join(':') : test.name;
+          html += `<div class="test ${test.status}">
+            <span>${testName}</span>
+            <span class="status">${test.status === 'pass' ? 'PASS' : 'FAIL'}</span>
+          </div>`;
+          if (test.error) {
+            html += `<div class="error-details">${test.error}</div>`;
+          }
+        });
+        html += '</div>';
+      }
+      container.innerHTML = html;
+
+      const summary = document.getElementById('summary');
+      summary.style.display = 'block';
+      summary.innerHTML = `
+        <span class="passed">Pasados: ${testResults.passed}</span>
+        <span class="failed">Fallidos: ${testResults.failed}</span>
+        <span>Total: ${testResults.tests.length}</span>
+      `;
+    }
+
+    function clearResults() {
+      testResults.passed = 0;
+      testResults.failed = 0;
+      testResults.tests = [];
+      document.getElementById('results').innerHTML = '';
+      document.getElementById('summary').style.display = 'none';
+      document.getElementById('output').innerHTML = '';
+    }
+
+    // ============================================
+    // TESTS: MusicalMotifs
+    // ============================================
+
+    async function testMusicalMotifs() {
+      await runTest('MusicalMotifs: Modulo cargado', () => {
+        assert(typeof window.MusicalMotifs !== 'undefined', 'MusicalMotifs no esta definido');
+      });
+
+      await runTest('MusicalMotifs: generateMotif existe', () => {
+        assertType(window.MusicalMotifs?.generateMotif, 'function', 'generateMotif no es funcion');
+      });
+
+      await runTest('MusicalMotifs: generateMotif retorna objeto valido', () => {
+        const motif = window.MusicalMotifs.generateMotif([0, 2, 4, 5, 7, 9, 11], { length: 4 });
+        assert(motif !== null && typeof motif === 'object', 'motif no es objeto');
+        assertArray(motif.notes, 'motif.notes no es array');
+        assert(motif.notes.length > 0, 'motif.notes esta vacio');
+      });
+
+      await runTest('MusicalMotifs: generateGenreMotif funciona', () => {
+        const motif = window.MusicalMotifs.generateGenreMotif('techno', [0, 2, 4, 5, 7, 9, 11], 0.5);
+        assert(motif !== null, 'motif es null');
+        assertArray(motif.notes, 'motif.notes no es array');
+      });
+
+      await runTest('MusicalMotifs: transpose funciona', () => {
+        const motif = window.MusicalMotifs.generateMotif([0, 2, 4, 5, 7, 9, 11], { length: 4 });
+        const transposed = motif.transpose(5);
+        assert(transposed !== null, 'transposed es null');
+        assert(transposed.notes[0] !== motif.notes[0], 'notas no cambiaron');
+      });
+
+      await runTest('MusicalMotifs: invert funciona', () => {
+        const motif = window.MusicalMotifs.generateMotif([0, 2, 4, 5, 7, 9, 11], { length: 4 });
+        const inverted = motif.invert();
+        assert(inverted !== null, 'inverted es null');
+        assertArray(inverted.notes, 'inverted.notes no es array');
+      });
+
+      await runTest('MusicalMotifs: retrograde funciona', () => {
+        const motif = window.MusicalMotifs.generateMotif([0, 2, 4, 5, 7, 9, 11], { length: 4 });
+        const retrograde = motif.retrograde();
+        assert(retrograde !== null, 'retrograde es null');
+        assertEqual(retrograde.notes.length, motif.notes.length, 'longitud diferente');
+      });
+
+      await runTest('MusicalMotifs: autoDjMotifHook existe', () => {
+        assertType(window.MusicalMotifs?.autoDjMotifHook, 'function', 'autoDjMotifHook no es funcion');
+      });
+    }
+
+    // ============================================
+    // TESTS: CreativityEngine
+    // ============================================
+
+    async function testCreativityEngine() {
+      await runTest('CreativityEngine: Modulo cargado', () => {
+        assert(typeof window.CreativityEngine !== 'undefined', 'CreativityEngine no esta definido');
+      });
+
+      await runTest('CreativityEngine: autoDjCreativityHook existe', () => {
+        assertType(window.CreativityEngine?.autoDjCreativityHook, 'function', 'autoDjCreativityHook no es funcion');
+      });
+
+      await runTest('CreativityEngine: enable/disable funcionan', () => {
+        assertType(window.CreativityEngine?.enable, 'function', 'enable no es funcion');
+        assertType(window.CreativityEngine?.disable, 'function', 'disable no es funcion');
+        window.CreativityEngine.enable();
+        const state = window.CreativityEngine.getState();
+        assertEqual(state.enabled, true, 'no se habilito');
+        window.CreativityEngine.disable();
+        const state2 = window.CreativityEngine.getState();
+        assertEqual(state2.enabled, false, 'no se deshabilito');
+      });
+
+      await runTest('CreativityEngine: isSystemAvailable funciona', () => {
+        assertType(window.CreativityEngine?.isSystemAvailable, 'function', 'isSystemAvailable no es funcion');
+        // Deberia detectar que MusicalMotifs esta disponible
+        const motifsAvailable = window.CreativityEngine.isSystemAvailable('motifs');
+        assertEqual(motifsAvailable, true, 'no detecta MusicalMotifs');
+      });
+
+      await runTest('CreativityEngine: getCreativityEngineInfo retorna objeto', () => {
+        const info = window.CreativityEngine.getCreativityEngineInfo();
+        assert(info !== null && typeof info === 'object', 'info no es objeto');
+        assert('enabled' in info, 'falta enabled');
+        assert('creativityScore' in info, 'falta creativityScore');
+      });
+    }
+
+    // ============================================
+    // TESTS: EnhancedMarkov
+    // ============================================
+
+    async function testEnhancedMarkov() {
+      await runTest('EnhancedMarkov: Modulo cargado', () => {
+        assert(typeof window.EnhancedMarkov !== 'undefined', 'EnhancedMarkov no esta definido');
+      });
+
+      await runTest('EnhancedMarkov: trainFromPattern existe', () => {
+        assertType(window.EnhancedMarkov?.trainFromPattern, 'function', 'trainFromPattern no es funcion');
+      });
+
+      await runTest('EnhancedMarkov: generatePattern existe', () => {
+        assertType(window.EnhancedMarkov?.generatePattern, 'function', 'generatePattern no es funcion');
+      });
+
+      await runTest('EnhancedMarkov: entrenar y generar funciona', () => {
+        const testPattern = [1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0];
+        window.EnhancedMarkov.trainFromPattern('test-track', testPattern, 'techno');
+        const generated = window.EnhancedMarkov.generatePattern('test-track', 16, 'techno');
+        assertArray(generated, 'generated no es array');
+        assertEqual(generated.length, 16, 'longitud incorrecta');
+      });
+    }
+
+    // ============================================
+    // TESTS: EnergyCurve
+    // ============================================
+
+    async function testEnergyCurve() {
+      await runTest('EnergyCurve: Modulo cargado', () => {
+        assert(typeof window.EnergyCurve !== 'undefined', 'EnergyCurve no esta definido');
+      });
+
+      await runTest('EnergyCurve: getEnergyAtTime existe', () => {
+        assertType(window.EnergyCurve?.getEnergyAtTime, 'function', 'getEnergyAtTime no es funcion');
+      });
+
+      await runTest('EnergyCurve: startEnergySession existe', () => {
+        assertType(window.EnergyCurve?.startEnergySession, 'function', 'startEnergySession no es funcion');
+      });
+
+      await runTest('EnergyCurve: getEnergyAtTime retorna numero', () => {
+        const energy = window.EnergyCurve.getEnergyAtTime(0.5);
+        assertType(energy, 'number', 'energia no es numero');
+        assert(energy >= 0 && energy <= 1, 'energia fuera de rango 0-1');
+      });
+    }
+
+    // ============================================
+    // TESTS: GeneticPatterns
+    // ============================================
+
+    async function testGeneticPatterns() {
+      await runTest('GeneticPatterns: Modulo cargado', () => {
+        assert(typeof window.GeneticPatterns !== 'undefined', 'GeneticPatterns no esta definido');
+      });
+
+      await runTest('GeneticPatterns: evolvePattern existe', () => {
+        assertType(window.GeneticPatterns?.evolvePattern, 'function', 'evolvePattern no es funcion');
+      });
+
+      await runTest('GeneticPatterns: crossover existe', () => {
+        assertType(window.GeneticPatterns?.crossover, 'function', 'crossover no es funcion');
+      });
+
+      await runTest('GeneticPatterns: evolvePattern funciona', () => {
+        const pattern = [1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0];
+        const evolved = window.GeneticPatterns.evolvePattern(pattern, 0.1);
+        assertArray(evolved, 'evolved no es array');
+        assertEqual(evolved.length, pattern.length, 'longitud diferente');
+      });
+
+      await runTest('GeneticPatterns: crossover funciona', () => {
+        const parent1 = [1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0];
+        const parent2 = [0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1];
+        const child = window.GeneticPatterns.crossover(parent1, parent2);
+        assertArray(child, 'child no es array');
+        assertEqual(child.length, 16, 'longitud incorrecta');
+      });
+    }
+
+    // ============================================
+    // EJECUTAR TODOS LOS TESTS
+    // ============================================
+
+    async function runAllTests() {
+      clearResults();
+      log('=== Iniciando tests ===');
+      log('');
+
+      await testMusicalMotifs();
+      await testCreativityEngine();
+      await testEnhancedMarkov();
+      await testEnergyCurve();
+      await testGeneticPatterns();
+
+      log('');
+      log(`=== Tests completados: ${testResults.passed} pasados, ${testResults.failed} fallidos ===`);
+
+      renderResults();
+    }
+
+    // Auto-ejecutar al cargar
+    window.addEventListener('load', () => {
+      log('Test runner listo. Haz clic en "Ejecutar Todos los Tests".');
+    });
+  </script>
+</body>
+</html>

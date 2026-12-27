@@ -1,0 +1,158 @@
+{
+  "name": "Trompeta staccato (VSCO-2 CE CC0)",
+  "license": "CC0 1.0 — VSCO-2 CE",
+  "source": "VSCO-2 CE Brass/Trumpet/stac (fuente cruda assets/multisamples/raw/trumpet-vsco, 10/10 nombres en el árbol del repo, 2026-09-07)",
+  "rootMidi": 72,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_F2.wav",
+      "midi": 53,
+      "midiMin": 50,
+      "midiMax": 55,
+      "earOk": true,
+      "midiHigh": 54
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_55d.flac",
+      "midi": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_A2.wav",
+      "midi": 57,
+      "midiMin": 56,
+      "midiMax": 58,
+      "earOk": true,
+      "midiHigh": 58
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_59d.flac",
+      "midi": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_C3.wav",
+      "midi": 60,
+      "midiMin": 59,
+      "midiMax": 61,
+      "earOk": true,
+      "midiHigh": 61,
+      "centsDeAfinacion": 6.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 62
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_Ds3.wav",
+      "midi": 63,
+      "midiMin": 62,
+      "midiMax": 64,
+      "earOk": true,
+      "midiHigh": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_F3.wav",
+      "midi": 65,
+      "midiMin": 65,
+      "midiMax": 66,
+      "earOk": true,
+      "midiHigh": 66
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_G3.wav",
+      "midi": 67,
+      "midiMin": 67,
+      "midiMax": 68,
+      "earOk": true,
+      "midiHigh": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_69d.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_As3.wav",
+      "midi": 70,
+      "midiMin": 69,
+      "midiMax": 72,
+      "earOk": true,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_72d.flac",
+      "midi": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 73
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_D4.wav",
+      "midi": 74,
+      "midiMin": 73,
+      "midiMax": 75,
+      "midiHigh": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_76d.flac",
+      "midi": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 76,
+      "centsDeAfinacion": 5.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_F4.wav",
+      "midi": 77,
+      "midiMin": 76,
+      "midiMax": 78,
+      "earOk": true,
+      "midiHigh": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_79d.flac",
+      "midi": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 80,
+      "centsDeAfinacion": 5.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_A4.wav",
+      "midi": 81,
+      "midiMin": 79,
+      "midiMax": 82,
+      "earOk": true,
+      "midiHigh": 82
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet-stac_83d.flac",
+      "midi": 83,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/trumpet-stac/trumpet_stac_C5.wav",
+      "midi": 84,
+      "midiMin": 83,
+      "midiMax": 87,
+      "earOk": true,
+      "midiHigh": 84
+    }
+  ],
+  "_source": "VSCO-2 Community Edition, CC0. Trumpet stac v2 (mf), rr1. Para notas CORTAS (articulación por duración): el susvib recortado sonaba 'a pato'.",
+  "__nota": "Densificado 8 zonas via rubberband (densify-bank.py, hueco-max 2)."
+}

@@ -1,0 +1,7 @@
+{
+  "descripcion": "Tracks que el blueprint crea y el mapa del genero NO declara (y que el resolver tampoco resuelve): cogen instrumento del pool y quedan fuera del gobierno armonico del genero. LOS DOS CONOCIDOS SON FALSOS POSITIVOS VERIFICADOS: ingravidez.lead y palimpsesto.lead se asignan por SORTEO en codigo (bloque INGRAVIDEZ_LEAD_SORTEADO de genre-track-instrument-map), no por tabla. Deuda conocida: no bloquea, pero no debe crecer.",
+  "conocidos": [
+    "ingravidez.lead",
+    "palimpsesto.lead"
+  ]
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorador de géneros · Ravero</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+  <script src="idioma-ravero.js" data-textos="web aprender"></script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!--
+  EXPLORADOR DE GÉNEROS (cara de USUARIO)
+  ============================================================================
+  "¿Qué es exactamente el 'balcánico' de esta app, y en qué se diferencia del árabe?" Hoy eso
+  solo se responde escuchando media canción y adivinando. Aquí se ve y se oye en diez segundos.
+  Tercera pata, junto al explorador de instrumentos y el banco de pruebas.
+
+  Todo lo que muestra sale del motor EN VIVO (perfiles, mapa de instrumentos, plantilla de
+  pistas, escala activa). No hay fichas escritas a mano que se queden viejas: si mañana el
+  balcánico cambia de clarinete a oud, esta página lo dice sola.
+
+  Lo que aporta y no tenía ningún sitio:
+   · NOMBRA la escala. El motor guarda [0,2,3,5,7,8,11]; eso no le dice nada a nadie. La tabla
+     de abajo lo traduce a "menor armónica", "frigio", "hijaz"… que es la información que
+     explica de verdad por qué un género suena como suena.
+   · Escuchar el género DE VERDAD: arranca el generador con ese género fijado, no un preview
+     grabado. Es la misma música que hará la app.
+   · El reparto de la banda: qué instrumento toca cada papel, con nombres de persona.
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --fondo: #0f1216; --panel: #171b21; --borde: #262c35; --texto: #e6ecf3;
+    --suave: #97a3b0; --acento: #7cc4ff; --verde: #8ee0a1;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; padding: 1.4rem 1.2rem 4rem; line-height: 1.5; }
+  .envoltura { max-width: 68rem; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 .3rem; }
+  .intro { color: var(--suave); margin: 0 0 1.4rem; max-width: 46rem; }
+  .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .familia { margin-bottom: 1rem; }
+  .familia h2 { font-size: .82rem; color: var(--suave); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 .45rem; font-weight: 600; }
+  .rejilla { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .genero { background: #101419; border: 1px solid var(--borde); border-radius: 8px; padding: .4rem .8rem; cursor: pointer; font-size: .9rem; color: var(--texto); }
+  .genero:hover { border-color: var(--acento); }
+  .genero.activo { background: var(--acento); border-color: var(--acento); color: #08111a; font-weight: 600; }
+  .ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .8rem; }
+  .dato { background: #101419; border: 1px solid var(--borde); border-radius: 8px; padding: .6rem .75rem; }
+  .dato .clave { font-size: .72rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+  .dato .valor { font-size: 1rem; margin-top: .2rem; }
+  .dato .apunte { font-size: .78rem; color: var(--suave); margin-top: .15rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: .3rem; }
+  td, th { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--borde); font-size: .88rem; }
+  th { color: var(--suave); font-weight: 500; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+  button { background: #1d2632; color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; padding: .55rem 1.1rem; font-size: .95rem; }
+  button:hover:not(:disabled) { border-color: var(--acento); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.principal { background: var(--acento); border-color: var(--acento); color: #08111a; font-weight: 600; }
+  .estado { font-size: .85rem; color: var(--suave); }
+  .nota { color: var(--suave); font-size: .82rem; }
+  .estructura { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .3rem; }
+  .fase { background: #101419; border: 1px solid var(--borde); border-radius: 999px; padding: .1rem .7rem; font-size: .8rem; color: var(--suave); }
+  iframe { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; }
+</style>
+</head>
+<body>
+<div class="envoltura">
+
+  <h1>Explorador de géneros</h1>
+  <p class="intro">
+    Los <span id="cuantos">…</span> géneros que sabe tocar el generador: con qué escala, a qué tempo,
+    qué instrumentos toca cada papel — y sonando de verdad, no un ejemplo grabado.
+  </p>
+
+  <div class="panel" id="listado"></div>
+
+  <div class="panel">
+    <div style="display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-bottom:.9rem">
+      <button id="escuchar" class="principal">▶ Escuchar este género</button>
+      <button id="parar" disabled>Parar</button>
+      <span class="estado" id="estado">Elige un género y dale a escuchar</span>
+    </div>
+    <div class="ficha" id="ficha"></div>
+  </div>
+
+  <div class="panel">
+    <div class="nota" style="margin-bottom:.4rem"><b>El reparto</b> — qué instrumento toca cada papel en este género.</div>
+    <div id="reparto"></div>
+  </div>
+
+  <p class="nota">
+    ¿Quieres oír un instrumento suelto en varios géneros?
+    <a href="explorador-instrumentos.html" style="color:var(--acento)">Explorador de instrumentos</a>
+    · <a href="index.html" style="color:var(--acento)">Abrir la mesa de mezclas</a>
+  </p>
+
+</div>
+
+<iframe id="motor" src="index.html" title="motor de audio"></iframe>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  let W = null;
+  let generoActivo = 'balkan';
+  let sonando = false;
+
+  const GENEROS_BONITOS = {
+    classical: 'Clásica', orchestral: 'Orquestal', cinematic: 'Cinematográfica', jazz: 'Jazz',
+    blues: 'Blues', rock: 'Rock', hardrock: 'Hard rock', metal: 'Metal', punk: 'Punk',
+    grunge: 'Grunge', funk: 'Funk', funkrock: 'Funk rock', soul: 'Soul', pop: 'Pop',
+    reggae: 'Reggae', ska: 'Ska', raggamuffin: 'Raggamuffin', salsa: 'Salsa', latin: 'Latina',
+    bossanova: 'Bossa nova', flamenco: 'Flamenco', celtic: 'Atlántica', arabic: 'Árabe',
+    indian: 'Indio', balkan: 'Balcánico', balkanbeats: 'Balkan beats', gypsyswing: 'Swing gitano',
+    asiandub: 'Asian dub', world: 'Música del mundo', nativeamerican: 'Nativo americano',
+    ambient: 'Ambiental', newage: 'New age', chillout: 'Chill out', lofi: 'Lo-fi',
+    ingravidez: 'Ingravidez', sueno: 'Sueño', orbita: 'Órbita',
+    techno: 'Techno', hardtechno: 'Hard techno', minimal: 'Minimal', techhouse: 'Tech house',
+    house: 'House', deephouse: 'Deep house', trance: 'Trance', psytrance: 'Psytrance', goa: 'Goa',
+    acid: 'Acid', edm: 'EDM', dubstep: 'Dubstep', drumandbass: "Drum'n'bass", jungle: 'Jungle',
+    breakbeat: 'Breakbeat', gabber: 'Gabber', hardcore: 'Hardcore', industrial: 'Industrial',
+    dark: 'Dark', synthwave: 'Synthwave', disco: 'Disco', country: 'Country', gospel: 'Gospel',
+    rnb: 'R&B', hiphop: 'Hip hop', trap: 'Trap', drill: 'Drill', reggaeton: 'Reguetón',
+    afrobeats: 'Afrobeats', middleeastern: 'Oriente medio', mixed: 'Mezcla libre',
+  };
+  const bonito = (g) => GENEROS_BONITOS[g] || g.replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const FAMILIAS_BONITAS = {
+    band: 'Banda', electronic: 'Electrónica', world: 'Del mundo', urban: 'Urbana',
+    orchestral: 'Orquestal', ambient: 'Atmosférica', other: 'Otros',
+  };
+
+  // ── Poner NOMBRE a la escala ──────────────────────────────────────────────
+  // El motor guarda intervalos ([0,2,3,5,7,8,11]); un usuario no saca nada de eso. Traducirlo
+  // es la diferencia entre un dato y una explicación: "menor armónica" ya dice por qué el
+  // balcánico suena a lo que suena.
+  // El motor declara la escala de cada género POR NOMBRE en el perfil de melodía
+  // (preferredScales), y syncAutoComposerGenreScale usa la primera. Esa es la fuente: leer
+  // getAutoComposerScaleIntervals justo después de cambiar de género devolvía la del género
+  // ANTERIOR (la escala viva se sincroniza con retardo) — el blues salía como "Bhairav" y el
+  // flamenco como "blues". Y deducirla de los intervalos del perfil tampoco vale: la mayoría
+  // de géneros no declara `intervals`.
+  const ESCALAS_ES = {
+    major: ['Mayor', 'la escala alegre de toda la vida'],
+    minor: ['Menor natural', 'la menor más común: seria, sin dramatismo'],
+    harmonicMinor: ['Menor armónica', 'la sensible sube: el color del este de Europa'],
+    melodicMinor: ['Menor melódica', 'menor que sube brillante; muy de jazz'],
+    dorian: ['Dórico', 'menor con la 6ª mayor: menos triste, muy de folk y jazz modal'],
+    phrygian: ['Frigio', 'la 2ª bajada: el sonido español y andaluz'],
+    lydian: ['Lidio', 'mayor con la 4ª subida: flotante, de banda sonora'],
+    mixolydian: ['Mixolidio', 'mayor con la 7ª bajada: blues, rock y celta'],
+    locrian: ['Locrio', 'inestable por naturaleza; se usa de paso'],
+    minorPentatonic: ['Pentatónica menor', 'cinco notas: la escala del blues y del rock de guitarra'],
+    majorPentatonic: ['Pentatónica mayor', 'cinco notas sin roces: folk y música oriental'],
+    pentatonic: ['Pentatónica', 'cinco notas, sin semitonos que rocen'],
+    blues: ['Blues', 'pentatónica menor más la nota "azul"'],
+    arabic: ['Árabe (hijaz)', 'la 2ª bajada y el salto de segunda aumentada: el color de maqam'],
+    hungarian: ['Húngara', 'dos segundas aumentadas: el color gitano más marcado'],
+    japanese: ['Japonesa', 'muy pocas notas y un semitono grave'],
+    wholeTone: ['Tonos enteros', 'sin centro tonal: sensación de flotar'],
+    chromatic: ['Cromática', 'las doce notas: sin escala que limite'],
+  };
+  function escalaDelGenero(genero) {
+    const perfiles = (W && W.AUTO_COMPOSER_MELODY_PROFILES) || {};
+    const lista = (perfiles[genero] || {}).preferredScales;
+    if (!Array.isArray(lista) || !lista.length) return null;   // sin declarar: no inventamos
+    const traducida = ESCALAS_ES[lista[0]];
+    // Deduplicadas y como mucho dos: la lista cruda repite entradas y una ristra de seis
+    // escalas no informa, abruma.
+    const alternativas = [...new Set(lista.slice(1).map((e) => (ESCALAS_ES[e] || [e])[0]))]
+      .filter((e) => e && e !== (ESCALAS_ES[lista[0]] || [lista[0]])[0]).slice(0, 2);
+    return {
+      nombre: traducida ? traducida[0] : lista[0],
+      apunte: (traducida ? traducida[1] : '')
+        + (alternativas.length ? (traducida ? ' · también ' : 'también ') + alternativas.join(', ') : ''),
+    };
+  }
+
+  const NOMBRES_INSTRUMENTO = {
+    violin: 'Violín', viola: 'Viola', cello: 'Violonchelo', 'double-bass': 'Contrabajo',
+    'upright-bass': 'Contrabajo', 'strings-ensemble': 'Sección de cuerdas',
+    'guitar-electric': 'Guitarra eléctrica', 'guitar-electric-clean': 'Guitarra limpia',
+    'guitar-electric-jazz': 'Guitarra de jazz', 'guitar-spanish': 'Guitarra española',
+    'guitar-classical': 'Guitarra clásica', 'guitar-flamenca': 'Guitarra flamenca',
+    'bass-electric': 'Bajo eléctrico', trumpet: 'Trompeta', trombone: 'Trombón', tuba: 'Tuba',
+    'french-horn': 'Trompa', sax: 'Saxofón', 'sax-tenor': 'Saxofón tenor', clarinet: 'Clarinete',
+    flute: 'Flauta', 'transverse-flute': 'Flauta travesera', ney: 'Ney', bagpipe: 'Gaita',
+    'piano-acoustic': 'Piano', rhodes: 'Piano eléctrico', organ: 'Órgano', accordion: 'Acordeón',
+    harmonium: 'Armonio', harp: 'Arpa', 'folk-harp': 'Arpa celta', oud: 'Oúd', saz: 'Saz',
+    qanun: 'Qanún', ukulele: 'Ukelele', marimba: 'Marimba', vibraphone: 'Vibráfono',
+    'fm-piano': 'Piano FM', sub: 'Bajo sintetizado', reese: 'Bajo Reese', pad: 'Colchón',
+    lead: 'Sintetizador solista', pluck: 'Pluck', supersaw: 'Supersaw',
+  };
+  const instrumentoBonito = (id) => NOMBRES_INSTRUMENTO[id]
+    || String(id).replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const PAPELES = {
+    lead: 'Solista', guitar_lead: 'Guitarra solista', guitar_rhythm: 'Guitarra rítmica',
+    chords: 'Armonía', keys: 'Teclado', pad: 'Colchón', bass: 'Bajo', strings: 'Cuerdas',
+    brass: 'Metales', winds: 'Vientos', arp: 'Arpegios', flute: 'Flauta', organ: 'Órgano',
+    instrument: 'Melodía', stab: 'Acordes cortos', synth_stab: 'Acordes cortos',
+    synth_pad: 'Colchón sintético', oud_backing: 'Oúd de acompañamiento',
+  };
+
+  // ── Listado ───────────────────────────────────────────────────────────────
+  function poblar() {
+    W = $('motor').contentWindow;
+    const mapa = (W && W.GENRE_TRACK_INSTRUMENTS) || {};
+    const generos = Object.keys(mapa);
+    if (!generos.length) { setTimeout(poblar, 700); return; }
+    $('cuantos').textContent = generos.length;
+
+    const porFamilia = new Map();
+    for (const g of generos) {
+      let f = 'other';
+      try { if (typeof W.getGenreFamily === 'function') f = W.getGenreFamily(g) || 'other'; } catch (_e) {}
+      if (!porFamilia.has(f)) porFamilia.set(f, []);
+      porFamilia.get(f).push(g);
+    }
+    const cont = $('listado');
+    cont.innerHTML = '';
+    for (const [familia, lista] of [...porFamilia.entries()].sort((a, b) => b[1].length - a[1].length)) {
+      const bloque = document.createElement('div');
+      bloque.className = 'familia';
+      bloque.innerHTML = `<h2>${FAMILIAS_BONITAS[familia] || familia}</h2>`;
+      const rejilla = document.createElement('div');
+      rejilla.className = 'rejilla';
+      for (const g of lista.sort((a, b) => bonito(a).localeCompare(bonito(b), 'es'))) {
+        const b = document.createElement('button');
+        b.className = 'genero';
+        b.textContent = bonito(g);
+        b.dataset.genero = g;
+        b.addEventListener('click', () => seleccionar(g));
+        rejilla.appendChild(b);
+      }
+      bloque.appendChild(rejilla);
+      cont.appendChild(bloque);
+    }
+    seleccionar(generos.includes('balkan') ? 'balkan' : generos[0]);
+  }
+
+  function seleccionar(genero) {
+    generoActivo = genero;
+    for (const b of document.querySelectorAll('.genero')) b.classList.toggle('activo', b.dataset.genero === genero);
+    // Fijar el género en el motor para poder leer su escala VIVA (la que usaría el compositor).
+    try {
+      if (typeof W.setAutoComposerGenre === 'function') W.setAutoComposerGenre(genero, { apply: true });
+      if (W.state) { W.state.autoComposerGenreManualLock = true; W.state.autoComposerLockedGenre = genero; }
+    } catch (_e) {}
+    pintarFicha();
+  }
+
+  function pintarFicha() {
+    const g = generoActivo;
+    const perfil = ((W && W.AUTO_COMPOSER_GENRE_PROFILES) || {})[g] || {};
+    const tempos = ((W && W.AUTO_COMPOSER_GENRE_TEMPOS) || {})[g] || {};
+    let familia = 'other';
+    try { if (typeof W.getGenreFamily === 'function') familia = W.getGenreFamily(g) || 'other'; } catch (_e) {}
+
+    const escala = escalaDelGenero(g);
+
+    const bpmMin = tempos.min || perfil.bpmMin;
+    const bpmMax = tempos.max || perfil.bpmMax;
+    const tempoTxt = (bpmMin && bpmMax) ? `${bpmMin}–${bpmMax}` : (bpmMin || bpmMax || '—');
+    const rapidez = bpmMin ? (bpmMax < 95 ? 'lento' : (bpmMin > 140 ? 'rápido' : 'medio')) : '';
+
+    let pistas = [];
+    try {
+      const plan = typeof W.getAutoDjComposerTrackBlueprints === 'function' ? W.getAutoDjComposerTrackBlueprints(g) : null;
+      pistas = (Array.isArray(plan) ? plan : (plan && plan.tracks) || []).map((t) => t.id || t);
+    } catch (_e) {}
+
+    $('ficha').innerHTML = [
+      ['Género', bonito(g), FAMILIAS_BONITAS[familia] || familia],
+      ['Tempo', tempoTxt + ' BPM', rapidez],
+      ['Escala', escala ? escala.nombre : 'según la canción',
+       escala ? escala.apunte : 'este género no fija una escala: cada canción elige la suya'],
+      ['Capas', pistas.length ? pistas.length + ' pistas' : '—', pistas.length ? 'sin contar la batería' : ''],
+    ].map(([k, v, apunte]) => `<div class="dato"><div class="clave">${k}</div><div class="valor">${v}</div>`
+      + (apunte ? `<div class="apunte">${apunte}</div>` : '') + '</div>').join('');
+
+    // Reparto: el instrumento de cada papel, con nombre humano.
+    const mapa = ((W && W.GENRE_TRACK_INSTRUMENTS) || {})[g] || {};
+    const filas = Object.entries(mapa)
+      .filter(([, banco]) => typeof banco === 'string' && banco)
+      .map(([papel, banco]) => `<tr><td>${PAPELES[papel] || papel}</td><td>${instrumentoBonito(banco)}</td></tr>`)
+      .join('');
+    $('reparto').innerHTML = filas
+      ? `<table><tr><th>Papel</th><th>Instrumento</th></tr>${filas}</table>`
+      : '<div class="nota">Este género usa sonidos sintetizados que se sortean en cada canción, '
+        + 'así que no tiene un reparto fijo de instrumentos.</div>';
+  }
+
+  // ── Escuchar de verdad ────────────────────────────────────────────────────
+  $('escuchar').addEventListener('click', async () => {
+    $('estado').textContent = 'encendiendo el generador…';
+    try {
+      if (typeof W.setAutoComposerGenre === 'function') W.setAutoComposerGenre(generoActivo, { apply: true });
+      if (W.state) { W.state.autoComposerGenreManualLock = true; W.state.autoComposerLockedGenre = generoActivo; }
+      if (W.audioCtx && W.audioCtx.state === 'suspended') await W.audioCtx.resume();
+      if (typeof W.setAutoComposerEnabled === 'function') W.setAutoComposerEnabled(true);
+    } catch (e) { $('estado').textContent = 'no se pudo arrancar: ' + e.message; return; }
+    sonando = true;
+    $('parar').disabled = false;
+    // El generador tarda en arrancar (crea el arreglo y carga los bancos del género).
+    const desde = Date.now();
+    const esperar = setInterval(() => {
+      const listo = Boolean(W.state && W.state.playing);
+      const seg = Math.round((Date.now() - desde) / 1000);
+      $('estado').textContent = listo
+        ? '♪ sonando ' + bonito(generoActivo) + ' — cambia de género y volverá a arrancar con el nuevo'
+        : `preparando la canción… (${seg} s; carga los instrumentos del género)`;
+      if (listo || seg > 40) clearInterval(esperar);
+    }, 900);
+  });
+
+  $('parar').addEventListener('click', () => {
+    try {
+      if (typeof W.setAutoComposerEnabled === 'function') W.setAutoComposerEnabled(false);
+      if (typeof W.stopTransport === 'function') W.stopTransport();
+      else if (typeof W.togglePlay === 'function' && W.state && W.state.playing) W.togglePlay();
+    } catch (_e) {}
+    sonando = false;
+    $('parar').disabled = true;
+    $('estado').textContent = 'parado';
+  });
+
+  $('motor').addEventListener('load', () => setTimeout(poblar, 1200));
+  setTimeout(poblar, 2500);
+}());
+</script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

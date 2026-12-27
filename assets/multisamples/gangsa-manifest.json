@@ -1,0 +1,105 @@
+{
+ "name": "Gangsa (gamelan gong kebyar de Bali: pemadé y kantilan, selisir, CC0)",
+ "rootMidi": 81,
+ "license": "CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas (parejas pengumbang/pengisep mezcladas en estéreo: el ombak es de las grabaciones; afinación propia sin corregir): Freesound 249359 (cpolcyn); Freesound 249358 (cpolcyn); Freesound 249361 (cpolcyn); Freesound 249363 (cpolcyn); Freesound 249362 (cpolcyn); Freesound 249367 (cpolcyn); Freesound 249366 (cpolcyn); Freesound 249341 (cpolcyn); Freesound 249340 (cpolcyn); Freesound 249339 (cpolcyn); Freesound 249338 (cpolcyn); Freesound 249345 (cpolcyn); Freesound 249344 (cpolcyn); Freesound 249343 (cpolcyn); Freesound 249342 (cpolcyn); Freesound 249347 (cpolcyn); Freesound 249346 (cpolcyn); Freesound 249350 (cpolcyn); Freesound 249348 (cpolcyn); Freesound 249352 (cpolcyn); Freesound 249357 (cpolcyn); Freesound 249354 (cpolcyn); Freesound 249355 (cpolcyn); Freesound 249351 (cpolcyn); Freesound 249349 (cpolcyn); Freesound 249356 (cpolcyn)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-63.wav",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-68.wav",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-69.wav",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-74.wav",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-75.wav",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-76.wav",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-80.wav",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-81.wav",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-86.wav",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-87.wav",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-88.wav",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-92.wav",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-93.wav",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/gangsa/gangsa-98.wav",
+   "midi": 98,
+   "midiHigh": 98,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ]
+}

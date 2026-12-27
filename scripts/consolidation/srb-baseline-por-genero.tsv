@@ -1,0 +1,22 @@
+# Baseline por genero de AUTO_COMPOSER_SECTION_REAL_BANKS (los 18 generos efectivos ANTES de Fase 2).
+# Formato: GENERO <tab> hash. Tras consolidar+recuperar generos, re-capturar con el mismo
+# snippet (hash djb2 del genero ordenado recursivamente): estos 18 hashes deben coincidir
+# EXACTAMENTE (cero regresion); los generos recuperados (arabic, jazz, funk, etc.) son adiciones.
+acid	1246115197
+afrobeats	1884182219
+drill	1189026971
+drumandbass	2015920920
+dubstep	2795825674
+goa	2010077611
+hardtechno	672490698
+industrial	1381663690
+metal	2452647375
+pop	3105052000
+psytrance	1184529149
+punk	903389257
+reggae	3598903121
+reggaeton	2265302050
+rock	248787771
+ska	3119444551
+synthwave	1226745995
+techno	811368861

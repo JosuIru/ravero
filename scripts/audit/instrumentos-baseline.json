@@ -1,0 +1,10 @@
+{
+  "descripcion": "Deuda conocida de instrumentos (npm run check:instrumentos): cada entrada es una decisión musical que hay que arreglar oyendo. No bloquea; lo que bloquea es una entrada NUEVA o que crezcan los pliegues a mano.",
+  "plieguesAMano": 94,
+  "conocidos": [
+    "FUERA-DE-TESITURA world.lead erhu registro 61-74 erhu 62-93",
+    "PAPEL-AJENO pop.pad bell campana de colchón",
+    "VENTANA-DEL-MOTOR psaltery ventana 69-91 cítara 48-91",
+    "VENTANA-DEL-MOTOR qanun ventana 70-88 qanun 48-91"
+  ]
+}

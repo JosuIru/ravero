@@ -1,0 +1,324 @@
+{
+ "name": "Trompeta staccato (VSCO-2 CE — 2 capas, 2 tomas)",
+ "rootMidi": 67,
+ "velocityLayers": true,
+ "license": "CC0 1.0 — VSCO-2 Community Edition (github.com/sgossner/VSCO-2-CE)",
+ "source": "scripts/build/build-banco-por-nombre.py assets/multisamples/raw/vsco2-ce/Brass/Trumpet/stac",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_53_v0_rr1.flac",
+   "midi": 53,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 63,
+   "centsDeAfinacion": 5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_53_v0_rr2.flac",
+   "midi": 53,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_53_v1_rr1.flac",
+   "midi": 53,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_53_v1_rr2.flac",
+   "midi": 53,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_57_v0_rr1.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_57_v0_rr2.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_57_v1_rr1.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_57_v1_rr2.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_60_v0_rr1.flac",
+   "midi": 60,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_60_v0_rr2.flac",
+   "midi": 60,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 63,
+   "centsDeAfinacion": 11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_60_v1_rr1.flac",
+   "midi": 60,
+   "midiHigh": 62,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": 6.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_60_v1_rr2.flac",
+   "midi": 60,
+   "midiHigh": 62,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_63_v0_rr1.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_63_v0_rr2.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_63_v1_rr1.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_63_v1_rr2.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_65_v0_rr1.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_65_v0_rr2.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 63,
+   "centsDeAfinacion": -5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_65_v1_rr1.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_65_v1_rr2.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_67_v0_rr1.flac",
+   "midi": 67,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_67_v0_rr2.flac",
+   "midi": 67,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_67_v1_rr1.flac",
+   "midi": 67,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_67_v1_rr2.flac",
+   "midi": 67,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_70_v0_rr1.flac",
+   "midi": 70,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_70_v0_rr2.flac",
+   "midi": 70,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_70_v1_rr1.flac",
+   "midi": 70,
+   "midiHigh": 73,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_70_v1_rr2.flac",
+   "midi": 70,
+   "midiHigh": 73,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_74_v0_rr1.flac",
+   "midi": 74,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_74_v0_rr2.flac",
+   "midi": 74,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 63,
+   "centsDeAfinacion": -5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_74_v1_rr1.flac",
+   "midi": 74,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_74_v1_rr2.flac",
+   "midi": 74,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_77_v0_rr1.flac",
+   "midi": 77,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_77_v0_rr2.flac",
+   "midi": 77,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 63,
+   "centsDeAfinacion": 8.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_77_v1_rr1.flac",
+   "midi": 77,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_77_v1_rr2.flac",
+   "midi": 77,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_81_v0_rr1.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_81_v0_rr2.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_81_v1_rr1.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_81_v1_rr2.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_84_v0_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_84_v0_rr2.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_84_v1_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/trumpet-stab-cc0/trumpet-stab-cc0_84_v1_rr2.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 64,
+   "velHigh": 127
+  }
+ ],
+ "__sustituye": "Trompeta staccato (VSCO-2 CE — 2 capas, 2 tomas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04."
+}

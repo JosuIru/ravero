@@ -1,0 +1,166 @@
+{
+  "name": "Celesta (FluidR3, MIT)",
+  "license": "MIT — FluidR3 GM SoundFont (Frank Wen)",
+  "source": "extraído de FluidR3 GM (LICENSE.txt en assets/multisamples/ready-lite/celesta-gm/), horneado por scripts/audit/bake-gm-loops.py",
+  "__licencia": "FluidR3 GM por Frank Wen, licencia MIT (ver LICENSE.txt del banco). Alturas tomadas de los GENERADORES del soundfont, no de los nombres.",
+  "rootMidi": 78,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_54.flac",
+      "midi": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 55
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_56d.flac",
+      "midi": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 57
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_58d.flac",
+      "midi": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_60.flac",
+      "midi": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 61
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_64d.flac",
+      "midi": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_66.flac",
+      "midi": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 67
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_68d.flac",
+      "midi": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_70d.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_72.flac",
+      "midi": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 73
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_76d.flac",
+      "midi": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 77
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_78.flac",
+      "midi": 78,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 79
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_80d.flac",
+      "midi": 80,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 81
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_82d.flac",
+      "midi": 82,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_84.flac",
+      "midi": 84,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 85
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 87
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_88d.flac",
+      "midi": 88,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 89
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_90.flac",
+      "midi": 90,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 91
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_92d.flac",
+      "midi": 92,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 93
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta/celesta_94d.flac",
+      "midi": 94,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/celesta-baked/celesta_96.flac",
+      "midi": 96,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 96
+    }
+  ],
+  "__nota": "Densificado 7 zonas via rubberband (densify-bank.py, hueco-max 3). Densificado 14 zonas via rubberband (densify-bank.py, hueco-max 2).",
+  "__horneado": "2026-08-13: loop points del SF2 + decaimiento τ=1.3s (bake-gm-loops.py)"
+}

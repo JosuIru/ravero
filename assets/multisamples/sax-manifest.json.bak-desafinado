@@ -1,0 +1,842 @@
+{
+ "name": "Saxof\u00f3n alto (Philharmonia \u2014 3 capas pp/mf/ff)",
+ "rootMidi": 70,
+ "velocityLayers": true,
+ "license": "Philharmonia Orchestra (uso libre en cualquier proyecto; prohibida la reventa como samples)",
+ "source": "scripts/build-philharmonia-bank.py (raw/philharmonia, gitignored)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_50_ff.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_51_pp.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_51_mf.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_51_ff.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_52_pp.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_52_mf.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_52_ff.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_53_pp.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_53_mf.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_53_ff.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_54_pp.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_54_mf.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_54_ff.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_55_pp.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_55_mf.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_55_ff.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_56_pp.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_56_mf.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_56_ff.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_57_pp.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_57_mf.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_57_ff.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_58_pp.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_58_mf.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_58_ff.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_59_pp.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_59_mf.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_59_ff.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_60_pp.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_60_mf.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_60_ff.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_61_pp.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_61_mf.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_61_ff.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_62_pp.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_62_mf.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_62_ff.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_63_pp.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_63_mf.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_63_ff.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_64_pp.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_64_mf.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_64_ff.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_65_pp.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_65_mf.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_65_ff.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_66_pp.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_66_mf.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_66_ff.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_67_pp.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_67_mf.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_67_ff.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_68_pp.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_68_mf.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_68_ff.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_69_pp.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_69_mf.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_69_ff.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_70_pp.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_70_mf.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_70_ff.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_71_pp.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_71_mf.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_71_ff.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_72_pp.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_72_mf.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_72_ff.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_73_pp.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_73_mf.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_73_ff.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_74_pp.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_74_mf.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_74_ff.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_75_pp.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_75_mf.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_75_ff.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_76_pp.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_76_mf.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_76_ff.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_77_pp.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_77_mf.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_77_ff.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_78_pp.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_78_mf.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_78_ff.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_79_pp.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_79_mf.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_79_ff.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_80_pp.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_80_mf.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_80_ff.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_81_pp.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_81_mf.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_81_ff.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_82_pp.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_82_mf.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_82_ff.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_83_pp.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_83_mf.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_83_ff.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_84_pp.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_84_mf.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_84_ff.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_85_pp.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_85_mf.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_85_ff.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_86_pp.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_86_mf.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_86_ff.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_87_pp.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_87_mf.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_87_ff.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_88_pp.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_88_mf.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_88_ff.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_89_pp.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_89_mf.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_89_ff.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-phil/sax_91_pp.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 1,
+   "velHigh": 42
+  }
+ ]
+}

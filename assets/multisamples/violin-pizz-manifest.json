@@ -1,0 +1,501 @@
+{
+ "name": "Violín pizzicato (U Iowa MIS, cromática por cuerda — 3 dinámicas)",
+ "rootMidi": 78,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público: \"may be downloaded and used for any projects, without restrictions\")",
+ "source": "scripts/build/trocear-escala-iowa.py sobre assets/multisamples/raw/iowa",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_55_v0.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -10.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_55_v1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -7.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_55_v2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -8.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_56_v1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_56_v2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -38.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_57_v0.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -21.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_57_v1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_58_v0.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_58_v1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -39.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_59_v0.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -48.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_59_v1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 18.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_59_v2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -13.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_60_v1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_61_v0.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 19.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_62_v0.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_63_v0.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -27.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_64_v0.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.531
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_64_v1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_64_v2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_66_v0.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -32.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_67_v0.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_67_v1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_68_v2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 34.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_69_v0.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.627
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_69_v1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_69_v2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_70_v1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_72_v0.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_73_v0.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_73_v1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_74_v0.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_74_v1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_76_v0.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_76_v1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 43,
+   "velHigh": 84,
+   "gainMulCapa": 0.502
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_76_v2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_77_v2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_78_v0.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_78_v2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_79_v0.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_80_v0.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_80_v2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_81_v0.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_81_v1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_82_v0.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.605
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_82_v1.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_82_v2.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_83_v0.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_84_v0.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_84_v2.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_85_v0.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_85_v2.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_88_v0.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_90_v1.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_90_v2.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_91_v2.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_92_v0.flac",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_93_v1.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_93_v2.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_94_v2.flac",
+   "midi": 94,
+   "midiHigh": 94,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_95_v2.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_96_v1.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_96_v2.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_97_v2.flac",
+   "midi": 97,
+   "midiHigh": 97,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_99_v1.flac",
+   "midi": 99,
+   "midiHigh": 99,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_99_v2.flac",
+   "midi": 99,
+   "midiHigh": 99,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_100_v2.flac",
+   "midi": 100,
+   "midiHigh": 100,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-pizz-iowa/violin-pizz-iowa_101_v1.flac",
+   "midi": 101,
+   "midiHigh": 101,
+   "velLow": 43,
+   "velHigh": 84
+  }
+ ],
+ "__sustituye": "Violín pizzicato (U Iowa MIS, cromática por cuerda — 3 dinámicas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04.",
+ "__fuera": "2026-10-22 (pitch-declarado-vs-real.py, los DOS árbitros de acuerdo, medido en el ataque porque en un pizz el cuerpo es cola): fuera violin-pizz-iowa_60_v0.flac (60) +3 st (suena D#4); violin-pizz-iowa_62_v1.flac (62) +5 st (F4); violin-pizz-iowa_65_v0.flac (65) -3 st (D4); violin-pizz-iowa_67_v2.flac (67) -5 st (D4); violin-pizz-iowa_72_v1.flac (72) +3 st (D#5); violin-pizz-iowa_74_v2.flac (74) +7 st (A5); violin-pizz-iowa_77_v1.flac (77) -3 st (D5); violin-pizz-iowa_79_v1.flac (79) -1 st; violin-pizz-iowa_79_v2.flac (79) -1 st; violin-pizz-iowa_80_v1.flac (80) +1 st; violin-pizz-iowa_83_v1.flac (83) -1 st; violin-pizz-iowa_87_v1.flac (87) -4 st (B5); violin-pizz-iowa_87_v2.flac (87) -3 st (C6); violin-pizz-iowa_88_v2.flac (88) -6 st (A#5); violin-pizz-iowa_89_v0.flac (89) -1 st",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 6 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -9 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

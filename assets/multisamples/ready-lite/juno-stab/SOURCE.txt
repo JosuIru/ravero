@@ -1,0 +1,3 @@
+Juno stab sintetizado offline por scripts/build/generar-juno-stab.py (mesa-mezclas, misma licencia que el proyecto).
+Sierra + pulso 38 % + sub cuadrado, polyBLEP a 2x; escalera de 4 polos con envolvente; chorus Juno modo I.
+Sin material de terceros. Regenerar: ~/.local/share/mesa-oido/.venv/bin/python scripts/build/generar-juno-stab.py

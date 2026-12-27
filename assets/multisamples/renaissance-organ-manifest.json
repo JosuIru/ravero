@@ -1,0 +1,233 @@
+{
+ "name": "Órgano renacentista 8' (VCSL)",
+ "license": "CC0 1.0 — VCSL",
+ "source": "VCSL Renaissance Organ (RenOrgan_8foot_Room_*): 27/27 nombres idénticos al árbol del repo (verificado 2026-09-07)",
+ "rootMidi": 72,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_C1_rr1.flac",
+   "midi": 36,
+   "midiLow": 36,
+   "midiHigh": 37,
+   "loopStart": 6.592154,
+   "loopEnd": 6.991497
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_D1_rr1.flac",
+   "midi": 38,
+   "midiLow": 38,
+   "midiHigh": 39,
+   "loopStart": 1.390658,
+   "loopEnd": 1.990454,
+   "centsDeAfinacion": 12.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_E1_rr1.flac",
+   "midi": 40,
+   "midiLow": 40,
+   "midiHigh": 41,
+   "loopStart": 0.725873,
+   "loopEnd": 1.175397,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_F#1_rr1.flac",
+   "midi": 42,
+   "midiLow": 42,
+   "midiHigh": 43,
+   "loopStart": 5.803673,
+   "loopEnd": 6.496327
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_G#1_rr1.flac",
+   "midi": 44,
+   "midiLow": 44,
+   "midiHigh": 45,
+   "loopStart": 2.497098,
+   "loopEnd": 2.998413,
+   "centsDeAfinacion": 8.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_A#1_rr1.flac",
+   "midi": 46,
+   "midiLow": 46,
+   "midiHigh": 47,
+   "loopStart": 4.673152,
+   "loopEnd": 5.266077,
+   "centsDeAfinacion": 6.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_C2_rr1.flac",
+   "midi": 48,
+   "midiLow": 48,
+   "midiHigh": 49,
+   "loopStart": 2.273832,
+   "loopEnd": 2.717324,
+   "centsDeAfinacion": 7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_D2_rr1.flac",
+   "midi": 50,
+   "midiLow": 50,
+   "midiHigh": 51,
+   "loopStart": 5.905102,
+   "loopEnd": 6.600068,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_E2_rr1.flac",
+   "midi": 52,
+   "midiLow": 52,
+   "midiHigh": 53,
+   "loopStart": 5.328639,
+   "loopEnd": 6.22678,
+   "centsDeAfinacion": 5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_F#2_rr1.flac",
+   "midi": 54,
+   "midiLow": 54,
+   "midiHigh": 55,
+   "loopStart": 4.339524,
+   "loopEnd": 5.139932
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_G#2_rr1.flac",
+   "midi": 56,
+   "midiLow": 56,
+   "midiHigh": 57,
+   "loopStart": 0.509002,
+   "loopEnd": 0.908889
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_A#2_rr1.flac",
+   "midi": 58,
+   "midiLow": 58,
+   "midiHigh": 59,
+   "loopStart": 6.171429,
+   "loopEnd": 6.669161,
+   "centsDeAfinacion": 5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_C3_rr1.flac",
+   "midi": 60,
+   "midiLow": 60,
+   "midiHigh": 61,
+   "loopStart": 6.443129,
+   "loopEnd": 7.039342
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_D3_rr1.flac",
+   "midi": 62,
+   "midiLow": 62,
+   "midiHigh": 63,
+   "loopStart": 0.726054,
+   "loopEnd": 1.274331
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_E3_rr1.flac",
+   "midi": 64,
+   "midiLow": 64,
+   "midiHigh": 65,
+   "loopStart": 5.31161,
+   "loopEnd": 5.809388
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_F#3_rr1.flac",
+   "midi": 66,
+   "midiLow": 66,
+   "midiHigh": 67,
+   "loopStart": 5.331429,
+   "loopEnd": 5.731565
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_G#3_rr1.flac",
+   "midi": 68,
+   "midiLow": 68,
+   "midiHigh": 69,
+   "loopStart": 0.238254,
+   "loopEnd": 0.739297
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_A#3_rr1.flac",
+   "midi": 70,
+   "midiLow": 70,
+   "midiHigh": 71,
+   "loopStart": 5.141746,
+   "loopEnd": 5.939887
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_C4_rr1.flac",
+   "midi": 72,
+   "midiLow": 72,
+   "midiHigh": 73,
+   "loopStart": 3.837143,
+   "loopEnd": 4.43737
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_D4_rr1.flac",
+   "midi": 74,
+   "midiLow": 74,
+   "midiHigh": 75,
+   "loopStart": 2.486259,
+   "loopEnd": 2.816689
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_E4_rr1.flac",
+   "midi": 76,
+   "midiLow": 76,
+   "midiHigh": 77,
+   "loopStart": 0.169002,
+   "loopEnd": 0.618118
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_F#4_rr1.flac",
+   "midi": 78,
+   "midiLow": 78,
+   "midiHigh": 79,
+   "loopStart": 4.641429,
+   "loopEnd": 5.090431
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_G#4_rr1.flac",
+   "midi": 80,
+   "midiLow": 80,
+   "midiHigh": 81,
+   "loopStart": 1.854694,
+   "loopEnd": 2.754014
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_A#4_rr1.flac",
+   "midi": 82,
+   "midiLow": 82,
+   "midiHigh": 83,
+   "loopStart": 4.150794,
+   "loopEnd": 4.949909
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_C5_rr1.flac",
+   "midi": 84,
+   "midiLow": 84,
+   "midiHigh": 85,
+   "loopStart": 4.974286,
+   "loopEnd": 5.523469
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_D5_rr1.flac",
+   "midi": 86,
+   "midiLow": 86,
+   "midiHigh": 87,
+   "loopStart": 1.913469,
+   "loopEnd": 2.613492
+  },
+  {
+   "file": "assets/multisamples/ready-lite/renaissance-organ-loop/RenOrgan_8foot_Room_E5_rr1.flac",
+   "midi": 88,
+   "midiLow": 88,
+   "midiHigh": 90,
+   "loopStart": 1.450816,
+   "loopEnd": 1.90059
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 27 con bucle, 0 sin sostenido suficiente (copiados tal cual)"
+}

@@ -1,0 +1,1354 @@
+{
+ "src/core/logger.js": [
+  "document",
+  "localStorage"
+ ],
+ "src/core/red-de-fallos.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/caja-negra-del-motor.js": [
+  "document",
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/caja-negra-tras-la-pausa.js": [
+  "document",
+  "audio"
+ ],
+ "src/core/analitica-anonima.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/audio-node-census.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/core/resource-registry.js": [
+  "reloj"
+ ],
+ "src/core/utils.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/instrument-setters.js": [
+  "document"
+ ],
+ "src/core/memoize.js": [
+  "reloj"
+ ],
+ "src/core/dom-cache.js": [
+  "document"
+ ],
+ "src/core/registry-system.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/batch-dom.js": [
+  "document"
+ ],
+ "src/core/animation-loop.js": [
+  "reloj"
+ ],
+ "src/core/event-delegate.js": [
+  "document"
+ ],
+ "src/core/performance-diagnostics.js": [
+  "reloj"
+ ],
+ "src/core/profiler.js": [
+  "reloj"
+ ],
+ "src/core/lazy-loader.js": [
+  "reloj"
+ ],
+ "src/core/storage-cache.js": [
+  "localStorage"
+ ],
+ "src/core/rate-limiter.js": [
+  "reloj"
+ ],
+ "src/core/debounce-throttle.js": [
+  "reloj"
+ ],
+ "src/core/worker-pool.js": [
+  "reloj"
+ ],
+ "src/core/circuit-breaker.js": [
+  "reloj"
+ ],
+ "src/core/retry-backoff.js": [
+  "localStorage"
+ ],
+ "src/core/unified-state.js": [
+  "reloj"
+ ],
+ "src/core/state-bridge.js": [
+  "reloj"
+ ],
+ "src/audio/margen-de-salida.js": [
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/audio-context.js": [
+  "document",
+  "audio",
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/now-playing-metadata.js": [
+  "document"
+ ],
+ "src/core/background-playback.js": [
+  "document"
+ ],
+ "src/core/master-chain.js": [
+  "document",
+  "audio"
+ ],
+ "src/audio/master-chain-setters.js": [
+  "document",
+  "audio"
+ ],
+ "src/audio/guitar-amp-tone.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/audio/bus-routing.js": [
+  "audio"
+ ],
+ "src/audio/audio-context-utils.js": [
+  "document",
+  "audio"
+ ],
+ "src/audio/channel-controls.js": [
+  "audio"
+ ],
+ "src/audio/salidas-de-audio.js": [
+  "document",
+  "audio",
+  "localStorage"
+ ],
+ "src/audio/vigia-de-la-salida.js": [
+  "document",
+  "audio",
+  "localStorage",
+  "reloj"
+ ],
+ "src/audio/create-audio-graph.js": [
+  "document",
+  "audio"
+ ],
+ "src/core/transitions.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/core/transport.js": [
+  "audio"
+ ],
+ "src/core/metering.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/automation-lanes.js": [
+  "document",
+  "audio"
+ ],
+ "src/core/snap-grid.js": [
+  "document",
+  "localStorage"
+ ],
+ "src/core/time-signature.js": [
+  "document",
+  "localStorage"
+ ],
+ "src/core/compatibility-bridge.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/effects/killswitch.js": [
+  "audio"
+ ],
+ "src/music/harmony-engine.js": [
+  "document"
+ ],
+ "src/music/key-modulation.js": [
+  "reloj"
+ ],
+ "src/instruments/politicas-de-banco-de-sampler.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/instruments/sampler-bank-loading.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/core/ai-agent-system.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/musical-motifs.js": [
+  "reloj"
+ ],
+ "src/core/genetic-patterns.js": [
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/creativity-engine.js": [
+  "reloj"
+ ],
+ "src/core/routing-matrix.js": [
+  "document",
+  "localStorage",
+  "reloj"
+ ],
+ "src/audio/audio-clips.js": [
+  "reloj"
+ ],
+ "src/audio/drum-synth-engine.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/sequencer/pattern-bank.js": [
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/clip-utils.js": [
+  "reloj"
+ ],
+ "src/core/vigia-de-fluidez.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/core/autodj-performance-guard.js": [
+  "reloj"
+ ],
+ "src/core/autodj-arrangement-decision.js": [
+  "document"
+ ],
+ "src/core/autodj-composition-trace.js": [
+  "reloj"
+ ],
+ "src/autodj/runtime-inspector.js": [
+  "reloj"
+ ],
+ "src/core/arrangement-hub.js": [
+  "reloj"
+ ],
+ "src/core/event-delegation.js": [
+  "document"
+ ],
+ "src/core/melody-tester.js": [
+  "audio"
+ ],
+ "src/core/audible-genre-auditor.js": [
+  "audio"
+ ],
+ "src/core/audible-stems-auditor.js": [
+  "audio"
+ ],
+ "src/core/presence-guard.js": [
+  "reloj"
+ ],
+ "src/core/i18n-tooltips.js": [
+  "document"
+ ],
+ "src/subsystems/autodj-subsystem.js": [
+  "document",
+  "localStorage"
+ ],
+ "src/autodj/melody-humanizer.js": [
+  "reloj"
+ ],
+ "src/autodj/gain-staging.js": [
+  "document"
+ ],
+ "src/autodj/expressive-layers.js": [
+  "document",
+  "audio"
+ ],
+ "src/autodj/bar-runner.js": [
+  "document"
+ ],
+ "src/autodj/edm-engine.js": [
+  "reloj"
+ ],
+ "src/autodj/genre-playlist.js": [
+  "document"
+ ],
+ "src/autodj/hook-engine.js": [
+  "reloj"
+ ],
+ "src/autodj/mastering-chain.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autocomposer/genre-blend.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-fx.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-viz.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-song-eq.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-macro-scene.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-clip.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-harmony.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-drums-vel.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-bass.js": [
+  "document"
+ ],
+ "src/autocomposer/palimpsesto-corpus.js": [
+  "reloj"
+ ],
+ "src/autocomposer/reggae-idiom.js": [
+  "reloj"
+ ],
+ "src/autocomposer/apply-voicing.js": [
+  "document"
+ ],
+ "src/autocomposer/plan-de-cancion.js": [
+  "reloj"
+ ],
+ "src/autodj/plan-de-sesion.js": [
+  "reloj"
+ ],
+ "src/audio/traza-de-gestos.js": [
+  "reloj"
+ ],
+ "src/core/vigia-de-ganancia.js": [
+  "reloj"
+ ],
+ "src/autocomposer/signature-modes.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-snare-ghost.js": [
+  "audio"
+ ],
+ "src/autocomposer/apply-cadence-drum-hits.js": [
+  "audio"
+ ],
+ "src/autocomposer/apply-section-automix.js": [
+  "audio"
+ ],
+ "src/autocomposer/apply-section-lift-release.js": [
+  "audio"
+ ],
+ "src/autocomposer/apply-genre-phrase-profile.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-volume-balance.js": [
+  "audio"
+ ],
+ "src/autocomposer/apply-hook-automation.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-theremin-params.js": [
+  "document",
+  "audio"
+ ],
+ "src/autocomposer/apply-sawblade-params.js": [
+  "document",
+  "audio"
+ ],
+ "src/autocomposer/apply-ritual-drift.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-mood.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-mix-enhancements.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-instrument-effects.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-melody-enhancement.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-reggae-roots-reference.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-mood-immediate.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-macro-structure.js": [
+  "document"
+ ],
+ "src/autocomposer/reroll-song-variation.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-band-realism.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-genre-instrument-hint.js": [
+  "document"
+ ],
+ "src/autocomposer/hook-helpers.js": [
+  "reloj"
+ ],
+ "src/autocomposer/run-bar.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/arrangement/get-instrument-midi.js": [
+  "reloj"
+ ],
+ "src/autocomposer/apply-instrument-layer.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autocomposer/apply-genre-immediate.js": [
+  "document",
+  "reloj"
+ ],
+ "src/instruments/voz-en-worklet.js": [
+  "audio"
+ ],
+ "src/instruments/trigger-one-shot.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/arrangement/track-step-trigger.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/autocomposer/refresh-controls.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/start-audio-health-check.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/autodj/arrangement-evolution.js": [
+  "reloj"
+ ],
+ "src/autodj/simple-recipe.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autocomposer/set-enabled.js": [
+  "document",
+  "audio"
+ ],
+ "src/autodj/master-fades.js": [
+  "audio"
+ ],
+ "src/audio/trigger-bass.js": [
+  "audio"
+ ],
+ "src/autocomposer/instrument-health-guard.js": [
+  "document",
+  "reloj"
+ ],
+ "src/audio/trigger-drum-sound.js": [
+  "audio"
+ ],
+ "src/audio/real-drum-samples.js": [
+  "audio"
+ ],
+ "src/autodj/ensure-arrangement-seed.js": [
+  "reloj"
+ ],
+ "src/arrangement/schedule-note.js": [
+  "audio"
+ ],
+ "src/instruments/start-instrument-voice.js": [
+  "document",
+  "audio"
+ ],
+ "src/autodj/arrangement-micro-variations.js": [
+  "reloj"
+ ],
+ "src/arrangement/scheduler.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/core/playback-start.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/core/playback-stop.js": [
+  "document",
+  "audio"
+ ],
+ "src/autodj/feedback-panel.js": [
+  "document",
+  "reloj"
+ ],
+ "src/instruments/start-sample-voice.js": [
+  "audio"
+ ],
+ "src/audio/arabic-percussion.js": [
+  "audio"
+ ],
+ "src/audio/celtic-percussion.js": [
+  "audio"
+ ],
+ "src/audio/latin-percussion.js": [
+  "audio"
+ ],
+ "src/audio/latin-sweetener.js": [
+  "audio"
+ ],
+ "src/audio/arabic-drone.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/audio/atmosphere-layer.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/audio/ingravidez-sleep-mode.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/audio/orbita-mode.js": [
+  "document"
+ ],
+ "src/audio/orbita-ritual-layer.js": [
+  "audio"
+ ],
+ "src/audio/edm-risers.js": [
+  "audio"
+ ],
+ "src/audio/production-fx.js": [
+  "audio"
+ ],
+ "src/audio/industrial-metal.js": [
+  "audio"
+ ],
+ "src/audio/industrial-texture.js": [
+  "audio"
+ ],
+ "src/audio/industrial-rumble-bed.js": [
+  "audio"
+ ],
+ "src/audio/gaita-drone.js": [
+  "audio"
+ ],
+ "src/audio/kick-rumble.js": [
+  "audio"
+ ],
+ "src/effects/tape-insert.js": [
+  "audio"
+ ],
+ "src/effects/space-motion.js": [
+  "audio"
+ ],
+ "src/audio/trigger-kick.js": [
+  "audio"
+ ],
+ "src/audio/trigger-snare.js": [
+  "audio"
+ ],
+ "src/audio/trigger-hat.js": [
+  "audio"
+ ],
+ "src/autocomposer/sync-genre-scale.js": [
+  "document"
+ ],
+ "src/autodj/generate-full-song.js": [
+  "document"
+ ],
+ "src/instruments/apply-preset.js": [
+  "document"
+ ],
+ "src/core/handle-transport-tick.js": [
+  "document",
+  "audio"
+ ],
+ "src/arrangement/apply-automation-value.js": [
+  "audio"
+ ],
+ "src/audio/trigger-drum-fallback.js": [
+  "audio"
+ ],
+ "src/autodj/generate-quick-random.js": [
+  "document"
+ ],
+ "src/autodj/band-pad-generator.js": [
+  "reloj"
+ ],
+ "src/autodj/salsa-brass-generator.js": [
+  "reloj"
+ ],
+ "src/autodj/reggae-horns-generator.js": [
+  "reloj"
+ ],
+ "src/autodj/seccion-de-metales.js": [
+  "reloj"
+ ],
+ "src/autodj/urban-arp-generator.js": [
+  "reloj"
+ ],
+ "src/autodj/colchon-por-excepcion.js": [
+  "reloj"
+ ],
+ "src/autodj/fuerte-es-acorde.js": [
+  "reloj"
+ ],
+ "src/autodj/solo-sobre-el-riff.js": [
+  "reloj"
+ ],
+ "src/autodj/idiomas-cruzados.js": [
+  "reloj"
+ ],
+ "src/autodj/rubato-narrativo.js": [
+  "reloj"
+ ],
+ "src/autodj/deejay-instrumental.js": [
+  "reloj"
+ ],
+ "src/autodj/deriva-de-genero.js": [
+  "document"
+ ],
+ "src/autodj/registro-negociado.js": [
+  "reloj"
+ ],
+ "src/autodj/periodo-del-solista.js": [
+  "reloj"
+ ],
+ "src/autodj/acabado-fraseo-y-dinamica.js": [
+  "reloj"
+ ],
+ "src/autodj/acabado-saneo-y-registro.js": [
+  "reloj"
+ ],
+ "src/autodj/acabado-tema-y-gancho.js": [
+  "reloj"
+ ],
+ "src/autodj/clip-notes-generico.js": [
+  "reloj"
+ ],
+ "src/autodj/frase-real-y-tema.js": [
+  "reloj"
+ ],
+ "src/autodj/lead-con-modelo.js": [
+  "reloj"
+ ],
+ "src/autodj/melodico-secundario.js": [
+  "reloj"
+ ],
+ "src/autodj/ritmica-desde-patron.js": [
+  "reloj"
+ ],
+ "src/autodj/balkan-de-clip.js": [
+  "reloj"
+ ],
+ "src/autodj/idiomas-de-mundo.js": [
+  "reloj"
+ ],
+ "src/autodj/ritmicas-de-genero.js": [
+  "reloj"
+ ],
+ "src/autodj/bajo-de-clip.js": [
+  "reloj"
+ ],
+ "src/autodj/percusion-de-genero.js": [
+  "reloj"
+ ],
+ "src/autodj/celta-de-clip.js": [
+  "reloj"
+ ],
+ "src/autodj/guitarras-de-clip.js": [
+  "reloj"
+ ],
+ "src/autodj/comping-de-clip.js": [
+  "reloj"
+ ],
+ "src/autodj/electronica-que-pulsa.js": [
+  "reloj"
+ ],
+ "src/autodj/gancho-de-la-cancion.js": [
+  "reloj"
+ ],
+ "src/autodj/proceso-de-techno.js": [
+  "reloj"
+ ],
+ "src/autodj/electronica-que-sostiene.js": [
+  "reloj"
+ ],
+ "src/autodj/flamenco-piano-y-cuerda.js": [
+  "reloj"
+ ],
+ "src/autodj/flamenco-de-clip.js": [
+  "reloj"
+ ],
+ "src/autodj/ingravidez-frase-fantasmal.js": [
+  "reloj"
+ ],
+ "src/autodj/ingravidez-sostenidos.js": [
+  "reloj"
+ ],
+ "src/autodj/escenas-ab.js": [
+  "reloj"
+ ],
+ "src/autodj/escritores-de-pista.js": [
+  "reloj"
+ ],
+ "src/autodj/refresh-managed-clip-midi.js": [
+  "reloj"
+ ],
+ "src/autodj/tune-runtime-caps.js": [
+  "reloj"
+ ],
+ "src/core/torture-mode-tick.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autocomposer/refresh-status.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autocomposer/ensure-controls-cache.js": [
+  "document"
+ ],
+ "src/core/start-professional-metering.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/autocomposer/apply-sonify-patch.js": [
+  "audio"
+ ],
+ "src/audio/trigger-clap.js": [
+  "audio"
+ ],
+ "src/audio/apply-reactor.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/performance-runtime-budget.js": [
+  "reloj"
+ ],
+ "src/autodj/mobile-clean-gain-staging.js": [
+  "document",
+  "audio"
+ ],
+ "src/core/init-sawblade.js": [
+  "audio"
+ ],
+ "src/core/stop-sawblade-engine.js": [
+  "audio"
+ ],
+ "src/core/init-routing-matrix.js": [
+  "audio"
+ ],
+ "src/core/reset-patterns-default.js": [
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/tune-mobile-runtime-caps.js": [
+  "reloj"
+ ],
+ "src/arrangement/set-automation-target.js": [
+  "document"
+ ],
+ "src/autocomposer/phrase-plan.js": [
+  "reloj"
+ ],
+ "src/config/genre-display-groups.js": [
+  "document"
+ ],
+ "src/autocomposer/band-phrase-integration.js": [
+  "document"
+ ],
+ "src/instruments/generate-sampler-buffer.js": [
+  "audio"
+ ],
+ "src/core/audio-stability-maintenance.js": [
+  "document",
+  "audio"
+ ],
+ "src/autodj/session-maintenance.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/arrangement/session-ledger.js": [
+  "reloj"
+ ],
+ "src/core/rejilla-del-compas.js": [
+  "audio"
+ ],
+ "src/arrangement/run-sequencer-step.js": [
+  "document",
+  "reloj"
+ ],
+ "src/arrangement/play-track-solo.js": [
+  "document"
+ ],
+ "src/core/apply-scene-snapshot.js": [
+  "document"
+ ],
+ "src/autocomposer/apply-orchestration-profile.js": [
+  "audio"
+ ],
+ "src/core/arm-transport-start.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/autocomposer/stop-sonify-drone.js": [
+  "document"
+ ],
+ "src/export/download-blob.js": [
+  "document"
+ ],
+ "src/export/offline-render.js": [
+  "audio"
+ ],
+ "src/export/puerta-de-calidad-de-radio.js": [
+  "localStorage"
+ ],
+ "src/export/render-ahead-probe.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/export/radio-por-url.js": [
+  "reloj"
+ ],
+ "src/export/radio-previa-de-arranque.js": [
+  "reloj"
+ ],
+ "src/export/radio-panel-ui.js": [
+  "document",
+  "audio",
+  "localStorage",
+  "reloj"
+ ],
+ "src/export/sequence-wav-export.js": [
+  "audio"
+ ],
+ "src/core/visual-stress-protection.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autodj/effects-limiter.js": [
+  "document",
+  "audio"
+ ],
+ "src/autodj/genre-drum-presets.js": [
+  "audio"
+ ],
+ "src/core/init-snap-grid.js": [
+  "document"
+ ],
+ "src/autocomposer/toggle-sonify-drone.js": [
+  "document",
+  "audio"
+ ],
+ "src/audio/set-drum-param.js": [
+  "document"
+ ],
+ "src/core/auto-estimate-pdc-latencies.js": [
+  "document"
+ ],
+ "src/autodj/transition-to-new-genre.js": [
+  "document"
+ ],
+ "src/autocomposer/trigger-progressive-build.js": [
+  "document"
+ ],
+ "src/autodj/set-simple-mode.js": [
+  "document"
+ ],
+ "src/autodj/regeneracion-de-fondo.js": [
+  "reloj"
+ ],
+ "src/autodj/run-bar-maintenance.js": [
+  "reloj"
+ ],
+ "src/autodj/session-timer.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/instruments/stop-voice.js": [
+  "audio"
+ ],
+ "src/core/update-sawblade-nodes.js": [
+  "audio"
+ ],
+ "src/audio/trigger-sawblade-strike.js": [
+  "audio"
+ ],
+ "src/core/enforce-audio-output-profile.js": [
+  "document",
+  "audio"
+ ],
+ "src/core/set-performance-profile.js": [
+  "document"
+ ],
+ "src/core/warmup-audio-gesture.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/audio/set-drum-preset.js": [
+  "document"
+ ],
+ "src/arrangement/sync-aux-instruments.js": [
+  "audio"
+ ],
+ "src/core/audio-stress-protection.js": [
+  "document"
+ ],
+ "src/core/ensure-keyboard-audible.js": [
+  "document",
+  "audio"
+ ],
+ "src/autocomposer/apply-section-fx.js": [
+  "document"
+ ],
+ "src/autocomposer/refresh-debug-panel.js": [
+  "document"
+ ],
+ "src/core/get-or-create-track-gain.js": [
+  "audio"
+ ],
+ "src/core/start-master-metering.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/sync-channel-ui-to-audio.js": [
+  "audio"
+ ],
+ "src/core/run-long-session-maintenance.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/init-theremin.js": [
+  "audio"
+ ],
+ "src/autocomposer/set-sonify-paused.js": [
+  "document"
+ ],
+ "src/autocomposer/sonify-lab-controls.js": [
+  "document",
+  "audio"
+ ],
+ "src/core/update-audio-stress-guard.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/core/update-pdc-compensation.js": [
+  "audio"
+ ],
+ "src/core/panic-all-audio.js": [
+  "audio"
+ ],
+ "src/autodj/clean-club-defaults.js": [
+  "document"
+ ],
+ "src/instruments/trigger-sample-release-tail.js": [
+  "audio"
+ ],
+ "src/core/start-torture-mode.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/autodj/transition-loudness-governor.js": [
+  "reloj"
+ ],
+ "src/autodj/update-bus-pregains.js": [
+  "audio"
+ ],
+ "src/autodj/auto-mix-meter.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autodj/meter-loudness-control.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/core/ensure-audio-chain-connected.js": [
+  "audio"
+ ],
+ "src/autocomposer/set-sonify-instrument-mute.js": [
+  "audio"
+ ],
+ "src/core/pump-sidechain.js": [
+  "audio"
+ ],
+ "src/arrangement/toggle-clip-arm.js": [
+  "document"
+ ],
+ "src/core/update-visual-stress-guard.js": [
+  "reloj"
+ ],
+ "src/arrangement/stop-track-solo.js": [
+  "document"
+ ],
+ "src/core/perform-scene-recall.js": [
+  "audio"
+ ],
+ "src/core/get-audio-health-label.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/core/update-track-audio-gain.js": [
+  "audio"
+ ],
+ "src/audio/map-matter-to-sound.js": [
+  "document",
+  "reloj"
+ ],
+ "src/arrangement/record-clip-step.js": [
+  "audio"
+ ],
+ "src/core/apply-performance-relief-step.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/ensure-drums-audible-routing.js": [
+  "audio"
+ ],
+ "src/autocomposer/set-song-form.js": [
+  "document"
+ ],
+ "src/core/init-subsystems.js": [
+  "audio"
+ ],
+ "src/arrangement/tween-automation.js": [
+  "reloj"
+ ],
+ "src/core/init-media-recorder.js": [
+  "audio"
+ ],
+ "src/audio/ensure-song-synth-osc.js": [
+  "audio"
+ ],
+ "src/core/start-arp-timer.js": [
+  "reloj"
+ ],
+ "src/core/init-professional-metering.js": [
+  "document"
+ ],
+ "src/audio/trigger-auto-riser.js": [
+  "audio"
+ ],
+ "src/audio/trigger-drop-impact.js": [
+  "audio"
+ ],
+ "src/autodj/smart-ducking.js": [
+  "audio"
+ ],
+ "src/autodj/resolve-set-phase-from-session.js": [
+  "reloj"
+ ],
+ "src/core/recalibrate-audio-engine.js": [
+  "audio"
+ ],
+ "src/core/save-risk-recovery-snapshot.js": [
+  "reloj"
+ ],
+ "src/core/audio-engine-lite.js": [
+  "localStorage"
+ ],
+ "src/core/audio-adaptive-governor.js": [
+  "document",
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/apply-performance-protection-step.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/resync-transport-after-resume.js": [
+  "audio"
+ ],
+ "src/effects/update-disperser-jitter.js": [
+  "audio"
+ ],
+ "src/audio/imported-song-filter-chain.js": [
+  "audio"
+ ],
+ "src/core/apply-macro-morph.js": [
+  "document"
+ ],
+ "src/audio/set-reactor-latch.js": [
+  "document"
+ ],
+ "src/core/toggle-play.js": [
+  "document"
+ ],
+ "src/core/apply-bpm.js": [
+  "document"
+ ],
+ "src/core/sync-tempo-ui-transport.js": [
+  "document"
+ ],
+ "src/autocomposer/reset-ritual-drift.js": [
+  "document"
+ ],
+ "src/autodj/refresh-profiler-panel.js": [
+  "document"
+ ],
+ "src/autodj/send-simple-prompt-to-ai.js": [
+  "document"
+ ],
+ "src/instruments/sample-processing-utils.js": [
+  "audio"
+ ],
+ "src/core/set-channel-volume.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/arrangement/register-automation-write-gesture.js": [
+  "document"
+ ],
+ "src/autocomposer/set-build-indicator.js": [
+  "document"
+ ],
+ "src/autocomposer/push-debug-entry.js": [
+  "reloj"
+ ],
+ "src/autodj/refresh-diagnostics-ui.js": [
+  "document"
+ ],
+ "src/audio/set-sawblade-mallet-preset.js": [
+  "document"
+ ],
+ "src/core/apply-stable-live-preset.js": [
+  "audio"
+ ],
+ "src/audio/trigger-crash-cymbal.js": [
+  "audio"
+ ],
+ "src/audio/trigger-ride-cymbal.js": [
+  "audio"
+ ],
+ "src/audio/trigger-tom.js": [
+  "audio"
+ ],
+ "src/core/stop-torture-mode.js": [
+  "reloj"
+ ],
+ "src/core/set-performance-monitor-raf-active.js": [
+  "document"
+ ],
+ "src/core/get-channel-elements.js": [
+  "document"
+ ],
+ "src/core/schedule-audio-context-idle-suspend.js": [
+  "audio"
+ ],
+ "src/core/update-master-post-tone-shaping.js": [
+  "audio"
+ ],
+ "src/core/set-master-eq-bands.js": [
+  "document"
+ ],
+ "src/core/sync-track-mix-ui.js": [
+  "document"
+ ],
+ "src/autocomposer/refresh-mood-controls.js": [
+  "document"
+ ],
+ "src/instruments/instrument-mic-controls.js": [
+  "document"
+ ],
+ "src/instruments/instrument-import-record-controls.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/audio/stop-song-synth-osc.js": [
+  "audio"
+ ],
+ "src/subsystems/instrument-tracks-subsystem.js": [
+  "document",
+  "localStorage",
+  "reloj"
+ ],
+ "src/subsystems/garageband-features-subsystem.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/subsystems/drummer-ai-subsystem.js": [
+  "document"
+ ],
+ "src/subsystems/automation-subsystem.js": [
+  "document",
+  "localStorage"
+ ],
+ "src/subsystems/arrangement/utils.js": [
+  "document"
+ ],
+ "src/subsystems/arrangement/clips-core.js": [
+  "reloj"
+ ],
+ "src/subsystems/arrangement/clips-operations.js": [
+  "reloj"
+ ],
+ "src/subsystems/arrangement/transport.js": [
+  "document",
+  "reloj"
+ ],
+ "src/subsystems/arrangement/ui-main.js": [
+  "document",
+  "reloj"
+ ],
+ "src/subsystems/arrangement/tracks-manager.js": [
+  "reloj"
+ ],
+ "src/subsystems/arrangement/storage.js": [
+  "localStorage",
+  "reloj"
+ ],
+ "src/subsystems/arrangement/drummer-ai.js": [
+  "document",
+  "reloj"
+ ],
+ "src/subsystems/arrangement/mixer-sync.js": [
+  "document"
+ ],
+ "src/subsystems/arrangement/audio-preview.js": [
+  "audio"
+ ],
+ "src/subsystems/arrangement/clip-queries.js": [
+  "reloj"
+ ],
+ "src/subsystems/arrangement/init.js": [
+  "document",
+  "localStorage"
+ ],
+ "src/subsystems/piano-roll-subsystem.js": [
+  "document",
+  "audio",
+  "localStorage",
+  "reloj"
+ ],
+ "src/export/midi-export.js": [
+  "document"
+ ],
+ "src/motor/composer-midi-de-escritorio.js": [
+  "reloj"
+ ],
+ "src/motor/composer-ui.js": [
+  "document",
+  "reloj"
+ ],
+ "src/motor/tonos-ui.js": [
+  "document",
+  "reloj"
+ ],
+ "src/export/stems-export.js": [
+  "document"
+ ],
+ "src/export/offline-song-export.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/audio/saturation-monitor.js": [
+  "audio"
+ ],
+ "src/subsystems/navigation-subsystem.js": [
+  "document",
+  "audio",
+  "localStorage"
+ ],
+ "src/subsystems/legacy-systems-subsystem.js": [
+  "document",
+  "audio",
+  "reloj"
+ ],
+ "src/subsystems/pattern-system-subsystem.js": [
+  "document",
+  "localStorage",
+  "reloj"
+ ],
+ "src/core/professional-systems-integration.js": [
+  "document",
+  "audio"
+ ],
+ "src/config/auto-composer-advanced.js": [
+  "document"
+ ],
+ "src/config/chord-ngram-sampler.js": [
+  "document"
+ ],
+ "src/core/symbolic-composer.js": [
+  "reloj"
+ ],
+ "src/autodj/probe-genre-sound.js": [
+  "audio",
+  "reloj"
+ ],
+ "src/core/genre-transition.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/live-sync-messaging.js": [
+  "reloj"
+ ],
+ "src/instruments/instrument-fx-setters.js": [
+  "audio"
+ ],
+ "src/core/markov-pattern-helpers.js": [
+  "document"
+ ],
+ "src/autocomposer/autocomposer-mood-tempo-controls.js": [
+  "document",
+  "reloj"
+ ],
+ "src/autodj/autodj-maintenance-badge.js": [
+  "document"
+ ],
+ "src/autodj/autodj-header-controls.js": [
+  "document"
+ ],
+ "src/core/performance-monitor-helpers.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/professional-metering-helpers.js": [
+  "document"
+ ],
+ "src/core/unit-conversions.js": [
+  "document"
+ ],
+ "src/core/track-audio-channel-control.js": [
+  "audio"
+ ],
+ "src/core/track-predicates.js": [
+  "document",
+  "reloj"
+ ],
+ "src/core/reactor-macro.js": [
+  "document"
+ ],
+ "src/audio/bank-cache-getters.js": [
+  "reloj"
+ ],
+ "src/autodj/autodj-helpers.js": [
+  "document"
+ ],
+ "src/arrangement/capture-autodj-to-arrangement.js": [
+  "reloj"
+ ],
+ "src/arrangement/regenerar-clip.js": [
+  "reloj"
+ ]
+}

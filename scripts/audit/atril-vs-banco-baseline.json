@@ -1,0 +1,32 @@
+{
+  "descripcion": "Voces cuyo REGISTRO asignado por el atril del arreglista se sale del rango real del banco que las toca (mas de 2 semitonos). El sampler estira la muestra mas cercana y suena \"desafinado\"/\"estirado\". Deuda conocida: no bloquea, pero no debe crecer.",
+  "conocidos": [
+    "balkan.lead@pravo-horo (accordion): atril 62-86 vs banco 45-76",
+    "balkanbeats.lead@disko-partizani (trumpet-stac): atril 69-88 vs banco 53-84",
+    "balkanbeats.lead@dub-cocek (accordion): atril 69-88 vs banco 45-76",
+    "celtic.lead@an-dro (bagpipe): atril 62-84 vs banco 65-81",
+    "celtic.lead@arin-arin (accordion): atril 62-84 vs banco 45-76",
+    "celtic.lead@banjo-jig (banjo): atril 62-84 vs banco 50-76",
+    "celtic.lead@banjo-reel (banjo): atril 62-84 vs banco 50-76",
+    "celtic.lead@eresia (accordion): atril 62-84 vs banco 45-76",
+    "celtic.lead@fandango (accordion): atril 62-84 vs banco 45-76",
+    "celtic.lead@gavotte (accordion): atril 62-84 vs banco 45-76",
+    "celtic.lead@highland-fling (bagpipe): atril 62-84 vs banco 65-81",
+    "celtic.lead@muneira (bagpipe): atril 62-84 vs banco 65-81",
+    "celtic.lead@pipe-march (bagpipe): atril 62-84 vs banco 65-81",
+    "celtic.lead@plinn (bagpipe): atril 62-84 vs banco 65-81",
+    "celtic.lead@slip-jig (flute): atril 62-84 vs banco 72-96",
+    "celtic.lead@whistle-jig (flute): atril 62-84 vs banco 72-96",
+    "celtic.lead@whistle-reel (flute): atril 62-84 vs banco 72-96",
+    "celtic.lead@zortziko (accordion): atril 62-84 vs banco 45-76",
+    "gypsyswing.lead@ballade (accordion): atril 64-88 vs banco 45-76",
+    "gypsyswing.lead@musette (accordion): atril 64-88 vs banco 45-76",
+    "gypsyswing.lead@swing-manouche (guitar-spanish): atril 64-88 vs banco 45-77",
+    "medieval.lead@ars-nova (qanun): atril 62-84 vs banco 68-92",
+    "medieval.lead@canto-llano (flute): atril 62-84 vs banco 72-96",
+    "medieval.lead@carole (qanun): atril 62-84 vs banco 68-92",
+    "medieval.lead@estampie (bagpipe): atril 62-84 vs banco 65-81",
+    "medieval.lead@saltarello (flute): atril 62-84 vs banco 72-96",
+    "reggae.keys@rockers (guitar-electric): atril 60-80 vs banco 40-76"
+  ]
+}

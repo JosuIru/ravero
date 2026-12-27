@@ -1,0 +1,462 @@
+/* pro-panels.css — paneles pro: metering profesional, compresor multibanda, export
+   pro, MIDI pro, su responsive y el preset browser global. DECIMOQUINTA pieza de la
+   modularización de styles.css: carga tras sidebar-tabs.css, antes de styles.css. */
+/* ============================================================================
+   PROFESSIONAL METERING PANEL
+   ============================================================================ */
+
+.metering-panel .metering-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 50px) auto 1fr;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.metering-panel .spectrum-container {
+  grid-column: 1 / -1;
+}
+
+.meter-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.meter-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.meter-vertical {
+  width: 24px;
+  height: 120px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.meter-vertical .meter-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  background: linear-gradient(to top, #2af7b2, #00d3ff);
+  transition: height 0.05s linear;
+}
+
+.meter-vertical .meter-hold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #fff;
+  bottom: 0;
+}
+
+.meter-vertical .meter-value {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  color: var(--text);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+}
+
+.meter-vu .meter-bar {
+  background: linear-gradient(to top, #f59e0b, #fbbf24);
+  transition: height 0.15s ease-out;
+}
+
+.meter-info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.meter-lufs {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+.meter-lufs.meter-hot {
+  color: var(--danger);
+}
+
+.meter-truepeak {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.meter-truepeak.meter-clip {
+  color: var(--danger);
+  animation: blink 0.5s infinite;
+}
+
+.meter-correlation {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.meter-correlation.meter-warning {
+  color: var(--danger);
+}
+
+.spectrum-container {
+  grid-column: 1 / -1;
+}
+
+.spectrum-container canvas {
+  width: 100%;
+  height: 80px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+}
+
+.metering-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ============================================================================
+   MULTIBAND COMPRESSOR PANEL
+   ============================================================================ */
+
+.multiband-panel .multiband-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.band-group,
+.crossover-group {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.band-group h4,
+.crossover-group h4 {
+  font-size: 0.75rem;
+  margin: 0 0 0.5rem 0;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.band-group label {
+  display: block;
+  font-size: 0.7rem;
+  margin-bottom: 0.4rem;
+}
+
+.band-reduction {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--accent-2);
+  margin-top: 0.5rem;
+}
+
+.multiband-controls {
+  margin-top: 0.75rem;
+}
+
+/* ============================================================================
+   PRO EXPORT PANEL
+   ============================================================================ */
+
+.export-panel .export-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.export-progress {
+  height: 24px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.export-progress .progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.3s ease;
+}
+
+.export-status {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+.export-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ============================================================================
+   PRO MIDI PANEL
+   ============================================================================ */
+
+.promidi-panel .promidi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.promidi-clock,
+.promidi-velocity,
+.promidi-program {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.promidi-clock h4,
+.promidi-velocity h4,
+.promidi-program h4 {
+  font-size: 0.75rem;
+  margin: 0 0 0.5rem 0;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.promidi-clock button {
+  margin-bottom: 0.25rem;
+}
+
+/* ============================================================================
+   RESPONSIVE PARA NUEVOS PANELES
+   ============================================================================ */
+
+@media (max-width: 900px) {
+  .metering-panel .metering-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .metering-panel .meter-info-group {
+    grid-column: 1 / -1;
+  }
+
+  .multiband-panel .multiband-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .export-panel .export-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .promidi-panel .promidi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   PRESET BROWSER GLOBAL
+   ============================================================================ */
+
+.preset-browser {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: min(90vw, 600px);
+  max-height: 80vh;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.preset-browser.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.preset-browser-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.preset-browser-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.preset-browser-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.preset-browser-header h2 {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.preset-browser-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.preset-browser-close:hover {
+  color: var(--accent);
+}
+
+.preset-browser-search {
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.preset-browser-search input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.preset-browser-search input::placeholder {
+  color: var(--text-secondary);
+}
+
+.preset-browser-categories {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.preset-category-btn {
+  padding: 0.4rem 0.8rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.preset-category-btn:hover,
+.preset-category-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.preset-browser-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.5rem;
+  scrollbar-width: thin;
+}
+
+.preset-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.preset-item:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.preset-item.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.preset-item.selected .preset-name,
+.preset-item.selected .preset-category {
+  color: #000;
+}
+
+.preset-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.preset-category {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.preset-browser-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.preset-browser-footer .btn {
+  padding: 0.5rem 1.25rem;
+}
+
+.preset-count {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+

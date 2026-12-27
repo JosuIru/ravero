@@ -1,0 +1,201 @@
+/* mobile-touch.css — optimizaciones táctiles móviles: touch feedback, gestos de
+   swipe, safe areas (notch), landscape. DECIMOSEXTA pieza de la modularización de
+   styles.css: carga tras pro-panels.css, antes de styles.css (cascada intacta). */
+/* ============================================================================
+   MOBILE TOUCH OPTIMIZATIONS
+   ============================================================================ */
+
+@media (pointer: coarse) and (max-width: 900px) {
+  /* Aumentar tamaño de elementos táctiles solo en móvil */
+  .btn:not(.btn-small):not(.mini),
+  button.btn-accent {
+    min-height: 44px;
+  }
+
+  /* Sliders más grandes para dedos */
+  input[type="range"] {
+    height: 32px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid var(--card);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    /* Con appearance:none el pulgar no se centra solo en la pista de 8 px. */
+    margin-top: -8px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid var(--card);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Antes era ::-webkit-slider-track, que Chrome no conoce: la regla no aplicaba y, con
+     appearance:none y fondo transparente, en táctil TODOS los deslizadores se quedaban en
+     un pulgar flotando sin pista — no se leía que fueran deslizadores ni su recorrido.
+     Y el fondo era var(--background), el mismo que la página: invisible aunque aplicara. */
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+  }
+
+  /* Steps del sequencer más grandes */
+  .step {
+    min-width: 28px;
+    min-height: 28px;
+  }
+
+  /* Panel headers más grandes */
+  .panel-collapsible-header {
+    padding: 1rem;
+    min-height: 48px;
+  }
+
+  /* Espaciado extra en controles */
+  .master-controls, .instrument-panel {
+    gap: 1rem;
+  }
+
+  label {
+    padding: 0.5rem 0;
+  }
+
+  /* Checkboxes y radio más grandes */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 24px;
+    height: 24px;
+    margin-right: 0.75rem;
+  }
+
+  /* Selects más accesibles */
+  select {
+    min-height: 44px;
+    padding: 0.5rem 2rem 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  /* Inputs numéricos */
+  input[type="number"] {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  /* Preset browser adaptado a touch */
+  .preset-browser-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preset-item {
+    padding: 1rem;
+    min-height: 60px;
+  }
+
+  .preset-category-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Touch feedback visual */
+@media (pointer: coarse) {
+  .btn:active,
+  button:active,
+  .step:active,
+  .preset-item:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+
+  /* Desactivar hover effects en touch */
+  .btn:hover,
+  button:hover,
+  .step:hover,
+  .preset-item:hover {
+    transform: none;
+  }
+}
+
+/* Gestos de swipe para paneles (con JS) */
+.touch-swipeable {
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+}
+
+/* Indicador de deslizamiento */
+.swipe-hint {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .swipe-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    background: var(--background);
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+  }
+
+  .swipe-hint svg {
+    width: 16px;
+    height: 16px;
+    animation: swipe-anim 1.5s ease-in-out infinite;
+  }
+
+  @keyframes swipe-anim {
+    0%, 100% { transform: translateX(-4px); opacity: 0.5; }
+    50% { transform: translateX(4px); opacity: 1; }
+  }
+}
+
+/* Safe areas para móviles con notch */
+@supports (padding: max(0px)) {
+  .app-header {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+
+  .quick-dock {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Landscape móvil */
+@media (max-height: 500px) and (orientation: landscape) {
+  .quick-dock {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .workspace-panel {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+

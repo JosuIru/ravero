@@ -1,0 +1,2714 @@
+{
+  "pop/verse/I/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 64,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 64,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 64,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/verse/I/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 64,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 64,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 64,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/verse/V/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 64,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 64,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 64,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/verse/V/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 64,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 64,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 64,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/verse/vi/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 64,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 64,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 64,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/verse/vi/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 64,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 64,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 64,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/chorus/I/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 72,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 76,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 79,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 76,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 72,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 74,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 76,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 79,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/chorus/I/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 72,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 76,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 79,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 76,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 72,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 74,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 76,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 79,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/chorus/V/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 72,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 76,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 79,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 76,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 72,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 74,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 76,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 79,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/chorus/V/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 72,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 76,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 79,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 76,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 72,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 74,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 76,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 79,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/chorus/vi/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 72,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 76,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 79,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 76,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 72,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 74,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 76,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 79,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "pop/chorus/vi/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 72,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 76,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 79,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 76,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 72,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 74,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 76,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 79,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "pop",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/verse/I/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/verse/I/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/verse/V/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/verse/V/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/verse/vi/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/verse/vi/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "verse",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/chorus/I/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/chorus/I/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/chorus/V/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/chorus/V/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/chorus/vi/major": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "I",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  },
+  "rock/chorus/vi/minor": {
+    "melodia": {
+      "notes": [
+        {
+          "pitch": 60,
+          "startStep": 0,
+          "durationSteps": 3,
+          "velocity": 123
+        },
+        {
+          "pitch": 63,
+          "startStep": 2,
+          "durationSteps": 3,
+          "velocity": 86
+        },
+        {
+          "pitch": 67,
+          "startStep": 4,
+          "durationSteps": 3,
+          "velocity": 96
+        },
+        {
+          "pitch": 63,
+          "startStep": 6,
+          "durationSteps": 3,
+          "velocity": 80
+        },
+        {
+          "pitch": 60,
+          "startStep": 8,
+          "durationSteps": 3,
+          "velocity": 108
+        },
+        {
+          "pitch": 62,
+          "startStep": 10,
+          "durationSteps": 3,
+          "velocity": 82
+        },
+        {
+          "pitch": 63,
+          "startStep": 12,
+          "durationSteps": 3,
+          "velocity": 102
+        },
+        {
+          "pitch": 67,
+          "startStep": 14,
+          "durationSteps": 3,
+          "velocity": 78
+        }
+      ],
+      "meta": {
+        "chordSymbol": "i",
+        "genre": "rock",
+        "generator": "MelodyNgramSampler",
+        "sectionName": "chorus",
+        "degrees": [
+          "1",
+          "3",
+          "5",
+          "3",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        "durations": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "bateria": {
+      "kick": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "snare": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "hihat": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "_learned": true
+    }
+  }
+}

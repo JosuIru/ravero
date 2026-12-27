@@ -1,0 +1,85 @@
+{
+  "name": "Qanun (salterio pulsado)",
+  "rootMidi": 72,
+  "license": "CC0 1.0 \u2014 Versilian VCSL (Bowed Psaltery, plucked)",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_58.wav",
+      "midi": 70,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_60.wav",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_62.wav",
+      "midi": 74,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_64.wav",
+      "midi": 76,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_66.wav",
+      "midi": 78,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_68.wav",
+      "midi": 80,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_70.wav",
+      "midi": 82,
+      "midiHigh": 83,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_72.wav",
+      "midi": 84,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_74.wav",
+      "midi": 86,
+      "midiHigh": 87,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_76.wav",
+      "midi": 88,
+      "midiHigh": 89,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/qanun/qanun_78.wav",
+      "midi": 90,
+      "midiHigh": 108,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

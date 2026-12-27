@@ -1,0 +1,204 @@
+{
+  "poolsRotos": [],
+  "poolsParciales": {
+    "gabber": [
+      "metal"
+    ],
+    "hardcore": [
+      "metal"
+    ],
+    "deephouse": [
+      "house",
+      "lofi"
+    ],
+    "techhouse": [
+      "house",
+      "techno"
+    ],
+    "minimal": [
+      "house",
+      "techno"
+    ],
+    "acid": [
+      "techno"
+    ],
+    "psytrance": [
+      "techno",
+      "trance"
+    ],
+    "drill": [
+      "dark",
+      "trap"
+    ],
+    "grunge": [
+      "metal"
+    ],
+    "funkrock": [
+      "hiphop",
+      "metal"
+    ],
+    "blues": [
+      "funk",
+      "jazz",
+      "soul"
+    ],
+    "funk": [
+      "house"
+    ],
+    "reggaeton": [
+      "afrobeats",
+      "hiphop"
+    ],
+    "afrobeats": [
+      "house"
+    ],
+    "pop": [
+      "house"
+    ],
+    "salsa": [
+      "house"
+    ],
+    "latin": [
+      "house"
+    ],
+    "soul": [
+      "house"
+    ],
+    "world": [
+      "house"
+    ],
+    "celtic": [
+      "celtic",
+      "world"
+    ],
+    "medieval": [
+      "newage"
+    ],
+    "balkan": [
+      "balkan",
+      "world"
+    ],
+    "balkanbeats": [
+      "balkan",
+      "balkanbeats",
+      "world"
+    ],
+    "acustico": [
+      "chillout",
+      "newage"
+    ],
+    "flamenco": [
+      "house"
+    ],
+    "jungle": [
+      "drumandbass",
+      "jungle",
+      "raggamuffin"
+    ],
+    "raggamuffin": [
+      "dub",
+      "jungle",
+      "raggamuffin"
+    ],
+    "arabic": [
+      "arabic"
+    ],
+    "nativeamerican": [
+      "newage"
+    ],
+    "ingravidez": [
+      "chillout",
+      "newage"
+    ],
+    "sueno": [
+      "chillout",
+      "newage"
+    ],
+    "palimpsesto": [
+      "newage"
+    ]
+  },
+  "kitsInvalidos": [],
+  "perfilesFaltantes": {
+    "hardrock": [
+      "genreProfile"
+    ],
+    "hiphop": [
+      "phraseProfile"
+    ],
+    "jazz": [
+      "genreProfile",
+      "phraseProfile"
+    ],
+    "blues": [
+      "phraseProfile"
+    ],
+    "funk": [
+      "genreProfile",
+      "phraseProfile"
+    ],
+    "edm": [
+      "phraseProfile"
+    ],
+    "salsa": [
+      "phraseProfile"
+    ],
+    "latin": [
+      "phraseProfile"
+    ],
+    "bossanova": [
+      "phraseProfile"
+    ],
+    "soul": [
+      "phraseProfile"
+    ],
+    "indian": [
+      "phraseProfile"
+    ],
+    "taller": [
+      "genreProfile",
+      "toneProfile",
+      "melodyProfile",
+      "phraseProfile"
+    ],
+    "asia": [
+      "genreProfile",
+      "toneProfile",
+      "melodyProfile",
+      "phraseProfile"
+    ],
+    "dub": [
+      "genreProfile",
+      "toneProfile",
+      "melodyProfile",
+      "phraseProfile"
+    ],
+    "ingravidez": [
+      "phraseProfile"
+    ],
+    "sueno": [
+      "genreProfile",
+      "melodyProfile",
+      "phraseProfile"
+    ],
+    "orbita": [
+      "genreProfile",
+      "melodyProfile",
+      "phraseProfile"
+    ],
+    "world": [
+      "phraseProfile"
+    ],
+    "raggamuffin": [
+      "genreProfile"
+    ],
+    "flamenco": [
+      "genreProfile"
+    ],
+    "palimpsesto-hard": [
+      "genreProfile",
+      "melodyProfile",
+      "phraseProfile"
+    ]
+  }
+}

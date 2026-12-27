@@ -1,0 +1,408 @@
+{
+  "name": "Juno stab (sintetizado, mesa-mezclas)",
+  "license": "Material propio de mesa-mezclas, sintetizado offline sin material de terceros (misma licencia que el proyecto)",
+  "source": "scripts/build/generar-juno-stab.py — sierra+pulso+sub con polyBLEP, escalera de 4 polos con envolvente, chorus Juno modo I; 2026-10-14",
+  "rootMidi": 60,
+  "velocityLayers": true,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/048-C3-P.flac",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/048-C3-M.flac",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/048-C3-F.flac",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/050-D3-P.flac",
+      "midi": 50,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/050-D3-M.flac",
+      "midi": 50,
+      "midiHigh": 51,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/050-D3-F.flac",
+      "midi": 50,
+      "midiHigh": 51,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/052-E3-P.flac",
+      "midi": 52,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/052-E3-M.flac",
+      "midi": 52,
+      "midiHigh": 53,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/052-E3-F.flac",
+      "midi": 52,
+      "midiHigh": 53,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/054-Fs3-P.flac",
+      "midi": 54,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/054-Fs3-M.flac",
+      "midi": 54,
+      "midiHigh": 55,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/054-Fs3-F.flac",
+      "midi": 54,
+      "midiHigh": 55,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/056-Gs3-P.flac",
+      "midi": 56,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/056-Gs3-M.flac",
+      "midi": 56,
+      "midiHigh": 57,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/056-Gs3-F.flac",
+      "midi": 56,
+      "midiHigh": 57,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/058-As3-P.flac",
+      "midi": 58,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/058-As3-M.flac",
+      "midi": 58,
+      "midiHigh": 59,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/058-As3-F.flac",
+      "midi": 58,
+      "midiHigh": 59,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/060-C4-P.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/060-C4-M.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/060-C4-F.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/062-D4-P.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/062-D4-M.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/062-D4-F.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/064-E4-P.flac",
+      "midi": 64,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/064-E4-M.flac",
+      "midi": 64,
+      "midiHigh": 65,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/064-E4-F.flac",
+      "midi": 64,
+      "midiHigh": 65,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/066-Fs4-P.flac",
+      "midi": 66,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/066-Fs4-M.flac",
+      "midi": 66,
+      "midiHigh": 67,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/066-Fs4-F.flac",
+      "midi": 66,
+      "midiHigh": 67,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/068-Gs4-P.flac",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/068-Gs4-M.flac",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/068-Gs4-F.flac",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/070-As4-P.flac",
+      "midi": 70,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/070-As4-M.flac",
+      "midi": 70,
+      "midiHigh": 71,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/070-As4-F.flac",
+      "midi": 70,
+      "midiHigh": 71,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/072-C5-P.flac",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/072-C5-M.flac",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/072-C5-F.flac",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/074-D5-P.flac",
+      "midi": 74,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/074-D5-M.flac",
+      "midi": 74,
+      "midiHigh": 75,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/074-D5-F.flac",
+      "midi": 74,
+      "midiHigh": 75,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/076-E5-P.flac",
+      "midi": 76,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/076-E5-M.flac",
+      "midi": 76,
+      "midiHigh": 77,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/076-E5-F.flac",
+      "midi": 76,
+      "midiHigh": 77,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/078-Fs5-P.flac",
+      "midi": 78,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/078-Fs5-M.flac",
+      "midi": 78,
+      "midiHigh": 79,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/078-Fs5-F.flac",
+      "midi": 78,
+      "midiHigh": 79,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/080-Gs5-P.flac",
+      "midi": 80,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/080-Gs5-M.flac",
+      "midi": 80,
+      "midiHigh": 81,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/080-Gs5-F.flac",
+      "midi": 80,
+      "midiHigh": 81,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/082-As5-P.flac",
+      "midi": 82,
+      "midiHigh": 83,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/082-As5-M.flac",
+      "midi": 82,
+      "midiHigh": 83,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/082-As5-F.flac",
+      "midi": 82,
+      "midiHigh": 83,
+      "velLow": 93,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/084-C6-P.flac",
+      "midi": 84,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/084-C6-M.flac",
+      "midi": 84,
+      "midiHigh": 85,
+      "velLow": 71,
+      "velHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/juno-stab/084-C6-F.flac",
+      "midi": 84,
+      "midiHigh": 85,
+      "velLow": 93,
+      "velHigh": 127
+    }
+  ]
+}

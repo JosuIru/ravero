@@ -1,0 +1,11 @@
+{
+  "descripcion": "Archivos que escriben volumen de canal sin consultar isChannelVolumeUserHeld. Los conocidos son legitimos: la UI, la automatizacion y el mixer SON el usuario, y sync-genre-instruments silencia un track manual al cambiar de genero. Un archivo NUEVO en esta lista pisara el fader del usuario cada vez que lo mueva.",
+  "conocidos": [
+    "src/arrangement/apply-automation-value.js",
+    "src/autocomposer/sync-genre-instruments.js",
+    "src/autodj/section-orchestration.js",
+    "src/core/channel-mixer.js",
+    "src/core/sync-channel-ui-to-audio.js",
+    "src/core/track-audio-channel-control.js"
+  ]
+}

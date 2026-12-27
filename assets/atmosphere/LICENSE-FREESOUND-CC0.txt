@@ -1,0 +1,44 @@
+Pájaros y naturaleza (2026-11-04) — Creative Commons 0 1.0 (dominio público), Freesound.
+Cada licencia se comprobó en la página del sonido (publicdomain/zero/1.0). Recortadas,
+filtradas (pasaaltos) y normalizadas a −20 dB de media; mono 44,1 kHz mp3 96 kbps.
+
+archivo <- Freesound ID (autor) — título original
+blackbird.mp3 <- 188371 (calodas) — Blackbird_Sweden_long.wav by calodas  https://freesound.org/s/188371/
+robin.mp3 <- 671058 (Andrew.soundscape) — robin song by Andrew.soundscape  https://freesound.org/s/671058/
+wood-thrush.mp3 <- 135834 (kvgarlic) — SummerWoodsWoodThrushJuly.wav by kvgarlic  https://freesound.org/s/135834/
+dawn-chorus.mp3 <- 573080 (squashy555) — Dawn Chorus Birdsong by squashy555  https://freesound.org/s/573080/
+spring-birds.mp3 <- 463903 (BurghRecords) — Birds In Spring (Scotland) by BurghRecords  https://freesound.org/s/463903/
+cuckoo.mp3 <- 269570 (Vonora) — Cuckoo & The Nightingale Duet.MP3 by Vonora  https://freesound.org/s/269570/
+skylark.mp3 <- 387426 (Kinoton) — Single Skylark by Kinoton  https://freesound.org/s/387426/
+skylark-wind.mp3 <- 688868 (Elanor1995) — Larks and wind.wav by Elanor1995  https://freesound.org/s/688868/
+curlew.mp3 <- 475971 (mossie55) — Garden birdsong with Curlew.wav by mossie55  https://freesound.org/s/475971/
+seagulls.mp3 <- 32930 (DaveGould) — Seagulls-M.wav by DaveGould  https://freesound.org/s/32930/
+seagulls-beach.mp3 <- 353416 (squashy555) — Seagull on beach by squashy555  https://freesound.org/s/353416/
+raven.mp3 <- 328846 (deleted_user_958643) — Raven call.wav by deleted_user_958643  https://freesound.org/s/328846/
+crow.mp3 <- 182090 (qubodup) — U.S. National Park Service - American Crow.flac by qubodup  https://freesound.org/s/182090/
+crows.mp3 <- 386768 (ken788) — Crows.wav by ken788  https://freesound.org/s/386768/
+eagle.mp3 <- 381200 (kaydinhamby) — Eagle Cry.wav by kaydinhamby  https://freesound.org/s/381200/
+buzzard.mp3 <- 194678 (Jaturo) — a buzzard call by Jaturo  https://freesound.org/s/194678/
+buzzards-wind.mp3 <- 648430 (bruno.auzet) — Two buzzards in a windy forest.wav by bruno.auzet  https://freesound.org/s/648430/
+sparrows.mp3 <- 404663 (straget) — House sparrow.wav by straget  https://freesound.org/s/404663/
+dove.mp3 <- 367637 (poorenglishjuggler) — Dove Calling by poorenglishjuggler  https://freesound.org/s/367637/
+wren.mp3 <- 853671 (hoshisato) — The song of an Eurasian Wren by hoshisato  https://freesound.org/s/853671/
+nightjar.mp3 <- 245700 (Jonnosaurus) — Nightjarcall.mp3 by Jonnosaurus  https://freesound.org/s/245700/
+jungle-birds.mp3 <- 423711 (myrinvp) — Jungle, Tropical birds and insects by myrinvp  https://freesound.org/s/423711/
+parrots.mp3 <- 549881 (guynoland) — Parrots.m4a by guynoland  https://freesound.org/s/549881/
+cacique.mp3 <- 408651 (felix.blume) — Yellow-rumped Cacique Birds in the Amazonian Rainforest by felix.blume  https://freesound.org/s/408651/
+koel.mp3 <- 460466 (ramblinglibrarian) — Koel-01-44k.wav by ramblinglibrarian  https://freesound.org/s/460466/
+peacock.mp3 <- 688203 (Kinoton) — Bird, Peacock Call by Kinoton  https://freesound.org/s/688203/
+peacock-2.mp3 <- 810711 (richwise) — Peacock call by richwise  https://freesound.org/s/810711/
+bengal-birds.mp3 <- 565439 (bratendu) — Birds of Bengal by bratendu  https://freesound.org/s/565439/
+frogs.mp3 <- 633207 (suoguolh) — frogs by suoguolh  https://freesound.org/s/633207/
+frogs-crickets.mp3 <- 32655 (greysound) — FrogsAndCrickets_ExcerptB_JMA_24Bit_48k.wav by greysound  https://freesound.org/s/32655/
+toad.mp3 <- 462863 (Breviceps) — Common toad (Bufo bufo) by Breviceps  https://freesound.org/s/462863/
+crickets.mp3 <- 129678 (FreethinkerAnon) — crickets by FreethinkerAnon  https://freesound.org/s/129678/
+brook.mp3 <- 415053 (straget) — Brook 2.wav by straget  https://freesound.org/s/415053/
+stream.mp3 <- 415151 (BurghRecords) — Stream, Running Water | Aviemore Scotland by BurghRecords  https://freesound.org/s/415151/
+sheep-bells.mp3 <- 138424 (felix.blume) — Sheep in a field on the top of a mountain in Bask Country by felix.blume  https://freesound.org/s/138424/
+cowbells.mp3 <- 400785 (BonnyOrbit) — Swiss hills with animals with bells.WAV by BonnyOrbit  https://freesound.org/s/400785/
+goat-bells.mp3 <- 131925 (felix.blume) — Italia, Napoli - A herd of goat is eating; the small bell are tickling by felix.blume  https://freesound.org/s/131925/
+farm-hens.mp3 <- 724216 (nickmaysoundmusic) — Chickens_waiting_to_be_fed_farm_light_wind_bird_song by nickmaysoundmusic  https://freesound.org/s/724216/
+coyotes.mp3 <- 256533 (dkaufman) — coyote barks and howls by dkaufman  https://freesound.org/s/256533/

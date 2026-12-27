@@ -1,0 +1,1163 @@
+{
+ "name": "Saxofón alto (Weresax, Karoryfer CC0 — 2 capas, 2 tomas)",
+ "rootMidi": 65,
+ "velocityLayers": true,
+ "license": "CC0 1.0",
+ "source": "scripts/build/build-sfz-bank.py assets/multisamples/raw/weresax/weresax-alto-2capas.sfz",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_49_v0_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.153197,
+   "loopEnd": 2.550023
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_49_v0_rr2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.76102,
+   "loopEnd": 1.085692
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_49_v1_rr1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.032517,
+   "loopEnd": 2.357256
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_49_v1_rr2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.938776,
+   "loopEnd": 2.263469
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_50_v0_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.316463,
+   "loopEnd": 1.643333
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_50_v0_rr2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.817075,
+   "loopEnd": 2.143991
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_50_v1_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.837891,
+   "loopEnd": 1.164807
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_50_v1_rr2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.048367,
+   "loopEnd": 2.497846
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_51_v0_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.539864,
+   "loopEnd": 1.938413
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_51_v0_rr2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.93932,
+   "loopEnd": 1.267143
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_51_v1_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.604875,
+   "loopEnd": 0.932721
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_51_v1_rr2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.201678,
+   "loopEnd": 1.799501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_52_v0_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.502268,
+   "loopEnd": 2.394172
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_52_v0_rr2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.013333,
+   "loopEnd": 1.456259
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_52_v1_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.431723,
+   "loopEnd": 2.026349
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_52_v1_rr2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.297188,
+   "loopEnd": 1.691587
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_53_v0_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.280023,
+   "loopEnd": 2.076077
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_53_v0_rr2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.025964,
+   "loopEnd": 1.472676
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_53_v1_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.733401,
+   "loopEnd": 2.529456
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_53_v1_rr2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.548503,
+   "loopEnd": 1.874943
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_54_v0_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.855397,
+   "loopEnd": 2.255397
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_54_v0_rr2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.239365,
+   "loopEnd": 1.736644
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_54_v1_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.672857,
+   "loopEnd": 2.002585
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_54_v1_rr2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.603492,
+   "loopEnd": 1.100794
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_55_v0_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.018163,
+   "loopEnd": 1.46712
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_55_v0_rr2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.951429,
+   "loopEnd": 1.497392
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_55_v1_rr1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.733061,
+   "loopEnd": 2.059592
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_55_v1_rr2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.840204,
+   "loopEnd": 2.386122
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_56_v0_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.236735,
+   "loopEnd": 2.564195
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_56_v0_rr2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.043673,
+   "loopEnd": 2.371134
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_56_v1_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.877914,
+   "loopEnd": 2.378753
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_56_v1_rr2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.187596,
+   "loopEnd": 1.515057
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_57_v0_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.137211,
+   "loopEnd": 2.46449
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_57_v0_rr2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.955805,
+   "loopEnd": 2.405805
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_57_v1_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.811497,
+   "loopEnd": 2.211519
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_57_v1_rr2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.23873,
+   "loopEnd": 2.565986
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_58_v0_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.91,
+   "loopEnd": 1.309002
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_58_v0_rr2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.111429,
+   "loopEnd": 2.437483
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_58_v1_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.891429,
+   "loopEnd": 2.440612
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_58_v1_rr2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.66,
+   "loopEnd": 2.256372
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_59_v0_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.540249,
+   "loopEnd": 0.868254
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_59_v0_rr2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.867528,
+   "loopEnd": 2.312971
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_59_v1_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.342336,
+   "loopEnd": 1.840431
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_59_v1_rr2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.144127,
+   "loopEnd": 2.472132
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_60_v0_rr1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.202381,
+   "loopEnd": 2.527302
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_60_v0_rr2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.456599,
+   "loopEnd": 1.903832
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_60_v1_rr1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.171519,
+   "loopEnd": 1.496395
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_60_v1_rr2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.449592,
+   "loopEnd": 1.896825
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_61_v0_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.318639,
+   "loopEnd": 2.014921
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_61_v0_rr2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.137891,
+   "loopEnd": 2.466145
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_61_v1_rr1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.318639,
+   "loopEnd": 1.816485
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_61_v1_rr2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.041361,
+   "loopEnd": 2.488707
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_62_v0_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.045986,
+   "loopEnd": 1.376327
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_62_v0_rr2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.614014,
+   "loopEnd": 1.944331
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_62_v1_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.549796,
+   "loopEnd": 1.948209
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_62_v1_rr2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.733265,
+   "loopEnd": 2.131723
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_63_v0_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.963673,
+   "loopEnd": 2.410454
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_63_v0_rr2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.158685,
+   "loopEnd": 1.486531
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_63_v1_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.23737,
+   "loopEnd": 2.565238
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_63_v1_rr2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.831315,
+   "loopEnd": 2.159206
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_64_v0_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.775828,
+   "loopEnd": 1.273311
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_64_v0_rr2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.413923,
+   "loopEnd": 1.741565
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_64_v1_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.705057,
+   "loopEnd": 1.251156
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_64_v1_rr2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.571043,
+   "loopEnd": 1.968458
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_65_v0_rr1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.485714,
+   "loopEnd": 0.986803
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_65_v0_rr2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.308571,
+   "loopEnd": 0.758186
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_65_v1_rr1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.4,
+   "loopEnd": 1.72932
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_65_v1_rr2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.932857,
+   "loopEnd": 2.482676
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_66_v0_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.149683,
+   "loopEnd": 2.47941
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_66_v0_rr2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.101905,
+   "loopEnd": 2.501927
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_66_v1_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.018254,
+   "loopEnd": 2.418322
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_66_v1_rr2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.559524,
+   "loopEnd": 1.889274
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_67_v0_rr1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.32381,
+   "loopEnd": 0.721723
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_67_v0_rr2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.012018,
+   "loopEnd": 2.341111
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_67_v1_rr1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.002018,
+   "loopEnd": 2.550522
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_67_v1_rr2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.007823,
+   "loopEnd": 1.336916
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_68_v0_rr1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.195283,
+   "loopEnd": 1.992268
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_68_v0_rr2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.678413,
+   "loopEnd": 2.376735
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_68_v1_rr1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.819365,
+   "loopEnd": 2.418957
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_68_v1_rr2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.029433,
+   "loopEnd": 2.02873
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_69_v0_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.853243,
+   "loopEnd": 1.253288
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_69_v0_rr2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.778413,
+   "loopEnd": 2.476236
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_69_v1_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.749864,
+   "loopEnd": 2.079456
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_69_v1_rr2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.9861,
+   "loopEnd": 2.5339
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_70_v0_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.006621,
+   "loopEnd": 2.336961
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_70_v0_rr2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.924762,
+   "loopEnd": 2.255147
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_70_v1_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.811814,
+   "loopEnd": 1.1422
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_70_v1_rr2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.330204,
+   "loopEnd": 1.778617
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_71_v0_rr1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.76424,
+   "loopEnd": 1.363628
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_71_v0_rr2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.013469,
+   "loopEnd": 2.341519
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_71_v1_rr1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.25263,
+   "loopEnd": 1.801406
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_71_v1_rr2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.665351,
+   "loopEnd": 0.993401
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_72_v0_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.899048,
+   "loopEnd": 2.2278
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_72_v0_rr2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.957619,
+   "loopEnd": 1.456463
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_72_v1_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.166667,
+   "loopEnd": 2.495442
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_72_v1_rr2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.39,
+   "loopEnd": 1.990113
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_73_v0_rr1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.655488,
+   "loopEnd": 2.254422
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_73_v0_rr2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.688027,
+   "loopEnd": 1.018141
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_73_v1_rr1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.326213,
+   "loopEnd": 1.773583
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_73_v1_rr2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.138912,
+   "loopEnd": 2.537574
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_74_v0_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.13483,
+   "loopEnd": 2.535079
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_74_v0_rr2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.27068,
+   "loopEnd": 1.670839
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_74_v1_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.600816,
+   "loopEnd": 1.931066
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_74_v1_rr2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.107619,
+   "loopEnd": 2.50771
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_75_v0_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.580159,
+   "loopEnd": 1.908073
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_75_v0_rr2.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.768526,
+   "loopEnd": 2.096395
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_75_v1_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.902154,
+   "loopEnd": 2.230023
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_75_v1_rr2.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.124535,
+   "loopEnd": 1.452358
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_76_v0_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.861791,
+   "loopEnd": 2.410907
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_76_v0_rr2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.926463,
+   "loopEnd": 2.255578
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_76_v1_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.732721,
+   "loopEnd": 2.131655
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_76_v1_rr2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.617256,
+   "loopEnd": 1.946485
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_77_v0_rr1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.621429,
+   "loopEnd": 1.17127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_77_v0_rr2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.301429,
+   "loopEnd": 1.630748
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_77_v1_rr1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.705714,
+   "loopEnd": 2.155329
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_77_v1_rr2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.938571,
+   "loopEnd": 1.538549
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_78_v0_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 0.701769,
+   "loopEnd": 1.03161
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_78_v0_rr2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.915034,
+   "loopEnd": 2.244785
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_78_v1_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.415578,
+   "loopEnd": 1.815646
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_78_v1_rr2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.239592,
+   "loopEnd": 2.569365
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_79_v0_rr1.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 2.102698,
+   "loopEnd": 2.551655
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_79_v0_rr2.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.627778,
+   "loopEnd": 2.126576
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_79_v1_rr1.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.622381,
+   "loopEnd": 1.951451
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_79_v1_rr2.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.076508,
+   "loopEnd": 2.405624
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_80_v0_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.897528,
+   "loopEnd": 2.296032
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_80_v0_rr2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 0,
+   "velHigh": 63,
+   "loopStart": 1.631111,
+   "loopEnd": 2.430476
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_80_v1_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.908866,
+   "loopEnd": 1.408481
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-alto-cc0-loop/sax-alto-cc0_80_v1_rr2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.701633,
+   "loopEnd": 2.031497
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 128 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "__sustituye": "Saxofón alto (Weresax, Karoryfer CC0 — 2 capas, 2 tomas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04."
+}

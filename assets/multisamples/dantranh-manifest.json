@@ -1,0 +1,132 @@
+{
+ "name": "Dan Tranh (cítara)",
+ "rootMidi": 72,
+ "license": "CC0 1.0 — Versilian VCSL Dan Tranh",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_35.wav",
+   "midi": 47,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_37.wav",
+   "midi": 49,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_39.wav",
+   "midi": 51,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_42.wav",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_44.wav",
+   "midi": 56,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 12.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_47.wav",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 7.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_49.wav",
+   "midi": 61,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": 46.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_51.wav",
+   "midi": 63,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": 6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_54.wav",
+   "midi": 66,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": -6.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_56.wav",
+   "midi": 68,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": -5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_59.wav",
+   "midi": 71,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_61.wav",
+   "midi": 73,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_63.wav",
+   "midi": 75,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_66.wav",
+   "midi": 78,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true,
+   "centsDeAfinacion": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_68.wav",
+   "midi": 80,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": -5.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/dantranh/dantranh_71.wav",
+   "midi": 83,
+   "midiHigh": 108,
+   "velLow": 1,
+   "velHigh": 127,
+   "centsDeAfinacion": -9.2
+  }
+ ]
+}

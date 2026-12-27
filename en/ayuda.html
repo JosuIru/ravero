@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en" data-idioma-fijo="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help · Ravero</title>
+<script src="idioma-ravero.js"></script>
+<meta name="description" content="Ravero user guide: getting started, the interface, AutoDJ and genres, making songs and troubleshooting.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#05080a;--bg-soft:#0b1216;--panel:#0e1a20;--text:#d7e5e3;--text-dim:#7aa39a;--accent:#2af7b2;--borde:#17303a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:rgba(5,8,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde);padding:14px 22px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header .marca{font-size:19px;font-weight:700;letter-spacing:.5px;color:var(--accent)}
+header .sub{color:var(--text-dim);font-size:14px;flex:1;min-width:180px}
+header .volver{border:1px solid var(--borde);border-radius:7px;padding:6px 13px;font-size:14px;white-space:nowrap}
+header .volver:hover{border-color:var(--accent);text-decoration:none}
+.envoltorio{display:grid;grid-template-columns:255px minmax(0,1fr);gap:34px;max-width:1160px;margin:0 auto;padding:26px 22px 80px}
+nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+nav h2{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:seccion}
+nav li{counter-increment:seccion;margin:1px 0}
+nav a{display:block;padding:7px 11px;border-radius:7px;font-size:14.5px;color:var(--text);border-left:2px solid transparent}
+nav a::before{content:counter(seccion);color:var(--text-dim);font-size:12px;margin-right:9px}
+nav a:hover{background:var(--bg-soft);border-left-color:var(--accent);text-decoration:none}
+main{min-width:0}
+section{margin:0 0 46px;padding:0 0 34px;border-bottom:1px solid var(--borde)}
+section:last-child{border-bottom:0}
+h2{font-size:27px;margin:8px 0 14px;color:var(--accent);scroll-margin-top:88px}
+h3{font-size:19px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--text-dim)}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:23px}
+li{margin:5px 0}
+code{background:var(--panel);border:1px solid var(--borde);border-radius:5px;padding:1px 6px;font-size:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+pre{background:var(--panel);border:1px solid var(--borde);border-radius:9px;padding:13px 15px;overflow-x:auto}
+pre code{background:none;border:0;padding:0}
+blockquote{margin:13px 0;padding:9px 15px;border-left:3px solid var(--accent);background:var(--bg-soft);color:var(--text-dim)}
+strong{color:#eafff8}
+.tabla-envoltorio{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:340px;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--text-dim);font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 60px;color:var(--text-dim);font-size:14px}
+@media (max-width:860px){.envoltorio{grid-template-columns:1fr;gap:18px;padding-top:18px}nav{position:static;max-height:none;border-bottom:1px solid var(--borde);padding-bottom:14px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="marca">Ravero</span>
+  <span class="sub">User guide</span>
+  <a class="volver" href="index.html">← Back to the app</a>
+</header>
+<div class="envoltorio">
+  <nav>
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="en/ayuda.html#inicio-rapido">Quick start</a></li>
+      <li><a href="en/ayuda.html#interfaz">Interface and panels</a></li>
+      <li><a href="en/ayuda.html#flujos-de-trabajo">Workflows</a></li>
+      <li><a href="en/ayuda.html#autodj-generos">AutoDJ and genres</a></li>
+      <li><a href="en/ayuda.html#como-funciona-el-motor">How the engine works inside</a></li>
+      <li><a href="en/ayuda.html#arrangement-pianoroll-clips">Arrangement, Piano Roll and clips</a></li>
+      <li><a href="en/ayuda.html#master-mezcla-calidad">Master, mix and quality</a></li>
+      <li><a href="en/ayuda.html#herramientas-utilidades-menus">Tools, utilities and menus</a></li>
+      <li><a href="en/ayuda.html#samples-instrumentos">Instruments and sounds</a></li>
+      <li><a href="en/ayuda.html#guardar-compartir">Saving and sharing</a></li>
+      <li><a href="en/ayuda.html#sesiones">Sessions: saving, resuming, playing out and taking the helm</a></li>
+      <li><a href="en/ayuda.html#troubleshooting">Troubleshooting</a></li>
+      <li><a href="en/ayuda.html#catalogo-generos">Genre catalogue</a></li>
+    </ol>
+  </nav>
+  <main>
+    <section>
+<h2 id="inicio-rapido">Quick start</h2>
+<p>Ravero is a generative music station: it composes songs by genre in real time and lets you step in whenever you like, from listening without touching a thing to editing note by note.</p>
+<p>There is nothing to install. It opens in your browser and plays.</p>
+<h3 id="the-first-two-minutes">The first two minutes</h3>
+<ol>
+<li>Press <strong>Play</strong>. If the browser asks for permission to play audio, accept it.</li>
+<li>Turn on <strong>AutoDJ</strong>. From here on, the music composes itself.</li>
+<li>Pick a <strong>genre</strong>. Start with one that has a clear character: house, rock, flamenco or ambient.</li>
+<li><strong>Wait a phrase or two</strong> before judging. Several genres open with slow intros, and ten seconds in they haven't yet shown you what they are.</li>
+<li>Move <strong>intensity</strong> and <strong>stability</strong> to lift things up or calm them down.</li>
+</ol>
+<p>That's all you need for continuous music. Everything else is optional.</p>
+<h3 id="controls-worth-knowing">Controls worth knowing</h3>
+<ul>
+<li><strong>Space</strong>: play and stop.</li>
+<li><strong>Panic</strong>: cuts all audio at once. Use it if a sound gets stuck.</li>
+<li><strong>Mute / Solo</strong>: silences or isolates a track. It's the quickest way to understand what each layer does.</li>
+<li><strong>?</strong> on each panel: opens the help for that particular block.</li>
+<li><strong>Guided tutorial</strong>: walks you through the interface step by step, from the help panel.</li>
+</ul>
+<h3 id="listening-with-a-critical-ear">Listening with a critical ear</h3>
+<p>If you're going to judge a genre, give it time and listen to the whole journey:</p>
+<ul>
+<li><strong>Arabic</strong> may start with a free taqsim, with almost no percussion.</li>
+<li><strong>Sleep</strong> has no drums or obvious bass: that's its nature, not a fault.</li>
+<li><strong>Ambient</strong> and <strong>Weightless</strong> work with atmospheric layers that don't show up in the mixer as normal tracks.</li>
+<li><strong>Electronic</strong> music should be judged on the groove and the drop, not on the first few bars.</li>
+</ul>
+<p>A song has an intro, a development, a climax and a farewell. Judging it on ten seconds is like judging a film by its opening credits.</p>
+<h3 id="if-something-isn-t-playing">If something isn't playing</h3>
+<p>First of all, check whether a track is in <strong>Solo</strong> or the main volume is down. That explains most silences. If not, the common cases are covered in <a href="en/ayuda.html#troubleshooting">Troubleshooting</a>.</p>
+    </section>
+    <section>
+<h2 id="interfaz">Interface and panels</h2>
+<p>The app organises your work into panels. Every panel has a <code>?</code> button that opens its contextual documentation without leaving the session.</p>
+<h3 id="the-top-bar">The top bar</h3>
+<p>It's all you need for listening. From left to right:</p>
+<ul>
+<li><strong>Session</strong>: <code>Play</code>, <code>Stop</code>, <code>Auto DJ</code>, undo/redo, the <strong>BPM</strong> slider and the <strong>master volume</strong> slider.</li>
+<li><strong>System</strong>: <code>Tutorial</code> (a step-by-step guided tour), <code>Manual</code> (this guide), 🎧 (sound quality), 🎵 (song library), <code>Install</code> (only appears if your browser lets you install the app) and the audio health indicator.</li>
+</ul>
+<p>The <code>Dev</code> button is only visible when development mode is on; you don't need it for any normal use.</p>
+<h3 id="workspace-panels">Workspace panels</h3>
+<ul>
+<li><code>Mixer</code> and <code>Track Manager</code>: steps, tracks, mute/solo, patterns and variations.</li>
+<li><code>Master FX</code>: buses, overall volume, sidechain, scenes, panic and performance.</li>
+<li><code>Auto DJ</code>: generation by genre, intensity, form, transitions and dramatic arc.</li>
+<li><code>Instrument</code>: keyboard, presets, chords, arpeggiator and microphone sampler.</li>
+<li><code>Theremin</code> and <code>Musical Saw</code>: expressive instruments you play by hand.</li>
+<li><code>Visualizer</code>: a reactive visual scene.</li>
+<li><code>Markov</code>: probabilistic pattern variation.</li>
+<li><code>Style Guide</code>: style guides, objectives and exam mode.</li>
+<li><code>Live Control</code> and <code>MIDI</code>: external control, mappings, clock and shortcuts.</li>
+<li><code>Harmony</code>: chords, scale and theory aids.</li>
+<li><code>Sonic Lab</code>: abstract mappings, drones and timbre exploration.</li>
+<li><code>Metering</code>, <code>Multiband</code>, <code>Freeverb</code>, <code>Automation</code>: metering and effects.</li>
+<li><code>Export</code>, <code>Pro MIDI</code>, <code>Arrangement</code>, <code>Piano Roll</code>: production and output.</li>
+</ul>
+<p>The full map, with every advanced tool, is in <a href="en/ayuda.html#herramientas-utilidades-menus">Tools, utilities and menus</a>.</p>
+<h3 id="interface-levels">Interface levels</h3>
+<p>The <code>UI</code> selector filters how many controls you see at once. It doesn't switch features off: it hides them.</p>
+<ul>
+<li><strong>Essential</strong>: the bare minimum for listening and playing.</li>
+<li><strong>Advanced</strong>: a balance between production and control. This is the default.</li>
+<li><strong>Pro</strong>: the largest surface for editing and diagnostics.</li>
+</ul>
+<p>Next to it, <code>View</code> (Full / Compact / Steps Only) and <code>Workflow</code> (Create / Configure / Balanced, and Production / Live / Edit) rearrange the workspace to suit what you're doing.</p>
+<h3 id="help-inside-the-app">Help inside the app</h3>
+<ul>
+<li><strong>Tooltips</strong>: short hints when you hover the mouse. Turn them on with <code>Tooltips On</code> and choose how detailed they are in <code>Tips</code> (Basic or Pro).</li>
+<li><strong>Panel <code>?</code></strong>: contextual documentation for that particular block.</li>
+<li><strong><code>Tutorial</code></strong>: a guided tour of the interface.</li>
+<li><strong><code>Manual</code></strong>: this complete guide.</li>
+</ul>
+<p>The interface is translated into <strong>Spanish, English and Basque</strong> (<code>Language</code> selector). For easier reading there are <code>High contrast</code> and the <code>Theme</code> selector (Default / Hi-Contrast / Studio Dim).</p>
+    </section>
+    <section>
+<h2 id="flujos-de-trabajo">Workflows</h2>
+<p>This guide answers “what do I do now?” depending on your goal. The app has many surfaces, but most sessions fall into seven workflows.</p>
+<h3 id="listening-to-a-genre">Listening to a genre</h3>
+<ol>
+<li>Open the app and press <code>Play</code>.</li>
+<li>Turn on <code>Auto DJ</code>.</li>
+<li>Choose genre, mood and intensity.</li>
+<li>Wait for the intro to pass if the genre has a slow opening.</li>
+<li>Open <code>Sound quality</code> (🎧) if you want to compare balance and master.</li>
+</ol>
+<p>If something seems silent, check the cheap things first: mute/solo, bus volume, whether you're in the intro, and whether the genre has just changed and is still loading its instruments.</p>
+<h3 id="chaining-several-genres">Chaining several genres</h3>
+<ol>
+<li>In the <code>Auto DJ</code> panel, look for <strong>Playlist</strong>.</li>
+<li>Add styles with <code>➕ Add a style…</code>. <strong>One song per entry</strong> will play.</li>
+<li>Choose the order (<code>Sequential</code> or <code>Random</code>) and the transition (<code>Smooth</code>, <code>Hard cut</code> or <code>Fusion</code>).</li>
+<li>Press <code>▶ Play list</code>. With <code>🔁 Loop</code>, it starts again when it ends.</li>
+</ol>
+<p>With no list, the AutoDJ rotates genres on its own.</p>
+<h3 id="creating-a-song">Creating a song</h3>
+<ol>
+<li>Use <code>Control centre</code> &gt; <code>Studio focus</code>.</li>
+<li>Go into <code>Create</code>.</li>
+<li>Turn on <code>Auto DJ</code> to build the initial structure.</li>
+<li>Use <code>Arrangement</code> to put the blocks in order.</li>
+<li>Fix phrases in <code>Piano Roll</code>.</li>
+<li>Freeze or export with <code>Freeze/Bounce</code> once a part is working.</li>
+<li>Save it to the 🎵 library before you carry on tweaking: see <a href="en/ayuda.html#guardar-compartir">Saving and sharing</a>.</li>
+</ol>
+<p>The rule of thumb: form first, detail later. If you adjust the timbre before you have a journey, it's easy to end up with a pretty loop but no song.</p>
+<h3 id="playing-live">Playing live</h3>
+<ol>
+<li>Use the <code>Live</code> or <code>Live Pro</code> profile.</li>
+<li>Turn on <code>Visual Guard</code>, <code>Auto-Adjust</code> and <code>Auto Snapshot</code>.</li>
+<li>Use <code>Live Control</code> for macros, MIDI, scenes and metering.</li>
+<li>Know where <code>Panic</code> is (<code>Shift+P</code>).</li>
+<li>Avoid opening heavy tools during critical playback.</li>
+</ol>
+<p>Live, stability beats refinement. Prepare big artistic changes as scenes (<code>Shift+A</code>, <code>Shift+B</code>, <code>Shift+C</code>).</p>
+<h3 id="designing-sound">Designing sound</h3>
+<ol>
+<li>Use the <code>Sound design</code> scene.</li>
+<li>Work with <code>Instrument</code>, <code>Theremin</code>, <code>Musical Saw</code>, <code>Sonic Lab</code> and the effects.</li>
+<li>Use <code>Samples</code> if you're after real texture.</li>
+<li>Record or freeze when you find a useful gesture.</li>
+</ol>
+<p>The aim here isn't to finish a song, but to generate material with personality.</p>
+<h3 id="diagnosing-audio">Diagnosing audio</h3>
+<ol>
+<li>Look at the browser console: <code>404</code>, <code>bank_without_valid_zones</code>, sampler errors or scheduler warnings.</li>
+<li>Use <code>Sound quality</code> for master and balance.</li>
+<li>In <code>Control centre</code> &gt; <code>Integrity</code>, run the diagnostics for arrangement, MIDI, patterns and routing.</li>
+<li>Export a snapshot before deciding anything is broken.</li>
+</ol>
+<p>Don't mistake design for a fault: Sleep, Ambient and Weightless may have no drums or obvious bass <strong>on purpose</strong>.</p>
+<h3 id="exporting-or-sharing">Exporting or sharing</h3>
+<ol>
+<li>Use <code>Master</code> to leave reasonable headroom before the limiter.</li>
+<li>Use <code>Freeze/Bounce</code> for the parts you've already finished.</li>
+<li>Use <code>Export</code>, or the <code>WAV</code> button in the 🎵 library, for the final output.</li>
+<li>Save a snapshot before any destructive change.</li>
+</ol>
+<p>The details are in <a href="en/ayuda.html#guardar-compartir">Saving and sharing</a>.</p>
+<h3 id="preparing-a-code-change">Preparing a code change</h3>
+<p>Only if you're working on the repository, not on the published app:</p>
+<ol>
+<li>Find the module by responsibility in <code>docs/desarrollo/arquitectura.md</code>.</li>
+<li>Read the user page it affects.</li>
+<li>Make a small change.</li>
+<li>Run <code>npm run check</code> and then <code>npm test</code>.</li>
+<li>If it touches audio or genres, run the specific validator as well.</li>
+<li>Listen to it locally before calling it good.</li>
+</ol>
+    </section>
+    <section>
+<h2 id="autodj-generos">AutoDJ and genres</h2>
+<p>AutoDJ is the heart of Ravero: it composes complete songs by genre, one after another, without repeating itself. It doesn't chain loops: it writes a song with its own form, key and instrumentation, plays it, and then writes a different one.</p>
+<h3 id="what-it-decides-for-you">What it decides for you</h3>
+<ul>
+<li>The genre's own <strong>tempo</strong>.</li>
+<li>The <strong>form</strong>: intro, groove, development, climax, break and farewell.</li>
+<li>The <strong>instruments</strong>, real or synthesised depending on what the style calls for.</li>
+<li>The <strong>patterns</strong> for drums, bass, chords, pads, lead and ambience layers.</li>
+<li>The <strong>mix and the master</strong>, tailored to each genre.</li>
+<li>The <strong>variation between songs</strong>: it changes key, scale, melody and accompaniment so that two songs in the same genre don't sound cloned.</li>
+<li>The <strong>writing</strong>: theme, modulation, harmonic rhythm, chromatic harmony and counterpoint, depending on the genre. See <a href="en/ayuda.html#how-a-song-is-written">How a song is written</a>.</li>
+</ul>
+<h3 id="how-a-song-is-written">How a song is written</h3>
+<p>As well as choosing tempo, form and instruments, the engine writes each song with a composer's resources. Not all of them appear in every genre —each one is used where it's idiomatic— and they all work by themselves; this list is here so you know what you're hearing.</p>
+<ul>
+<li><strong>A theme that returns transformed.</strong> Every song has a motif. It's hinted at in the intro, stated in the groove, broken up and lifted in the build, comes back augmented and in a high register at the climax, lingers as an isolated echo in the break and is recalled at the end. In the build, the second fragmentation is <strong>inverted</strong> (what went up goes down), and in the break the echo comes out upside down in every other song: it's the same motif and something else at the same time.</li>
+<li><strong>Modulation.</strong> The song has a home key. In some genres, one particular section moves to a related key and <strong>comes back</strong>: the bridge or the break goes to the subdominant, the dominant or the relative. In pop, rock and trance you may also get the <strong>final lift</strong> (up a tone in the last stretch, with no return). Modal music (Arabic, Indian, flamenco, Celtic, Balkan, medieval), club electronic and atmospheric music don't modulate: there, the fixed tonic is the idiom.</li>
+<li><strong>Harmonic rhythm.</strong> Chords don't always change at the same speed. In rock, pop, soul, funk, reggae or blues the verse rests on two bars per chord and the chorus moves to one; in all the band genres, the last two bars of each section speed up towards the cadence. Jazz, bossa and Latin always move at one chord per bar.</li>
+<li><strong>Secondary dominants.</strong> In jazz, bossa nova and soul the harmony isn't just diatonic: you'll hear the I-VI7-ii-V turnaround, the cycle of dominants from the <em>rhythm changes</em> bridge, the bossa's II7-bII7-I (the dominant of the dominant and its tritone substitute) and the gospel III7. The comping plays the dominant's major third and the soloist respects it on long notes; passing notes may clash, which is bebop.</li>
+<li><strong>Counterpoint.</strong> In classical, orchestral, film and medieval, the second desk doesn't double the soloist: it's a voice of its own. It enters on beats 1 and 3, moves where the soloist holds and holds where the soloist runs, prefers contrary motion and lands on consonances (third, sixth, fifth, octave) on the strong beats, with no parallel fifths or octaves. The woodwind that shines a third above and the string section that holds the octave still double: that really is orchestration.</li>
+<li><strong>The performer's phrasing.</strong> Wind instruments breathe and shape each phrase; the accordion and the harmonium do it with the bellows; the bow plays legato; plucked strings ring until the next note and no finger plucks the same way twice; the piano uses the pedal and the organ plays legato, because that's the only expression it has. This is decided by instrument, not by genre: it also applies when the soloist plays a real phrase from the bank.</li>
+<li><strong>The pianist's hands.</strong> The accompaniment uses <strong>voice leading</strong>: from one chord to the next, each note moves as little as possible (from Dm7 to G7 only one changes), instead of the whole chord jumping to its root. In rock, pop, soul, country and blues the piano plays with <strong>two hands</strong>: the left lays the floor (octaves, boom-chick, boogie or syncopation depending on the genre) and the right plays the chord with its pattern (crotchets or quavers, broken chord, off-beat stabs), with the top note a little louder because it's the hidden melody of the accompaniment. Only when the instrument is a piano: an organ or a clavinet doesn't have two hands in that way.</li>
+<li><strong>The drummer's hands.</strong> The crash resolves on <strong>beat 1 of the bar after</strong> the fill and at the start of each section (the doorway to the chorus); in the verse it crashes on every other fill. In the chorus the hand moves from the hi-hat to the <strong>ride</strong> (in quavers) and the foot marks 2 and 4; back in the verse, the hat returns. The backbeat that opens a section has a <strong>flam</strong>. And the drums have a body: at most two hand hits per step — if there's a crash or a tom, the hat hand is the one that moves. Snare ghost notes come in by themselves, every other bar.</li>
+<li><strong>The bassist's hands.</strong> Between the notes there are <strong>dead notes</strong> —the muted hit, just the thump of the thumb— in funk, soul, reggae and disco, and only when the bass has strings (an 808 doesn't). And each genre articulates in its own way: reggae short and fat, dub sustained, funk staccato, soul and jazz legato — the same figure sounds like a different genre depending on how long it lasts.</li>
+<li><strong>The guitarist's hands.</strong> Chords are <strong>strummed</strong>: the nail sweeps the strings one after another, down on the strong beats and up on the off-beats (in reggae, all up: the <em>chank</em>). Every hit has to **fit on six strings and within four frets** — if a chord can't be fingered, it's repaired the way a guitarist would do it, by dropping an octave or removing the surplus voice. And the soloist <strong>arrives at the note</strong>: the whole-tone bend from the fourth to the fifth in blues and rock, the neutral third that rises while it sounds, the slide into the phrase in country and soul. And they hit the <strong>pedal</strong>: the amp is clean in the verse, with more drive in the chorus and more still in the solo — distortion as a gesture, not as a fixed colour.</li>
+<li><strong>The tuned kick.</strong> In electronic music the kick's tail lands on the tonic (between 30 and 60 Hz): the kick is the lowest note of the chord, not a hit outside the key. The transient —the punch— isn't tuned. Real band kits don't change tuning from song to song.</li>
+<li><strong>A metre of its own.</strong> Balkan, flamenco, Celtic and Arabic aren't in four. See <a href="en/ayuda.html#catalogo-generos">The metres that aren't in four</a>.</li>
+</ul>
+<h3 id="what-you-decide">What you decide</h3>
+<ul>
+<li>The <strong>genre</strong>, or a mix of genres.</li>
+<li><strong>Intensity</strong> and <strong>stability</strong>: how much energy and how much variation.</li>
+<li>The <strong>mood</strong>, when the genre allows it.</li>
+<li>Any track: you can mute it, isolate it, edit it in the piano roll or play over it yourself.</li>
+</ul>
+<p>You can let it play without touching anything, or use it as a backing band to play along with.</p>
+<h3 id="the-controls">The controls</h3>
+<p>In the <code>Auto DJ</code> panel, from top to bottom:</p>
+<ul>
+<li><strong>Auto Genre</strong>: the style. <code>🎲 Auto</code> rotates between genres and <code>🎨 Mixed</code> combines two.</li>
+<li><strong>🎨 Mix with</strong> and the <strong>Mix</strong> slider: layers a second genre in the proportion you choose (30% by default).</li>
+<li><strong>Genre fidelity</strong>: <code>Normal</code>, <code>High</code> or <code>Strict</code> (the default). How far the engine is allowed to stray from the genre's idiom — with <code>Strict</code>, instruments and banks keep to the genre's own and no timbres from neighbouring styles come in.</li>
+<li><strong>Song Form</strong>: the structure of the song. <code>Auto</code> lets the genre choose it, but you can force a template (Festival EDM, Deep House Journey, Techno Peak-Time, Rock Anthem, Reggae Dub, Arabic Journey…). The <code>Shift+F</code> shortcut cycles through them.</li>
+<li><strong>Auto DJ Pro mode</strong>: <code>Smooth</code>, <code>Club</code> (the default) or <code>Aggressive</code>. Changes how daring the engine is with transitions.</li>
+<li><strong>Auto Intensity</strong> and <strong>Energy</strong>, with the quick buttons <code>Calm</code>, <code>Groove</code>, <code>Peak</code> and <code>Build</code>.</li>
+<li><strong>🎚 Mood and signature modes</strong>: tilts the recipes (Emotional, Festival) or switches on a hand-picked genre cross (Celtic trance, Industrial ritual, Dark Atlantic).</li>
+<li><strong>Playlist</strong>: your own setlist, one song per style. See <a href="en/ayuda.html#flujos-de-trabajo">Workflows</a>.</li>
+<li><strong>Stability</strong>: BPM lock, transition FX, stable sound, live set, ultra stable… These are the protections that keep a long session from degrading.</li>
+<li><strong>Text prompt</strong> (optional, Pro level): describe what you want in a sentence, for example “dark techno with big kicks”.</li>
+</ul>
+<h3 id="the-genres">The genres</h3>
+<p>There are more than 70 genres in the selector, plus <code>🎲 Auto</code> (rotates between genres) and <code>🎨 Mixed</code> (combines two). Each one has its entry in the <a href="en/ayuda.html#catalogo-generos">Genre catalogue</a>, with its tempo, its scales and its song forms.</p>
+<p>In the drop-down they're grouped by family, in this order (<code>🎲 Auto</code> and <code>🎨 Mixed</code> always stay at the very top):</p>
+<p><strong>Club electronic</strong> — House, Techno, Tech House, Deep House, Hard Techno, Minimal, Acid, Trance, Goa / Psy, Psytrance, EDM, Synthwave.</p>
+<p><strong>Bass and heavy</strong> — Drum &amp; Bass, Jungle, Breakbeat, Dubstep, Gabber, Hardcore, Industrial, Dark Ritual.</p>
+<p><strong>Urban</strong> — HipHop, Trap, Drill, Reggaeton, Afrobeats, Raggamuffin.</p>
+<p><strong>Rock and bands</strong> — Rock, Hard Rock, Punk, Metal, Grunge, Funk Rock, Pop.</p>
+<p><strong>Roots and groove</strong> — Jazz, Blues, Soul, Funk, Bossa Nova, Salsa, Latin, Reggae, Ska, Acoustic 🎸 (its entry is called <em>Singer-songwriter</em>).</p>
+<p><strong>From the world</strong> — Flamenco, Atlantic 🍀 (Celtic), Balkan / Aksak 🎺, Balkan Beats, Gypsy Swing, Arabic, India 🪷, Native American, Asian Dub, Medieval, World.</p>
+<p><strong>Orchestra and film</strong> — Classical 🎻, Orchestral, Cinematic.</p>
+<p><strong>Atmospheres</strong> — Ambient, New Age, Chillout, Lo-Fi, Weightless 🌌, Sleep 😴, Orbit 🛰, Palimpsest 📜, Palimpsest Hard 🪓.</p>
+<p><strong>Virtual genres</strong>: <code>😴 Sleep</code> and <code>🛰 Orbit</code> aren't separate genres on the inside — they're two variants of <code>🌌 Weightless</code> with their own recipes, scales and tempo. The same goes for <code>🪓 Palimpsest Hard</code> with respect to <code>📜 Palimpsest</code>.</p>
+<h3 id="listening-to-a-genre-with-a-critical-ear">Listening to a genre with a critical ear</h3>
+<p>If you want to judge whether a genre is well done, listen to a whole song and pay attention to:</p>
+<ul>
+<li><strong>Identity</strong>: do the instruments and the rhythm belong to the genre, or could it be any other?</li>
+<li><strong>Journey</strong>: does the song go somewhere or is it a flat loop?</li>
+<li><strong>Motif</strong>: is there a recognisable idea that comes back?</li>
+<li><strong>Breathing</strong>: do all the layers talk at once all the time, or do they take turns?</li>
+<li><strong>Balance</strong>: do bass, drums, melody and ambience each have their place, or does something cover the rest?</li>
+<li><strong>Variety</strong>: do two songs in a row in the same genre sound different?</li>
+</ul>
+<h3 id="mixing-genres">Mixing genres</h3>
+<p>Ravero allows combinations. Some are crosses prepared on purpose and others come from mixing freely. The result doesn't always work, and that's part of the game.</p>
+<h4 id="what-the-mix-slider-does">What the mix slider does</h4>
+<p>It isn't a crossfade between two songs. The slider has two effects at once, and it's worth understanding them because they don't pull in the same direction:</p>
+<ul>
+<li><strong>It decides who's in charge.</strong> Below 50% the base is the primary genre; from 50% up it leans towards the secondary.</li>
+<li><strong>It decides how much fusion there is.</strong> The strength of the cross is <strong>greatest right at 50%</strong>, with both worlds present, and <strong>zero at the ends</strong>, where you're back to a pure genre. A 10% mix is barely audible: to hear the hybrid you need to get close to the centre.</li>
+</ul>
+<h4 id="the-crosses-the-engine-treats-separately">The crosses the engine treats separately</h4>
+<p>When the two genres come from different worlds —a <strong>band or an acoustic genre</strong> on one side and an <strong>electronic</strong> one on the other— it doesn't just interpolate: it builds a layered hybrid, sharing out bass, drums, sidechain and instruments between the two worlds. The genres of the Arab and Indian world and Native American count as the acoustic world here, so “Arabic + electronic” comes in this way and inherits the electronic sub and the pumping.</p>
+<p>Between two genres from the same world (two electronic ones, two bands) the mix is simpler: it interpolates the tone and alternates the melody generator.</p>
+<h4 id="signature-modes-three-hand-picked-crosses">Signature modes: three hand-picked crosses</h4>
+<p>In <strong>🎚 Mood and signature modes</strong> there are three ready-tuned combinations, with their proportions chosen by hand:</p>
+<ul>
+<li><strong>Celtic trance</strong> — trance with 45% Celtic: trance's recurring hook over the modal tune.</li>
+<li><strong>Industrial ritual</strong> — industrial with 40% Arabic: metallic percussion and a wall of synths over the modal world of the maqam.</li>
+<li><strong>Dark Atlantic</strong> — Celtic with 35% dark, in an emotional mood: Atlantic folk with a shadow, with the airs and laments more to the fore.</li>
+</ul>
+<p>Beyond those three there's no list of pairs “that work”: any combination is possible, and you have to try it by ear.</p>
+    </section>
+    <section>
+<h2 id="como-funciona-el-motor">How the engine works inside</h2>
+<p>Ravero isn't a bank of songs or a loop with variations: it's a set of parts that decide, each on its own timescale, what will play in the next bar. This chapter names those parts and explains how they share out the work in each family of genres. You don't need to know them to listen, but they help you understand why a genre does what it does and read the diagnostics panel (the ◉ button).</p>
+<h3 id="four-clocks">Four clocks</h3>
+<p>The engine makes decisions at four different moments:</p>
+<ul>
+<li><strong>The session.</strong> When the AutoDJ starts, the night has a shape: warm-up, prime time and closing, each stretch with its own energy and its own group of genres.</li>
+<li><strong>The song.</strong> Each time a new song starts, the engine draws its <em>variant</em> (the recipe: tempo, energy, progression, intent), its scale and tonic, the soloist's instrument, the emotion, the shape of the arc and, in some genres, a modulation or a budgeted surprise.</li>
+<li><strong>The section.</strong> Intro, groove, build, climax, break and outro: each one changes the energy, which layers have notes and who takes the lead.</li>
+<li><strong>The bar.</strong> In every bar the notes of the next one are written, the engine decides who stays quiet, volumes are adjusted and production gestures are fired.</li>
+</ul>
+<h3 id="who-decides-the-directors">Who decides (the directors)</h3>
+<ul>
+<li><strong>The song premise</strong> makes a higher-level decision: an austere arrangement, a band that doesn't come in until halfway, an ending that fades away. It only acts in the band and world families; club electronic and the atmospheres live on stacking layers and don't accept it.</li>
+<li><strong>The song plan</strong> reads the actual form and settles in advance what each section is meant to say. In author mode you can set the emotion and the intent yourself.</li>
+<li><strong>The artistic director</strong> translates the variant's intent (intimate, festive, visceral, hypnotic) into rubato, density and roughness.</li>
+<li><strong>The emotion engine</strong> draws one emotion per song from the fifteen it knows (joy, sadness, fury, aggression, love, nostalgia, wonder, serenity, hope), using the genre's palette, and uses it to tilt scale, tempo, dynamics and articulation. <strong>The emotional director</strong> publishes, bar by bar, the curve of tension, density and memory that the others consult.</li>
+<li><strong>The musical director</strong> decides, by genre and section, who speaks, who answers, who accompanies and who keeps quiet.</li>
+<li><strong>The metre director</strong> is in charge in metres that aren't in four (bulería, aksak): which of the soloist's attacks survive.</li>
+<li><strong>The effects director</strong> decides when each gesture is fired (riser, low cut, delay throw) according to the form, not at random.</li>
+<li><strong>Serious direction</strong> is a global gate on timbre: it puts a ceiling on the synths' brightness, resonance and unison so that nothing sounds like a funfair.</li>
+<li><strong>The soloist's period</strong> makes the soloist repeat, vary and rest (A, A′, B, rest) instead of inventing a new phrase every bar.</li>
+</ul>
+<h3 id="who-is-in-charge-of-the-harmony">Who is in charge of the harmony</h3>
+<p>It depends on the family. In the <strong>band</strong> genres it's the band composer, which carries the progression bar by bar, with a memory of verse and chorus. In <strong>electronic</strong>, <strong>urban</strong> and the <strong>atmospheres</strong> it's a pool of progressions per genre, from which the variant chooses its own, frozen for the whole song. In the <strong>modal</strong> genres (Arabic, Indian, Balkan, flamenco) the maqam or the mode is in charge, and there is no Western progression. On top of that, once per song and in just the right place, there may be the moment chord (the submediant at the climax), the tonal plan (a modulation that comes back) and the transgression (an expectation broken on purpose).</p>
+<p>Two rules hold for everyone: the melody may be pentatonic or blues, but the chords are stacked in the parent scale; and on a strong beat you hear a chord tone.</p>
+<h3 id="who-writes-the-notes-the-composers-and-musicians">Who writes the notes (the composers and musicians)</h3>
+<p>There are three big engines and many idiomatic generators. The <strong>band composer</strong> writes chords, riffs and structure in the band genres. The <strong>symbolic composer</strong> contributes melody and drums learned from corpora. The <strong>bassline generator</strong> writes the bass for almost every genre in its own idiom: walking in jazz, tumbao in salsa, octaves in rock, off-beats in electronic music.</p>
+<p>On top of them, each family has its own musicians:</p>
+<ul>
+<li><strong>Club electronic</strong>: an electronic melody generator for the soloist, trance pads and arpeggios, the house stab and, in techno, the off-beat sub with its bed of texture. Acid has its 303 line. Goa, drum and bass and dubstep also draw on a bank of phrases written by hand.</li>
+<li><strong>Dark</strong>: the ostinato of the dark pad is the engine, the funeral bell tolls in the strings and each variant brings its own soloist.</li>
+<li><strong>Urban</strong>: the top voice is called melody, the beat carries the weight, and the urban arpeggio and the boom-bap loop accompany.</li>
+<li><strong>Rock band</strong>: rhythm guitar with chug, pentatonic soloist, a Hammond that sustains, a second guitar that doubles.</li>
+<li><strong>Black music and pop band</strong>: two-handed piano, jazz comping on piano and guitar, the funk chank, the blues boogie, country and pop strumming, solo turns in the combo.</li>
+<li><strong>Jamaican</strong>: skank, bubble organ, a Hammond bed and reggae horns, playing all the time as in a riddim.</li>
+<li><strong>Latin</strong>: montuno, bossa batida, salsa moña, timbales.</li>
+<li><strong>Modal and ethnic</strong>: the maqam generator with heterophony (the ney doubling the soloist in its own way), the flamenco falseta with its strumming, real Celtic melodies, the Balkan oom-pah and brass response, the ancestral drone.</li>
+<li><strong>Orchestral and film</strong>: the orchestral generator with a second desk that plays genuine counterpoint, Alberti bass and classical blocks.</li>
+<li><strong>Atmospheres</strong> (ambient, new age, chillout, lo-fi): long pads, two-handed piano in new age, a bass learned from Bach.</li>
+<li><strong>Weightless family</strong>: a ghostly melody that appears and leaves, sustained notes in pad, chords and strings, a journey from Earth to the far reaches that lasts eight minutes there and back, the cradle of Sleep and the four-song mission of Orbit.</li>
+<li><strong>Palimpsest</strong>: a corpus that persists between songs, which the soloist quotes and corrects.</li>
+</ul>
+<p>When no musician claims a track, what's left is the arrangement's seed notes or the sequencer pattern. If the diagnostics panel shows a lot of &quot;PatternFallback&quot; on a main track, that genre has a gap in its idiom.</p>
+<h3 id="who-decides-who-stays-quiet-the-governors">Who decides who stays quiet (the governors)</h3>
+<ul>
+<li><strong>The section layer plan</strong> says which melodic tracks have notes in each section.</li>
+<li><strong>The plan engine</strong> makes sure the layers the plan wants alive always have a clip.</li>
+<li><strong>The density governor</strong> watches the total number of voices per step and decides who stays quiet in this bar.</li>
+<li><strong>The bed by exception</strong> switches the pad off, except in the families and sections where the bed is the genre.</li>
+<li><strong>The balance by role</strong> slowly brings percussion, bass, lead and bed to the distances in decibels set by the target mix table; <strong>breathing by section</strong> moves the melodic volumes bar by bar. Neither overrides a fader you've just moved.</li>
+</ul>
+<h3 id="who-keeps-watch-the-guardians">Who keeps watch (the guardians)</h3>
+<p>There are two kinds. <strong>Live</strong>: the fault net (an error no longer disappears without a trace), the saturation monitor with its guard (if the master hits the ceiling, it lowers a global setting), the final brick wall, the loudness governor between genres (the DJ's fader at the border), the instrument health guard (it heals a soloist with the wrong bank) and the performance guards for phones and modest PCs. You can see all of this in the ◉ panel.</p>
+<p><strong>Before every code change</strong>: more than a hundred automatic checks that stop anything that already sounds good from being broken. Among them: that a declared instrument has a track and a track has an instrument, that no band track is condemned to zero volume, that if the low end is delegated its recipient exists, that the melody and the riffs are in the same scale, that every variant has an intent, that nothing overrides the user's fader, and three golden files that freeze the output of the symbolic composer, the bass generator and the scale resolver.</p>
+<h3 id="how-they-interact-in-each-family">How they interact in each family</h3>
+<ul>
+<li><strong>Club electronic</strong>: harmony from the pool, stacked pads and arpeggios, no premise; the pad withdraws in the big sections, the soloist's period wraps around the lead, and the effects director and the build ramp carry the drama. Techno, minimal and the hard styles deliberately don't capture a theme: they live on the pounding.</li>
+<li><strong>Band</strong>: the band composer is in charge of the chord, the premise is active, each instrument's hands articulate, and there are solo turns and a cadence at the end of the sections.</li>
+<li><strong>Jamaican</strong>: a band without a premise, fixed layers, and dub provides the drama.</li>
+<li><strong>Urban</strong>: the beat rules, outside the gate; the melody comes in on the hook.</li>
+<li><strong>Modal and ethnic</strong>: the maqam is in charge, heterophony instead of chords, the metre director for the genre's own metres, no modulation.</li>
+<li><strong>Orchestral and film</strong>: real counterpoint, active premise, and the director overrides the arrangement's vetoes.</li>
+<li><strong>Atmospheres</strong>: a bed by identity, with no premise or theme.</li>
+<li><strong>Weightless and its children</strong>: their own ghostly engine and a journey by absolute clock; Orbit breaks the family's rules with its own tempo, kit and mission.</li>
+</ul>
+    </section>
+    <section>
+<h2 id="arrangement-pianoroll-clips">Arrangement, Piano Roll and clips</h2>
+<p><code>Arrangement</code> turns patterns and generative engines into a song structure. <code>Piano Roll</code> lets you correct notes and phrases. Clips are the practical unit for organising material.</p>
+<p>You don't need any of this to listen: it's the editing layer, for when you want to step in on what the AutoDJ composes.</p>
+<h3 id="arrangement">Arrangement</h3>
+<p>Use it to:</p>
+<ul>
+<li>arrange the intro, body, build, break, climax and outro;</li>
+<li>move clips;</li>
+<li>launch sections;</li>
+<li>check the structure at a glance;</li>
+<li>go from loop to track.</li>
+</ul>
+<p>The arrangement hub has a transport, access to the key panels and a JSON input for technical operations.</p>
+<h3 id="piano-roll">Piano Roll</h3>
+<p>Use it to:</p>
+<ul>
+<li>edit notes;</li>
+<li>correct melodies;</li>
+<li>adjust note lengths;</li>
+<li>clean up motifs;</li>
+<li>check registers that are too low or too high.</li>
+</ul>
+<p>If a genre sounds as though notes are missing, the piano roll is the quick way to tell a composition fault (no notes are written) from an instrument fault (the notes are there but don't sound).</p>
+<h3 id="clips">Clips</h3>
+<p>A clip can hold a melodic, rhythmic or harmonic idea. Good practice:</p>
+<ul>
+<li>short clips for grooves;</li>
+<li>medium clips for motifs;</li>
+<li>long clips for pads or atmosphere;</li>
+<li>clear names if you're going to export or freeze;</li>
+<li>don't rely on a single loop for the whole track.</li>
+</ul>
+<h3 id="freeze-bounce">Freeze/Bounce</h3>
+<p><code>Freeze/Bounce</code> locks in the audio of a track that already works. It reduces CPU load and stops later generative changes from destroying a good take.</p>
+<p>Use it before:</p>
+<ul>
+<li>heavy tests;</li>
+<li>exporting;</li>
+<li>switching sampler;</li>
+<li>long sessions;</li>
+<li>A/B comparisons.</li>
+</ul>
+<h3 id="json-input">JSON input</h3>
+<p>The JSON input is a technical utility for inserting or correcting arrangement data by hand. Save a snapshot first if the session matters to you: there's no safety net underneath.</p>
+    </section>
+    <section>
+<h2 id="master-mezcla-calidad">Master, mix and quality</h2>
+<p>The <code>Master FX</code> panel brings together the overall mix, the buses, recovery, scenes and performance. It's the right place to go when the app sounds too loud, buried, unbalanced or unstable.</p>
+<h3 id="the-buses">The buses</h3>
+<p>All the music goes through two buses before the master:</p>
+<ul>
+<li><strong>Drums</strong>: kick, snare, hi-hat and claps.</li>
+<li><strong>Music</strong>: bass, harmony, leads, pads, instruments and tonal layers.</li>
+<li><strong>Master</strong>: the final output, home to the global EQ, the compressor and the limiter.</li>
+</ul>
+<p>Beware of one trap when auditing: <strong>not everything you hear is a mixer track</strong>. Some atmospheric genres bring up ambience layers with their own routing, so you can have every fader down and still hear something. If you really want to isolate a sound, switch off the source, not the fader.</p>
+<h3 id="critical-controls">Critical controls</h3>
+<ul>
+<li><strong>Master volume</strong>: the overall level.</li>
+<li><strong>Compression</strong>: punch and dynamic control.</li>
+<li><strong>Sidechain</strong>: the relationship between kick, bass and music.</li>
+<li><strong>Global EQ</strong>: the overall colour.</li>
+<li><strong>Ceiling / limiter</strong>: protection against clipping.</li>
+<li><strong>Panic</strong> (<code>Shift+P</code>): cuts any leftover sound at once.</li>
+<li><strong>Snapshots</strong>: recovery points.</li>
+</ul>
+<h3 id="sound-quality">Sound quality</h3>
+<p>The 🎧 <code>Sound quality</code> button opens the master auditor and the A/B comparator. Use it to:</p>
+<ul>
+<li>detect saturation or excessive level;</li>
+<li>compare two states;</li>
+<li>check the energy in each band;</li>
+<li>find out whether a layer is buried or booming;</li>
+<li>check that an arrangement breathes.</li>
+</ul>
+<p>It doesn't replace listening. It's a probe, not an absolute judge.</p>
+<h3 id="common-problems">Common problems</h3>
+<ul>
+<li><strong>The bass booms</strong>: turn down the sub or the bass, and check the sidechain and the make-up gain.</li>
+<li><strong>The pads are buried</strong>: reduce the body of the bass or raise the mids on the music bus.</li>
+<li><strong>The lead is grating</strong>: reduce brightness, presence or high range.</li>
+<li><strong>The master sounds squashed</strong>: reduce compression, saturation or make-up gain.</li>
+<li><strong>Audio lingers after stopping</strong>: use <code>Panic</code> and check drones, long reverbs and ambience layers.</li>
+</ul>
+<h3 id="recommended-workflow">Recommended workflow</h3>
+<ol>
+<li>Set volumes without extreme compression.</li>
+<li>Leave headroom before the limiter.</li>
+<li>Listen for 30 to 60 seconds, not just the first bar.</li>
+<li>Compare with <code>Sound quality</code>.</li>
+<li>Save a snapshot when it's in a good state.</li>
+</ol>
+    </section>
+    <section>
+<h2 id="herramientas-utilidades-menus">Tools, utilities and menus</h2>
+<p>This page is the working map of the app: what's in each menu, what the control centre does, and which parts are for everyday use, for playing live, for the studio or for maintenance.</p>
+<p>If you just want to listen to music, you don't need any of this: <code>Play</code>, <code>Auto DJ</code> and the genre selector are enough.</p>
+<h3 id="top-bar">Top bar</h3>
+<p><strong>Session:</strong></p>
+<ul>
+<li><code>Play</code>: starts global playback.</li>
+<li><code>Stop</code>: stops the transport and the main tails.</li>
+<li><code>Auto DJ</code>: turns automatic generation by genre on or off.</li>
+<li>Undo / redo: <code>Ctrl+Z</code> and <code>Ctrl+Y</code>.</li>
+<li><strong>BPM</strong>: session tempo. With the AutoDJ on, each genre sets its own unless you turn on BPM lock.</li>
+<li><strong>Master volume</strong>.</li>
+</ul>
+<p><strong>System:</strong></p>
+<ul>
+<li><code>Tutorial</code>: a step-by-step guided tour of the interface.</li>
+<li><code>Manual</code>: this guide.</li>
+<li><code>Install</code>: installs the app (PWA). Only appears if the browser supports it.</li>
+<li>🎧 <code>Sound quality</code>: master auditor and A/B comparator.</li>
+<li>🎵 <code>Songs</code>: library of saved songs. See <a href="en/ayuda.html#guardar-compartir">Saving and sharing</a>.</li>
+<li>❤ Donate: support the project.</li>
+<li><strong>Audio: …</strong>: audio health indicator; click it to open Performance.</li>
+<li><code>Dev</code>: hidden technical controls. Only with development mode on.</li>
+</ul>
+<h3 id="control-centre">Control centre</h3>
+<p>The <code>Control centre</code> button opens the large operations panel, with an action search, a scene summary and the sections below.</p>
+<h4 id="scene">Scene</h4>
+<p><strong>Profiles</strong> — the overall context, before you touch anything fine:</p>
+<ul>
+<li><code>Live</code>: low latency and moderate CPU use.</li>
+<li><code>Live Pro</code>: live with more effects and visuals.</li>
+<li><code>Studio</code>: maximum quality; more effects and more latency.</li>
+<li><code>Mobile</code>: low power use.</li>
+</ul>
+<p><strong>Quick scenes:</strong></p>
+<ul>
+<li><code>Minimal live</code>: reduces what's on screen for performing.</li>
+<li><code>Studio focus</code>: concentrates the app on production and mixing.</li>
+<li><code>Sound design</code>: brings out the timbre, lab and modulation tools.</li>
+</ul>
+<h4 id="view-and-ui">View and UI</h4>
+<ul>
+<li><code>Full</code> / <code>Compact</code> / <code>Steps Only</code>: how much of the interface you see.</li>
+<li><code>Create</code> / <code>Configure</code> / <code>Balanced</code>: the workflow.</li>
+<li><code>Production</code> / <code>Live</code> / <code>Edit</code>: the workspace mode.</li>
+<li><code>Pro Mode</code>: shows more detail in the controls.</li>
+<li><code>UI</code>: Essential, Advanced (the default) or Pro.</li>
+<li><code>Tooltips On</code> and <code>Tips</code> (Basic / Pro): tooltips and their level of detail.</li>
+<li><code>Language</code>: Español, English or Euskara.</li>
+<li><code>Focus On</code>: reduces visual noise.</li>
+<li><code>Hover Assist</code> and <code>Hover</code> (Soft / Medium / Strong / Max): assistance when you hover the mouse.</li>
+<li><code>High contrast</code> and <code>Theme</code> (Default / Hi-Contrast / Studio Dim): accessibility and readability.</li>
+</ul>
+<h4 id="session-and-editing">Session and editing</h4>
+<ul>
+<li><code>Time signature</code>: 4/4, 3/4, 2/4, 5/4, 6/4, 7/4, 6/8, 9/8, 12/8, 7/8, 5/8 and 11/8.</li>
+<li><code>Snap</code>: locks editing to the grid. Hold <code>Alt</code> to bypass it temporarily.</li>
+<li><strong>Snap value</strong>: 1 bar, 1/2, 1/4, 1/8, 1/16, 1/32, triplets (T) and dotted values (D).</li>
+<li><code>Go to MIDI</code>: jumps to the mappings, clock and MIDI Learn panel.</li>
+</ul>
+<h4 id="navigation-and-panels">Navigation and panels</h4>
+<ul>
+<li><code>Go to Master</code>, <code>Go to Performance</code>, <code>Go to Instrument</code>, <code>Go to Lab</code>.</li>
+<li><code>Master visible</code>, <code>Instrument visible</code>, <code>Lab visible</code>: hide or show the large blocks.</li>
+</ul>
+<h4 id="performance">Performance</h4>
+<ul>
+<li><code>Monitor</code>: performance panel.</li>
+<li><code>HUD</code>: quick status overlay.</li>
+<li><code>Auto-Adjust</code>: lets the app adjust its load according to system pressure.</li>
+<li><code>Quality</code> / <code>CPU</code>: prioritises audio or eases the strain on modest machines.</li>
+<li><code>Recalibrate Audio</code>: re-evaluates latency and sync.</li>
+<li><code>Visual Guard</code>: limits the visuals if they're affecting the audio.</li>
+<li><code>Auto Snapshot</code>: protects the current state before risky actions.</li>
+<li><code>Long Session</code>: favours sustained stability.</li>
+<li><code>Perf Profile</code>: Ultra, Balanced or Eco.</li>
+<li><code>Audio Mode</code>: Auto, Live, Studio or Eco.</li>
+</ul>
+<h4 id="layout">Layout</h4>
+<ul>
+<li><code>Reset Layout</code>: restores the default layout.</li>
+<li><code>Layout Slot L1/L2/L3</code>: three slots for saving layouts.</li>
+<li><code>Save Startup</code> / <code>Apply Startup</code>: sets which visual scene the app starts with.</li>
+<li><code>Save Layout</code>, <code>Load Layout</code>, <code>Clear Layout</code>.</li>
+</ul>
+<h4 id="integrity-and-repair">Integrity and repair</h4>
+<p>This section is for maintenance: it changes nothing cosmetic, it cleans up the internal state.</p>
+<ul>
+<li><code>Run All Safe Repairs</code>: runs every safe repair.</li>
+<li><code>Export Snapshot</code>: exports a diagnosis of the critical state.</li>
+<li><code>Arrangement Diagnose/Repair</code>: invalid clips, indexes and cache.</li>
+<li><code>MIDI Diagnose/Repair</code>: broken references, orphans and clips that can be regenerated.</li>
+<li><code>Pattern Bank Diag/Repair</code>: broken or misaligned pattern bank.</li>
+<li><code>Pattern Workspace Diag/Repair</code>: visual state of the patterns against the bank.</li>
+<li><code>Routing Inspect/Repair</code>: buses, sends and routing storage.</li>
+<li><code>Compact</code> and <code>Clear Log</code>: compact view and log clean-up.</li>
+</ul>
+<p>Before deciding that something musical is broken, if you see clips, patterns or routing behaving oddly, run the relevant diagnosis and export the snapshot.</p>
+<h3 id="advanced-tools">Advanced tools</h3>
+<p>These open specialised panels:</p>
+<ul>
+<li><code>Comping</code>: take and lane management.</li>
+<li><code>Step Seq Pro</code>: advanced sequencing, swing and Euclidean patterns.</li>
+<li><code>Score Editor</code>: editing in notation.</li>
+<li><code>Spectral</code>: spectral editing.</li>
+<li><code>Spatial 3D</code>: spatial positioning.</li>
+<li><code>Drum Kit</code>: kit design.</li>
+<li><code>Modular</code>: modular routing.</li>
+<li><code>Video Sync</code>: synchronisation with video.</li>
+<li><code>Tempo Detect</code>: tempo detection.</li>
+<li><code>Freeze/Bounce</code>: freeze tracks or export audio.</li>
+<li><code>Samples</code>: sample browser.</li>
+<li><code>Session</code>: launchable clips.</li>
+<li><code>Templates</code>: project templates.</li>
+<li><code>Stem AI</code>: stem separation.</li>
+</ul>
+<p>Some of these tools are studio or prototype surfaces. For stable work, stick mainly to <code>Auto DJ</code>, <code>Arrangement</code>, <code>Mixer</code>, <code>Master FX</code>, <code>Samples</code> and <code>Freeze/Bounce</code>.</p>
+<h3 id="workspace-panels-2">Workspace panels</h3>
+<ul>
+<li><code>Track Manager</code>: tracks, steps, mute/solo, patterns and variations.</li>
+<li><code>Master FX</code>: buses, overall mix, sidechain, performance and recovery.</li>
+<li><code>Auto DJ</code>: genre, intent, arrangement, evolution and debugging of the generative engine.</li>
+<li><code>Live Control</code>: external control, metering, diagnostics, quick scenes and shortcuts.</li>
+<li><code>Style Guide</code>: guides, objectives, exam and applying a style.</li>
+<li><code>Instrument</code>: synthesis, microphone sampler, keyboard and clip.</li>
+<li><code>Theremin</code>: continuous expressive surface.</li>
+<li><code>Musical Saw</code>: expressive bowed instrument.</li>
+<li><code>Visualizer</code>: reactive scene, media and full screen.</li>
+<li><code>Markov</code>: probabilistic pattern generation.</li>
+<li><code>Sonic Lab</code>: abstract mappings, drone and timbre exploration.</li>
+<li><code>MIDI</code>: mappings, clock, learn and external control.</li>
+<li><code>Harmony</code>: chords, scale, theory and harmonic aids.</li>
+<li><code>AI Agent</code> / <code>AI Chat</code>: creative and technical assistance within the session.</li>
+<li><code>Freeverb</code>, <code>Automation</code>, <code>Metering</code>, <code>Multiband</code>: effects, automation and metering.</li>
+<li><code>Export</code>, <code>Pro MIDI</code>, <code>Arrangement</code>, <code>Piano Roll</code>, <code>Recording</code>, <code>Loops</code>: production and output.</li>
+<li><code>Smart Instrument</code>, <code>Drummer AI</code>, <code>Amp</code>, <code>Pedalboard</code>: specialised instruments and processing.</li>
+</ul>
+<h3 id="workflow-menus">Workflow menus</h3>
+<ul>
+<li><code>Mix</code>: mixer, tracks and master.</li>
+<li><code>Create</code>: arrangement, piano roll and AutoDJ.</li>
+<li><code>Sound</code>: instrument, theremin, saw, lab and visuals.</li>
+<li><code>Live</code>: MIDI, performance, export, metering and utilities.</li>
+</ul>
+<p>The rule of thumb: if you want to <strong>listen</strong> to music, go in through <code>Create</code> and <code>Auto DJ</code>; if you want to <strong>fix</strong> the sound, through <code>Mix</code> and <code>Sound quality</code>; if something <strong>isn't responding</strong>, through <code>Control centre</code> &gt; <code>Integrity</code>.</p>
+<h3 id="keyboard-shortcuts">Keyboard shortcuts</h3>
+<p>The basics:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>Space</code></td><td>Play / Stop</td></tr>
+<tr><td><code>Ctrl/Cmd+Z</code></td><td>Undo</td></tr>
+<tr><td><code>Ctrl/Cmd+Y</code> or <code>Ctrl+Shift+Z</code></td><td>Redo</td></tr>
+<tr><td><code>Shift+P</code></td><td>Panic: cuts any leftover sound</td></tr>
+<tr><td><code>1</code> … <code>5</code></td><td>Mute kick, snare, hi-hat, bass and claps</td></tr>
+<tr><td><code>Esc</code></td><td>Releases any stuck keyboard notes</td></tr>
+</tbody></table></div>
+<p>Scenes and macros:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>Shift+A</code> / <code>Shift+B</code> / <code>Shift+C</code></td><td>Load scene A, B or C</td></tr>
+<tr><td><code>Shift+V</code> / <code>Shift+N</code></td><td>Load macro A or B</td></tr>
+<tr><td><code>Shift+Q</code> / <code>Shift+W</code></td><td>Arm macro / play macro</td></tr>
+<tr><td><code>Shift+Z</code> / <code>Shift+X</code></td><td>Humanize / invert macro</td></tr>
+<tr><td><code>Shift+T</code></td><td>Recording</td></tr>
+</tbody></table></div>
+<p>Patterns and generation:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>Shift+F</code></td><td>Changes the AutoDJ's song form</td></tr>
+<tr><td><code>Shift+M</code></td><td>Mutate patterns</td></tr>
+<tr><td><code>Shift+R</code></td><td>Reset patterns</td></tr>
+<tr><td><code>Shift+E</code></td><td>Turn evolution on or off</td></tr>
+<tr><td><code>Shift+G</code></td><td>Next style guide</td></tr>
+<tr><td><code>Shift+D</code></td><td>Apply ritual drone</td></tr>
+<tr><td><code>Shift+L</code> / <code>Shift+H</code></td><td>Reactor latch / reactor hit</td></tr>
+</tbody></table></div>
+<p>Navigation:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><code>Alt+1</code> … <code>Alt+6</code></td><td>Focus Mixer, Master, Instrument, Lab, Theremin, Visualizer</td></tr>
+<tr><td><code>Alt+D</code></td><td>Show or hide the control centre</td></tr>
+<tr><td><code>Alt+P</code></td><td>Pop the focused panel out into its own window</td></tr>
+<tr><td><code>Alt+Shift+↑</code> / <code>Alt+Shift+↓</code></td><td>Expand or collapse the sections of the focused panel</td></tr>
+<tr><td><code>Shift+O</code> / <code>Shift+I</code></td><td>Theremin: turn on / full screen</td></tr>
+<tr><td><code>Shift+U</code></td><td>Visualizer in full screen</td></tr>
+<tr><td><code>Ctrl+Shift+D</code></td><td>Debug mode</td></tr>
+</tbody></table></div>
+<p>When you play with the computer keyboard, the note keys take priority over the shortcuts, and <code>Z</code> and <code>X</code> move the octave down and up (with the classic map).</p>
+<p>All these shortcuts are <strong>editable</strong> in <code>Live Control</code> &gt; <code>Shortcuts and help</code>: capture a key, assign it to an action, and export or import the profile if you like.</p>
+    </section>
+    <section>
+<h2 id="samples-instrumentos">Instruments and sounds</h2>
+<p>Ravero blends two worlds: <strong>synthesised instruments</strong>, generated by the engine itself, and <strong>real instruments</strong>, which are recordings of actual instruments played note by note.</p>
+<h3 id="real-instruments">Real instruments</h3>
+<p>A real violin, oud, trumpet or piano isn't a synthesiser doing an impression: it's hundreds of recordings, one for each note and each strength of attack. That's why a soft note sounds different from a loud one, just as it does on the genuine instrument.</p>
+<p>Each genre chooses its own. Flamenco calls for a Spanish guitar, Celtic for a fiddle, salsa for a brass section.</p>
+<h4 id="which-genres-play-like-a-real-band">Which genres play like a real band</h4>
+<p>Sixteen genres aren't generated like a sequencer with separate tracks, but like a <strong>real band</strong>: rock, hard rock, punk, metal, grunge, funk rock, funk, blues, jazz, soul, pop, reggae, ska, salsa, latin and bossa nova. There the instruments are recordings, the entries and rests are shared out the way musicians would share them, and the arrangement changes from section to section instead of repeating the same block.</p>
+<p>That's also why these genres take longer to start the first time and are more demanding on a phone: the sound banks have to load before the first note plays.</p>
+<h4 id="real-synthesised-or-both">Real, synthesised, or both</h4>
+<p>The split isn't by genre but by <strong>track</strong>. A single song can have synthesised bass and drums and a recorded soloist — and the catalogue shows it: in each genre's soloist palette, instrument names (<code>violin</code>, <code>oud</code>, <code>trumpet</code>, <code>accordion</code>: real banks) sit alongside synth presets (<code>supersaw</code>, <code>acid</code>, <code>pluck</code>, <code>distorted</code>). See <a href="en/ayuda.html#catalogo-generos">The soloist's timbre changes with every song</a>.</p>
+<p>Electronic genres are almost all synthesis by design, world and acoustic genres almost all recordings, and the hybrids —asian dub, balkan beats, gypsy swing— carry both at once on purpose: that blend <em>is</em> the genre.</p>
+<h3 id="why-it-sometimes-takes-a-while">Why it sometimes takes a while</h3>
+<p>Those recordings are heavy. When you enter a new genre, Ravero loads its instruments in the background and gives priority to what holds the music up: first the bass and the foundation, then the details.</p>
+<p>During those seconds you may notice that an instrument sounds thinner or doesn't appear. It sorts itself out as soon as loading finishes. If you have a slow connection, give it a whole song before judging the timbre.</p>
+<h3 id="choosing-the-sound">Choosing the sound</h3>
+<ul>
+<li>In the <strong>Instrument</strong> panel you can play it yourself with the computer keyboard or a MIDI keyboard.</li>
+<li>The <strong>presets</strong> change the entire character of the sound.</li>
+<li>The <strong>microphone sampler</strong> records whatever your mic picks up and turns it into a playable instrument.</li>
+<li><strong>Theremin</strong> and <strong>Musical Saw</strong> are played with the mouse or the webcam, with continuous glissando.</li>
+</ul>
+<h3 id="instruments-and-genres">Instruments and genres</h3>
+<p>Not every instrument fits every genre, and Ravero takes that into account: it won't put a flamenco guitar in a techno track or a supersaw in a string quartet. If you want those combinations, make them by hand from the instrument panel: there, you're in charge.</p>
+<h3 id="if-an-instrument-sounds-wrong">If an instrument sounds wrong</h3>
+<ul>
+<li>Wait for it to finish loading, especially after changing genre.</li>
+<li>Check that it isn't in an extreme register: very low or very high, any real bank loses quality.</li>
+<li>If it still sounds out of tune or metallic after a whole song, it's a genuine fault. Make a note of the genre and the instrument.</li>
+</ul>
+    </section>
+    <section>
+<h2 id="guardar-compartir">Saving and sharing</h2>
+<p>The AutoDJ doesn't repeat itself: when a song ends, it writes another. If you like one, save it before it's gone.</p>
+<h3 id="the-song-library">The song library</h3>
+<p>The 🎵 button in the top bar opens <strong>Songs</strong>. From there:</p>
+<ul>
+<li><strong><code>Save current</code></strong>: saves the song that's playing. If you leave the name empty, it uses the genre and the date.</li>
+<li><strong><code>WAV</code></strong>: renders whatever is loaded at that moment to audio.</li>
+<li><strong><code>Import</code></strong>: loads a song from a <code>.json</code> file.</li>
+<li>On each row: ⭐ mark it as a favourite, load it, download it as <code>.json</code> or delete it.</li>
+</ul>
+<p>What gets saved is the <strong>finished</strong> song: the clips, the notes and the mix. It isn't a seed that gets generated again, so it sounds the same every time you load it.</p>
+<blockquote>When you load a song, the AutoDJ switches off. That's deliberate: if it stayed on, it</blockquote>
+<blockquote>would write over the song within a few bars. Turn it back on when you want the song to</blockquote>
+<blockquote>evolve from there.</blockquote>
+<p>Songs live in your browser (IndexedDB), not on a server. If you clear the site's data, they go with it: download the <code>.json</code> of anything you don't want to lose.</p>
+<h3 id="comparing-two-versions">Comparing two versions</h3>
+<p>Save a song, change whatever you like, save it again and compare the two with the 🎧 <code>Sound quality</code> panel, which has an A/B comparator. It's the honest way to know whether a change has improved something or just made it louder.</p>
+<h3 id="exporting-audio">Exporting audio</h3>
+<ul>
+<li><strong><code>WAV</code></strong> from the library: the quick way to output whatever is loaded.</li>
+<li><strong><code>Freeze/Bounce</code></strong>: freezes specific tracks. Useful for finishing a part that already works, and it eases the CPU load too.</li>
+<li><strong><code>Export</code></strong>: the final output panel, with more options.</li>
+</ul>
+<p>Before exporting, go through <code>Master FX</code> and leave headroom before the limiter: see <a href="en/ayuda.html#master-mezcla-calidad">Master, mix and quality</a>.</p>
+<h3 id="snapshots">Snapshots</h3>
+<p>Snapshots are recovery points for the <strong>state of the session</strong>, not songs. You'll find them in <code>Master FX</code> and in <code>Control centre</code> &gt; <code>Integrity</code>. Save one before any destructive change, and turn on <code>Auto Snapshot</code> if you're going to play live.</p>
+<h3 id="installing-the-app">Installing the app</h3>
+<p>If your browser supports it, the <code>Install</code> button appears in the top bar: it sets Ravero up as an application, with its own icon and no address bar. It's still the same app, and your saved songs are still there.</p>
+    </section>
+    <section>
+<h2 id="sesiones">Sessions: saving, resuming, playing out and taking the helm</h2>
+<p>Every Ravero session is unique, and it's yours: what you do while it plays (skipping, raising the energy, moving the helm, ticking emotions, mixing with another genre) is written down. That's why you can <strong>listen to a session again</strong>, <strong>resume</strong> it where you left off or <strong>take it somewhere else</strong> and play it there.</p>
+<p>It's all on Ravero's front page, in two drawers: <strong>🧭 HELM</strong> and <strong>🗂️ SESSIONS</strong>. The phone remote does the same and more comfortably, but you don't need it.</p>
+<h3 id="the-helm">The helm</h3>
+<p>Five axes that tilt the music <strong>without changing genre</strong>: each style still sounds like itself, but your way. You'll notice it in what comes next (the next song, the next section), not all at once.</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Axis</th><th>What it changes</th></tr></thead>
+<tbody>
+<tr><td><strong>bright ↔ dark</strong></td><td>which emotions come up: joy, love or hope on one side; sadness, fury or nostalgia on the other</td></tr>
+<tr><td><strong>calm ↔ full on</strong></td><td>the energy (it's the same energy slider as always)</td></tr>
+<tr><td><strong>bare ↔ full</strong></td><td>how many players you hear in each section: one layer fewer or one more</td></tr>
+<tr><td><strong>machine ↔ organic</strong></td><td>which genres the AutoDJ rotates towards: club and electronic, or band, acoustic and world</td></tr>
+<tr><td><strong>familiar ↔ surprise me</strong></td><td>with surprise set high, it sometimes jumps to a distant genre instead of a neighbouring one</td></tr>
+</tbody></table></div>
+<p>Below them are the <strong>session emotions</strong>. If you tick one or more, the session rotates only between those. If you tick none, each genre chooses its own, tilted by the bright ↔ dark axis.</p>
+<p>You can also <strong>tell it</strong> what you want (in Spanish for now): «más oscuro» (darker), «más lleno» (fuller), «más desnudo» (barer), «más orgánico» (more organic), «más electrónico» (more electronic), «sorpréndeme» (surprise me), «más de lo mismo» (more of the same).</p>
+<p><strong>Ravero also learns what you like without being told.</strong> Skipping a song in its first few bars counts as a “no”, and letting it play to the end counts as a gentle “yes”. From that, the variants and genres you skip come up less, and the ones you let play come up more. 👍 and 👎 count for more.</p>
+<h3 id="sessions">Sessions</h3>
+<p>In the <strong>🗂️ SESSIONS</strong> drawer:</p>
+<ul>
+<li><strong>This session.</strong> Give it a name and press <strong>💾 Save</strong>. You can copy its <strong>🔗 Link</strong>, get a <strong>▦ QR</strong> code or download the <code>.ravero</code> <strong>⬇️ File</strong>.</li>
+<li><strong>↩ Resume the last one.</strong> Opens your previous session at the song where you left it, with your helm, your energy and your emotions, and keeps writing to the same session. It resumes by song, not mid-bar: coming in halfway through a drop doesn't sound good.</li>
+<li><strong>Ready-made.</strong> Sessions with a name and a journey: <em>Slow Sunday</em>, <em>Industrial warehouse</em>, <em>Sunset on the beach</em>, <em>Dinner with friends</em>, <em>Trip around the world</em>, <em>Club night</em> and *For sleeping*. Each one has stages (how many minutes, between which genres, with what energy and emotions), and in the last stage it may stop by itself.</li>
+<li><strong>My sessions.</strong> The ones you've saved. <strong>▶ Listen</strong> plays it from the start, as it played; <strong>↩ Resume</strong> carries on from where it ended.</li>
+</ul>
+<h4 id="listening-to-a-session-again-and-taking-over">Listening to a session again and taking over</h4>
+<p>When you press <strong>▶ Listen</strong>, the session plays as it happened: the same songs, and your moves in the same places. <strong>As soon as you touch something</strong> (a button, the helm, the energy) <strong>you take over</strong>: from there on it's you, and whatever you do is kept as <strong>your version</strong>. The original isn't touched.</p>
+<h4 id="playing-your-session-somewhere-else">Playing your session somewhere else</h4>
+<ol>
+<li>At home, save the session or choose a ready-made one.</li>
+<li>Get its <strong>▦ QR</strong> code, or copy the <strong>🔗 Link</strong>.</li>
+<li>On the computer at the venue, open the link (or point the camera at the QR code). It plays the same as at home.</li>
+<li>Steer it with the remote: anything you change is kept as a new version (“… · my version”).</li>
+</ol>
+<p>The link carries the session <strong>inside it</strong>, compressed: there's no need to upload anything to a server. A session with a huge number of moves may not fit in a QR code; in that case, use the <code>.ravero</code> file.</p>
+<blockquote><strong>Truly the same.</strong> The same session makes the same decisions on any device: songs, variants, forms,</blockquote>
+<blockquote>chords and notes. There are two exceptions. A device that is very short on power composes one bar in</blockquote>
+<blockquote>every two, so that song will drift on that device. And the first song of a normal session starts from</blockquote>
+<blockquote>whatever was in the Studio, so it may not repeat exactly; sessions opened from a link, a QR code or</blockquote>
+<blockquote>the ready-made list start clean and repeat exactly from the beginning.</blockquote>
+<blockquote>When you open a session, your own helm and saved tastes don't count: that session brings its own.</blockquote>
+<h3 id="with-the-remote">With the remote</h3>
+<ul>
+<li>In <strong>Live</strong>, the <strong>🧭 Helm</strong> card has the five axes and the emotions. The master and the helpers can use it.</li>
+<li>In <strong>Vote</strong>, guests have <strong>🙌 Push the session</strong>: each person pulls an axis to one side. It carries little weight and fades by itself after a minute or so, so the room colours the session but doesn't run away with it. A small bar shows which way the room is pulling. The master decides which axes can be pushed.</li>
+<li>What each person does is written down in the session, with their nickname.</li>
+</ul>
+<h3 id="where-it-s-saved">Where it's saved</h3>
+<p>Everything lives in your browser: the current session, the previous one, your sessions (up to 60), your helm and what it has learned about your tastes. If you clear the site's data, they go with it. Download the <code>.ravero</code> file of anything you don't want to lose.</p>
+    </section>
+    <section>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>Frequent cases, from the most common to the rarest. Almost all of them can be solved without touching anything technical.</p>
+<h3 id="there-s-no-sound-at-all">There's no sound at all</h3>
+<ol>
+<li>Have you pressed <strong>Play</strong>? The browser blocks audio until you interact with the page.</li>
+<li>Is any track in <strong>Solo</strong>? If so, everything else is muted.</li>
+<li>Check the <strong>main volume</strong> in the Master panel and your system volume.</li>
+<li>If you've just changed genre, it may be in the intro. Give it a few bars.</li>
+<li>If none of that works, press <strong>Panic</strong> and then Play again: this restarts the audio engine.</li>
+</ol>
+<h3 id="one-particular-track-is-silent">One particular track is silent</h3>
+<ul>
+<li>Check its <strong>Mute</strong> and the <strong>Solo</strong> of the others.</li>
+<li>It may be a section where that instrument doesn't play: a lead stays quiet in the break on purpose.</li>
+<li>Some genres don't use every track. Sleep has no drums; Ambient has hardly any bass.</li>
+</ul>
+<h3 id="the-sound-cuts-out-or-stutters">The sound cuts out or stutters</h3>
+<p>This is usually down to a lack of processing power, especially with lots of tabs open.</p>
+<ul>
+<li>Close other heavy tabs.</li>
+<li>Close the <strong>Visualizer</strong> or lower the visual quality.</li>
+<li>On a phone, accept low-power mode if the prompt appears.</li>
+</ul>
+<h3 id="it-s-slow-on-my-phone">It's slow on my phone</h3>
+<p>Ravero works on phones, but it's demanding. Close background apps, avoid the visualizer and don't open several panels at once. If the phone gets hot, the app reduces the load by itself.</p>
+<h3 id="sleep-has-no-rhythm">Sleep has no rhythm</h3>
+<p>That's correct: Sleep is after depth and an absence of peaks, not a beat. If you want a pulse, any electronic or band genre will give you one.</p>
+<h3 id="arabic-starts-almost-in-silence">Arabic starts almost in silence</h3>
+<p>It may be in the taqsim: a free introduction with no fixed tempo, with oud or ney and hardly any percussion. It's idiomatic to the genre. The percussion comes in later.</p>
+<h3 id="i-ve-changed-genre-and-the-previous-one-is-still-playing">I've changed genre and the previous one is still playing</h3>
+<p>The change waits for a suitable musical moment so that it doesn't cut the phrase in half, so it takes a few bars. If it goes on much longer than that, press <strong>Panic</strong> and then Play again.</p>
+<h3 id="recent-changes-don-t-show-up">Recent changes don't show up</h3>
+<p>The browser keeps a copy of the application. Force a <strong>full reload</strong> with <code>Ctrl+Shift+R</code> (or <code>Cmd+Shift+R</code> on a Mac).</p>
+<h3 id="an-instrument-sounds-odd-or-out-of-tune">An instrument sounds odd or out of tune</h3>
+<p>Real instruments load in parts. Right after a genre change, one may play for a few seconds with a half-loaded bank. If it's still the same after a whole song, it's a fault: report it, mentioning the genre and the instrument.</p>
+    </section>
+    <section>
+<h2 id="catalogo-generos">Genre catalogue</h2>
+<p>Only in Spanish for now: <a href="ayuda.html?idioma=es#catalogo-generos">Genre catalogue</a> · <a id="creditos-samples" href="ayuda.html?idioma=es#creditos-samples">Instrument credits</a>.</p>
+    </section>
+  </main>
+</div>
+<footer>
+  Does something not match what you see on screen? The app changes often: tell us and we will fix it.
+</footer>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

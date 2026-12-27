@@ -1,0 +1,3 @@
+Máquinas rítmicas de industrial (prensa, motor, robot oxidado), sintetizadas offline por
+scripts/build/generar-maquinas.py (mesa-mezclas, misma licencia que el proyecto). Sin material de terceros:
+la prensa del vídeo que inspiró la idea solo se midió (ritmo, bandas, resonancias), no se usa.

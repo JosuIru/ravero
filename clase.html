@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aprender música con Ravero</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/textos-web.js). -->
+  <script src="idioma-ravero.js"></script>
+  <meta name="description" content="Para clase: enlaces, QR y fichas con soluciones. Por tu cuenta: un plan de seis sesiones que recuerda lo que llevas.">
+  <meta name="theme-color" content="#050a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Aprender música con Ravero">
+  <meta property="og:description" content="Para clase: enlaces, QR y fichas con soluciones. Por tu cuenta: un plan de seis sesiones que recuerda lo que llevas.">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!--
+    APRENDER CON RAVERO: MODO CLASE Y POR TU CUENTA (2026-09-25).
+    Clase: el docente elige una canción del material de educación (assets/educacion) y recibe los
+    enlaces para el alumnado, un QR para proyectar y una FICHA IMPRIMIBLE cuyas preguntas y
+    soluciones salen de lo que el motor sabe de esa canción (cuándo entra cada grupo, tramos, tempo,
+    escala, instrumentos) — no hay respuestas escritas a mano que se queden viejas.
+    Por tu cuenta: la misma herramienta para quien es su propio profesor, con un plan de seis
+    sesiones y el progreso (casillas + mejores marcas de oido.html) guardado en este navegador.
+    Nada sale del navegador: sin cuentas y sin datos del alumnado.
+    QR: vendor/qrcode-generator.js (MIT, Kazuhiko Arase), en el propio servidor porque muchas redes
+    de centros bloquean los CDN.
+  -->
+  <style>
+    :root { --fondo: #050a0d; --panel: rgba(8, 24, 32, 0.9); --linea: rgba(42, 247, 178, 0.22); --texto: #eafff8; --apagado: #7eb8aa; --acento: #2af7b2; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: radial-gradient(900px 500px at 50% -150px, #0e2a2a 0%, var(--fondo) 60%) fixed, var(--fondo); color: var(--texto); font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.5; min-height: 100vh; padding: 32px 16px 48px; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; margin: 0 0 8px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin: 24px 0 10px; }
+    .entradilla { color: var(--apagado); margin: 0 0 18px; }
+    button { font: inherit; cursor: pointer; }
+    .modos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modo { text-align: left; background: var(--panel); color: var(--texto); border: 1px solid var(--linea); border-radius: 16px; padding: 14px; }
+    .modo strong { display: block; font-family: 'Syne', sans-serif; font-size: 1.05rem; }
+    .modo span { color: var(--apagado); font-size: 0.9rem; }
+    .modo[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+    .panel[hidden] { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { color: var(--texto); background: var(--panel); border: 1px solid var(--linea); border-radius: 999px; padding: 8px 16px; font-weight: 500; }
+    .chip[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+    .tarjeta { background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 16px; margin-top: 12px; }
+    .enlaces { display: flex; flex-direction: column; gap: 10px; }
+    .enlace { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .enlace a { color: var(--acento); font-weight: 600; }
+    .enlace small { color: var(--apagado); flex-basis: 100%; }
+    .copiar { border: 1px solid var(--linea); background: transparent; color: var(--texto); border-radius: 10px; padding: 4px 10px; font-size: 0.85rem; }
+    .qr { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .qr-imagen { background: #fff; border-radius: 12px; padding: 8px; line-height: 0; }
+    .qr-imagen svg { width: 164px; height: 164px; }
+    .qr p { color: var(--apagado); margin: 0; flex: 1 1 200px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .boton { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--acento); background: var(--acento); color: #042018; font-weight: 600; }
+    .opcion-soluciones { color: var(--apagado); display: flex; gap: 6px; align-items: center; }
+    .plan { display: flex; flex-direction: column; gap: 10px; }
+    .sesion { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; }
+    .sesion input { width: 22px; height: 22px; margin-top: 3px; accent-color: #2af7b2; }
+    .sesion strong { font-family: 'Syne', sans-serif; }
+    .sesion p { margin: 2px 0 0; color: var(--apagado); font-size: 0.92rem; }
+    .sesion a { color: var(--acento); font-size: 0.92rem; margin-right: 12px; }
+    .sesion.hecha { opacity: 0.6; }
+    .barra { height: 8px; border-radius: 999px; background: var(--linea); overflow: hidden; margin: 6px 0 14px; }
+    .barra span { display: block; height: 100%; background: var(--acento); width: 0; transition: width 0.3s; }
+    .progreso-texto { color: var(--apagado); }
+    .pie { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
+    .pie a { color: var(--apagado); }
+    :focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+    #ficha { display: none; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; font-family: Georgia, serif; }
+      main > :not(#ficha) { display: none !important; }
+      #ficha { display: block; }
+      #ficha h1 { font-family: Georgia, serif; font-size: 22pt; }
+      #ficha .dato { margin: 0 0 12pt; color: #333; }
+      #ficha ol li { margin: 0 0 18pt; }
+      #ficha .hueco { border-bottom: 1px solid #999; height: 22pt; margin-top: 6pt; }
+      #ficha .soluciones { page-break-before: always; }
+      #ficha .soluciones li { margin-bottom: 8pt; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Aprender música con Ravero</h1>
+    <p class="entradilla">Canciones que puedes desmontar y ejercicios que se corrigen solos. Sin cuentas: nada sale de tu navegador.</p>
+
+    <div class="modos" role="group" aria-label="Modo">
+      <button class="modo" type="button" data-modo="clase" aria-pressed="true"><strong>👩‍🏫 Para clase</strong><span>Enlaces, QR y fichas con soluciones</span></button>
+      <button class="modo" type="button" data-modo="solo" aria-pressed="false"><strong>🧑‍🎓 Por mi cuenta</strong><span>Un plan de seis sesiones</span></button>
+    </div>
+
+    <section class="panel" id="panelClase">
+      <h2>1. Elige la canción de la sesión</h2>
+      <div class="chips" id="canciones"></div>
+      <div class="tarjeta">
+        <strong>2. Comparte con tu grupo</strong>
+        <div class="enlaces" id="enlaces"></div>
+        <div class="qr"><div class="qr-imagen" id="qr" aria-label="Código QR de la canción"></div><p>Proyéctalo: al escanearlo, cada alumno abre la canción desmontada en su móvil. Sin instalar nada ni crear cuentas.</p></div>
+      </div>
+      <div class="tarjeta">
+        <strong>3. La ficha de trabajo</strong>
+        <p class="progreso-texto">Preguntas de escucha sobre esta canción. Las soluciones salen de lo que el motor compuso, y van en una hoja aparte para ti.</p>
+        <div class="acciones">
+          <button class="boton" id="imprimir" type="button">🖨 Imprimir la ficha</button>
+          <label class="opcion-soluciones"><input type="checkbox" id="conSoluciones" checked> con la hoja de soluciones</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panelSolo" hidden>
+      <h2>Tu plan: seis sesiones de escucha</h2>
+      <p class="progreso-texto" id="progresoTexto"></p>
+      <div class="barra"><span id="barra"></span></div>
+      <div class="plan" id="plan"></div>
+    </section>
+
+    <section id="ficha" aria-hidden="true"></section>
+
+    <nav class="pie">
+      <a href="anatomia.html">Anatomía de una canción</a>
+      <a href="oido.html">Entrena el oído</a>
+      <a href="apps.html">Todas las apps</a>
+    </nav>
+  </main>
+
+  <script src="vendor/qrcode-generator.js"></script>
+  <script src="educacion-comun.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const comun = window.EducacionComun;
+      const $ = (id) => document.getElementById(id);
+      const CLAVE_DEL_PLAN = 'ravero.clase.planHecho';
+      const CLAVE_DE_MARCAS = 'ravero.oido.mejores';   // la misma que oido.html
+      let canciones = [];
+      let elegida = null;
+
+      function direccionAbsoluta(relativa) { return new URL(relativa, document.baseURI).toString(); }
+
+      // ── Modo clase ──
+      function enlacesDe(cancion) {
+        return [
+          ['Anatomía de esta canción', `anatomia.html?c=${cancion.clave}`, 'Desmontarla: quitar la batería, escuchar solo el bajo, ver cuándo entra cada instrumento.'],
+          ['Entrena el oído', 'oido.html?nivel=capas', 'Ejercicios que se corrigen solos. Empieza por Capas: ¿qué grupo falta?'],
+          [`Radio de ${cancion.nombre.toLowerCase()}`, `index.html?renderprobe=1&g=${cancion.genero}`, 'Más música del mismo estilo, que no se repite, para el final de la clase.'],
+        ];
+      }
+
+      function pintarClase() {
+        document.querySelectorAll('#canciones .chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.clave === elegida.clave)));
+        const contenedor = $('enlaces');
+        contenedor.innerHTML = '';
+        enlacesDe(elegida).forEach(([nombre, destino, detalle]) => {
+          const fila = document.createElement('div');
+          fila.className = 'enlace';
+          const enlace = document.createElement('a');
+          enlace.href = destino; enlace.textContent = nombre; enlace.target = '_blank'; enlace.rel = 'noopener';
+          const copiar = document.createElement('button');
+          copiar.type = 'button'; copiar.className = 'copiar'; copiar.textContent = 'Copiar enlace';
+          copiar.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(direccionAbsoluta(destino)); copiar.textContent = 'Copiado ✓'; }
+            catch (_e) { copiar.textContent = direccionAbsoluta(destino); }
+            setTimeout(() => { copiar.textContent = 'Copiar enlace'; }, 2000);
+          });
+          const texto = document.createElement('small');
+          texto.textContent = detalle;
+          fila.append(enlace, copiar, texto);
+          contenedor.appendChild(fila);
+        });
+        pintarQr(direccionAbsoluta(`anatomia.html?c=${elegida.clave}`));
+        pintarFicha();
+      }
+
+      function pintarQr(direccion) {
+        const contenedor = $('qr');
+        if (typeof window.qrcode !== 'function') { contenedor.hidden = true; return; }
+        const codigo = window.qrcode(0, 'M');
+        codigo.addData(direccion);
+        codigo.make();
+        contenedor.innerHTML = codigo.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      }
+
+      // Preguntas de la ficha con su solución, sacadas de la canción.
+      function preguntasDe(cancion) {
+        const grupo = Object.fromEntries(cancion.grupos.map((cadaGrupo) => [cadaGrupo.clave, cadaGrupo]));
+        const tramos = comun.tramosDeLaCancion(cancion);
+        const entrada = (clave) => (grupo[clave] && !grupo[clave].silencioso ? `en el compás ${grupo[clave].entraEnElCompas}` : 'no suena en este fragmento');
+        const instrumentos = cancion.grupos.filter((cadaGrupo) => !cadaGrupo.silencioso)
+          .map((cadaGrupo) => `${cadaGrupo.nombre}: ${cadaGrupo.instrumentos.map(comun.nombreDeInstrumento).join(', ') || (cadaGrupo.clave === 'bateria' ? 'bombo, caja y platos' : '—')}`);
+        return [
+          ['Escucha la canción entera. ¿Qué instrumentos reconoces?', instrumentos.join(' · ')],
+          ['¿En cuántas partes se divide? Ponle nombre a cada una.', `${tramos.length}: ${tramos.map((tramo) => `${tramo.nombre} (compases ${tramo.primerCompas}–${tramo.ultimoCompas})`).join(', ')}.`],
+          ['¿Es rápida, media o lenta? ¿Cuántos pulsos por minuto calculas?', `${cancion.bpm} BPM: ${comun.ritmoDelTempo(cancion.bpm)}.`],
+          ['¿Suena mayor (luminosa) o menor (oscura)?', `${comun.caracterDeEscala(cancion.escala) || '—'}: escala ${comun.nombreDeEscala(cancion.escala)}, con tónica ${comun.nombreDeNota(cancion.raizBase)}.`],
+          ['¿En qué compás empieza a sonar el bajo? ¿Y la melodía?', `Bajo ${entrada('bajo')}; melodía ${entrada('melodia')}.`],
+          ['Quita la batería (Anatomía). ¿Quién lleva ahora el pulso? ¿Cambia cómo te sientes?', 'Respuesta abierta: suelen sostenerlo el bajo y el acompañamiento. La idea es notar el papel de cada capa.'],
+        ];
+      }
+
+      function pintarFicha() {
+        const ficha = $('ficha');
+        ficha.innerHTML = '';
+        const titulo = document.createElement('h1');
+        titulo.textContent = `Ficha de escucha: ${elegida.nombre}`;
+        const dato = document.createElement('p');
+        dato.className = 'dato';
+        dato.textContent = `Nombre: ________________________   Fecha: ____________   Escúchala en: ${direccionAbsoluta(`anatomia.html?c=${elegida.clave}`)}`;
+        const lista = document.createElement('ol');
+        const preguntas = preguntasDe(elegida);
+        preguntas.forEach(([pregunta]) => {
+          const elemento = document.createElement('li');
+          elemento.textContent = pregunta;
+          const hueco = document.createElement('div'); hueco.className = 'hueco';
+          elemento.appendChild(hueco);
+          lista.appendChild(elemento);
+        });
+        ficha.append(titulo, dato, lista);
+        if ($('conSoluciones').checked) {
+          const soluciones = document.createElement('div');
+          soluciones.className = 'soluciones';
+          const tituloSoluciones = document.createElement('h1');
+          tituloSoluciones.textContent = `Soluciones (para el docente): ${elegida.nombre}`;
+          const listaSoluciones = document.createElement('ol');
+          preguntas.forEach(([, solucion]) => { const elemento = document.createElement('li'); elemento.textContent = solucion; listaSoluciones.appendChild(elemento); });
+          soluciones.append(tituloSoluciones, listaSoluciones);
+          ficha.appendChild(soluciones);
+        }
+      }
+
+      // ── Por mi cuenta ──
+      function sesionesDelPlan() {
+        const cancion = (clave) => canciones.find((candidata) => candidata.clave === clave) || canciones[0];
+        const nombre = (clave) => (cancion(clave) ? cancion(clave).nombre : clave);
+        return [
+          { titulo: 'Las cuatro capas', texto: `Abre ${nombre('house')} en Anatomía y escucha cada grupo con Solo. ¿Qué hace cada uno?`, enlaces: [['Anatomía', `anatomia.html?c=house`]] },
+          { titulo: 'La forma', texto: `En ${nombre('rock')}, adivina dónde empieza cada parte antes de mirar la línea de tiempo.`, enlaces: [['Anatomía', `anatomia.html?c=rock`]] },
+          { titulo: 'Reconocer estilos', texto: 'Consigue 8 de 10 en el nivel de estilos.', enlaces: [['Entrena el oído', 'oido.html?nivel=estilos']], marca: 'estilos' },
+          { titulo: 'Tempo y carácter', texto: 'Rápido o lento, mayor o menor: 8 de 10.', enlaces: [['Entrena el oído', 'oido.html?nivel=tempo']], marca: 'tempo' },
+          { titulo: 'Lo que hace el bajo', texto: `En ${nombre('jazz')}${cancion('jazz') && cancion('jazz').cara ? ' (' + cancion('jazz').cara + ')' : ''}, escucha solo el bajo: ¿toca en cada pulso o deja huecos? ¿Repite o cambia de nota? Luego el nivel de capas.`, enlaces: [['Anatomía', `anatomia.html?c=jazz`], ['Capas', 'oido.html?nivel=capas']], marca: 'capas' },
+          { titulo: 'Otra escala', texto: `${nombre('flamenco')} está en ${comun.nombreDeEscala(cancion('flamenco') && cancion('flamenco').escala)}: escucha cómo baja la guitarra. Y cierra con el nivel de instrumentos.`, enlaces: [['Anatomía', `anatomia.html?c=flamenco`], ['Instrumentos', 'oido.html?nivel=instrumentos']], marca: 'instrumentos' },
+        ];
+      }
+      function leer(clave) { try { return JSON.parse(localStorage.getItem(clave) || '{}'); } catch (_e) { return {}; } }
+      function pintarPlan() {
+        const hechas = leer(CLAVE_DEL_PLAN);
+        const marcas = leer(CLAVE_DE_MARCAS);
+        const sesiones = sesionesDelPlan();
+        const contenedor = $('plan');
+        contenedor.innerHTML = '';
+        sesiones.forEach((sesion, indice) => {
+          const tarjeta = document.createElement('label');
+          tarjeta.className = 'sesion' + (hechas[indice] ? ' hecha' : '');
+          const casilla = document.createElement('input');
+          casilla.type = 'checkbox'; casilla.checked = Boolean(hechas[indice]);
+          casilla.addEventListener('change', () => {
+            const estado = leer(CLAVE_DEL_PLAN);
+            estado[indice] = casilla.checked;
+            try { localStorage.setItem(CLAVE_DEL_PLAN, JSON.stringify(estado)); } catch (_e) { /* sin almacenamiento: no se recuerda */ }
+            pintarPlan();
+          });
+          const cuerpo = document.createElement('div');
+          const titulo = document.createElement('strong');
+          titulo.textContent = `Sesión ${indice + 1} · ${sesion.titulo}`;
+          const texto = document.createElement('p');
+          texto.textContent = sesion.texto + (sesion.marca && marcas[sesion.marca] !== undefined ? ` Tu mejor marca: ${marcas[sesion.marca]}/10.` : '');
+          const enlaces = document.createElement('p');
+          sesion.enlaces.forEach(([nombre, destino]) => { const enlace = document.createElement('a'); enlace.href = destino; enlace.textContent = nombre + ' →'; enlaces.appendChild(enlace); });
+          cuerpo.append(titulo, texto, enlaces);
+          tarjeta.append(casilla, cuerpo);
+          contenedor.appendChild(tarjeta);
+        });
+        const cuantas = sesiones.filter((_sesion, indice) => hechas[indice]).length;
+        $('progresoTexto').textContent = `${cuantas} de ${sesiones.length} sesiones hechas. Se guarda en este navegador.`;
+        $('barra').style.width = (100 * cuantas / sesiones.length) + '%';
+      }
+
+      // ── Modos ──
+      function elegirModo(modo) {
+        document.querySelectorAll('.modo').forEach((boton) => boton.setAttribute('aria-pressed', String(boton.dataset.modo === modo)));
+        $('panelClase').hidden = modo !== 'clase';
+        $('panelSolo').hidden = modo !== 'solo';
+        if (modo === 'solo') pintarPlan();
+        try { history.replaceState(null, '', location.pathname + (modo === 'solo' ? '?modo=solo' : '')); } catch (_e) { /* sin historial */ }
+      }
+      document.querySelectorAll('.modo').forEach((boton) => boton.addEventListener('click', () => elegirModo(boton.dataset.modo)));
+      $('imprimir').addEventListener('click', () => { pintarFicha(); window.print(); });
+      $('conSoluciones').addEventListener('change', pintarFicha);
+
+      comun.cargarCanciones().then((lista) => {
+        canciones = lista;
+        const contenedor = $('canciones');
+        canciones.forEach((cancion) => {
+          const chip = document.createElement('button');
+          chip.type = 'button'; chip.className = 'chip'; chip.dataset.clave = cancion.clave; chip.textContent = cancion.nombre;
+          chip.addEventListener('click', () => { elegida = cancion; pintarClase(); });
+          contenedor.appendChild(chip);
+        });
+        elegida = canciones[0];
+        pintarClase();
+        if (new URLSearchParams(location.search).get('modo') === 'solo') elegirModo('solo');
+      }).catch((error) => { $('enlaces').textContent = 'Todavía no hay canciones publicadas (' + error.message + ').'; });
+    })();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Fase 3 — Music Transformer symbolic pipeline
+# Instala con:  pip install -r requirements.txt
+#
+# torch: core framework. CPU-only build es suficiente para verify_pipeline
+# pero train.py requiere GPU (CUDA o MPS).
+torch>=2.0
+numpy>=1.24
+
+# MIDI parsing + tokenization.
+# mido es la biblioteca minimal; suficiente para nuestro REMI-lite.
+# miditok es opcional: ofrece REMI/MMM/CP-Word pre-construidos si preferis.
+mido>=1.3
+
+# Entrenamiento + logging.
+tqdm>=4.65
+
+# Opcional pero recomendado en train.
+# wandb   # experiment tracking (pide login la primera vez)
+
+# Export ONNX.
+onnx>=1.15
+onnxruntime>=1.16  # para quantization y verificacion post-export

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entrena el oído</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+  <script src="idioma-ravero.js" data-textos="web aprender"></script>
+  <meta name="description" content="Ejercicios de escucha que se corrigen solos: estilos, tempo, mayor o menor, capas e instrumentos.">
+  <meta name="theme-color" content="#050a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Entrena el oído · Ravero">
+  <meta property="og:description" content="Ejercicios de escucha que se corrigen solos: estilos, tempo, mayor o menor, capas e instrumentos.">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!--
+    ENTRENA EL OÍDO (2026-09-25). Las preguntas salen del material de educación y de las previas del
+    directorio, y se corrigen con lo que el MOTOR sabe de cada pieza (estilo, tempo, escala, qué grupo
+    suena en cada compás, qué instrumento lleva cada pista): no hay respuestas escritas a mano.
+    Niveles: 1 estilos · 2 tempo y carácter · 3 capas (¿qué grupo falta?) · 4 instrumentos.
+    La mejor marca de cada nivel se guarda en este navegador (quien aprende solo ve su progreso);
+    no se envía nada a ningún sitio.
+  -->
+  <style>
+    :root { --fondo: #050a0d; --panel: rgba(8, 24, 32, 0.9); --linea: rgba(42, 247, 178, 0.22); --texto: #eafff8; --apagado: #7eb8aa; --acento: #2af7b2; --error: #ff7e8f; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: radial-gradient(900px 500px at 50% -150px, #0e2a2a 0%, var(--fondo) 60%) fixed, var(--fondo); color: var(--texto); font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.5; min-height: 100vh; padding: 32px 16px 48px; }
+    main { max-width: 620px; margin: 0 auto; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; margin: 0 0 8px; }
+    .entradilla { color: var(--apagado); margin: 0 0 20px; }
+    button { font: inherit; cursor: pointer; }
+    .niveles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .nivel { text-align: left; color: var(--texto); background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 14px; }
+    .nivel strong { font-family: 'Syne', sans-serif; display: block; font-size: 1.05rem; }
+    .nivel span { color: var(--apagado); font-size: 0.9rem; }
+    .nivel em { display: block; font-style: normal; color: var(--acento); font-size: 0.85rem; margin-top: 4px; }
+    .tarjeta { background: var(--panel); border: 1px solid var(--linea); border-radius: 18px; padding: 18px; }
+    .tarjeta[hidden], .niveles[hidden] { display: none; }
+    .marcador { display: flex; justify-content: space-between; color: var(--apagado); font-size: 0.9rem; margin-bottom: 12px; }
+    .pregunta { font-family: 'Syne', sans-serif; font-size: 1.25rem; margin: 0 0 14px; }
+    .escuchar { width: 100%; padding: 14px; border-radius: 14px; border: 1px solid var(--acento); background: transparent; color: var(--acento); font-weight: 600; margin-bottom: 14px; }
+    .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .opcion { padding: 12px; border-radius: 12px; border: 1px solid var(--linea); background: rgba(255,255,255,0.03); color: var(--texto); font-weight: 500; }
+    .opcion.bien { border-color: var(--acento); background: rgba(42, 247, 178, 0.15); }
+    .opcion.mal { border-color: var(--error); background: rgba(255, 126, 143, 0.12); }
+    .opcion:disabled { cursor: default; }
+    .explicacion { color: var(--apagado); margin: 14px 0 0; min-height: 1.5em; }
+    .acciones { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    .boton { padding: 11px 18px; border-radius: 999px; border: 1px solid var(--acento); background: var(--acento); color: #042018; font-weight: 600; }
+    .boton.secundario { background: transparent; color: var(--acento); }
+    .boton[hidden] { display: none; }
+    .resultado { font-family: 'Syne', sans-serif; font-size: 2rem; margin: 6px 0; }
+    .pie { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
+    .pie a { color: var(--apagado); }
+    :focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Entrena el oído</h1>
+    <p class="entradilla">Escucha y responde. Se corrige solo, con lo que el motor sabe de cada pieza. Rondas de 10 preguntas.</p>
+
+    <div class="niveles" id="niveles"></div>
+
+    <section class="tarjeta" id="juego" hidden aria-live="polite">
+      <div class="marcador"><span id="progreso"></span><span id="aciertos"></span></div>
+      <p class="pregunta" id="pregunta"></p>
+      <button class="escuchar" id="escuchar" type="button">▶ Escuchar</button>
+      <div class="opciones" id="opciones"></div>
+      <p class="explicacion" id="explicacion"></p>
+      <div class="acciones">
+        <button class="boton" id="siguiente" type="button" hidden>Siguiente</button>
+        <button class="boton secundario" id="salir" type="button">Elegir otro nivel</button>
+      </div>
+    </section>
+
+    <section class="tarjeta" id="final" hidden>
+      <p class="resultado" id="resultado"></p>
+      <p class="explicacion" id="comentario"></p>
+      <div class="acciones">
+        <button class="boton" id="otraRonda" type="button">Otra ronda</button>
+        <button class="boton secundario" id="volver" type="button">Elegir otro nivel</button>
+      </div>
+    </section>
+
+    <nav class="pie">
+      <a href="anatomia.html">Anatomía de una canción →</a>
+      <a href="clase.html">Para clase o por tu cuenta →</a>
+      <a href="apps.html">Todas las apps</a>
+    </nav>
+  </main>
+
+  <script src="educacion-comun.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const comun = window.EducacionComun;
+      const $ = (id) => document.getElementById(id);
+      const PREGUNTAS_POR_RONDA = 10;
+      const CLAVE_DE_MARCAS = 'ravero.oido.mejores';
+      const COMPENSACION_DE_GRUPOS = 0.63;
+
+      let canciones = [];
+      let previas = [];
+      let contexto = null;
+      const bufferPorRuta = new Map();
+      let fuentesSonando = [];
+      let nivelActual = null;
+      let ronda = [];
+      let indicePregunta = 0;
+      let aciertos = 0;
+
+      const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
+      const barajar = (lista) => lista.map((valor) => [Math.random(), valor]).sort((a, b) => a[0] - b[0]).map((par) => par[1]);
+      function opcionesCon(correcta, candidatas, cuantas) {
+        const otras = barajar([...new Set(candidatas.filter((candidata) => candidata && candidata !== correcta))]).slice(0, cuantas - 1);
+        return barajar([correcta, ...otras]);
+      }
+
+      // ── Sonido: fragmentos de uno o varios archivos a la vez, en sincronía ──
+      function asegurarContexto() {
+        if (!contexto) contexto = new (window.AudioContext || window.webkitAudioContext)();
+        contexto.resume();
+        return contexto;
+      }
+      async function cargarBuffer(ruta) {
+        if (!bufferPorRuta.has(ruta)) {
+          bufferPorRuta.set(ruta, fetch(ruta).then((respuesta) => respuesta.arrayBuffer()).then((datos) => asegurarContexto().decodeAudioData(datos)));
+        }
+        return bufferPorRuta.get(ruta);
+      }
+      function pararSonido() { fuentesSonando.forEach((fuente) => { try { fuente.stop(); } catch (_e) { /* ya parada */ } }); fuentesSonando = []; }
+      async function sonarFragmento(rutas, desde, segundos, ganancia) {
+        pararSonido();
+        // El contexto se crea y se reanuda AQUÍ, antes de esperar a nada: dentro del toque del
+        // usuario. Creado tras una descarga, el Safari del iPhone lo deja mudo.
+        const contextoDeAudio = asegurarContexto();
+        const buffers = await Promise.all(rutas.map(cargarBuffer));
+        const inicio = contextoDeAudio.currentTime + 0.05;
+        const volumen = contextoDeAudio.createGain();
+        // Entrada y salida suaves: el fragmento corta en mitad de la música.
+        volumen.gain.setValueAtTime(0, inicio);
+        volumen.gain.linearRampToValueAtTime(ganancia || 1, inicio + 0.08);
+        volumen.gain.setValueAtTime(ganancia || 1, inicio + segundos - 0.4);
+        volumen.gain.linearRampToValueAtTime(0, inicio + segundos);
+        volumen.connect(contextoDeAudio.destination);
+        buffers.forEach((buffer) => {
+          const fuente = contextoDeAudio.createBufferSource();
+          fuente.buffer = buffer;
+          fuente.connect(volumen);
+          fuente.start(inicio, Math.max(0, Math.min(desde, buffer.duration - segundos)), segundos);
+          fuentesSonando.push(fuente);
+        });
+      }
+
+      function rutaDePrevia(previa) { return 'assets/previas/' + (previa.archivoMp3 || previa.archivo); }
+      function rutaDeCancion(cancion, archivo) { return `assets/educacion/${cancion.clave}/${archivo}`; }
+      // Un sitio de la canción donde pase algo: a partir del primer compás en que suenan todos los grupos.
+      function compasConTodo(cancion) {
+        const indice = cancion.compases.findIndex((_compas, posicion) => cancion.grupos.every((grupo) => grupo.silencioso || grupo.suena[posicion]));
+        return cancion.compases[indice >= 0 ? indice : Math.floor(cancion.compases.length / 2)];
+      }
+
+      // ── Generadores de preguntas: cada uno devuelve null si no hay material para hacerla ──
+      const todasLasPiezas = () => [
+        ...previas.map((previa) => ({ nombre: comun.nombreDeEstilo(previa.genero), bpm: previa.bpm, escala: previa.escala, sonar: () => sonarFragmento([rutaDePrevia(previa)], 0, 10) })),
+        ...canciones.map((cancion) => ({ nombre: cancion.nombre, bpm: cancion.bpm, escala: cancion.escala, sonar: () => sonarFragmento([rutaDeCancion(cancion, 'mezcla.mp3')], compasConTodo(cancion).segundo, 10) })),
+      ];
+      const GENERADORES = {
+        estilo() {
+          const piezas = todasLasPiezas();
+          const pieza = azar(piezas);
+          return { texto: '¿Qué estilo es?', sonar: pieza.sonar, correcta: pieza.nombre,
+            opciones: opcionesCon(pieza.nombre, piezas.map((otra) => otra.nombre), 4),
+            explicacion: `Era ${pieza.nombre}${pieza.bpm ? ', a ' + pieza.bpm + ' BPM' : ''}.` };
+        },
+        tempo() {
+          const pieza = azar(todasLasPiezas().filter((candidata) => candidata.bpm));
+          if (!pieza) return null;
+          const correcta = comun.ritmoDelTempo(pieza.bpm);
+          return { texto: '¿Es lento, medio o rápido?', sonar: pieza.sonar, correcta, opciones: ['lento', 'medio', 'rápido'],
+            explicacion: `${pieza.bpm} pulsos por minuto: ${correcta}. (Lento por debajo de 90, rápido por encima de 125.)` };
+        },
+        caracter() {
+          const pieza = azar(todasLasPiezas().filter((candidata) => comun.caracterDeEscala(candidata.escala)));
+          if (!pieza) return null;
+          const correcta = comun.caracterDeEscala(pieza.escala);
+          return { texto: '¿Suena mayor (luminoso) o menor (oscuro)?', sonar: pieza.sonar, correcta, opciones: ['mayor', 'menor'],
+            explicacion: `Está en ${comun.nombreDeEscala(pieza.escala)}: suena ${correcta}.` };
+        },
+        capas() {
+          const cancion = azar(canciones.filter((candidata) => candidata.grupos.filter((grupo) => !grupo.silencioso).length >= 3));
+          if (!cancion) return null;
+          const compas = compasConTodo(cancion);
+          const presentes = cancion.grupos.filter((grupo) => !grupo.silencioso);
+          const quitado = azar(presentes);
+          return { texto: 'Falta un grupo. ¿Cuál?',
+            sonar: () => sonarFragmento(presentes.filter((grupo) => grupo !== quitado).map((grupo) => rutaDeCancion(cancion, grupo.archivo)), compas.segundo, 10, COMPENSACION_DE_GRUPOS),
+            correcta: quitado.nombre, opciones: presentes.map((grupo) => grupo.nombre),
+            explicacion: `Faltaba ${quitado.nombre.toLowerCase()} (${cancion.nombre}). Escúchalo en Anatomía de una canción.` };
+        },
+        instrumento() {
+          const candidatos = [];
+          canciones.forEach((cancion) => cancion.grupos.forEach((grupo) => {
+            if (['melodia', 'acompanamiento', 'bajo'].includes(grupo.clave) && !grupo.silencioso && grupo.instrumentos.length === 1) candidatos.push({ cancion, grupo });
+          }));
+          if (!candidatos.length) return null;
+          const { cancion, grupo } = azar(candidatos);
+          const correcta = comun.nombreDeInstrumento(grupo.instrumentos[0]);
+          const todos = canciones.flatMap((otra) => otra.grupos.flatMap((otroGrupo) => otroGrupo.instrumentos)).map(comun.nombreDeInstrumento);
+          const inicio = grupo.suena.indexOf(true);
+          return { texto: '¿Qué instrumento suena?',
+            sonar: () => sonarFragmento([rutaDeCancion(cancion, grupo.archivo)], cancion.compases[Math.max(0, inicio)].segundo, 8, COMPENSACION_DE_GRUPOS),
+            correcta, opciones: opcionesCon(correcta, [...todos, 'piano', 'guitarra eléctrica', 'saxofón', 'contrabajo', 'órgano', 'trompeta'], 4),
+            explicacion: `Era ${correcta}, que en esta canción (${cancion.nombre}) hace de ${grupo.nombre.toLowerCase()}.` };
+        },
+      };
+      const NIVELES = [
+        { clave: 'estilos', nombre: '1 · Estilos', descripcion: '¿Qué estilo es? Del house al flamenco.', tipos: ['estilo'] },
+        { clave: 'tempo', nombre: '2 · Tempo y carácter', descripcion: '¿Rápido o lento? ¿Mayor o menor?', tipos: ['tempo', 'caracter'] },
+        { clave: 'capas', nombre: '3 · Capas', descripcion: 'Suenan tres grupos de cuatro: ¿cuál falta?', tipos: ['capas'] },
+        { clave: 'instrumentos', nombre: '4 · Instrumentos', descripcion: 'Suena un solo grupo: ¿qué instrumento es?', tipos: ['instrumento'] },
+      ];
+
+      function leerMarcas() { try { return JSON.parse(localStorage.getItem(CLAVE_DE_MARCAS) || '{}'); } catch (_e) { return {}; } }
+      function guardarMarca(nivel, puntos) {
+        const marcas = leerMarcas();
+        if (!(marcas[nivel] >= puntos)) { marcas[nivel] = puntos; try { localStorage.setItem(CLAVE_DE_MARCAS, JSON.stringify(marcas)); } catch (_e) { /* sin almacenamiento: no pasa nada */ } }
+      }
+
+      function pintarNiveles() {
+        const marcas = leerMarcas();
+        const contenedor = $('niveles');
+        contenedor.innerHTML = '';
+        NIVELES.forEach((nivel) => {
+          const disponible = nivel.tipos.some((tipo) => GENERADORES[tipo]());
+          const boton = document.createElement('button');
+          boton.type = 'button'; boton.className = 'nivel'; boton.disabled = !disponible;
+          const titulo = document.createElement('strong'); titulo.textContent = nivel.nombre;
+          const descripcion = document.createElement('span'); descripcion.textContent = disponible ? nivel.descripcion : 'Todavía sin material publicado.';
+          boton.append(titulo, descripcion);
+          if (marcas[nivel.clave] !== undefined) { const marca = document.createElement('em'); marca.textContent = `Tu mejor ronda: ${marcas[nivel.clave]}/${PREGUNTAS_POR_RONDA}`; boton.appendChild(marca); }
+          boton.addEventListener('click', () => empezarRonda(nivel));
+          contenedor.appendChild(boton);
+        });
+      }
+
+      function empezarRonda(nivel) {
+        nivelActual = nivel;
+        ronda = [];
+        let intentos = 0;
+        while (ronda.length < PREGUNTAS_POR_RONDA && intentos < 100) {
+          intentos += 1;
+          const pregunta = GENERADORES[azar(nivel.tipos)]();
+          if (pregunta) ronda.push(pregunta);
+        }
+        indicePregunta = 0; aciertos = 0;
+        $('niveles').hidden = true; $('final').hidden = true; $('juego').hidden = false;
+        mostrarPregunta();
+      }
+
+      function mostrarPregunta() {
+        const pregunta = ronda[indicePregunta];
+        $('progreso').textContent = `Pregunta ${indicePregunta + 1} de ${ronda.length}`;
+        $('aciertos').textContent = `${aciertos} aciertos`;
+        $('pregunta').textContent = pregunta.texto;
+        $('explicacion').textContent = '';
+        $('siguiente').hidden = true;
+        const contenedor = $('opciones');
+        contenedor.innerHTML = '';
+        pregunta.opciones.forEach((opcion) => {
+          const boton = document.createElement('button');
+          boton.type = 'button'; boton.className = 'opcion'; boton.textContent = opcion;
+          boton.addEventListener('click', () => responder(opcion, boton));
+          contenedor.appendChild(boton);
+        });
+        pregunta.sonar().catch(() => { $('explicacion').textContent = 'No se pudo cargar este audio: pasa a la siguiente.'; $('siguiente').hidden = false; });
+      }
+
+      function responder(opcion, botonPulsado) {
+        const pregunta = ronda[indicePregunta];
+        const acierto = opcion === pregunta.correcta;
+        if (acierto) aciertos += 1;
+        document.querySelectorAll('#opciones .opcion').forEach((boton) => {
+          boton.disabled = true;
+          if (boton.textContent === pregunta.correcta) boton.classList.add('bien');
+        });
+        if (!acierto) botonPulsado.classList.add('mal');
+        $('explicacion').textContent = (acierto ? '¡Bien! ' : 'Casi. ') + pregunta.explicacion;
+        $('aciertos').textContent = `${aciertos} aciertos`;
+        $('siguiente').hidden = false;
+        $('siguiente').focus();
+      }
+
+      function terminarRonda() {
+        pararSonido();
+        guardarMarca(nivelActual.clave, aciertos);
+        $('juego').hidden = true; $('final').hidden = false;
+        $('resultado').textContent = `${aciertos} de ${ronda.length}`;
+        $('comentario').textContent = aciertos >= 9 ? 'Oído fino. Prueba el nivel siguiente.'
+          : aciertos >= 6 ? 'Buen oído. Otra ronda y lo afinas.'
+            : 'Se entrena escuchando: vuelve a intentarlo, o desmonta una canción en Anatomía.';
+      }
+
+      $('escuchar').addEventListener('click', () => ronda[indicePregunta].sonar());
+      $('siguiente').addEventListener('click', () => { indicePregunta += 1; if (indicePregunta >= ronda.length) terminarRonda(); else mostrarPregunta(); });
+      const alMenu = () => { pararSonido(); $('juego').hidden = true; $('final').hidden = true; $('niveles').hidden = false; pintarNiveles(); };
+      $('salir').addEventListener('click', alMenu);
+      $('volver').addEventListener('click', alMenu);
+      $('otraRonda').addEventListener('click', () => empezarRonda(nivelActual));
+
+      Promise.all([comun.cargarCanciones().catch(() => []), comun.cargarPrevias().catch(() => [])]).then(([listaDeCanciones, listaDePrevias]) => {
+        canciones = listaDeCanciones;
+        previas = listaDePrevias;
+        pintarNiveles();
+        const nivelPedido = NIVELES.find((nivel) => nivel.clave === new URLSearchParams(location.search).get('nivel'));
+        if (nivelPedido && nivelPedido.tipos.some((tipo) => GENERADORES[tipo]())) empezarRonda(nivelPedido);
+      });
+    })();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

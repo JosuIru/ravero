@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · juegos con música que responde</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<style>
+  :root { --fondo: #0f1016; --panel: #181a23; --borde: #2a2d3a; --texto: #eceef5; --tenue: #9a9db0; --acento: #8fb4ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto); font: 15px/1.55 system-ui, sans-serif; padding: 28px 16px; }
+  main { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .entradilla { color: var(--tenue); margin: 0 0 24px; max-width: 680px; }
+  .rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  a.juego { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--borde); color: inherit; text-decoration: none; }
+  a.juego:hover, a.juego:focus-visible { border-color: var(--acento); }
+  .icono { font-size: 2rem; }
+  h2 { font-size: 18px; margin: 0; }
+  .juego p { margin: 0; color: var(--tenue); }
+  .musica { font-size: 13px; color: var(--acento); }
+  footer { margin-top: 28px; color: var(--tenue); font-size: 13px; }
+  footer a { color: var(--acento); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Juegos con música que responde</h1>
+  <p class="entradilla">Once juegos sin fin sobre diez canciones del motor de Ravero, de synthwave a drum and bass. No se trata de pasar de nivel: jugando bien subes de canción, fallando vuelves a la anterior, y mientras tanto la música la haces tú. En el móvil se juegan a pantalla completa.</p>
+  <div class="rejilla">
+    <a class="juego" href="viaje.html">
+      <span class="icono" aria-hidden="true">🌀</span>
+      <h2>El viaje</h2>
+      <p>Ocho juegos encadenados por portales sobre la misma canción, que no se corta: corres sobre ella, surfeas su bajo, la mezclas con la bola, huyes, rompes ladrillos, armas la banda, remontas el río y la mezclas como DJ.</p>
+      <span class="musica">Una canción, ocho maneras de tocarla.</span>
+    </a>
+    <a class="juego" href="estanteria.html">
+      <span class="icono" aria-hidden="true">📚</span>
+      <h2>Tus creaciones</h2>
+      <p>Lo que has grabado jugando, con su portada y el nombre que le pongas: la vuelta entera al viaje se guarda sola, y el ⏺ de cualquier juego también. Y tu tema, la frase tuya que vuelve en cada canción.</p>
+      <span class="musica">Cada niño, su estantería.</span>
+    </a>
+    <a class="juego" href="frases.html">
+      <span class="icono" aria-hidden="true">🎤</span>
+      <h2>Frases robadas</h2>
+      <p>La canción pregunta y tú contestas improvisando en un teclado que nunca desafina; luego contesta el motor (o un amigo). Cada tres rondas la canción se queda con la mejor frase y la hace su melodía; cada dos robos, cambia de canción con tu frase dentro.</p>
+      <span class="musica">Tu frase, tocada por la canción.</span>
+    </a>
+    <a class="juego" href="dj.html">
+      <span class="icono" aria-hidden="true">🎧</span>
+      <h2>El DJ</h2>
+      <p>Sin reflejos: una mesa con un fader por capa de la canción y tres pads. La línea de arriba dice cuántas capas pide cada compás; clávalo en cada «1», mete el build antes de la subida y el corte en el drop. El público decide.</p>
+      <span class="musica">La canción la mezclas tú.</span>
+    </a>
+    <a class="juego" href="pinball.html">
+      <span class="icono" aria-hidden="true">🪩</span>
+      <h2>El pinball de la torre</h2>
+      <p>Cuatro mesas apiladas, una por instrumento: batería, bajo, armonía y melodía. Enciende las dianas de una mesa y su instrumento se queda sonando; sube por la rampa, cae por el desagüe o salta por el agujero. Con la torre entera encendida, la azotea trae la canción siguiente.</p>
+      <span class="musica">Subir la torre es montar la canción.</span>
+    </a>
+    <a class="juego" href="salmon.html">
+      <span class="icono" aria-hidden="true">🐟</span>
+      <h2>El salmón</h2>
+      <p>Remonta el río en vertical: cada coletazo toca la melodía y el que cae en el pulso empuja. Esquiva rocas inclinando y salta las cascadas sacudiendo en el 1.</p>
+      <span class="musica">Nadar es tocar el ritmo.</span>
+    </a>
+    <a class="juego" href="tabla.html">
+      <span class="icono" aria-hidden="true">🎱</span>
+      <h2>La tabla</h2>
+      <p>Inclina el móvil y la bola rueda por la mesa de mezclas: cada esquina es un instrumento, cada tramo de pared una nota. Abre una puerta a golpes y sal a otra canción.</p>
+      <span class="musica">La bola es el instrumento: mezclas y tocas a la vez.</span>
+    </a>
+    <a class="juego" href="sombra.html">
+      <span class="icono" aria-hidden="true">🌑</span>
+      <h2>La sombra</h2>
+      <p>Huye de las sombras, rebota en los parachoques y recoge orbes: cada uno toca una nota. Cuanto más cerca, más sube la música.</p>
+      <span class="musica">La música sigue al juego: capas, filtro y efectos a tiempo.</span>
+    </a>
+    <a class="juego" href="rompeladrillos.html">
+      <span class="icono" aria-hidden="true">🧱</span>
+      <h2>Rompeladrillos que toca la canción</h2>
+      <p>Cada ladrillo que rompes es la siguiente nota de la melodía y la pala toca el bajo. Golpea a tiempo con el pulso: bola de fuego.</p>
+      <span class="musica">Tú tocas la melodía que compuso el motor.</span>
+    </a>
+    <a class="juego" href="corredor.html">
+      <span class="icono" aria-hidden="true">🏃</span>
+      <h2>Corredor sobre la canción</h2>
+      <p>Salta los golpes de la caja y coge las notas de la melodía, que suenan al cogerlas. Cuando el suelo se abre, voltea el móvil y corre por el techo, donde suenan los agudos. Una vuelta limpia trae la canción siguiente.</p>
+      <span class="musica">El nivel sale de la partitura.</span>
+    </a>
+    <a class="juego" href="tambores.html">
+      <span class="icono" aria-hidden="true">🥁</span>
+      <h2>Tambores de la canción</h2>
+      <p>Los golpes de verdad de la batería bajan por tres carriles: bombo, caja y charles. La batería de la canción calla: la tocas tú.</p>
+      <span class="musica">Eres el batería.</span>
+    </a>
+    <a class="juego" href="eco.html">
+      <span class="icono" aria-hidden="true">🔁</span>
+      <h2>Eco</h2>
+      <p>La canción toca un trozo de su melodía y tú lo repites, cada vez más largo, en un teclado que nunca desafina.</p>
+      <span class="musica">Memoria con la melodía de verdad.</span>
+    </a>
+    <a class="juego" href="surf.html">
+      <span class="icono" aria-hidden="true">🏄</span>
+      <h2>Surf del bajo</h2>
+      <p>La ola es la línea de bajo: sube y baja con sus notas. Despega en las subidas y coge las notas de la melodía.</p>
+      <span class="musica">Surfeas el bajo.</span>
+    </a>
+    <a class="juego" href="serpiente.html">
+      <span class="icono" aria-hidden="true">🐍</span>
+      <h2>Serpiente al pulso</h2>
+      <p>Se mueve a ritmo. Cada fruta toca una nota y cada tres entra un instrumento más; si chocas, se cae uno.</p>
+      <span class="musica">Construyes la canción fruta a fruta.</span>
+    </a>
+  </div>
+  <h2 style="margin-top:28px">Para quien hace juegos</h2>
+  <div class="rejilla">
+    <a class="juego" href="probador.html">
+      <span class="icono" aria-hidden="true">🎛️</span>
+      <h2>Probador de música adaptativa</h2>
+      <p>Estados, capas, efectos, notas y cruces a mano, con la línea de código que hace cada cosa.</p>
+      <span class="musica">El SDK, en un minuto.</span>
+    </a>
+    <a class="juego" href="godot/ravero_adaptativo.gd" download>
+      <span class="icono" aria-hidden="true">🤖</span>
+      <h2>Para Godot 4</h2>
+      <p>El mismo reproductor en GDScript (descarga <code>ravero_adaptativo.gd</code>), con las mismas capas y JSON. Cómo se usa: <code>godot/README.md</code>.</p>
+      <span class="musica">Sin probar aún en Godot: léelo antes.</span>
+    </a>
+  </div>
+  <footer>Música compuesta por el motor libre de <a href="../apps.html">Ravero</a>, en capas que suenan siempre en fase. El reproductor, <code>ravero-adaptativo.js</code>, sirve para cualquier juego web.</footer>
+</main>
+<script src="../menu-ravero.js" defer></script>
+</body>
+</html>

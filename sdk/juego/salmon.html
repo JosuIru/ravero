@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · el salmón</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>
+  /* Este juego va en VERTICAL: el río baja por la pantalla y el salmón sube. El aviso común pide
+     girar el móvil a horizontal; aquí es al revés. */
+  @media (orientation: portrait) and (pointer: coarse) { body.inmersivo::before { content: none; } }
+  @media (orientation: landscape) and (pointer: coarse) {
+    body.inmersivo::before { content: 'Pon el móvil en vertical: el río sube'; position: fixed; top: max(14px, env(safe-area-inset-top)); left: 16px; right: 70px; color: var(--tenue); font-size: 14px; }
+  }
+  canvas { width: min(480px, 100%); }
+  /* A pantalla completa, «saltar» abajo a la derecha, donde cae el pulgar. */
+  body.inmersivo .controles-tactiles { justify-content: flex-end; }
+</style>
+</head>
+<body>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>El salmón</h1>
+  <canvas id="lienzo" width="480" height="840" aria-label="Juego: un salmón remonta un río; cada coletazo a tiempo lo empuja y toca la melodía"></canvas>
+  <p class="ayuda">Toca (o ↑) para dar un coletazo cuando el aro se cierra · inclina el móvil, arrastra el dedo o ← → para esquivar · en la cascada, sacude el móvil (o espacio) en el 1 · P pausa · R de nuevo · F pantalla completa</p>
+  <small id="credito">Cargando música…</small>
+
+<script src="ravero-adaptativo.js"></script>
+<script src="jugadores.js"></script>
+<script src="juegos-comun.js"></script>
+<script src="escenarios.js"></script>
+<script src="sensores-movil.js"></script>
+<script src="instrumento.js"></script>
+<script src="salmon.js"></script>
+<script src="tambores.js"></script>
+</body>
+</html>

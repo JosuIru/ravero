@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anatomía de una canción</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+  <script src="idioma-ravero.js" data-textos="web aprender"></script>
+  <meta name="description" content="Desmonta una canción: quita la batería, escucha solo el bajo, mira cuándo entra cada instrumento.">
+  <meta name="theme-color" content="#050a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Anatomía de una canción · Ravero">
+  <meta property="og:description" content="Desmonta una canción: quita la batería, escucha solo el bajo, mira cuándo entra cada instrumento.">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!--
+    ANATOMÍA DE UNA CANCIÓN (2026-09-25). Material: assets/educacion/<canción>/ (mezcla + batería,
+    bajo, acompañamiento y melodía por separado, con lo que el motor sabe de la canción), generado
+    con el motor en Node por scripts/build/render-anatomia.js. Con todos los grupos encendidos suena
+    la MEZCLA (la de verdad, con su máster); al quitar o aislar alguno suenan los grupos. Cada grupo
+    pasó solo por el máster y sale más fuerte que en la mezcla (+4 dB medidos): se compensa aquí.
+    ?c=<canción> abre esa canción (lo usan los enlaces de clase.html).
+  -->
+  <style>
+    :root { --fondo: #050a0d; --panel: rgba(8, 24, 32, 0.9); --linea: rgba(42, 247, 178, 0.22); --texto: #eafff8; --apagado: #7eb8aa; --acento: #2af7b2; --aviso: #ffc857; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: radial-gradient(900px 500px at 50% -150px, #0e2a2a 0%, var(--fondo) 60%) fixed, var(--fondo); color: var(--texto); font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.5; min-height: 100vh; padding: 32px 16px 48px; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.05; margin: 0 0 8px; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--apagado); margin: 26px 0 10px; }
+    .entradilla { color: var(--apagado); margin: 0; }
+    button { font: inherit; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { color: var(--texto); background: var(--panel); border: 1px solid var(--linea); border-radius: 999px; padding: 8px 16px; font-weight: 500; }
+    .chip[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 1px var(--acento); }
+    .ficha { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--apagado); margin: 14px 0 0; font-size: 0.95rem; }
+    .ficha strong { color: var(--texto); font-weight: 600; }
+    .reproductor { margin-top: 18px; background: var(--panel); border: 1px solid var(--linea); border-radius: 18px; padding: 16px; }
+    .controles { display: flex; align-items: center; gap: 14px; }
+    .play { width: 56px; height: 56px; border-radius: 50%; border: none; background: var(--acento); color: #042018; font-size: 1.4rem; flex: none; }
+    .play:disabled { opacity: 0.4; cursor: default; }
+    .tiempo { font-variant-numeric: tabular-nums; color: var(--apagado); }
+    .estado { color: var(--apagado); font-size: 0.9rem; margin-left: auto; text-align: right; }
+    .linea-de-tiempo { position: relative; display: flex; height: 38px; margin-top: 14px; border-radius: 10px; overflow: hidden; cursor: pointer; }
+    .tramo { display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 600; color: #042018; white-space: nowrap; overflow: hidden; border-right: 2px solid var(--fondo); }
+    .cursor { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--texto); pointer-events: none; left: 0; }
+    .grupos { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .grupo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; }
+    .grupo-nombre { font-weight: 600; }
+    .grupo-nombre small { display: block; color: var(--apagado); font-weight: 400; font-size: 0.8rem; }
+    .grupo-botones { display: flex; gap: 6px; }
+    .mini { border: 1px solid var(--linea); background: transparent; color: var(--texto); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; }
+    .mini[aria-pressed="true"] { border-color: var(--acento); color: var(--acento); }
+    .mini.quitar[aria-pressed="true"] { border-color: var(--aviso); color: var(--aviso); }
+    .actividad { grid-column: 1 / -1; position: relative; height: 14px; border-radius: 4px; background: rgba(255,255,255,0.04); overflow: hidden; }
+    .actividad span { position: absolute; top: 0; bottom: 0; background: var(--acento); }
+    .grupo.apagado .grupo-nombre, .grupo.apagado .actividad { opacity: 0.35; }
+    .retos { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .reto { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; }
+    .reto p { margin: 0; }
+    .reto details { margin-top: 6px; color: var(--apagado); font-size: 0.92rem; }
+    .reto summary { cursor: pointer; color: var(--acento); }
+    .pie { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; }
+    .pie a { color: var(--apagado); }
+    :focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Anatomía de una canción</h1>
+    <p class="entradilla">Desmóntala: quita la batería, escucha solo el bajo, mira cuándo entra cada instrumento. Todas las canciones las ha compuesto Ravero.</p>
+
+    <h2>Elige una canción</h2>
+    <div class="chips" id="canciones" role="group" aria-label="Canciones"></div>
+    <div class="ficha" id="ficha"></div>
+
+    <section class="reproductor" aria-label="Reproductor">
+      <div class="controles">
+        <button class="play" id="play" type="button" aria-label="Reproducir" disabled>▶</button>
+        <span class="tiempo" id="tiempo">0:00 / 0:00</span>
+        <span class="estado" id="estado" aria-live="polite">Cargando…</span>
+      </div>
+      <div class="linea-de-tiempo" id="linea" role="slider" aria-label="Posición en la canción" tabindex="0"><div class="cursor" id="cursor"></div></div>
+      <div class="grupos" id="grupos"></div>
+    </section>
+
+    <h2>Retos para escuchar</h2>
+    <div class="retos" id="retos"></div>
+
+    <nav class="pie">
+      <a href="oido.html">Entrenar el oído →</a>
+      <a href="clase.html">Para clase o por tu cuenta →</a>
+      <a href="apps.html">Todas las apps</a>
+    </nav>
+  </main>
+
+  <script src="educacion-comun.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const comun = window.EducacionComun;
+      const COMPENSACION_DE_GRUPOS = 0.63;   // −4 dB: cada grupo sale más fuerte solo que en la mezcla
+      const COLORES_DE_TRAMO = { Intro: '#7eb8aa', Desarrollo: '#2af7b2', Estrofa: '#2af7b2', Subida: '#ffc857', 'Clímax': '#ff7eb6', Estribillo: '#ff7eb6', Respiro: '#8fb4ff', Puente: '#8fb4ff', Final: '#7eb8aa', Solo: '#c79bff' };
+
+      const $ = (id) => document.getElementById(id);
+      let canciones = [];
+      let ficha = null;
+      let contexto = null;
+      let buffers = {};
+      let fuentes = [];
+      const ganancias = {};
+      let sonando = false;
+      let arrancadoEn = 0;
+      let posicion = 0;
+      const quitados = new Set();
+      const solos = new Set();
+      let cargaEnCurso = 0;
+
+      function duracion() { return ficha ? ficha.segundos : 0; }
+      function posicionActual() { return sonando ? Math.min(duracion(), posicion + (contexto.currentTime - arrancadoEn)) : posicion; }
+
+      function audible(clave) { return solos.size ? solos.has(clave) : !quitados.has(clave); }
+      function aplicarGanancias() {
+        if (!contexto) return;
+        const todosEncendidos = !solos.size && !quitados.size;
+        const ahora = contexto.currentTime;
+        if (ganancias.mezcla) ganancias.mezcla.gain.setTargetAtTime(todosEncendidos ? 1 : 0, ahora, 0.02);
+        (ficha ? ficha.grupos : []).forEach((grupo) => {
+          if (ganancias[grupo.clave]) ganancias[grupo.clave].gain.setTargetAtTime(!todosEncendidos && audible(grupo.clave) ? COMPENSACION_DE_GRUPOS : 0, ahora, 0.02);
+          const fila = document.querySelector(`.grupo[data-clave="${grupo.clave}"]`);
+          if (fila) fila.classList.toggle('apagado', !audible(grupo.clave));
+        });
+      }
+
+      function pararFuentes() { fuentes.forEach((fuente) => { try { fuente.stop(); } catch (_e) { /* ya parada */ } }); fuentes = []; }
+      function reproducirDesde(segundo) {
+        pararFuentes();
+        posicion = Math.max(0, Math.min(duracion() - 0.05, segundo));
+        const inicio = contexto.currentTime + 0.05;
+        Object.entries(buffers).forEach(([clave, buffer]) => {
+          const fuente = contexto.createBufferSource();
+          fuente.buffer = buffer;
+          fuente.connect(ganancias[clave]);
+          fuente.start(inicio, posicion);
+          fuentes.push(fuente);
+        });
+        fuentes[0].onended = () => { if (sonando && posicionActual() >= duracion() - 0.1) { sonando = false; posicion = 0; pintarPlay(); } };
+        arrancadoEn = inicio;
+        sonando = true;
+        pintarPlay();
+      }
+      function pausar() { posicion = posicionActual(); pararFuentes(); sonando = false; pintarPlay(); }
+      function pintarPlay() { $('play').textContent = sonando ? '⏸' : '▶'; $('play').setAttribute('aria-label', sonando ? 'Pausar' : 'Reproducir'); }
+
+      function refrescarTiempo() {
+        const segundo = posicionActual();
+        $('tiempo').textContent = comun.formatoDeTiempo(segundo) + ' / ' + comun.formatoDeTiempo(duracion());
+        if (duracion()) $('cursor').style.left = (100 * segundo / duracion()) + '%';
+        requestAnimationFrame(refrescarTiempo);
+      }
+
+      function pintarFicha() {
+        const partes = [
+          ['Estilo', ficha.nombre], ['Tempo', ficha.bpm + ' BPM (' + comun.ritmoDelTempo(ficha.bpm) + ')'],
+          ['Escala', comun.nombreDeEscala(ficha.escala)], ['Tónica', comun.nombreDeNota(ficha.raizBase)],
+          ['Compases', String(ficha.compases.length)],
+        ];
+        $('ficha').innerHTML = '';
+        partes.forEach(([etiqueta, valor]) => {
+          const elemento = document.createElement('span');
+          elemento.append(etiqueta + ': ');
+          const fuerte = document.createElement('strong');
+          fuerte.textContent = valor;
+          elemento.appendChild(fuerte);
+          $('ficha').appendChild(elemento);
+        });
+      }
+
+      function pintarLinea() {
+        const linea = $('linea');
+        linea.querySelectorAll('.tramo').forEach((tramo) => tramo.remove());
+        comun.tramosDeLaCancion(ficha).forEach((tramo) => {
+          const elemento = document.createElement('div');
+          elemento.className = 'tramo';
+          elemento.style.flex = String(tramo.hasta - tramo.desde);
+          elemento.style.background = COLORES_DE_TRAMO[tramo.nombre] || '#7eb8aa';
+          elemento.textContent = tramo.nombre;
+          elemento.title = `${tramo.nombre}: compases ${tramo.primerCompas}–${tramo.ultimoCompas}`;
+          linea.insertBefore(elemento, $('cursor'));
+        });
+      }
+
+      function pintarGrupos() {
+        const contenedor = $('grupos');
+        contenedor.innerHTML = '';
+        ficha.grupos.forEach((grupo) => {
+          const fila = document.createElement('div');
+          fila.className = 'grupo';
+          fila.dataset.clave = grupo.clave;
+          const nombre = document.createElement('div');
+          nombre.className = 'grupo-nombre';
+          nombre.textContent = grupo.nombre;
+          const detalle = document.createElement('small');
+          detalle.textContent = grupo.silencioso ? 'no suena en este trozo' : (grupo.instrumentos.map(comun.nombreDeInstrumento).join(', ') || (grupo.clave === 'bateria' ? 'bombo, caja, charles…' : ''));
+          nombre.appendChild(detalle);
+          const botones = document.createElement('div');
+          botones.className = 'grupo-botones';
+          const botonSolo = document.createElement('button');
+          botonSolo.type = 'button'; botonSolo.className = 'mini'; botonSolo.textContent = 'Solo';
+          botonSolo.setAttribute('aria-pressed', 'false');
+          botonSolo.setAttribute('aria-label', 'Escuchar solo ' + grupo.nombre);
+          const botonQuitar = document.createElement('button');
+          botonQuitar.type = 'button'; botonQuitar.className = 'mini quitar'; botonQuitar.textContent = 'Quitar';
+          botonQuitar.setAttribute('aria-pressed', 'false');
+          botonQuitar.setAttribute('aria-label', 'Quitar ' + grupo.nombre);
+          botonSolo.addEventListener('click', () => {
+            if (solos.has(grupo.clave)) solos.delete(grupo.clave); else solos.add(grupo.clave);
+            botonSolo.setAttribute('aria-pressed', String(solos.has(grupo.clave)));
+            aplicarGanancias();
+          });
+          botonQuitar.addEventListener('click', () => {
+            if (quitados.has(grupo.clave)) quitados.delete(grupo.clave); else quitados.add(grupo.clave);
+            botonQuitar.setAttribute('aria-pressed', String(quitados.has(grupo.clave)));
+            aplicarGanancias();
+          });
+          botones.append(botonSolo, botonQuitar);
+          // Cuándo suena: un bloque por compás, alineado con la línea de tiempo y con la opacidad de su energía.
+          const actividad = document.createElement('div');
+          actividad.className = 'actividad';
+          actividad.setAttribute('aria-hidden', 'true');
+          ficha.compases.forEach((compas, indice) => {
+            const energia = grupo.energiaPorCompas[indice] || 0;
+            if (!grupo.suena[indice]) return;
+            const bloque = document.createElement('span');
+            const final = (ficha.compases[indice + 1] && ficha.compases[indice + 1].segundo) || ficha.segundos;
+            bloque.style.left = (100 * compas.segundo / ficha.segundos) + '%';
+            bloque.style.width = (100 * (final - compas.segundo) / ficha.segundos) + '%';
+            bloque.style.opacity = String(0.25 + 0.75 * energia);
+            actividad.appendChild(bloque);
+          });
+          fila.append(nombre, botones, actividad);
+          contenedor.appendChild(fila);
+        });
+      }
+
+      function pintarRetos() {
+        const grupoPor = Object.fromEntries(ficha.grupos.map((grupo) => [grupo.clave, grupo]));
+        const tramos = comun.tramosDeLaCancion(ficha);
+        const melodia = grupoPor.melodia;
+        const retos = [
+          ['Quita la batería. ¿Sigues notando dónde cae el pulso? ¿Qué instrumento lo marca ahora?',
+            'Sin batería, el pulso lo sostienen el bajo y el acompañamiento. Fíjate en cómo se vuelve más difícil llevar el tempo con el pie.'],
+          ['Escucha solo el bajo. ¿Toca siempre la misma nota o va cambiando? ¿Cada cuánto?',
+            `La tónica de esta canción es ${comun.nombreDeNota(ficha.raizBase)} y la escala es ${comun.nombreDeEscala(ficha.escala)}. El bajo suele cambiar de nota cuando cambia el acorde.`],
+          ['¿En qué compás empieza a sonar la melodía?',
+            melodia && !melodia.silencioso ? `En el compás ${melodia.entraEnElCompas} (de ${ficha.compases.length}).` : 'En este trozo no hay melodía: todo es acompañamiento.'],
+          ['¿En cuántas partes dividirías la canción? Ponles nombre.',
+            `El motor la escribió en ${tramos.length} tramos: ${tramos.map((tramo) => `${tramo.nombre} (compases ${tramo.primerCompas}–${tramo.ultimoCompas})`).join(', ')}.`],
+          ['Cuenta los tiempos de un compás mientras suena solo la batería.',
+            `Va a ${ficha.bpm} pulsos por minuto: ${comun.ritmoDelTempo(ficha.bpm)}. Cada compás dura unos ${(60 / ficha.bpm * 4).toFixed(1)} segundos.`],
+        ];
+        $('retos').innerHTML = '';
+        retos.forEach(([pregunta, respuesta]) => {
+          const reto = document.createElement('div');
+          reto.className = 'reto';
+          const texto = document.createElement('p');
+          texto.textContent = pregunta;
+          const desplegable = document.createElement('details');
+          const resumen = document.createElement('summary');
+          resumen.textContent = 'Ver la respuesta';
+          desplegable.append(resumen, document.createTextNode(respuesta));
+          reto.append(texto, desplegable);
+          $('retos').appendChild(reto);
+        });
+      }
+
+      async function cargarCancion(clave) {
+        const turno = ++cargaEnCurso;
+        if (sonando) pausar();
+        posicion = 0;
+        quitados.clear(); solos.clear();
+        ficha = canciones.find((cancion) => cancion.clave === clave) || canciones[0];
+        document.querySelectorAll('#canciones .chip').forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.clave === ficha.clave)));
+        pintarFicha(); pintarLinea(); pintarGrupos(); pintarRetos();
+        $('play').disabled = true;
+        $('estado').textContent = 'Cargando las 5 pistas…';
+        if (!contexto) {
+          contexto = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const archivos = { mezcla: 'mezcla.mp3', ...Object.fromEntries(ficha.grupos.map((grupo) => [grupo.clave, grupo.archivo])) };
+        try {
+          const cargados = await Promise.all(Object.entries(archivos).map(async ([claveDeArchivo, archivo]) => {
+            const respuesta = await fetch(`assets/educacion/${ficha.clave}/${archivo}`);
+            const datos = await respuesta.arrayBuffer();
+            return [claveDeArchivo, await contexto.decodeAudioData(datos)];
+          }));
+          if (turno !== cargaEnCurso) return;   // se eligió otra canción mientras cargaba
+          buffers = Object.fromEntries(cargados);
+          Object.keys(buffers).forEach((claveDeArchivo) => {
+            if (!ganancias[claveDeArchivo]) { ganancias[claveDeArchivo] = contexto.createGain(); ganancias[claveDeArchivo].connect(contexto.destination); }
+          });
+          aplicarGanancias();
+          $('play').disabled = false;
+          $('estado').textContent = 'Lista. Dale al play y prueba Solo y Quitar.';
+        } catch (error) {
+          $('estado').textContent = 'No se pudo cargar: ' + error.message;
+        }
+      }
+
+      $('play').addEventListener('click', () => {
+        if (!contexto || $('play').disabled) return;
+        contexto.resume();
+        if (sonando) pausar(); else reproducirDesde(posicion >= duracion() - 0.1 ? 0 : posicion);
+      });
+      $('linea').addEventListener('click', (evento) => {
+        if (!ficha) return;
+        const caja = $('linea').getBoundingClientRect();
+        const segundo = duracion() * Math.max(0, Math.min(1, (evento.clientX - caja.left) / caja.width));
+        if (sonando) reproducirDesde(segundo); else posicion = segundo;
+      });
+      $('linea').addEventListener('keydown', (evento) => {
+        if (!ficha || !['ArrowLeft', 'ArrowRight'].includes(evento.key)) return;
+        const segundo = posicionActual() + (evento.key === 'ArrowRight' ? 5 : -5);
+        if (sonando) reproducirDesde(segundo); else posicion = Math.max(0, Math.min(duracion(), segundo));
+      });
+
+      comun.cargarCanciones().then((lista) => {
+        canciones = lista;
+        const contenedor = $('canciones');
+        canciones.forEach((cancion) => {
+          const chip = document.createElement('button');
+          chip.type = 'button'; chip.className = 'chip'; chip.dataset.clave = cancion.clave;
+          chip.textContent = cancion.nombre;
+          chip.addEventListener('click', () => cargarCancion(cancion.clave));
+          contenedor.appendChild(chip);
+        });
+        const pedida = new URLSearchParams(location.search).get('c');
+        cargarCancion(pedida && canciones.some((cancion) => cancion.clave === pedida) ? pedida : canciones[0].clave);
+        requestAnimationFrame(refrescarTiempo);
+      }).catch((error) => { $('estado').textContent = 'Todavía no hay canciones publicadas (' + error.message + ').'; });
+    })();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

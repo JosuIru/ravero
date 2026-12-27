@@ -1,0 +1,464 @@
+{
+ "name": "Guitarra Acustica de Acero (Karoryfer Shinyguitar CC0, 4 capas)",
+ "rootMidi": 63,
+ "velocityLayers": true,
+ "license": "CC0 1.0",
+ "source": "scripts/build/build-sfz-bank.py assets/multisamples/raw/karoryfer-shinyguitar/Shinyguitar/Programs/acoustic_one.sfz",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_37_v0_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 0,
+   "velHigh": 31,
+   "centsDeAfinacion": -9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_37_v1_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 32,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_37_v2_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_37_v3_rr1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_40_v0_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 0,
+   "velHigh": 31
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_40_v1_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 32,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_40_v2_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_40_v3_rr1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_45_v0_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 0,
+   "velHigh": 31,
+   "centsDeAfinacion": -5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_45_v1_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.616
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_45_v2_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_45_v3_rr1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_48_v0_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 0,
+   "velHigh": 31,
+   "centsDeAfinacion": -6.2,
+   "gainMulCapa": 0.546
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_48_v1_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 32,
+   "velHigh": 63,
+   "centsDeAfinacion": -5.7,
+   "gainMulCapa": 0.582
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_48_v2_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_48_v3_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_51_v0_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_51_v1_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.578
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_51_v2_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 64,
+   "velHigh": 95,
+   "gainMulCapa": 0.647
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_51_v3_rr1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 96,
+   "velHigh": 127,
+   "centsDeAfinacion": -9.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_54_v0_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_54_v1_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_54_v2_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 64,
+   "velHigh": 95,
+   "gainMulCapa": 0.626
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_54_v3_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_57_v0_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_57_v1_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_57_v2_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 64,
+   "velHigh": 95,
+   "gainMulCapa": 0.593
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_57_v3_rr1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_63_v0_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.548
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_63_v1_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.556
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_63_v2_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 64,
+   "velHigh": 95,
+   "gainMulCapa": 0.64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_63_v3_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_66_v0_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_66_v1_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.661
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_66_v2_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 95,
+   "centsDeAfinacion": 5.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_66_v3_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_69_v0_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_69_v1_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_69_v2_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_69_v3_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_72_v0_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_72_v1_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_72_v2_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_72_v3_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_75_v0_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_75_v1_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_75_v2_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_75_v3_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_78_v0_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_78_v1_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.558
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_78_v2_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_78_v3_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_81_v0_rr1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 0,
+   "velHigh": 31,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_81_v1_rr1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 32,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_81_v2_rr1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 64,
+   "velHigh": 95,
+   "gainMulCapa": 0.649
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_81_v3_rr1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_84_v0_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 0,
+   "velHigh": 31
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_84_v1_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 32,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_84_v2_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-kar-steel/guitar-kar-steel_84_v3_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 96,
+   "velHigh": 127
+  }
+ ],
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 28 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -12 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

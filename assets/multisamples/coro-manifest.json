@@ -1,0 +1,301 @@
+{
+ "name": "Coro (un grupo de gente cantando vocales tenidas —aah, ooh, oh, eh, uh y mmm— y gritando golpes cortos; CC0)",
+ "rootMidi": 41,
+ "license": "CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada en la página de cada sonido (pack «GameSoundCon2024 Walla XY-AKG214-96k», grabación de Shane Vincent); previas HQ recortadas, afinadas, transportadas con formantes conservados y niveladas (scripts/ingest/coro/): aah ← Freesound 763909 (ShangusBurger); aah ← Freesound 763910 (ShangusBurger); ooh ← Freesound 763893 (ShangusBurger); ooh ← Freesound 763894 (ShangusBurger); oh ← Freesound 763891 (ShangusBurger); oh ← Freesound 763892 (ShangusBurger); mmm ← Freesound 763890 (ShangusBurger); eh ← Freesound 763911 (ShangusBurger); eh ← Freesound 763912 (ShangusBurger); uh ← Freesound 763913 (ShangusBurger); uh ← Freesound 763914 (ShangusBurger); hup ← Freesound 763824 (ShangusBurger); ovacion ← Freesound 763830 (ShangusBurger)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-aah-00.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-aah-02.wav",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-aah-04.wav",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-aah-06.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-aah-08.wav",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-aah-10.wav",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ooh-00.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ooh-02.wav",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ooh-04.wav",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ooh-06.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ooh-08.wav",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ooh-10.wav",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-oh-00.wav",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-oh-02.wav",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-oh-04.wav",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-oh-06.wav",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-oh-08.wav",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-oh-10.wav",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-mmm-00.wav",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-mmm-02.wav",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-mmm-04.wav",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-mmm-06.wav",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-mmm-08.wav",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-mmm-10.wav",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-eh-00.wav",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-eh-02.wav",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-eh-04.wav",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-eh-06.wav",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-eh-08.wav",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-eh-10.wav",
+   "midi": 94,
+   "midiHigh": 94,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-uh-00.wav",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-uh-02.wav",
+   "midi": 98,
+   "midiHigh": 98,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-uh-04.wav",
+   "midi": 100,
+   "midiHigh": 100,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-uh-06.wav",
+   "midi": 102,
+   "midiHigh": 102,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-uh-08.wav",
+   "midi": 104,
+   "midiHigh": 104,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-uh-10.wav",
+   "midi": 106,
+   "midiHigh": 106,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-hup-1.wav",
+   "midi": 108,
+   "midiHigh": 108,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-hup-2.wav",
+   "midi": 109,
+   "midiHigh": 109,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-hup-3.wav",
+   "midi": 110,
+   "midiHigh": 110,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-hup-4.wav",
+   "midi": 111,
+   "midiHigh": 111,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-hup-5.wav",
+   "midi": 112,
+   "midiHigh": 112,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/coro/coro-ovacion-1.wav",
+   "midi": 113,
+   "midiHigh": 113,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ]
+}

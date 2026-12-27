@@ -1,0 +1,4 @@
+FreePats — Button Accordion HN 2024-03-29
+freepats.zenvoid.org/Organ/accordion.html
+Licencia: CC0 1.0 (la página del pack y su LICENSE/cc0.txt lo declaran).
+Identificado el 2026-09-07: mismos samples base que `accordion` (verificados 17/17 por correlación 1,0) más colas de release derivadas.

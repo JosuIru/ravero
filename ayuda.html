@@ -1,0 +1,2074 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayuda · Ravero</title>
+<script src="idioma-ravero.js"></script>
+<script>
+(function () {
+  function ir() { if (window.IdiomaRavero && IdiomaRavero.actual !== 'es') location.replace(IdiomaRavero.actual + '/ayuda.html' + location.hash); }
+  ir(); document.addEventListener('ravero:idioma', ir);
+})();
+</script>
+<meta name="description" content="Guía de uso de Ravero: cómo empezar, la interfaz, AutoDJ y géneros, crear canciones y resolver problemas.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bg:#05080a;--bg-soft:#0b1216;--panel:#0e1a20;--text:#d7e5e3;--text-dim:#7aa39a;--accent:#2af7b2;--borde:#17303a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:rgba(5,8,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde);padding:14px 22px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header .marca{font-size:19px;font-weight:700;letter-spacing:.5px;color:var(--accent)}
+header .sub{color:var(--text-dim);font-size:14px;flex:1;min-width:180px}
+header .volver{border:1px solid var(--borde);border-radius:7px;padding:6px 13px;font-size:14px;white-space:nowrap}
+header .volver:hover{border-color:var(--accent);text-decoration:none}
+.envoltorio{display:grid;grid-template-columns:255px minmax(0,1fr);gap:34px;max-width:1160px;margin:0 auto;padding:26px 22px 80px}
+nav{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+nav h2{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-dim);margin:0 0 10px}
+nav ol{list-style:none;margin:0;padding:0;counter-reset:seccion}
+nav li{counter-increment:seccion;margin:1px 0}
+nav a{display:block;padding:7px 11px;border-radius:7px;font-size:14.5px;color:var(--text);border-left:2px solid transparent}
+nav a::before{content:counter(seccion);color:var(--text-dim);font-size:12px;margin-right:9px}
+nav a:hover{background:var(--bg-soft);border-left-color:var(--accent);text-decoration:none}
+main{min-width:0}
+section{margin:0 0 46px;padding:0 0 34px;border-bottom:1px solid var(--borde)}
+section:last-child{border-bottom:0}
+h2{font-size:27px;margin:8px 0 14px;color:var(--accent);scroll-margin-top:88px}
+h3{font-size:19px;margin:26px 0 8px}
+h4{font-size:16px;margin:20px 0 6px;color:var(--text-dim)}
+p{margin:11px 0}
+ul,ol{margin:11px 0;padding-left:23px}
+li{margin:5px 0}
+code{background:var(--panel);border:1px solid var(--borde);border-radius:5px;padding:1px 6px;font-size:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+pre{background:var(--panel);border:1px solid var(--borde);border-radius:9px;padding:13px 15px;overflow-x:auto}
+pre code{background:none;border:0;padding:0}
+blockquote{margin:13px 0;padding:9px 15px;border-left:3px solid var(--accent);background:var(--bg-soft);color:var(--text-dim)}
+strong{color:#eafff8}
+.tabla-envoltorio{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:340px;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--text-dim);font-size:12.5px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+tbody tr:last-child td{border-bottom:0}
+footer{max-width:1160px;margin:0 auto;padding:0 22px 60px;color:var(--text-dim);font-size:14px}
+@media (max-width:860px){.envoltorio{grid-template-columns:1fr;gap:18px;padding-top:18px}nav{position:static;max-height:none;border-bottom:1px solid var(--borde);padding-bottom:14px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="marca">Ravero</span>
+  <span class="sub">Guía de uso</span>
+  <a class="volver" href="index.html">← Volver a la app</a>
+</header>
+<div class="envoltorio">
+  <nav>
+    <h2>Contenido</h2>
+    <ol>
+      <li><a href="#inicio-rapido">Inicio rápido</a></li>
+      <li><a href="#interfaz">Interfaz y paneles</a></li>
+      <li><a href="#flujos-de-trabajo">Flujos de trabajo</a></li>
+      <li><a href="#autodj-generos">AutoDJ y géneros</a></li>
+      <li><a href="#como-funciona-el-motor">Cómo funciona el motor por dentro</a></li>
+      <li><a href="#catalogo-generos">Catálogo de géneros</a></li>
+      <li><a href="#arrangement-pianoroll-clips">Arrangement, Piano Roll y clips</a></li>
+      <li><a href="#master-mezcla-calidad">Máster, mezcla y calidad</a></li>
+      <li><a href="#herramientas-utilidades-menus">Herramientas, utilidades y menús</a></li>
+      <li><a href="#samples-instrumentos">Instrumentos y sonidos</a></li>
+      <li><a href="#guardar-compartir">Guardar y compartir</a></li>
+      <li><a href="#sesiones">Sesiones: guardar, retomar, pinchar y llevar el timón</a></li>
+      <li><a href="#troubleshooting">Solución de problemas</a></li>
+      <li><a href="#creditos-samples">Créditos de los instrumentos</a></li>
+    </ol>
+  </nav>
+  <main>
+    <section>
+<h2 id="inicio-rapido">Inicio rápido</h2>
+<p>Ravero es una estación de música generativa: compone canciones por género en tiempo real y te deja intervenir en cualquier momento, desde escuchar sin tocar nada hasta editar nota a nota.</p>
+<p>No hay que instalar nada. Se abre en el navegador y suena.</p>
+<h3 id="los-primeros-dos-minutos">Los primeros dos minutos</h3>
+<ol>
+<li>Pulsa <strong>Play</strong>. Si el navegador pide permiso para reproducir audio, acéptalo.</li>
+<li>Activa <strong>AutoDJ</strong>. A partir de aquí la música se compone sola.</li>
+<li>Elige un <strong>género</strong>. Empieza por uno con carácter claro: house, rock, flamenco o ambient.</li>
+<li><strong>Espera una o dos frases</strong> antes de juzgar. Varios géneros abren con intros lentas y a los diez segundos aún no han enseñado lo que son.</li>
+<li>Mueve <strong>intensidad</strong> y <strong>estabilidad</strong> para que suba o se calme.</li>
+</ol>
+<p>Con eso ya tienes música continua. Todo lo demás es opcional.</p>
+<h3 id="controles-que-conviene-conocer">Controles que conviene conocer</h3>
+<ul>
+<li><strong>Espacio</strong>: play y stop.</li>
+<li><strong>Pánico</strong>: corta todo el audio de golpe. Úsalo si algo se queda colgado sonando.</li>
+<li><strong>Mute / Solo</strong>: silencia o aísla una pista. Es la forma más rápida de entender qué hace cada capa.</li>
+<li><strong>?</strong> en cada panel: abre la ayuda de ese bloque concreto.</li>
+<li><strong>Tutorial guiado</strong>: te lleva paso a paso por la interfaz desde el panel de ayuda.</li>
+</ul>
+<h3 id="escuchar-con-criterio">Escuchar con criterio</h3>
+<p>Si vas a valorar un género, dale tiempo y escucha el recorrido completo:</p>
+<ul>
+<li><strong>Árabe</strong> puede empezar con un taqsim libre, casi sin percusión.</li>
+<li><strong>Sueño</strong> no lleva batería ni bajo evidente: es su naturaleza, no un fallo.</li>
+<li><strong>Ambient</strong> e <strong>ingravidez</strong> trabajan con capas atmosféricas que no aparecen en el mezclador como pistas normales.</li>
+<li>La <strong>electrónica</strong> hay que juzgarla en el groove y el drop, no en los primeros compases.</li>
+</ul>
+<p>Una canción tiene intro, desarrollo, clímax y despedida. Juzgarla por diez segundos es como juzgar una película por los títulos de crédito.</p>
+<h3 id="si-algo-no-suena">Si algo no suena</h3>
+<p>Antes de nada, mira si hay una pista en <strong>Solo</strong> o el volumen general está bajo. La mayoría de los silencios se explican así. Si no, en <a href="#troubleshooting">Solución de problemas</a> están los casos frecuentes.</p>
+    </section>
+    <section>
+<h2 id="interfaz">Interfaz y paneles</h2>
+<p>La app organiza el trabajo por paneles. Cada panel tiene un botón <code>?</code> que abre su documentación contextual sin salir de la sesión.</p>
+<h3 id="la-barra-superior">La barra superior</h3>
+<p>Es lo único que necesitas para escuchar. De izquierda a derecha:</p>
+<ul>
+<li><strong>Sesión</strong>: <code>Play</code>, <code>Stop</code>, <code>Auto DJ</code>, deshacer/rehacer, el deslizador de <strong>BPM</strong> y el de <strong>volumen máster</strong>.</li>
+<li><strong>Sistema</strong>: <code>Tutorial</code> (recorrido guiado paso a paso), <code>Manual</code> (esta guía), 🎧 (calidad sonora), 🎵 (biblioteca de canciones), <code>Instalar</code> (aparece solo si el navegador admite instalar la app) y el indicador de salud del audio.</li>
+</ul>
+<p>El botón <code>Dev</code> solo se ve con el modo desarrollo activo; no hace falta para nada de uso normal.</p>
+<h3 id="paneles-del-espacio-de-trabajo">Paneles del espacio de trabajo</h3>
+<ul>
+<li><code>Mixer</code> y <code>Gestor de Pistas</code>: pasos, pistas, mute/solo, patrones y variaciones.</li>
+<li><code>Master FX</code>: buses, volumen global, sidechain, escenas, pánico y rendimiento.</li>
+<li><code>Auto DJ</code>: generación por género, intensidad, forma, transiciones y dramaturgia.</li>
+<li><code>Instrumento</code>: teclado, presets, acordes, arpegiador y sampler de micrófono.</li>
+<li><code>Theremin</code> y <code>Sierra Musical</code>: instrumentos expresivos que se tocan a mano.</li>
+<li><code>Visualizador</code>: escena visual reactiva.</li>
+<li><code>Markov</code>: variación probabilística de patrones.</li>
+<li><code>Guia de Estilos</code>: guías de estilo, objetivos y modo examen.</li>
+<li><code>Live Control</code> y <code>MIDI</code>: control externo, mapeos, reloj y atajos.</li>
+<li><code>Armonia</code>: acordes, escala y ayudas de teoría.</li>
+<li><code>Lab Sonico</code>: mapeos abstractos, drones y exploración tímbrica.</li>
+<li><code>Metering</code>, <code>Multiband</code>, <code>Freeverb</code>, <code>Automatizacion</code>: medición y efectos.</li>
+<li><code>Export</code>, <code>Pro MIDI</code>, <code>Arrangement</code>, <code>Piano Roll</code>: producción y salida.</li>
+</ul>
+<p>El mapa completo, con todas las herramientas avanzadas, está en <a href="#herramientas-utilidades-menus">Herramientas, utilidades y menús</a>.</p>
+<h3 id="niveles-de-interfaz">Niveles de interfaz</h3>
+<p>El selector <code>UI</code> filtra cuántos controles se ven a la vez. No apaga funciones: las esconde.</p>
+<ul>
+<li><strong>Esencial</strong>: lo mínimo para escuchar y tocar.</li>
+<li><strong>Avanzado</strong>: equilibrio entre producción y control. Es el valor por defecto.</li>
+<li><strong>Pro</strong>: máxima superficie de edición y diagnóstico.</li>
+</ul>
+<p>Junto a él, <code>Vista</code> (Completa / Compacta / Solo Steps) y <code>Flujo</code> (Crear / Configurar / Mixto, y Producción / Directo / Edición) reorganizan el espacio según lo que estés haciendo.</p>
+<h3 id="ayuda-dentro-de-la-app">Ayuda dentro de la app</h3>
+<ul>
+<li><strong>Tooltips</strong>: ayudas breves al pasar el ratón. Se activan con <code>Ayuda visible</code> y su detalle se elige en <code>Tips</code> (Básica o Pro).</li>
+<li><strong><code>?</code> de panel</strong>: documentación contextual del bloque concreto.</li>
+<li><strong><code>Tutorial</code></strong>: recorrido guiado por la interfaz.</li>
+<li><strong><code>Manual</code></strong>: esta guía completa.</li>
+</ul>
+<p>La interfaz está traducida a <strong>español, inglés y euskera</strong> (selector <code>Idioma</code>). Para leer mejor hay <code>Contraste alto</code> y el selector <code>Tema</code> (Default / Hi-Contrast / Studio Dim).</p>
+    </section>
+    <section>
+<h2 id="flujos-de-trabajo">Flujos de trabajo</h2>
+<p>Esta guía responde a «qué hago ahora» según el objetivo. La app tiene muchas superficies, pero la mayoría de las sesiones caen en siete flujos.</p>
+<h3 id="escuchar-un-genero">Escuchar un género</h3>
+<ol>
+<li>Abre la app y pulsa <code>Play</code>.</li>
+<li>Activa <code>Auto DJ</code>.</li>
+<li>Elige género, mood e intensidad.</li>
+<li>Espera a que pase la intro si el género tiene entrada lenta.</li>
+<li>Abre <code>Calidad sonora</code> (🎧) si quieres comparar balance y máster.</li>
+</ol>
+<p>Si algo parece mudo, revisa primero lo barato: mute/solo, volumen de bus, fase de intro y si el género acaba de cambiar y aún está cargando sus instrumentos.</p>
+<h3 id="encadenar-varios-generos">Encadenar varios géneros</h3>
+<ol>
+<li>En el panel <code>Auto DJ</code>, busca <strong>Lista de reproducción</strong>.</li>
+<li>Añade estilos con <code>➕ Añadir estilo…</code>. Suena <strong>un tema por entrada</strong>.</li>
+<li>Elige orden (<code>Secuencial</code> o <code>Aleatorio</code>) y transición (<code>Suave</code>, <code>Corte seco</code> o <code>Fusión</code>).</li>
+<li>Pulsa <code>▶ Reproducir lista</code>. Con <code>🔁 Bucle</code>, al terminar vuelve a empezar.</li>
+</ol>
+<p>Sin lista, el AutoDJ rota géneros por su cuenta.</p>
+<h3 id="crear-una-cancion">Crear una canción</h3>
+<ol>
+<li>Usa <code>Centro de control</code> &gt; <code>Foco estudio</code>.</li>
+<li>Entra en <code>Crear</code>.</li>
+<li>Activa <code>Auto DJ</code> para levantar la estructura inicial.</li>
+<li>Usa <code>Arrangement</code> para ordenar bloques.</li>
+<li>Corrige frases en <code>Piano Roll</code>.</li>
+<li>Congela o exporta con <code>Freeze/Bounce</code> cuando una parte ya funciona.</li>
+<li>Guárdala en la biblioteca 🎵 antes de seguir tocando: ver <a href="#guardar-compartir">Guardar y compartir</a>.</li>
+</ol>
+<p>La regla práctica: primero forma, después detalle. Si ajustas el timbre antes de tener recorrido, es fácil acabar con un loop bonito pero sin canción.</p>
+<h3 id="tocar-en-directo">Tocar en directo</h3>
+<ol>
+<li>Usa el perfil <code>Directo</code> o <code>Directo Pro</code>.</li>
+<li>Activa <code>Guardia Visual</code>, <code>Auto-Ajuste</code> y <code>Auto Snapshot</code>.</li>
+<li>Usa <code>Live Control</code> para macros, MIDI, escenas y medición.</li>
+<li>Ten localizado el <code>Panic</code> (<code>Shift+P</code>).</li>
+<li>Evita abrir herramientas pesadas durante una reproducción crítica.</li>
+</ol>
+<p>En directo, la estabilidad gana a la exquisitez. Los cambios artísticos grandes se preparan como escenas (<code>Shift+A</code>, <code>Shift+B</code>, <code>Shift+C</code>).</p>
+<h3 id="disenar-sonido">Diseñar sonido</h3>
+<ol>
+<li>Usa la escena <code>Diseño sonoro</code>.</li>
+<li>Trabaja con <code>Instrumento</code>, <code>Theremin</code>, <code>Sierra Musical</code>, <code>Lab Sonico</code> y los efectos.</li>
+<li>Usa <code>Samples</code> si buscas textura real.</li>
+<li>Graba o congela cuando encuentres un gesto útil.</li>
+</ol>
+<p>El objetivo aquí no es terminar una canción, sino generar material con personalidad.</p>
+<h3 id="diagnosticar-audio">Diagnosticar audio</h3>
+<ol>
+<li>Mira la consola del navegador: <code>404</code>, <code>bank_without_valid_zones</code>, errores del sampler o avisos del planificador.</li>
+<li>Usa <code>Calidad sonora</code> para máster y balance.</li>
+<li>En <code>Centro de control</code> &gt; <code>Integridad</code>, diagnostica arrangement, MIDI, patrones y rutas.</li>
+<li>Exporta un snapshot antes de dar nada por roto.</li>
+</ol>
+<p>No confundas diseño con fallo: sueño, ambient e ingravidez pueden no tener batería ni bajo evidente <strong>a propósito</strong>.</p>
+<h3 id="exportar-o-compartir">Exportar o compartir</h3>
+<ol>
+<li>Usa <code>Master</code> para dejar un margen razonable antes del limitador.</li>
+<li>Usa <code>Freeze/Bounce</code> para las partes ya cerradas.</li>
+<li>Usa <code>Export</code>, o el botón <code>WAV</code> de la biblioteca 🎵, para la salida final.</li>
+<li>Guarda un snapshot antes de cualquier cambio destructivo.</li>
+</ol>
+<p>El detalle está en <a href="#guardar-compartir">Guardar y compartir</a>.</p>
+<h3 id="preparar-un-cambio-de-codigo">Preparar un cambio de código</h3>
+<p>Solo si trabajas sobre el repositorio, no sobre la app publicada:</p>
+<ol>
+<li>Localiza el módulo por responsabilidad en <code>docs/desarrollo/arquitectura.md</code>.</li>
+<li>Lee la página de usuario afectada.</li>
+<li>Haz un cambio pequeño.</li>
+<li>Ejecuta <code>npm run check</code> y después <code>npm test</code>.</li>
+<li>Si toca audio o géneros, ejecuta además el validador específico.</li>
+<li>Escúchalo en local antes de darlo por bueno.</li>
+</ol>
+    </section>
+    <section>
+<h2 id="autodj-generos">AutoDJ y géneros</h2>
+<p>AutoDJ es el corazón de Ravero: compone canciones completas por género, una detrás de otra, sin repetirse. No encadena loops: escribe una canción con su forma, su tonalidad y su instrumentación, la toca, y luego escribe otra distinta.</p>
+<h3 id="que-decide-por-ti">Qué decide por ti</h3>
+<ul>
+<li>El <strong>tempo</strong> propio del género.</li>
+<li>La <strong>forma</strong>: intro, groove, desarrollo, clímax, break y despedida.</li>
+<li>Los <strong>instrumentos</strong>, reales o sintetizados según lo que pida el estilo.</li>
+<li>Los <strong>patrones</strong> de batería, bajo, acordes, pads, lead y capas de ambiente.</li>
+<li>La <strong>mezcla y el master</strong>, ajustados a cada género.</li>
+<li>La <strong>variación entre canciones</strong>: cambia tonalidad, escala, melodía y acompañamiento para que dos temas del mismo género no suenen clonados.</li>
+<li>La <strong>escritura</strong>: tema, modulación, ritmo armónico, armonía cromática y contrapunto, según el género. Ver <a href="#como-esta-escrita-una-cancion">Cómo está escrita una canción</a>.</li>
+</ul>
+<h3 id="como-esta-escrita-una-cancion">Cómo está escrita una canción</h3>
+<p>Además de elegir tempo, forma e instrumentos, el motor escribe cada canción con recursos de compositor. No todos suenan en todos los géneros —cada uno se activa donde es idiomático— y todos funcionan solos; esta lista es para que sepas qué estás oyendo.</p>
+<ul>
+<li><strong>Un tema que vuelve transformado.</strong> Cada canción tiene un motivo. Se anticipa en la intro, se expone en el groove, se fragmenta y sube en el build, vuelve aumentado y en registro alto en el clímax, queda como eco aislado en el break y se recuerda al final. En el build, la segunda fragmentación va <strong>invertida</strong> (lo que subía baja) y en el break el eco sale boca abajo una canción de cada dos: es el mismo motivo y a la vez otra cosa.</li>
+<li><strong>Modulación.</strong> La canción tiene una tonalidad de casa. En algunos géneros, una sección concreta se va a una tonalidad emparentada y <strong>vuelve</strong>: el puente o el break a la subdominante, la dominante o el relativo. En pop, rock y trance también puede darse la <strong>subida final</strong> (un tono arriba en el último tramo, sin vuelta). No modulan la música modal (árabe, india, flamenco, celta, balcánica, medieval), la electrónica de club ni lo atmosférico: ahí la tónica fija es el idioma.</li>
+<li><strong>Ritmo armónico.</strong> Los acordes no cambian siempre a la misma velocidad. En rock, pop, soul, funk, reggae o blues el verso reposa a dos compases por acorde y el estribillo va a uno; en todos los géneros de banda, los dos últimos compases de cada sección aceleran hacia la cadencia. Jazz, bossa y lo latino van siempre a un acorde por compás.</li>
+<li><strong>Dominantes secundarias.</strong> En jazz, bossa nova y soul la armonía no es solo diatónica: aparecen el turnaround I-VI7-ii-V, el ciclo de dominantes del puente de <em>rhythm changes</em>, el II7-bII7-I de la bossa (dominante de la dominante y su sustituto de tritono) y el III7 del gospel. El comping toca la tercera mayor del dominante y el solista la respeta en las notas largas; las de paso pueden rozar, que es bebop.</li>
+<li><strong>Contrapunto.</strong> En clásica, orquestal, cine y medieval, el segundo atril no dobla al solista: es una voz propia. Entra en los pulsos 1 y 3, se mueve donde el solista sostiene y sostiene donde el solista corre, prefiere el movimiento contrario y cae en consonancia (tercera, sexta, quinta, octava) en los tiempos fuertes, sin quintas ni octavas paralelas. La madera que brilla una tercera por encima y la sección de cuerda que sostiene la octava siguen doblando: eso sí es orquestación.</li>
+<li><strong>Fraseo del intérprete.</strong> Los vientos respiran y frasean por frase; el acordeón y el armonio, con el fuelle; el arco liga; la cuerda pulsada resuena hasta la siguiente nota y ningún dedo pulsa dos veces igual; el piano lleva pedal y el órgano liga, porque es la única expresión que tiene. Esto se decide por instrumento, no por género: vale también cuando el solista sale de una frase real del banco.</li>
+<li><strong>Las manos del pianista.</strong> El acompañamiento <strong>conduce las voces</strong>: de un acorde al siguiente cada nota se mueve lo mínimo (de Dm7 a G7 solo cambia una), en vez de saltar el acorde entero a su fundamental. En rock, pop, soul, country y blues el piano toca a <strong>dos manos</strong>: la izquierda pone el suelo (octavas, boom-chick, boogie o síncopa según el género) y la derecha el acorde con su patrón (negras o corcheas, acorde roto, stabs en los contras), con la nota de arriba un poco más fuerte porque es la melodía escondida del acompañamiento. Solo cuando el instrumento es un piano: un órgano o un clavinet no tienen dos manos así.</li>
+<li><strong>Las manos del baterista.</strong> El crash resuelve en el <strong>1 del compás siguiente</strong> al fill y en la entrada de cada sección (la puerta del estribillo); en el verso crashea un fill sí y otro no. En el estribillo la mano pasa del hi-hat al <strong>ride</strong> (a corcheas) y el pie marca 2 y 4; al volver al verso, vuelve el hat. El backbeat de entrada de sección lleva <strong>flam</strong>. Y la batería tiene un cuerpo: como mucho dos golpes de mano por paso — si hay crash o tom, la mano del hat es la que se mueve. Los fantasmas de caja salen solos, un compás sí y otro no.</li>
+<li><strong>Las manos del bajista.</strong> Entre las notas hay <strong>dead notes</strong> —el golpe apagado, solo el thump del pulgar— en funk, soul, reggae y disco, solo cuando el bajo es de cuerda (un 808 no tiene). Y cada género articula a su manera: el reggae corto y gordo, el dub sostenido, el funk picado, el soul y el jazz ligados — la misma figura suena a otro género según cuánto dura.</li>
+<li><strong>Las manos del guitarrista.</strong> Los acordes se <strong>rasguean</strong>: la uña barre las cuerdas una detrás de otra, hacia abajo en los golpes fuertes y hacia arriba en los contras (en reggae, todo arriba: el <em>chank</em>). Cada golpe tiene que **caber en seis cuerdas y cuatro trastes** — si un acorde no se puede digitar se repara como lo haría un guitarrista, bajándolo de octava o quitando la voz que sobra. Y el solista <strong>llega a la nota</strong>: el bend de un tono de la cuarta a la quinta en blues y rock, la tercera neutra que sube mientras suena, el slide de entrada de frase en country y soul. Y pisa el <strong>pedal</strong>: el ampli va limpio en el verso, con más drive en el estribillo y más aún en el solo — la distorsión como gesto, no como color fijo.</li>
+<li><strong>El kick afinado.</strong> En la electrónica la cola del bombo aterriza en la nota de la tónica (entre 30 y 60 Hz): el kick es la nota más grave del acorde, no un golpe fuera de la tonalidad. El transitorio —la pegada— no se afina. Los kits reales de banda no cambian de afinación por canción.</li>
+<li><strong>Compás propio.</strong> Balcánico, flamenco, celta y árabe no van en cuatro. Ver <a href="#catalogo-generos">Los compases que no van en cuatro</a>.</li>
+</ul>
+<h3 id="que-decides-tu">Qué decides tú</h3>
+<ul>
+<li>El <strong>género</strong>, o mezcla de géneros.</li>
+<li>La <strong>intensidad</strong> y la <strong>estabilidad</strong>: cuánta energía y cuánta variación.</li>
+<li>El <strong>mood</strong>, cuando el género lo admite.</li>
+<li>Cualquier pista: puedes silenciarla, aislarla, editarla en el piano roll o tocarla tú encima.</li>
+</ul>
+<p>Puedes dejarlo sonar sin tocar nada, o usarlo como banda de acompañamiento sobre la que tocas.</p>
+<h3 id="los-controles">Los controles</h3>
+<p>En el panel <code>Auto DJ</code>, de arriba abajo:</p>
+<ul>
+<li><strong>Auto Género</strong>: el estilo. <code>🎲 Auto</code> rota entre géneros y <code>🎨 Mixed</code> combina dos.</li>
+<li><strong>🎨 Mezclar con</strong> y el deslizador <strong>Mezcla</strong>: superpone un segundo género en la proporción que elijas (30 % por defecto).</li>
+<li><strong>Fidelidad de género</strong>: <code>Normal</code>, <code>Alta</code> o <code>Estricta</code> (por defecto). Cuánto se permite el motor salirse del idioma del género — con <code>Estricta</code> los instrumentos y bancos se ciñen a los del género y no entran timbres de estilos vecinos.</li>
+<li><strong>Song Form</strong>: la estructura de la canción. <code>Auto</code> deja que la elija el género, pero puedes forzar una plantilla (Festival EDM, Deep House Journey, Techno Peak-Time, Rock Anthem, Reggae Dub, Arabic Journey…). El atajo <code>Shift+F</code> va rotando por ellas.</li>
+<li><strong>Modo Auto DJ Pro</strong>: <code>Suave</code>, <code>Club</code> (por defecto) o <code>Agresivo</code>. Cambia cuánto se atreve el motor con las transiciones.</li>
+<li><strong>Auto Intensidad</strong> y <strong>Energía</strong>, con los botones rápidos <code>Calm</code>, <code>Groove</code>, <code>Peak</code> y <code>Build</code>.</li>
+<li><strong>🎚 Mood y modos firma</strong>: sesga las recetas (Emocional, Festival) o activa un cruce curado de géneros (Trance celta, Ritual industrial, Atlántico oscuro).</li>
+<li><strong>Lista de reproducción</strong>: tu propio setlist, un tema por estilo. Ver <a href="#flujos-de-trabajo">Flujos de trabajo</a>.</li>
+<li><strong>Estabilidad</strong>: bloqueo de BPM, FX de transición, sonido estable, set en vivo, ultra estable… Son las protecciones para que una sesión larga no se degrade.</li>
+<li><strong>Prompt de texto</strong> (opcional, nivel Pro): describe lo que quieres en una frase, por ejemplo «techno oscuro con kicks potentes».</li>
+</ul>
+<h3 id="los-generos">Los géneros</h3>
+<p>Hay más de 70 géneros en el selector, más <code>🎲 Auto</code> (rota entre géneros) y <code>🎨 Mixed</code> (combina dos). Cada uno tiene su ficha en el <a href="#catalogo-generos">Catálogo de géneros</a>, con su tempo, sus escalas y sus formas de canción.</p>
+<p>En el desplegable salen agrupados por familias, en este orden (<code>🎲 Auto</code> y <code>🎨 Mixed</code> se quedan siempre arriba del todo):</p>
+<p><strong>Electrónica de club</strong> — House, Techno, Tech House, Deep House, Hard Techno, Minimal, Acid, Trance, Goa / Psy, Psytrance, EDM, Synthwave.</p>
+<p><strong>Bass y contundente</strong> — Drum &amp; Bass, Jungle, Breakbeat, Dubstep, Gabber, Hardcore, Industrial, Dark Ritual.</p>
+<p><strong>Urbano</strong> — HipHop, Trap, Drill, Reggaeton, Afrobeats, Raggamuffin.</p>
+<p><strong>Rock y bandas</strong> — Rock, Hard Rock, Punk, Metal, Grunge, Funk Rock, Pop.</p>
+<p><strong>Raíces y groove</strong> — Jazz, Blues, Soul, Funk, Bossa Nova, Salsa, Latin, Reggae, Ska, Acústico 🎸 (su ficha se llama <em>Cantautor</em>).</p>
+<p><strong>Del mundo</strong> — Flamenco, Atlántica 🍀 (celta), Balcánico / Aksak 🎺, Balkan Beats, Gypsy Swing, Arabic, India 🪷, Nativo Americano, Asian Dub, Medieval, World.</p>
+<p><strong>Orquesta y cine</strong> — Clásica 🎻, Orquestal, Cinematic.</p>
+<p><strong>Atmósferas</strong> — Ambient, New Age, Chillout, Lo-Fi, Ingravidez 🌌, Sueño 😴, Órbita 🛰, Palimpsesto 📜, Palimpsesto Hard 🪓.</p>
+<p><strong>Géneros virtuales</strong>: <code>😴 Sueño</code> y <code>🛰 Órbita</code> no son géneros aparte por dentro — son dos caras de <code>🌌 Ingravidez</code> con sus propias recetas, escalas y tempo. Lo mismo <code>🪓 Palimpsesto Hard</code> respecto a <code>📜 Palimpsesto</code>.</p>
+<h3 id="escuchar-un-genero-con-criterio">Escuchar un género con criterio</h3>
+<p>Si quieres valorar si un género está bien resuelto, escucha una canción entera y fíjate en:</p>
+<ul>
+<li><strong>Identidad</strong>: ¿los instrumentos y el ritmo son los del género, o podría ser cualquier otro?</li>
+<li><strong>Recorrido</strong>: ¿la canción va a algún sitio o es un loop plano?</li>
+<li><strong>Motivo</strong>: ¿hay una idea reconocible que vuelve?</li>
+<li><strong>Respiración</strong>: ¿todas las capas hablan a la vez todo el rato, o se turnan?</li>
+<li><strong>Balance</strong>: ¿bajo, batería, melodía y ambiente tienen su sitio, o algo tapa al resto?</li>
+<li><strong>Variedad</strong>: ¿dos canciones seguidas del mismo género suenan distintas?</li>
+</ul>
+<h3 id="mezclar-generos">Mezclar géneros</h3>
+<p>Ravero admite combinaciones. Algunas son cruces preparados a propósito y otras salen de mezclar libremente. El resultado no siempre funciona, y eso es parte del juego.</p>
+<h4 id="que-hace-el-deslizador-de-mezcla">Qué hace el deslizador de mezcla</h4>
+<p>No es un crossfade entre dos canciones. El deslizador tiene dos efectos a la vez, y conviene entenderlos porque no van en la misma dirección:</p>
+<ul>
+<li><strong>Decide quién manda.</strong> Por debajo del 50 % la base es el género primario; a partir del 50 % decanta hacia el secundario.</li>
+<li><strong>Decide cuánta fusión hay.</strong> La fuerza del cruce es <strong>máxima justo en el 50 %</strong>, con los dos mundos presentes, y <strong>nula en los extremos</strong>, donde vuelves a tener un género puro. Un 10 % de mezcla casi no se oye: para oír el híbrido hay que acercarse al centro.</li>
+</ul>
+<h4 id="los-cruces-que-el-motor-trata-aparte">Los cruces que el motor trata aparte</h4>
+<p>Cuando los dos géneros vienen de mundos distintos —una <strong>banda o un género acústico</strong> por un lado y un <strong>electrónico</strong> por otro— no se limita a interpolar: monta un híbrido por capas, repartiendo bajo, batería, sidechain e instrumentos entre los dos mundos. Los géneros del mundo árabe e indio y el nativo americano cuentan aquí como mundo acústico, así que «árabe + electrónica» entra por esta vía y hereda el sub electrónico y el bombeo.</p>
+<p>Entre dos géneros del mismo mundo (dos electrónicos, dos bandas) la mezcla es más simple: interpola el tono y va alternando el generador de melodía.</p>
+<h4 id="modos-firma-tres-cruces-curados">Modos firma: tres cruces curados</h4>
+<p>En <strong>🎚 Mood y modos firma</strong> hay tres combinaciones ya ajustadas, con su proporción elegida a mano:</p>
+<ul>
+<li><strong>Trance celta</strong> — trance con celta al 45 %: el hook que vuelve del trance sobre la tonada modal.</li>
+<li><strong>Ritual industrial</strong> — industrial con árabe al 40 %: percusión metálica y muro sintético sobre el mundo modal del maqam.</li>
+<li><strong>Atlántico oscuro</strong> — celta con dark al 35 %, en mood emocional: el folk atlántico con sombra, con los aires y lamentos más presentes.</li>
+</ul>
+<p>Fuera de esos tres no hay una lista de parejas «que funcionan»: cualquier combinación es posible y hay que probarla de oído.</p>
+    </section>
+    <section>
+<h2 id="como-funciona-el-motor">Cómo funciona el motor por dentro</h2>
+<p>Ravero no es un banco de canciones ni un bucle con variaciones: es un conjunto de piezas que deciden, cada una en su escala de tiempo, qué va a sonar en el compás siguiente. Este capítulo nombra esas piezas y dice cómo se reparten el trabajo en cada familia de géneros. No hace falta conocerlas para escuchar, pero ayudan a entender por qué un género hace lo que hace y a leer el panel de diagnóstico (botón ◉).</p>
+<h3 id="cuatro-relojes">Cuatro relojes</h3>
+<p>El motor decide en cuatro momentos distintos:</p>
+<ul>
+<li><strong>La sesión.</strong> Al arrancar el AutoDJ, la noche tiene forma: calentamiento, hora punta y cierre, cada tramo con su energía y su grupo de géneros.</li>
+<li><strong>La canción.</strong> Cada vez que empieza una canción nueva se sortea su <em>cara</em> (la receta: tempo, energía, progresión, intención), su escala y tónica, el instrumento del solista, la emoción, la forma del arco y, en algunos géneros, una modulación o una sorpresa presupuestada.</li>
+<li><strong>La sección.</strong> Intro, groove, build, clímax, break y outro: en cada una cambia la energía, qué capas tienen notas y quién es el protagonista.</li>
+<li><strong>El compás.</strong> Cada compás se escriben las notas del siguiente, se decide quién calla, se ajustan los volúmenes y se disparan los gestos de producción.</li>
+</ul>
+<h3 id="quien-decide-los-directores">Quién decide (los directores)</h3>
+<ul>
+<li><strong>La premisa de la canción</strong> toma una decisión de nivel superior: un arreglo austero, una banda que no entra hasta la mitad, un final que se apaga. Solo actúa en las familias de banda y de mundo; la electrónica de club y las atmósferas viven del apilado y no la aceptan.</li>
+<li><strong>El plan de canción</strong> lee la forma real y fija por adelantado qué quiere decir cada sección. En modo autor puedes fijar tú la emoción y la intención.</li>
+<li><strong>El director artístico</strong> traduce la intención de la cara (íntima, festiva, visceral, hipnótica) a rubato, densidad y aspereza.</li>
+<li><strong>El motor de emoción</strong> sortea una emoción por canción entre las quince que conoce (alegría, tristeza, furia, agresividad, amor, nostalgia, asombro, serenidad, esperanza) desde la paleta del género, y con ella sesga escala, tempo, dinámica y articulación. <strong>El director emocional</strong> publica compás a compás la curva de tensión, densidad y memoria que los demás consultan.</li>
+<li><strong>El director musical</strong> decide, por género y sección, quién habla, quién responde, quién acompaña y quién se calla.</li>
+<li><strong>El director de compás</strong> manda dentro de los compases que no van en cuatro (bulería, aksak): qué ataques del solista sobreviven.</li>
+<li><strong>El director de efectos</strong> decide cuándo se dispara cada gesto (riser, corte de graves, eco lanzado) según la forma, no al azar.</li>
+<li><strong>La dirección seria</strong> es una puerta global de timbre: pone techo al brillo, la resonancia y el unísono de los sintetizadores para que nada suene a feria.</li>
+<li><strong>El período del solista</strong> hace que el solista repita, varíe y descanse (A, A′, B, reposo) en vez de inventar una frase nueva cada compás.</li>
+</ul>
+<h3 id="quien-manda-la-armonia">Quién manda la armonía</h3>
+<p>Depende de la familia. En los géneros de <strong>banda</strong> manda el compositor de banda, que lleva la progresión por compás con memoria de verso y estribillo. En la <strong>electrónica</strong>, lo <strong>urbano</strong> y las <strong>atmósferas</strong> manda un pool de progresiones por género, del que la cara elige la suya y queda congelada para toda la canción. En los géneros <strong>modales</strong> (árabe, indio, balcánico, flamenco) manda el maqam o el modo, y no hay progresión occidental. Encima de eso, una vez por canción y en el sitio justo, pueden entrar el acorde-momento (la submediante en el clímax), el plan tonal (una modulación con vuelta) y la transgresión (una expectativa rota a propósito).</p>
+<p>Dos reglas valen para todos: la melodía puede ir en pentatónica o blues, pero los acordes se apilan en la escala madre; y en tiempo fuerte suena nota de acorde.</p>
+<h3 id="quien-escribe-las-notas-los-compositores-y-musicos">Quién escribe las notas (los compositores y músicos)</h3>
+<p>Hay tres motores grandes y muchos generadores idiomáticos. El <strong>compositor de banda</strong> escribe acordes, riffs y estructura en los géneros de banda. El <strong>compositor simbólico</strong> aporta melodía y batería aprendidas de corpus. El <strong>generador de líneas de bajo</strong> escribe el bajo de casi todos los géneros con su idioma: walking en jazz, tumbao en salsa, octavas en rock, contratiempo en la electrónica.</p>
+<p>Encima de ellos, cada familia tiene sus músicos:</p>
+<ul>
+<li><strong>Electrónica de club</strong>: un generador de melodía electrónica para el solista, pads y arpegios de trance, el stab de house, y en techno el sub a contratiempo con su cama de textura. El acid tiene su línea 303. Goa, drum and bass y dubstep tiran también de un banco de frases escritas a mano.</li>
+<li><strong>Dark</strong>: el ostinato del pad oscuro es el motor, la campana fúnebre tañe en las cuerdas y cada cara trae su propio solista.</li>
+<li><strong>Urbano</strong>: la voz superior se llama melodía, el beat lleva el peso, el arpegio urbano y el bucle boom-bap acompañan.</li>
+<li><strong>Banda de rock</strong>: guitarra rítmica con chug, solista pentatónico, Hammond que sostiene, segunda guitarra que dobla.</li>
+<li><strong>Banda negra y pop</strong>: el piano a dos manos, el comping de jazz al piano y a la guitarra, el chank del funk, el boogie del blues, el rasgueo de country y pop, turnos de solo en el combo.</li>
+<li><strong>Jamaicana</strong>: skank, órgano bubble, colchón de Hammond y vientos de reggae, sonando todo el rato como en un riddim.</li>
+<li><strong>Latina</strong>: montuno, batida de bossa, moña de salsa, timbales.</li>
+<li><strong>Modal y étnica</strong>: el generador de maqam con heterofonía (el ney que dobla al solista a su manera), la falseta flamenca con su rasgueo, melodías celtas reales, el oom-pah y la respuesta de metales balcánicos, el drone ancestral.</li>
+<li><strong>Orquestal y cine</strong>: el generador orquestal con un segundo atril que hace contrapunto de verdad, bajo de Alberti y bloques clásicos.</li>
+<li><strong>Atmósferas</strong> (ambient, new age, chillout, lo-fi): pads largos, piano a dos manos en new age, un bajo aprendido de Bach.</li>
+<li><strong>Familia ingravidez</strong>: una melodía fantasmal que aparece y se va, sostenidos en pad, acordes y cuerdas, un viaje de la Tierra a los confines que dura ocho minutos ida y vuelta, la cuna de sueño y la misión de cuatro canciones de órbita.</li>
+<li><strong>Palimpsesto</strong>: un corpus que persiste entre canciones y del que el solista cita y corrige.</li>
+</ul>
+<p>Cuando ningún músico reclama una pista quedan las notas semilla del arreglo o el patrón del secuenciador. Si el panel de diagnóstico enseña mucho &quot;PatternFallback&quot; en una pista principal, ese género tiene un hueco de idioma.</p>
+<h3 id="quien-decide-quien-calla-los-gobernadores">Quién decide quién calla (los gobernadores)</h3>
+<ul>
+<li><strong>El plan de capas por sección</strong> dice qué pistas melódicas tienen notas en cada fase.</li>
+<li><strong>El motor del plan</strong> garantiza que las capas que el plan quiere vivas tengan clip siempre.</li>
+<li><strong>El gobernador de densidad</strong> vigila el total de voces por paso y decide quién calla en este compás.</li>
+<li><strong>El colchón por excepción</strong> apaga el pad salvo en las familias y fases donde el colchón es el género.</li>
+<li><strong>El balance por rol</strong> lleva percusión, bajo, protagonista y colchón a las distancias en decibelios que marca la tabla objetivo de mezcla, despacio; la **respiración por fase** mueve los volúmenes melódicos compás a compás. Ninguno pisa un fader que acabes de mover tú.</li>
+</ul>
+<h3 id="quien-vigila-los-guardianes">Quién vigila (los guardianes)</h3>
+<p>Hay dos clases. <strong>En directo</strong>: la red de fallos (un error ya no desaparece sin rastro), el monitor de saturación con su guardia (si el máster se pega al techo, baja un ajuste global), el brick-wall final, el gobernador de sonoridad entre géneros (el fader del DJ en la frontera), la guardia de salud de instrumentos (cura un solista con banco equivocado) y las guardias de rendimiento en móvil y PC flojo. Todo eso se ve en el panel ◉.</p>
+<p><strong>Antes de cada cambio de código</strong>: más de cien comprobaciones automáticas que impiden que se rompa lo que ya suena bien. Entre ellas: que un instrumento declarado tenga pista y una pista tenga instrumento, que ninguna pista de banda quede condenada a volumen cero, que si el grave se delega el destinatario exista, que la melodía y los riffs estén en la misma escala, que cada cara tenga intención, que nadie pise el fader del usuario, y tres golden files que congelan la salida del compositor simbólico, del generador de bajo y del resolvedor de escala.</p>
+<h3 id="como-interactuan-en-cada-familia">Cómo interactúan en cada familia</h3>
+<ul>
+<li><strong>Electrónica de club</strong>: armonía del pool, apilado de pads y arpegios, sin premisa, el pad se retira en las secciones grandes, el período del solista envuelve al lead, el director de efectos y la rampa de build llevan la dramaturgia. Techno, minimal y los duros no capturan tema a propósito: viven del machaque.</li>
+<li><strong>Banda</strong>: el compositor de banda manda el acorde, la premisa está activa, las manos de cada instrumento articulan, hay turnos de solo y cadencia al final de las secciones.</li>
+<li><strong>Jamaicana</strong>: banda sin premisa, capas fijas, la dramaturgia la pone el dub.</li>
+<li><strong>Urbano</strong>: el beat manda fuera del gate, la melodía entra en el hook.</li>
+<li><strong>Modal y étnica</strong>: el maqam manda, heterofonía en vez de acordes, director de compás para los compases propios, sin modulación.</li>
+<li><strong>Orquestal y cine</strong>: contrapunto real, premisa activa, el director manda sobre los vetos del arreglo.</li>
+<li><strong>Atmósferas</strong>: colchón por identidad, sin premisa ni tema.</li>
+<li><strong>Ingravidez y sus hijos</strong>: motor fantasmal propio y viaje por reloj absoluto; órbita rompe las reglas de la familia con tempo, kit y misión propios.</li>
+</ul>
+    </section>
+    <section>
+<h2 id="catalogo-generos">Catálogo de géneros</h2>
+<p>Esta guía explica qué caracteriza a cada género de Ravero, cómo se organiza su música, qué instrumentos suele llevar y qué tratamiento sonoro busca. No todos los instrumentos suenan durante todos los compases: el AutoDJ los hace entrar, callar y responder según la sección.</p>
+<p>Cuando el nombre del selector no coincide con el del género, aparece entre paréntesis.</p>
+<h3 id="como-leer-una-ficha">Cómo leer una ficha</h3>
+<ul>
+<li><strong>Base</strong>: el pulso y la forma de construir la canción.</li>
+<li><strong>Instrumentos</strong>: las funciones principales, no una lista obligatoria de pistas activas todo el tiempo.</li>
+<li><strong>Solista</strong>: en los géneros acústicos, quién puede llevar la melodía. **Cambia en cada canción**: el mismo género suena hoy liderado por un violín y mañana por un acordeón. Si un instrumento de esta lista no aparece, espera al siguiente tema.</li>
+<li><strong>Sonido</strong>: efectos y mezcla que ayudan a reconocer el estilo.</li>
+<li><strong>Tempo</strong>: el rango real de BPM del que sortea el motor. Cada canción cae en un punto distinto del rango, así que dos temas del mismo género no van a la misma velocidad.</li>
+<li><strong>Escalas habituales</strong>: los modos entre los que sortea la melodía. Es la razón de que un género suene «serio» o «luminoso» aunque cambien los instrumentos.</li>
+<li><strong>Compás</strong>: solo en los géneros que no van en cuatro. Su ciclo propio y dónde caen los acentos.</li>
+<li><strong>Formas de canción</strong>: las caras o subestilos del género. Cada tema elige una, y de ahí salen su tempo dentro del rango, su progresión, su energía y a veces su solista. Es el motivo por el que conviene escuchar varias canciones antes de juzgar un género.</li>
+<li><strong>Cuidado</strong>: el error que más fácilmente hace que el género pierda su identidad.</li>
+</ul>
+<h3 id="electronica">Electrónica</h3>
+<h4 id="house">House</h4>
+<ul>
+<li><strong>Base:</strong> bombo a cuatro, bajo sincopado, acordes o stabs y hook corto.</li>
+<li><strong>Historia:</strong> Nace en Chicago a principios de los 80, en clubes como The Warehouse (de ahí el nombre), cuando DJs como Frankie Knuckles alargan el disco con cajas de ritmos y la Roland TR-909 marca el cuatro por cuatro. Larry Heard y Marshall Jefferson le dan el piano y el sentimiento; de Chicago pasa a Nueva York, Londres e Ibiza y se convierte en la lengua franca de la pista de baile.</li>
+<li><strong>Instrumentos:</strong> bombo, bajo, acordes/stab, pad y lead o pluck.</li>
+<li><strong>Sonido:</strong> sidechain moderado, filtro en las subidas, delay corto y reverb controlada.</li>
+<li><strong>Tempo:</strong> 118–128 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>deep</code>, <code>classic</code>, <code>soulful</code>, <code>peak</code>.</li>
+<li><strong>Cuidado:</strong> no repetir el mismo loop durante minutos.</li>
+</ul>
+<h4 id="techno">Techno</h4>
+<ul>
+<li><strong>Base:</strong> pulso 4/4, motivo hipnótico, stabs y percusión que crece por fases.</li>
+<li><strong>Historia:</strong> Detroit, mediados de los 80: Juan Atkins, Derrick May y Kevin Saunderson (los Belleville Three) cruzan el funk electrónico de Kraftwerk y Parliament con la ciudad industrial en declive. En los 90 Berlín lo adopta tras la caída del Muro (Tresor, Berghain después) y lo vuelve más oscuro e hipnótico; sigue siendo la música de club más abstracta y repetitiva por vocación.</li>
+<li><strong>Instrumentos:</strong> bombo, bajo, stab, percusión, pad y gesto principal.</li>
+<li><strong>Sonido:</strong> saturación controlada, filtro, reverb corta y automatización del cutoff.</li>
+<li><strong>Tempo:</strong> 130–150 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, frigio, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>hipnotico</code>, <code>peaktime</code>, <code>deep-dub</code>, <code>industrial-push</code>, <code>warehouse</code>, <code>melodica</code>.</li>
+<li><strong>Cuidado:</strong> no quedarse solo en bombo y loop.</li>
+</ul>
+<h4 id="tech-house">Tech House</h4>
+<ul>
+<li><strong>Base:</strong> groove rodado, stab corto, bajo saltarín y huecos para la percusión.</li>
+<li><strong>Historia:</strong> Aparece en Londres a mediados de los 90 como el punto medio entre el groove del house y la sequedad del techno; Terry Francis y Mr. C (The End) lo bautizan. En los 2000 y 2010 se convierte en el sonido dominante de Ibiza y de los festivales, con el bajo rodante y la percusión seca como firma.</li>
+<li><strong>Instrumentos:</strong> bombo, bajo, stab, percusión y lead discreto.</li>
+<li><strong>Sonido:</strong> sidechain marcado, gates y lanzamientos de delay en las transiciones.</li>
+<li><strong>Tempo:</strong> 122–130 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>groove</code>, <code>micro</code>, <code>rodante</code>, <code>click</code>, <code>tech-oscuro</code>.</li>
+<li><strong>Cuidado:</strong> no llenarlo de melodías largas.</li>
+</ul>
+<h4 id="deep-house">Deep House</h4>
+<ul>
+<li><strong>Base:</strong> acordes cálidos, bajo redondo, bombo suave y evolución sutil.</li>
+<li><strong>Historia:</strong> Larry Heard (Mr. Fingers) lo funda en Chicago en 1986 con «Can You Feel It»: acordes de séptima, bajo suave y una calidez que viene del soul y del jazz. Nueva York (Kerri Chandler, Masters At Work) le añade el gospel; en los 2010 el término se estiró hasta el pop, pero el original sigue siendo música lenta, cálida y de madrugada.</li>
+<li><strong>Instrumentos:</strong> Rhodes/teclas, pad, bajo y pluck.</li>
+<li><strong>Sonido:</strong> reverb amplia, delay filtrado y compresión suave.</li>
+<li><strong>Tempo:</strong> 118–126 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>deep</code>, <code>soulful</code>, <code>dubby</code>, <code>lounge</code>.</li>
+<li><strong>Cuidado:</strong> no tratarlo como un techno brillante.</li>
+</ul>
+<h4 id="minimal">Minimal</h4>
+<ul>
+<li><strong>Base:</strong> pocos elementos, micro-stabs, silencios y bajo hipnótico.</li>
+<li><strong>Historia:</strong> Robert Hood lo formula en Detroit en 1994 («Minimal Nation»): quitar todo lo que no sea imprescindible para que el groove hipnotice. Colonia (Kompakt) y Berlín (Richie Hawtin como Plastikman, Ricardo Villalobos) lo llevan al microhouse y al dub techno de Basic Channel en los 2000.</li>
+<li><strong>Instrumentos:</strong> bajo, stab, percusión y gestos aislados.</li>
+<li><strong>Sonido:</strong> gate, delay corto, paneo y filtro.</li>
+<li><strong>Tempo:</strong> 120–130 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, frigio, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>microhouse</code>, <code>hypnotic</code>, <code>dub-minimal</code>, <code>clicky</code>.</li>
+<li><strong>Cuidado:</strong> no rellenar todos los huecos.</li>
+</ul>
+<h4 id="trance">Trance</h4>
+<ul>
+<li><strong>Base:</strong> arpegio de semicorcheas, bajo rodante, pad ascendente y supersaw de clímax.</li>
+<li><strong>Historia:</strong> Frankfurt y Berlín a principios de los 90 (Sven Väth, Jam &amp; Spoon, Paul van Dyk): techno con melodías largas, subidas y breakdowns épicos. A finales de la década la escena holandesa (Tiësto, Armin van Buuren) y el uplifting lo convierten en el género de estadio de la electrónica.</li>
+<li><strong>Instrumentos:</strong> arpegio, bajo rodante, pad, lead y stab.</li>
+<li><strong>Sonido:</strong> risers, filtro ascendente, sidechain audible y delays sincronizados.</li>
+<li><strong>Tempo:</strong> 135–145 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, menor armónica, menor melódica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>anthem</code>, <code>uplifting</code>, <code>progressive</code>, <code>vocal</code>, <code>tech-trance</code>, <code>dream</code>.</li>
+<li><strong>Armonía:</strong> la subida del último drop (un tono arriba) o un breakdown en el relativo que vuelve en el build.</li>
+<li><strong>Cuidado:</strong> el clímax debe abrirse, no sonar igual que el verso.</li>
+</ul>
+<h4 id="goa-y-psytrance-goa-psy-psytrance">Goa y Psytrance (<code>Goa / Psy</code>, <code>Psytrance</code>)</h4>
+<ul>
+<li><strong>Base:</strong> secuencias ácidas, bajo rodante, arpegios hipnóticos y mutaciones</li>
+<li><strong>Historia:</strong> En las playas de Goa (India) de los 80 y 90, DJs como Goa Gil mezclaban electrónica europea en fiestas de luna llena; de ahí sale un trance ácido, oriental y psicodélico. Israel, Alemania y Australia lo profesionalizan como psytrance a finales de los 90, con sus ramas full-on, forest y darkpsy. psicodélicas.</li>
+<li><strong>Instrumentos:</strong> acid/lead, arpegio, pad, bajo y stab.</li>
+<li><strong>Sonido:</strong> cutoff y resonancia en movimiento, delay, reverb y wobble.</li>
+<li><strong>Tempo:</strong> goa 138–150 BPM, psytrance 140–150 BPM.</li>
+<li><strong>Escalas habituales:</strong> frigio, árabe (hiyaz), menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>oldschool</code>, <code>forest</code>, <code>melodic</code>, <code>night</code>, <code>fullon</code>, <code>twilight</code>, <code>darkpsy</code>, <code>progressive</code>.</li>
+<li><strong>Cuidado:</strong> no sonar a trance genérico sin el gesto ácido.</li>
+</ul>
+<h4 id="acid">Acid</h4>
+<ul>
+<li><strong>Base:</strong> línea de 303 con acentos, deslizamientos, cutoff y resonancia.</li>
+<li><strong>Historia:</strong> En 1987 tres chicos de Chicago (Phuture, con DJ Pierre) retuercen los mandos de una Roland TB-303, un cacharro de bajo fracasado, y sale «Acid Tracks»: el squelch que define el género. Un año después Inglaterra lo convierte en el Second Summer of Love y en la cultura rave.</li>
+<li><strong>Instrumentos:</strong> bajo sintético/303, arpegio, stab, pad y percusión.</li>
+<li><strong>Sonido:</strong> filtro resonante, distorsión ligera, delay y barridos.</li>
+<li><strong>Tempo:</strong> 128–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, menor, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>acid-house</code>, <code>squelch-hipnotico</code>, <code>acido-oscuro</code>, <code>hard-acid</code>, <code>deep-acid</code>.</li>
+<li><strong>Cuidado:</strong> el arpegio no debe sustituir a la personalidad de la línea acid.</li>
+</ul>
+<h4 id="drum-bass">Drum &amp; Bass</h4>
+<ul>
+<li><strong>Base:</strong> break rápido, sub o reese, frase melódica y cortes de energía.</li>
+<li><strong>Historia:</strong> Sale del hardcore rave y del jungle británico hacia 1994-95 (Goldie, LTJ Bukem, Roni Size): breakbeats acelerados a 170 BPM y bajos profundos, con menos ragga que el jungle y más ciencia de producción. Bristol y Londres lo ramifican en liquid, neuro, jump-up y rollers.</li>
+<li><strong>Instrumentos:</strong> break, bajo/reese, lead y pad.</li>
+<li><strong>Sonido:</strong> compresión del break, distorsión controlada, filtro y sub limpio.</li>
+<li><strong>Tempo:</strong> 170–180 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, pentatónica menor, blues.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>roller</code>, <code>liquid</code>, <code>neuro</code>, <code>jungle</code>, <code>halftime</code>, <code>jump-up</code>.</li>
+<li><strong>Cuidado:</strong> variar el break sin convertirlo en un loop rígido.</li>
+</ul>
+<h4 id="jungle">Jungle</h4>
+<ul>
+<li><strong>Base:</strong> breaks troceados a doble velocidad sobre un sub que camina a medio tiempo,</li>
+<li><strong>Historia:</strong> Londres, 1992-94: el hardcore rave se cruza con el soundsystem jamaicano y el hip hop; el break del «Amen, Brother» de The Winstons, troceado y acelerado, se convierte en su ADN. Fue la primera música electrónica genuinamente británica y negra, con MC y bajo de dub. con herencia dub.</li>
+<li><strong>Instrumentos:</strong> sub reggae, skank de órgano, pad atmosférico y cuerdas amplias.</li>
+<li><strong>Sonido:</strong> delay dub, filtro y reverb larga sobre las capas de fondo.</li>
+<li><strong>Tempo:</strong> 160–172 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, frigio, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>atmospheric</code>, <code>rollers</code>, <code>jumpup</code>, <code>darkside</code>, <code>raggajungle</code>.</li>
+<li><strong>Cuidado:</strong> no es drum and bass: el sub va a la mitad del break, y el skank y la atmósfera son parte del género, no un adorno.</li>
+</ul>
+<h4 id="breakbeat">Breakbeat</h4>
+<ul>
+<li><strong>Base:</strong> ritmo roto, bajo móvil y stabs desplazados.</li>
+<li><strong>Historia:</strong> Los breaks que Kool Herc aislaba en el Bronx en los 70 son la semilla; en los 90 Inglaterra los recupera para el big beat (Chemical Brothers, Prodigy, Fatboy Slim) y el nu skool breaks (Adam Freeland), la electrónica que no es cuatro por cuatro.</li>
+<li><strong>Instrumentos:</strong> break, bajo/reese, lead, pad y stabs.</li>
+<li><strong>Sonido:</strong> gate, stutter, filtros, delays y cortes de sección.</li>
+<li><strong>Tempo:</strong> 130–150 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, dórico, blues.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>nuskool</code>, <code>electro</code>, <code>bigbeat</code>, <code>funky</code>, <code>oldskool</code>.</li>
+<li><strong>Cuidado:</strong> no convertirlo en un house 4/4.</li>
+</ul>
+<h4 id="dubstep">Dubstep</h4>
+<ul>
+<li><strong>Base:</strong> medio tiempo, reese/wobble protagonista y drops con silencio previo.</li>
+<li><strong>Historia:</strong> Croydon, sur de Londres, hacia 2002: del UK garage a medio tiempo, oscuro y con bajo de sub (Skream, Benga, Digital Mystikz, el club FWD&gt;&gt; y la radio Rinse FM). Hacia 2010 la versión americana de Skrillex lo vuelve agresivo y de festival; el original era espacio y peso.</li>
+<li><strong>Instrumentos:</strong> reese, sub, batería, lead y pad.</li>
+<li><strong>Sonido:</strong> LFO al filtro, distorsión, sidechain y stutter.</li>
+<li><strong>Tempo:</strong> 138–142 BPM.</li>
+<li><strong>Escalas habituales:</strong> frigio, menor armónica, húngara (2ª aumentada).</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>deep</code>, <code>tearout</code>, <code>melodic</code>, <code>riddim</code>, <code>halftime</code>.</li>
+<li><strong>Cuidado:</strong> separar el sub y el reese por registro.</li>
+</ul>
+<h4 id="gabber-hardcore-y-hard-techno">Gabber, Hardcore y Hard Techno</h4>
+<ul>
+<li><strong>Base:</strong> bombo distorsionado, stabs duros, percusión seca y energía extrema.</li>
+<li><strong>Historia:</strong> Róterdam, 1992: como respuesta al house «fino» de Ámsterdam, DJ Paul Elstak y Rotterdam Records aceleran el techno a 180-200 BPM con el bombo distorsionado de la Roland 909. El hardcore se ramifica (happy hardcore, terror, uptempo) y el hard techno de los 2020 recupera esa pegada a 150 desde Alemania.</li>
+<li><strong>Instrumentos:</strong> bombo, bajo, stab y percusión.</li>
+<li><strong>Sonido:</strong> distorsión, recorte controlado, gate y filtros agresivos.</li>
+<li><strong>Tempo:</strong> gabber 175–200 BPM, hardtechno 145–170 BPM.</li>
+<li><strong>Escalas habituales:</strong> frigio, menor, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>martillo</code>, <code>rave</code>, <code>doom</code>, <code>rotterdam</code>, <code>uptempo</code>, <code>early-rave</code>, <code>schranz</code>, <code>hipnotico</code>, <code>acid-hard</code>, <code>industrial-hard</code>, <code>hard-groove</code>, <code>mainstage</code>.</li>
+<li><strong>Cuidado:</strong> la energía debe venir también del ritmo y de los cortes, no solo del volumen.</li>
+</ul>
+<h4 id="industrial">Industrial</h4>
+<ul>
+<li><strong>Base:</strong> golpes metálicos, drones graves y una arquitectura mecánica de tensión.</li>
+<li><strong>Historia:</strong> Throbbing Gristle acuña el término en 1976 («música industrial para gente industrial»); Cabaret Voltaire, Einstürzende Neubauten y luego Front 242 (EBM) y Ministry le dan máquinas, chapa y agresión. En los 90 se cruza con el techno en Berlín y Birmingham (Surgeon, Regis).</li>
+<li><strong>Instrumentos:</strong> percusión industrial, bajo/reese, stab, drones y lead oscuro.</li>
+<li><strong>Sonido:</strong> rumble, distorsión, reverb industrial y filtros.</li>
+<li><strong>Tempo:</strong> 130–150 BPM.</li>
+<li><strong>Escalas habituales:</strong> frigio, menor, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>rhythmic-noise</code>, <code>power-electronics</code>, <code>machine-techno</code>, <code>ebm</code>, <code>warehouse-dark</code>.</li>
+<li><strong>Cuidado:</strong> no acumular ruido sin jerarquía.</li>
+</ul>
+<h4 id="synthwave">Synthwave</h4>
+<ul>
+<li><strong>Base:</strong> arpegio ochentero, lead cantabile, pad nostálgico y groove mecánico.</li>
+<li><strong>Historia:</strong> Nace en internet hacia 2006-2010 (Kavinsky, College, Perturbator, Carpenter Brut) como nostalgia de las bandas sonoras de los 80: Vangelis, John Carpenter, Tangerine Dream y el pop de sintetizadores. La película «Drive» (2011) lo saca del nicho; el darksynth es su cara dura.</li>
+<li><strong>Instrumentos:</strong> supersaw/lead, arpegio, pad, bajo y batería.</li>
+<li><strong>Sonido:</strong> chorus, delay, reverb de sala y filtro.</li>
+<li><strong>Tempo:</strong> 88–124 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>neon-noir</code>, <code>outrun</code>, <code>vhs-ballad</code>, <code>arcade-chase</code>, <code>retro-anthem</code>, <code>night-drive</code>.</li>
+<li><strong>Cuidado:</strong> conservar la narrativa retro.</li>
+</ul>
+<h4 id="edm">EDM</h4>
+<ul>
+<li><strong>Base:</strong> supersaw, progresión de acordes, subida, drop y pad ancho.</li>
+<li><strong>Historia:</strong> El nombre se impone en Estados Unidos hacia 2010 para la electrónica de festival: big room (Swedish House Mafia, Hardwell), electro house y el drop como momento único. Hereda del trance y del house holandés y lo lleva a los estadios y a Las Vegas.</li>
+<li><strong>Instrumentos:</strong> lead supersaw, acordes, pad, cuerdas y batería.</li>
+<li><strong>Sonido:</strong> riser, barrido de ruido, sidechain, reverb antes del drop y máster amplio.</li>
+<li><strong>Tempo:</strong> 124–132 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, menor armónica, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>big-room</code>, <code>future</code>, <code>festival</code>, <code>electro</code>, <code>melodico</code>, <code>bounce</code>.</li>
+<li><strong>Cuidado:</strong> el drop debe contrastar con el verso.</li>
+</ul>
+<h4 id="dark-dark-ritual">Dark (<code>Dark Ritual</code>)</h4>
+<ul>
+<li><strong>Base:</strong> drones, pads oscuros, acordes menores y lead sobrio.</li>
+<li><strong>Historia:</strong> No es un género de manual sino una familia de sombras: el dark ambient de Lustmord y Raison d'être, el ritual industrial de Coil, el EBM oscuro, la darkwave de los 80 y el techno negro de Ancient Methods. Aquí se reúnen esas caras bajo un mismo techo.</li>
+<li><strong>Instrumentos:</strong> lead, pad, acordes, cuerdas y bajo.</li>
+<li><strong>Sonido:</strong> reverb oscura, delay, filtro bajo y saturación tenue.</li>
+<li><strong>Tempo:</strong> 90–120 BPM.</li>
+<li><strong>Escalas habituales:</strong> cada cara fija la suya — frigio, menor, húngara (2ª aumentada), menor armónica y dórico.</li>
+<li><strong>Firma:</strong> el ostinato del pad oscuro es el motor, y en las cuerdas tañe la campana fúnebre (un tañido grave que decae solo, con su amenaza a tritono o semitono y un compás de silencio cada cuatro).</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una cara con emoción, escala y timbre de lead propios — <em>ritual</em> (frigio, hipnótica, lead distorsionado sobre drone), <em>industrial</em> (menor, himno, stab industrial y hoover, seco y comprimido), <em>tenso</em> (húngara, hipnótica, ácido que no resuelve), <em>vacio</em> (frigio, lamento, dark-ambient con el pad murmurando), <em>marcha</em> (menor armónica, himno, hoover al frente: maquinaria en avance) y <em>espectral</em> (dórico, nostalgia, darkwave de reverb larga).</li>
+<li><strong>Cuidado:</strong> mantener un tema, no solo una atmósfera de ruido. El pad nunca es un bajo: el grave lo lleva solo el infernalbass.</li>
+</ul>
+<h3 id="urbano">Urbano</h3>
+<h4 id="trap">Trap</h4>
+<ul>
+<li><strong>Base:</strong> 808 con deslizamientos, hi-hats con rolls, melodías dispersas y silencios.</li>
+<li><strong>Historia:</strong> Atlanta, primeros 2000: T.I. («Trap Muzik», 2003), Gucci Mane y Young Jeezy rapean sobre la vida de la casa de trapicheo con 808 y hi-hats en tresillos; los productores Shawty Redd, Zaytoven y Lex Luger fijan el sonido. En los 2010 se convierte en el lenguaje dominante del pop mundial.</li>
+<li><strong>Instrumentos:</strong> melodía, acordes, arpegio, pad, 808/sub y batería.</li>
+<li><strong>Sonido:</strong> sub limpio, sidechain moderado, delay corto y stutter ocasional.</li>
+<li><strong>Tempo:</strong> 130–150 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, frigio, blues, menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>club</code>, <code>melodico</code>, <code>oscuro</code>, <code>laidback</code>, <code>bounce</code>.</li>
+<li><strong>Cuidado:</strong> no llenar todos los huecos.</li>
+</ul>
+<h4 id="drill">Drill</h4>
+<ul>
+<li><strong>Base:</strong> 808 deslizante, hi-hats en tresillos, bajo sincopado y melodías oscuras.</li>
+<li><strong>Historia:</strong> Chicago, 2011-12: Chief Keef, Lil Durk y el productor Young Chop hacen un trap más frío y nihilista. Londres lo reinventa hacia 2016 (UK drill: 67, Headie One, el productor 808Melo) con bajos deslizantes y hi-hats de tresillo; Brooklyn (Pop Smoke) cierra el círculo en 2019.</li>
+<li><strong>Instrumentos:</strong> melodía, acordes, arpegio, pad, 808 y percusión.</li>
+<li><strong>Sonido:</strong> glissando del bajo, filtros, delay corto y graves centrados.</li>
+<li><strong>Tempo:</strong> 130–150 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, frigio, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>sombrio</code>, <code>agresivo</code>, <code>tenso</code>, <code>melodico</code>.</li>
+<li><strong>Cuidado:</strong> diferenciarlo del trap por ritmo y acentos.</li>
+</ul>
+<h4 id="hip-hop-hiphop">Hip hop (<code>HipHop</code>)</h4>
+<ul>
+<li><strong>Base:</strong> boom-bap o 808, motivo de sample, pocket y swing.</li>
+<li><strong>Historia:</strong> Bronx, 1973: Kool Herc alarga los breaks con dos platos en una fiesta en la Sedgwick Avenue; Grandmaster Flash y Afrika Bambaataa perfeccionan el DJing y nace el rap sobre esos breaks. La edad de oro (1986-94: Public Enemy, A Tribe Called Quest, Wu-Tang) fija el boom bap; el jazz rap y el sampleo son su escuela.</li>
+<li><strong>Instrumentos:</strong> melodía, acordes, arpegio, pad, bajo y batería.</li>
+<li><strong>Sonido:</strong> cinta, filtro, swing y compresión de bus.</li>
+<li><strong>Tempo:</strong> 85–115 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, pentatónica menor, blues, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>boom-bap</code>, <code>jazzy</code>, <code>soul</code>, <code>cloud</code>, <code>bounce</code>.</li>
+<li><strong>Cuidado:</strong> no cuantizarlo todo como si fuera house.</li>
+</ul>
+<h4 id="reggaeton">Reggaetón</h4>
+<ul>
+<li><strong>Base:</strong> dembow, bajo/sub, hook melódico y bajones de energía.</li>
+<li><strong>Historia:</strong> Panamá pone el reggae en español en los 80 (El General); Puerto Rico lo cruza en los 90 con el hip hop y el dembow jamaicano de Shabba Ranks («Dem Bow», 1990), en las marquesinas y cintas de DJ Playero. Tego Calderón y Daddy Yankee lo internacionalizan en los 2000; de ahí al pop global.</li>
+<li><strong>Instrumentos:</strong> batería, sub 808, melodía, acordes, arpegio y pad.</li>
+<li><strong>Sonido:</strong> sidechain, sub limpio, delay corto y filtros de transición.</li>
+<li><strong>Tempo:</strong> 86–104 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, frigio, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>perreo</code>, <code>romantico</code>, <code>dembow-crudo</code>, <code>trapeton</code>.</li>
+<li><strong>Manos:</strong> el skank se rasguea todo hacia arriba (el <em>chank</em> del contratiempo) y cada golpe se digita en el mástil — el voicing agudo que se salía del traste 15 baja de octava.</li>
+<li><strong>Cuidado:</strong> dejar espacio al dembow.</li>
+</ul>
+<h4 id="afrobeats">Afrobeats</h4>
+<ul>
+<li><strong>Base:</strong> percusión sincopada, bajo redondo, melodías cortas y swing.</li>
+<li><strong>Historia:</strong> Con «s» final: el pop de Lagos y Acra de los 2000 y 2010 (2Face, D'banj, Wizkid, Burna Boy, Davido), que hereda el highlife ghanés, el afrobeat de Fela Kuti, el dancehall y el R&amp;B. Desde 2020 se cruza con el amapiano sudafricano.</li>
+<li><strong>Instrumentos:</strong> melodía, acordes, arpegio, pad, bajo y percusión.</li>
+<li><strong>Sonido:</strong> swing, percusión seca, delay corto y graves centrados.</li>
+<li><strong>Tempo:</strong> 96–116 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, mixolidio, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>afropop</code>, <code>afroswing</code>, <code>amapiano</code>, <code>highlife</code>.</li>
+<li><strong>Cuidado:</strong> no usar una rejilla recta de house.</li>
+</ul>
+<h3 id="rock-y-bandas">Rock y bandas</h3>
+<h4 id="rock">Rock</h4>
+<ul>
+<li><strong>Base:</strong> riff de acordes de quinta, verso contenido y estribillo abierto.</li>
+<li><strong>Historia:</strong> Del rock and roll de los 50 (Chuck Berry, Little Richard, Elvis) sale en los 60 con los Beatles, los Stones y la guitarra eléctrica como centro; los 70 lo ramifican en hard, progresivo y punk, los 80 en alternativo y los 90 en grunge e indie. La banda de guitarra, bajo y batería sigue siendo su unidad.</li>
+<li><strong>Instrumentos:</strong> guitarra rítmica, guitarra solista, bajo, batería y teclas/pad de apoyo.</li>
+<li><strong>Sonido:</strong> amplificador con saturación, EQ de guitarra, compresión de batería y reverb corta.</li>
+<li><strong>Tempo:</strong> 110–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, blues, mixolidio, menor, mayor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>classic-rock</code>, <code>hard-rock</code>, <code>arena</code>, <code>blues-rock</code>, <code>garage</code>, <code>indie</code>, <code>stoner</code>, <code>power-balada</code>, <code>powerpop</code>.</li>
+<li><strong>Armonía:</strong> el verso reposa a dos compases por acorde y el estribillo va a uno; los dos últimos compases de cada sección aceleran a la cadencia. El puente puede irse a la subdominante o la dominante y volver, o el último estribillo subir un tono.</li>
+<li><strong>Batería y bajo:</strong> el crash entra en el 1 tras el fill y en cada sección; el estribillo va al ride y el verso al hat; el bajo toca a tres cuartos del valor (con púa) y mete algún golpe apagado.</li>
+<li><strong>Cuidado:</strong> las dos guitarras deben tener funciones diferentes.</li>
+</ul>
+<h4 id="hard-rock">Hard Rock</h4>
+<ul>
+<li><strong>Base:</strong> palm mute, cortes, anticipaciones, fills y solo.</li>
+<li><strong>Historia:</strong> Finales de los 60: Led Zeppelin, Deep Purple y Black Sabbath endurecen el blues rock con amplificadores Marshall al límite y riffs de guitarra como protagonista. AC/DC, Aerosmith y Van Halen lo llevan a los estadios en los 70 y 80.</li>
+<li><strong>Instrumentos:</strong> dos guitarras, bajo, batería, teclas/órgano y solista.</li>
+<li><strong>Sonido:</strong> saturación, amplificador, delay en el solo, compresión paralela y sala.</li>
+<li><strong>Tempo:</strong> 110–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, blues, mixolidio, menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>classic-rock</code>, <code>hard-rock</code>, <code>arena</code>, <code>blues-rock</code>, <code>garage</code>, <code>indie</code>, <code>stoner</code>, <code>power-balada</code>, <code>powerpop</code>.</li>
+<li><strong>Cuidado:</strong> el estribillo tiene que crecer.</li>
+</ul>
+<h4 id="metal">Metal</h4>
+<ul>
+<li><strong>Base:</strong> riffs precisos, palm mute, doble bombo y cambios de registro.</li>
+<li><strong>Historia:</strong> Black Sabbath, Birmingham, 1970: el tritono, la guitarra afinada baja y la oscuridad como estética. Judas Priest y Iron Maiden (la NWOBHM) lo aceleran; Metallica y Slayer inventan el thrash en los 80; después doom, death, black, power y groove, cada uno con su código.</li>
+<li><strong>Instrumentos:</strong> guitarras rítmica y solista, bajo, batería y pad mínimo.</li>
+<li><strong>Sonido:</strong> distorsión definida, gate, compresión de batería y reverb corta.</li>
+<li><strong>Tempo:</strong> 120–176 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, frigio, locrio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>thrash</code>, <code>doom</code>, <code>power</code>, <code>groove</code>.</li>
+<li><strong>Cuidado:</strong> no embarrar los medios.</li>
+</ul>
+<h4 id="punk">Punk</h4>
+<ul>
+<li><strong>Base:</strong> acordes de quinta directos, corcheas, frases cortas y empuje.</li>
+<li><strong>Historia:</strong> Nueva York (Ramones, CBGB, 1974-76) y Londres (Sex Pistols, The Clash, 1976-77): tres acordes, dos minutos, hazlo tú mismo. Del hardcore americano de los 80 (Black Flag, Minor Threat) al oi! británico, su regla es la urgencia.</li>
+<li><strong>Instrumentos:</strong> guitarra, bajo, batería y solista breve.</li>
+<li><strong>Sonido:</strong> saturación cruda, compresión firme y poco espacio.</li>
+<li><strong>Tempo:</strong> 150–190 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, pentatónica menor, mixolidio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>hardcore</code>, <code>melodic</code>, <code>oi</code>, <code>dirge</code>.</li>
+<li><strong>Cuidado:</strong> no añadir capas decorativas que resten agresividad.</li>
+</ul>
+<h4 id="grunge">Grunge</h4>
+<ul>
+<li><strong>Base:</strong> contraste suave/fuerte, riff pesado y estribillo explosivo.</li>
+<li><strong>Historia:</strong> Seattle, finales de los 80 y principios de los 90, sello Sub Pop: Mudhoney, Soundgarden, Nirvana, Pearl Jam y Alice in Chains cruzan punk, metal lento y desgana. El «Nevermind» de 1991 lo convierte en el rock dominante de la década.</li>
+<li><strong>Instrumentos:</strong> guitarras limpias y sucias, bajo, batería y textura de apoyo.</li>
+<li><strong>Sonido:</strong> saturación desigual, sala, chorus o fuzz moderado.</li>
+<li><strong>Tempo:</strong> 100–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, menor, blues, frigio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>quiet-loud</code>, <code>sludge</code>, <code>garaje</code>, <code>melancolico</code>, <code>himno-sucio</code>.</li>
+<li><strong>Cuidado:</strong> cambiar de verdad la intensidad.</li>
+</ul>
+<h4 id="funk-rock-y-funk">Funk Rock y Funk</h4>
+<ul>
+<li><strong>Base:</strong> una célula rítmica compartida por guitarra, bajo y batería; síncopa y</li>
+<li><strong>Historia:</strong> James Brown inventa el funk hacia 1965-67 («Papa's Got a Brand New Bag», «Cold Sweat») al poner el acento en el uno y hacer que toda la banda sea percusión; Sly Stone, Parliament-Funkadelic y Earth, Wind &amp; Fire lo expanden en los 70. El funk rock lo cruza con la guitarra distorsionada, de Funkadelic a Red Hot Chili Peppers. cortes.</li>
+<li><strong>Instrumentos:</strong> guitarra, bajo, batería, clavinet/teclas, metales y solista.</li>
+<li><strong>Sonido:</strong> wah, filtro, compresión rítmica, auto-paneo y saturación moderada.</li>
+<li><strong>Tempo:</strong> funkrock 95–125 BPM, funk 100–120 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, blues, mixolidio, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>groove-uno</code>, <code>fuzz-funk</code>, <code>slow-burn</code>, <code>fiesta-funk</code>, <code>stadium</code>, <code>classic-funk</code>, <code>pfunk</code>, <code>jazz-funk</code>, <code>soul</code>, <code>disco-funk</code>.</li>
+<li><strong>Batería y bajo:</strong> el bajo picado (la mitad del valor escrito) con <em>dead notes</em> de anacrusa antes del golpe — el pulgar diciendo «sigo aquí».</li>
+<li><strong>Cuidado:</strong> el groove debe ser común a toda la banda.</li>
+</ul>
+<h4 id="blues">Blues</h4>
+<ul>
+<li><strong>Base:</strong> doce compases, shuffle o boogie, pregunta-respuesta y cierres.</li>
+<li><strong>Historia:</strong> Delta del Misisipi, principios del siglo XX: la música de los descendientes de esclavos (Charley Patton, Son House, Robert Johnson), con la escala blue, la forma de doce compases y la llamada y respuesta. En Chicago se electrifica tras la Gran Migración (Muddy Waters, Howlin' Wolf) y de ahí sale el rock.</li>
+<li><strong>Instrumentos:</strong> guitarra de jazz solista y rítmica, piano acústico, órgano, contrabajo, batería y saxo.</li>
+<li><strong>Sonido:</strong> amplificador, muelle/sala, slap delay y saturación cálida.</li>
+<li><strong>Tempo:</strong> 70–100 BPM.</li>
+<li><strong>Escalas habituales:</strong> blues, pentatónica menor, mixolidio, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>slow-blues</code>, <code>shuffle</code>, <code>boogie</code>, <code>soul-blues</code>.</li>
+<li><strong>Manos:</strong> el piano va al boogie (raíz-quinta-sexta-séptima en la izquierda, acorde seco en 2 y 4) y la guitarra solista hace bends: de la cuarta a la quinta, y la tercera neutra que sube mientras suena.</li>
+<li><strong>Cuidado:</strong> no improvisar sin cadencia ni respuesta.</li>
+</ul>
+<h4 id="jazz">Jazz</h4>
+<ul>
+<li><strong>Base:</strong> walking bass, comping con séptimas y novenas, swing y respiración.</li>
+<li><strong>Historia:</strong> Nueva Orleans, hacia 1900-1917: ragtime, blues, marchas y música criolla se funden en la improvisación colectiva (Buddy Bolden, Louis Armstrong). Swing en los 30, bebop en los 40 (Parker, Gillespie), cool y modal en los 50 (Miles Davis, Coltrane), free en los 60: cada década reinventó la improvisación.</li>
+<li><strong>Instrumentos:</strong> piano acústico, guitarra de jazz, contrabajo y batería.</li>
+<li><strong>Solista:</strong> trompeta, saxo, clarinete, flauta travesera o piano. Siempre un viento real: nada de Rhodes ni vibráfono al frente, que suenan a sintetizador.</li>
+<li><strong>Sonido:</strong> sala natural, compresión ligera y poco sidechain.</li>
+<li><strong>Tempo:</strong> 100–160 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, mixolidio, mayor, blues, menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>swing</code>, <code>bebop</code>, <code>balada</code>, <code>cool</code>, <code>modal</code>, <code>bossa</code>, <code>blues-shuffle</code>.</li>
+<li><strong>Armonía:</strong> séptimas en todo el comping y dominantes secundarias — el turnaround I-VI7-ii-V y el ciclo de dominantes del puente de <em>rhythm changes</em>. El solo se toca sobre los mismos cambios que el tema. Un acorde por compás, siempre; el puente puede modular a la subdominante, la dominante o el relativo y volver.</li>
+<li><strong>Cuidado:</strong> evitar la cuantización perfecta y los acordes constantes. Los solistas deben turnarse, no tocar todos a la vez.</li>
+</ul>
+<h4 id="soul">Soul</h4>
+<ul>
+<li><strong>Base:</strong> groove cálido, bajo cantable, acordes ricos y respuestas de metales o</li>
+<li><strong>Historia:</strong> Finales de los 50 y años 60: el gospel sale de la iglesia y se junta con el rhythm and blues en Ray Charles, Sam Cooke y Aretha Franklin. Motown (Detroit) le da el pop; Stax y Muscle Shoals (Memphis, Alabama) el sur crudo; Filadelfia las cuerdas en los 70. cuerdas.</li>
+<li><strong>Instrumentos:</strong> Rhodes/órgano, guitarra, bajo, batería, metales y cuerdas.</li>
+<li><strong>Sonido:</strong> cinta o válvulas, reverb de placa y compresión suave.</li>
+<li><strong>Tempo:</strong> 86–106 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, pentatónica menor, mixolidio, blues.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>classic-soul</code>, <code>motown</code>, <code>deep-soul</code>, <code>memphis</code>.</li>
+<li><strong>Armonía:</strong> el III7 del gospel y el Motown (dominante de vi) y el I-VI7-ii-V. El verso reposa a dos compases por acorde y el estribillo va a uno.</li>
+<li><strong>Manos:</strong> Rhodes a dos manos — izquierda sincopada (raíz en 1 y en el &quot;y&quot; de 2), derecha con séptima y novena en el 2 y el &quot;y&quot; del 3 — y voicing conducido entre acordes.</li>
+<li><strong>Cuidado:</strong> que las secciones respondan al solista.</li>
+</ul>
+<h4 id="pop">Pop</h4>
+<ul>
+<li><strong>Base:</strong> hook claro, verso y estribillo, y arreglos que crecen.</li>
+<li><strong>Historia:</strong> La canción popular de radio de tres minutos con estribillo, desde el Brill Building y Motown de los 60 y los Beatles, pasando por ABBA en los 70, Michael Jackson y Madonna en los 80 y la producción sueca de Max Martin desde los 90. Absorbe cada género que se pone de moda.</li>
+<li><strong>Instrumentos:</strong> lead, acordes, pad, cuerdas, piano o guitarra, bajo y batería.</li>
+<li><strong>Sonido:</strong> compresión del lead, delay sincronizado y brillo controlado.</li>
+<li><strong>Tempo:</strong> 96–124 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, mixolidio, pentatónica mayor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>balada</code>, <code>radio</code>, <code>dance</code>, <code>synthpop</code>, <code>indie</code>, <code>nocturno</code>.</li>
+<li><strong>Armonía:</strong> ritmo armónico lento en el verso, rápido en el estribillo, y la subida de un tono en el último tramo en algunas canciones — el cliché que funciona.</li>
+<li><strong>Cuidado:</strong> no mantener todas las capas iguales en cada sección.</li>
+</ul>
+<h4 id="cantautor-acustico">Cantautor (<code>Acústico 🎸</code>)</h4>
+<ul>
+<li><strong>Base:</strong> la canción de guitarra. Tempo de alguien cantando, no de bailar: tres voces</li>
+<li><strong>Historia:</strong> La canción de autor con guitarra: del folk revival americano (Woody Guthrie, Pete Seeger, Bob Dylan en los 60) y los cantautores de Laurel Canyon (Joni Mitchell, Neil Young) a la chanson francesa y la nueva canción en castellano (Serrat, Aute, Silvio Rodríguez). Manda la letra y la voz; el arreglo acompaña. y aire alrededor.</li>
+<li><strong>Instrumentos:</strong> guitarra española que lleva la melodía, guitarra clásica que acompaña en arpegios, contrabajo, flauta travesera que responde en los huecos y cuerdas discretas en los estribillos.</li>
+<li><strong>Sonido:</strong> sala natural, casi sin efectos, dinámica amplia.</li>
+<li><strong>Tempo:</strong> 72–104 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, mayor, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>confesion</code>, <code>copla</code>, <code>romance</code>, <code>cancion-luz</code>, <code>protesta</code>, <code>nana</code>.</li>
+<li><strong>Cuidado:</strong> no montar una banda. Sin batería, sin pads y sin nada eléctrico: la flauta contesta, no acompaña de continuo.</li>
+</ul>
+<h3 id="reggae-y-latino">Reggae y latino</h3>
+<h4 id="reggae">Reggae</h4>
+<ul>
+<li><strong>Base:</strong> one-drop, skank a contratiempo, bajo melódico y bubble de órgano.</li>
+<li><strong>Historia:</strong> Jamaica, 1968: el ska se ralentiza en rocksteady y luego en reggae; el acento en los contratiempos, el one drop de la batería y el bajo al frente. Bob Marley lo hace mundial en los 70; el dub de King Tubby y Lee Perry inventa la remezcla y la mesa de mezclas como instrumento.</li>
+<li><strong>Instrumentos:</strong> bajo, guitarra rítmica, teclas, metales, batería y percusión.</li>
+<li><strong>Sonido:</strong> delay dub, muelle/sala, filtro y compresión de bajo.</li>
+<li><strong>Tempo:</strong> 65–90 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, mixolidio, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>roots</code>, <code>one-drop</code>, <code>dub</code>, <code>rockers</code>, <code>steppers</code>, <code>rocksteady</code>, <code>lovers</code>, <code>dancehall</code>, <code>nyabinghi</code>.</li>
+<li><strong>Cuidado:</strong> el bajo y el skank deben mandar.</li>
+</ul>
+<h4 id="ska">Ska</h4>
+<ul>
+<li><strong>Base:</strong> skank rápido, bajo caminante o a contratiempo y metales en llamadas.</li>
+<li><strong>Historia:</strong> Kingston, finales de los 50 y principios de los 60: el rhythm and blues americano que llegaba por radio, tocado con el acento en el contratiempo por The Skatalites y los sound systems de Coxsone Dodd. Inglaterra lo revive en 1979 con el 2 Tone (The Specials, Madness) y California en los 90 con el ska punk.</li>
+<li><strong>Instrumentos:</strong> guitarra, teclas, metales, bajo y batería.</li>
+<li><strong>Sonido:</strong> muelle o sala corta, slap delay en los metales y saturación ligera.</li>
+<li><strong>Tempo:</strong> 125–175 BPM. El ska jamaicano va a 130–150 y el 2 Tone a 150–180; el mismo skank a la mitad de velocidad ya no es ska, es rocksteady.</li>
+<li><strong>Escalas habituales:</strong> mayor, mixolidio, pentatónica mayor, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>ska-jamaican</code>, <code>skatalites</code>, <code>ska-jazz</code>, <code>two-tone</code>, <code>ska-punk</code>, <code>rocksteady-ska</code>.</li>
+<li><strong>Cuidado:</strong> los metales no deben desaparecer durante toda la canción.</li>
+</ul>
+<h4 id="raggamuffin">Raggamuffin</h4>
+<ul>
+<li><strong>Base:</strong> riddim de dancehall, dembow, sub, órgano y hook corto.</li>
+<li><strong>Historia:</strong> Jamaica, 1985: «Under Mi Sleng Teng» de Wayne Smith, producido en un teclado Casio, inaugura el dancehall digital. Los deejays (Shabba Ranks, Buju Banton, Super Cat) hablan-cantan sobre riddims que se reciclan de canción en canción; es la raíz del reggaetón y del jungle.</li>
+<li><strong>Instrumentos:</strong> bajo/sub, acordes/teclas, melodía, batería y percusión.</li>
+<li><strong>Sonido:</strong> delay dub, filtro, sub limpio y gate ocasional.</li>
+<li><strong>Tempo:</strong> 88–104 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, mixolidio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>digitalroots</code>, <code>slengteng</code>, <code>gunman</code>, <code>bashment</code>, <code>dubwise</code>.</li>
+<li><strong>Cuidado:</strong> no usar un 4/4 de house genérico.</li>
+</ul>
+<h4 id="salsa">Salsa</h4>
+<ul>
+<li><strong>Base:</strong> clave, montuno, tumbao, conga y bongó, y llamadas de metales.</li>
+<li><strong>Historia:</strong> Nueva York, finales de los 60 y años 70, sello Fania: músicos puertorriqueños y cubanos (Willie Colón, Héctor Lavoe, Rubén Blades, Celia Cruz) funden son cubano, mambo, guaracha y jazz en el barrio. La salsa romántica de los 80 la suaviza; la timba cubana de los 90 la endurece.</li>
+<li><strong>Instrumentos:</strong> piano acústico, contrabajo, percusión, trompeta, trombón, tres/guitarra española y cuerdas.</li>
+<li><strong>Solista:</strong> trompeta, saxo, flauta travesera (la de charanga), clarinete, piano o xilófono.</li>
+<li><strong>Sonido:</strong> sala de banda y compresión de percusión; reverb contenida.</li>
+<li><strong>Tempo:</strong> 92–106 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, mixolidio, dórico, pentatónica menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>son</code>, <code>salsa-dura</code>, <code>salsa-romantica</code>, <code>mambo</code>, <code>chachacha</code>, <code>guaracha</code>, <code>timba</code>, <code>songo</code>.</li>
+<li><strong>Cuidado:</strong> el montuno y los metales deben dejar huecos.</li>
+</ul>
+<h4 id="latin">Latin</h4>
+<ul>
+<li><strong>Base:</strong> clave y tumbao, montuno flexible, percusión de mano y lead suave.</li>
+<li><strong>Historia:</strong> Un paraguas para las músicas populares de Latinoamérica y el Caribe que aquí no tienen género propio: cumbia colombiana (de la costa, con gaitas y tambores africanos, mundial desde los 60), merengue dominicano, bachata (de la guitarra de los barrios de Santo Domingo, mundial desde Juan Luis Guerra) y bolero cubano.</li>
+<li><strong>Instrumentos:</strong> guitarra/tres, teclas, metales, percusión, bajo y cuerdas.</li>
+<li><strong>Sonido:</strong> EQ que abra los medios y sala cálida.</li>
+<li><strong>Tempo:</strong> 92–116 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, mixolidio, dórico, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>cumbia</code>, <code>merengue</code>, <code>bachata</code>, <code>bolero</code>, <code>suave</code>, <code>fiesta</code>, <code>callejera</code>.</li>
+<li><strong>Cuidado:</strong> adaptar la densidad, no copiar la salsa sin cambios.</li>
+</ul>
+<h4 id="bossa-nova">Bossa Nova</h4>
+<ul>
+<li><strong>Base:</strong> guitarra de nailon, bajo suave, armonía rica y percusión ligera.</li>
+<li><strong>Historia:</strong> Río de Janeiro, 1958: João Gilberto graba «Chega de Saudade» con una guitarra que sincopa la samba en susurros, sobre armonías de Antônio Carlos Jobim y letras de Vinicius de Moraes. «Garota de Ipanema» (1962) y el disco con Stan Getz la llevan al mundo y al jazz.</li>
+<li><strong>Instrumentos:</strong> guitarra española, piano acústico, contrabajo, percusión, vibráfono y marimba.</li>
+<li><strong>Solista:</strong> guitarra española, flauta travesera, saxo, piano o vibráfono.</li>
+<li><strong>Sonido:</strong> reverb corta, compresión ligera y agudos suaves.</li>
+<li><strong>Tempo:</strong> 115–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, lidio, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>classic-bossa</code>, <code>slow-bossa</code>, <code>samba-jazz</code>, <code>moderna</code>.</li>
+<li><strong>Armonía:</strong> séptimas y el giro de &quot;Garota de Ipanema&quot;: II7 → bII7 → I, la dominante de la dominante y su sustituto de tritono bajando por cromatismo. Un acorde por compás.</li>
+<li><strong>Cuidado:</strong> conservar la delicadeza del patrón.</li>
+</ul>
+<h3 id="musicas-del-mundo">Músicas del mundo</h3>
+<h4 id="balcanico-balcanico-aksak">Balcánico (<code>Balcánico / Aksak</code>)</h4>
+<ul>
+<li><strong>Base:</strong> oom-pah y aksak (compases cojos), líder de clarinete o violín, respuestas de</li>
+<li><strong>Historia:</strong> La música de bodas y fiestas de Bulgaria, Macedonia, Serbia y Rumanía: los compases aksak (7/8, 9/8, 11/8) que Bartók documentó, el clarinete y el acordeón, las bandas de metales gitanas (Guča) y los intervalos del maqam otomano. Goran Bregović y las películas de Kusturica la exportaron en los 90. trompeta, acordeón y tuba.</li>
+<li><strong>Instrumentos:</strong> líder, violín, metales, acordeón, tuba/bajo y batería.</li>
+<li><strong>Sonido:</strong> sala de banda, poca reverb y registros bien separados.</li>
+<li><strong>Tempo:</strong> 104–152 BPM.</li>
+<li><strong>Escalas habituales:</strong> húngara (2ª aumentada), menor armónica.</li>
+<li><strong>Compás:</strong> aksak (asimétrico), según la forma: <code>kopanica</code> y <code>gankino</code> en <strong>9/8</strong> (2+2+2+3) y <code>račenica</code> en <strong>7/8</strong> (2+2+3); el <code>pravo</code>, la brass band y las caras roma van en 4/4. El pulso LARGO al final —el «cojo»— es lo que da el balanceo balcánico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>kopanica</code>, <code>gankino</code>, <code>racenica</code>, <code>racenica-roma</code>, <code>cocek</code>, <code>pravo-horo</code>, <code>brass-band</code>.</li>
+<li><strong>Cuidado:</strong> evitar voces en el mismo registro y notas de bajo fuera de escala. El cojo del aksak no se debe aplanar a un 4/4.</li>
+</ul>
+<h4 id="balkan-beats">Balkan Beats</h4>
+<ul>
+<li><strong>Base:</strong> metales acelerados, oom-pah, ritmo electrónico y lead de viento.</li>
+<li><strong>Historia:</strong> Berlín, primeros 2000: el DJ Robert Šoko bautiza así sus fiestas en las que mezcla la brass band gitana con beats electrónicos; Shantel (Bucovina Club) y Balkan Beat Box lo convierten en escena europea. Es la fanfarria de Guča sobre un bombo de club.</li>
+<li><strong>Instrumentos:</strong> lead, flauta, cuerdas, pad, acordes, metales, bajo y batería.</li>
+<li><strong>Sonido:</strong> sidechain moderado, sala de metales y filtros de transición.</li>
+<li><strong>Tempo:</strong> 120–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> húngara (2ª aumentada), menor armónica.</li>
+<li><strong>Compás:</strong> el mismo aksak del balcánico (9/8 y 7/8 según la forma) montado sobre una base electrónica en cuatro.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>kopanica</code>, <code>gankino</code>, <code>racenica</code>, <code>racenica-roma</code>, <code>cocek</code>, <code>pravo-horo</code>, <code>brass-band</code>.</li>
+<li><strong>Cuidado:</strong> flauta, cuerdas y lead deben turnarse.</li>
+</ul>
+<h4 id="gypsy-swing">Gypsy Swing</h4>
+<ul>
+<li><strong>Base:</strong> <em>la pompe</em>, swing, solista ágil y segunda guitarra o acordeón. Es música</li>
+<li><strong>Historia:</strong> París, 1934: el guitarrista gitano Django Reinhardt y el violinista Stéphane Grappelli fundan el Quintette du Hot Club de France, jazz sin batería, con la guitarra rítmica «la pompe» y el musette de los bailes parisinos. Sigue vivo en los festivales de Samois-sur-Seine. rápida.</li>
+<li><strong>Instrumentos:</strong> guitarra rítmica, violín solista, cuerdas, acordeón, contrabajo y batería.</li>
+<li><strong>Sonido:</strong> sala/muelle y comping comprimido.</li>
+<li><strong>Tempo:</strong> 100–220 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor armónica, húngara (2ª aumentada), dórico, menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>pompe-menor</code>, <code>swing-manouche</code>, <code>gypsy-bebop</code>, <code>ballade</code>, <code>csardas</code>, <code>musette</code>.</li>
+<li><strong>Cuidado:</strong> evitar choques entre los acordes y las cuerdas.</li>
+</ul>
+<h4 id="atlantica-atlantica-celta">Atlántica (<code>Atlántica 🍀</code>, celta)</h4>
+<ul>
+<li><strong>Base:</strong> sesión irlandesa: fiddle y whistle, bordón, unísonos y bodhrán, con la forma</li>
+<li><strong>Historia:</strong> Las músicas tradicionales del arco atlántico: reels y jigs irlandeses, el fiddle y la gaita escocesa, la muiñeira gallega, la gaita asturiana, el an-dro bretón y el zortziko vasco. El revival de los 60-70 (The Chieftains, Planxty, Alan Stivell, Milladoiro) las sacó de la aldea sin quitarles el compás. AABB de las tonadas.</li>
+<li><strong>Instrumentos:</strong> violín/fiddle, flauta travesera, bordón de chelo, acordeón, contrabajo y percusión.</li>
+<li><strong>Solista:</strong> fiddle (el que más manda), acordeón, flauta, arpa céltica o gaita.</li>
+<li><strong>Sonido:</strong> sala natural y reverb de iglesia.</li>
+<li><strong>Tempo:</strong> 90–152 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, mixolidio, celta, menor.</li>
+<li><strong>Compás:</strong> lo trae la tonada. Jig, muñeira, arin-arin y fandango en <strong>6/8</strong>; el zortziko vasco en <strong>5/8</strong> (2+3); reel, strathspey y polca en <strong>4/4</strong>. Los aires lentos —sean-nós, lamentos, alalá— van <strong>sin compás fijo</strong>: es melodía libre.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>reel</code>, <code>jig</code>, <code>whistle-reel</code>, <code>whistle-jig</code>, <code>banjo-reel</code>, <code>banjo-jig</code>, <code>slip-jig</code>, <code>slip-jig-fiddle</code>, <code>reel-escoces</code>, <code>strathspey</code>, <code>pipe-march</code>, <code>highland-fling</code>, <code>zortziko</code>, <code>arin-arin</code>, <code>fandango</code>, <code>aire</code>, <code>sean-nos</code>, <code>muneira</code>, <code>polca</code>, <code>harp-air</code>, <code>planxty</code>, <code>eresia</code>, <code>caoineadh</code>, <code>alala</code>, <code>an-dro</code>, <code>gavotte</code>, <code>plinn</code>, <code>hanter-dro</code>.</li>
+<li><strong>Cuidado:</strong> no convertir el bordón en un pad electrónico constante.</li>
+</ul>
+<h4 id="medieval">Medieval</h4>
+<ul>
+<li><strong>Base:</strong> modalidad antigua, bordón, laúd, flauta, viela y salterio.</li>
+<li><strong>Historia:</strong> De la monodia del canto llano (siglos IX-XII) a la polifonía del organum de Notre-Dame, los trovadores occitanos, las Cantigas de Santa María de Alfonso X (siglo XIII) y el Ars Nova de Machaut y Landini (siglo XIV). Los modos eclesiásticos, el bordón y las danzas (estampie, saltarello) son su idioma.</li>
+<li><strong>Instrumentos:</strong> laúd (oud), flauta dulce, viola, salterio, órgano renacentista como bordón y chelo al bajo.</li>
+<li><strong>Solista:</strong> laúd (el más frecuente), qanún, arpa, flauta, gaita u organetto.</li>
+<li><strong>Sonido:</strong> reverb de sala o de piedra y poca saturación.</li>
+<li><strong>Tempo:</strong> 60–132 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, frigio, mixolidio, lidio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>canto-llano</code>, <code>organum</code>, <code>trovador</code>, <code>cantiga</code>, <code>carole</code>, <code>ars-nova</code>, <code>estampie</code>, <code>saltarello</code>.</li>
+<li><strong>Escritura:</strong> el organum paralelo es la técnica del género y se mantiene; el segundo atril añade además una voz en contrapunto de especie, que es la siguiente cosa que pasó en la historia. No modula: es modal.</li>
+<li><strong>Cuidado:</strong> evitar acordes pop y pads de sintetizador modernos. Nada de armonio: es del siglo XIX y de la India, no de aquí.</li>
+</ul>
+<h4 id="arabe-arabic">Árabe (<code>Arabic</code>)</h4>
+<ul>
+<li><strong>Base:</strong> maqam, taqsim, oud/ney/qanún, darbuka y ornamentación.</li>
+<li><strong>Historia:</strong> La tradición clásica del maqam, del Cairo de Umm Kulthum y Mohamed Abdel Wahab (años 30-70) al takht de laúd, qanun, ney y violín, con el taqsim como improvisación modal. El baladi y el shaabi son sus caras populares; el andalusí la memoria de Al-Ándalus conservada en el Magreb.</li>
+<li><strong>Instrumentos:</strong> oud, ney, cuerdas de bordón, acordeón, darbuka y contrabajo.</li>
+<li><strong>Solista:</strong> oud, ney, violín (kamanjah), acordeón, qanún, saz o dan tranh. La afinación maqam se aplica sea cual sea el banco.</li>
+<li><strong>Sonido:</strong> reverb corta, delay de respuesta y respeto por los microtonos.</li>
+<li><strong>Tempo:</strong> 90–130 BPM.</li>
+<li><strong>Escalas habituales:</strong> árabe (hiyaz), frigio, menor armónica, húngara (2ª aumentada).</li>
+<li><strong>Compás:</strong> por ciclo rítmico (<em>iqa</em>), y cada forma tiene los suyos: el <code>baladi</code> sobre baladi y maqsum, el <code>shaabi</code> sobre maqsum, saidi o malfuf, el <code>andalusi</code> sobre el ciclo largo del masmoudi, el <code>saba</code> sobre el ayoub hipnótico. El <strong><code>taqsim</code> va sin percusión</strong>: es improvisación libre sobre bordón, y que empiece casi en silencio es lo correcto.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>taqsim</code>, <code>baladi</code>, <code>andalusi</code>, <code>saba</code>, <code>shaabi</code>.</li>
+<li><strong>Cuidado:</strong> no forzar el temperamento occidental. Puede abrir con un taqsim libre, casi sin percusión: no es un fallo.</li>
+</ul>
+<h4 id="india-indian">India (<code>Indian</code>)</h4>
+<ul>
+<li><strong>Base:</strong> raga sobre bordón, frase modal, sitar o bansuri, y tabla.</li>
+<li><strong>Historia:</strong> La música clásica indostaní (norte: raga y tala, sitar, sarod, tabla, de Ravi Shankar a los gharanas) y carnática (sur), con la improvisación sobre el raga y el bordón de la tanpura como fundamento. Aquí se toma como color modal, con el ney y las cuerdas haciendo de solista.</li>
+<li><strong>Instrumentos:</strong> sitar/bansuri, flauta, bordón/cuerdas, tabla y percusión.</li>
+<li><strong>Sonido:</strong> bordón centrado, reverb natural y poco procesamiento del solista.</li>
+<li><strong>Tempo:</strong> 85–110 BPM.</li>
+<li><strong>Escalas habituales:</strong> árabe (hiyaz), frigio, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>meditativo</code>, <code>danza</code>, <code>clasico</code>, <code>procesion</code>, <code>ritual</code>, <code>lirico</code>.</li>
+<li><strong>Cuidado:</strong> no introducir cambios de acordes occidentales constantes.</li>
+</ul>
+<h4 id="nativo-americano">Nativo Americano</h4>
+<ul>
+<li><strong>Base:</strong> flauta pentatónica, bordón, percusión de marco y frase lenta.</li>
+<li><strong>Historia:</strong> La flauta de los pueblos de las llanuras y del suroeste (la flauta navajo, la de madera de cedro), el tambor y la voz de los powwow. R. Carlos Nakai la grabó desde los 80 y la convirtió en un lenguaje contemplativo que el new age adoptó.</li>
+<li><strong>Instrumentos:</strong> flauta solista, pad de bordón, cuerdas y percusión.</li>
+<li><strong>Sonido:</strong> espacio amplio, delay suave y graves discretos.</li>
+<li><strong>Tempo:</strong> 72–96 BPM.</li>
+<li><strong>Escalas habituales:</strong> pentatónica menor, pentatónica mayor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>meditativo</code>, <code>danza</code>, <code>clasico</code>, <code>procesion</code>, <code>ritual</code>, <code>lirico</code>.</li>
+<li><strong>Cuidado:</strong> no sobrearmonizar.</li>
+</ul>
+<h4 id="asian-dub">Asian Dub</h4>
+<ul>
+<li><strong>Base:</strong> una voz étnica sobre bordón, pad dub, bajo profundo y ecos.</li>
+<li><strong>Historia:</strong> El dub jamaicano cruzado con Asia: desde el bhangra británico de los 80 y Asian Dub Foundation (Londres, 1993) hasta el dub de templo de Bill Laswell y el downtempo de tabla y cuenco. Aquí la tabla, el dhol y el sub de dub comparten riddim.</li>
+<li><strong>Instrumentos:</strong> sitar, ney, cuerdas de bordón, órgano, pad oscuro y sub.</li>
+<li><strong>Solista:</strong> sitar, ney o flauta travesera.</li>
+<li><strong>Sonido:</strong> delay dub, filtro y reverb larga.</li>
+<li><strong>Tempo:</strong> 145–172 BPM.</li>
+<li><strong>Escalas habituales:</strong> árabe (hiyaz), frigio, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>meditacion</code>, <code>templo</code>, <code>steppers</code>, <code>bazar</code>.</li>
+<li><strong>Cuidado:</strong> dejar espacio para el eco.</li>
+</ul>
+<h4 id="world">World</h4>
+<ul>
+<li><strong>Base:</strong> solista étnico, bordón/pad y percusión adaptable.</li>
+<li><strong>Historia:</strong> El cajón de las músicas del mundo que aquí no tienen género propio; el término lo inventó el marketing británico en 1987 para vender discos de África y otros lugares. En Ravero es la cara atlántica y de fusión de lo tradicional.</li>
+<li><strong>Instrumentos:</strong> lead, pad, acordes, cuerdas, bajo y percusión.</li>
+<li><strong>Sonido:</strong> efectos elegidos por instrumento, no por una receta electrónica fija.</li>
+<li><strong>Tempo:</strong> 96–116 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, pentatónica menor, mixolidio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>saz-semai</code>, <code>festiva</code>, <code>meditativa</code>, <code>ritual</code>, <code>ancestral</code>.</li>
+<li><strong>Cuidado:</strong> justificar la mezcla y no sonar genérico.</li>
+</ul>
+<h4 id="flamenco">Flamenco</h4>
+<ul>
+<li><strong>Base:</strong> compás de doce o de cuatro, falseta, picado, rasgueo, palmas/cajón y cadencia</li>
+<li><strong>Historia:</strong> Baja Andalucía, siglo XVIII-XIX: la mezcla de gitanos, moriscos y andaluces en cantes de fragua y de taberna; la guitarra como acompañamiento y el compás de doce como reloj. La Edad de Oro (1860-1910, los cafés cantantes), Camarón y Paco de Lucía en los 70 y el nuevo flamenco después. andaluza.</li>
+<li><strong>Instrumentos:</strong> guitarra solista de falseta, guitarra de rasgueo, cajón, palmas y percusión.</li>
+<li><strong>Sonido:</strong> sala de madera, reverb corta, compresión ligera y agudo controlado.</li>
+<li><strong>Tempo:</strong> 64–104 BPM.</li>
+<li><strong>Escalas habituales:</strong> frigio, árabe (hiyaz).</li>
+<li><strong>Compás:</strong> depende del palo. Los de <strong>12 tiempos</strong> —soleá, bulería, alegrías, fandango— se apoyan en 12-3-6-8-10; la <strong>siguiriya</strong> lleva su propia amalgama, con los apoyos en 1-3-5-8-11, y es justo lo que la distingue de una soleá lenta. Rumba, tangos, tientos, farruca y tanguillo van <strong>en 4</strong>.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>solea</code>, <code>buleria</code>, <code>rumba</code>, <code>tangos</code>, <code>alegrias</code>, <code>fandango</code>, <code>siguiriya</code>, <code>cana</code>, <code>tientos</code>, <code>farruca</code>, <code>tanguillo</code>.</li>
+<li><strong>Cuidado:</strong> no añadir una tercera guitarra ni permitir que las dos voces se desafinen entre sí.</li>
+</ul>
+<h3 id="atmosfericos-y-experimentales">Atmosféricos y experimentales</h3>
+<h4 id="ambient">Ambient</h4>
+<ul>
+<li><strong>Base:</strong> drones, capas lentas, texturas y evolución sin pulso dominante.</li>
+<li><strong>Historia:</strong> Brian Eno lo bautiza en 1978 («Ambient 1: Music for Airports»): música que puede escucharse o ignorarse, tan interesante como el ambiente de una habitación. Hereda de Satie y la musique d'ameublement; en los 90 el ambient house de The Orb y Aphex Twin lo lleva al chill out de los clubes.</li>
+<li><strong>Instrumentos:</strong> pad, teclas, arpegio lento y cuerdas.</li>
+<li><strong>Sonido:</strong> reverb larga, delay filtrado y automatización lenta.</li>
+<li><strong>Tempo:</strong> 60–90 BPM.</li>
+<li><strong>Escalas habituales:</strong> lidio, mayor, tonos enteros, japonesa, pentatónica mayor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>intimo</code>, <code>luminoso</code>, <code>nocturno</code>, <code>cassette</code>, <code>horizonte</code>, <code>bruma</code>.</li>
+<li><strong>Cuidado:</strong> la ausencia de ritmo puede ser intencionada.</li>
+</ul>
+<h4 id="chillout">Chillout</h4>
+<ul>
+<li><strong>Base:</strong> ritmo suave, Rhodes/pad, arpegio lento y bajo redondo.</li>
+<li><strong>Historia:</strong> El chill out room de las raves británicas de finales de los 80 (Heaven, The Orb) y el atardecer del Café del Mar en Ibiza (José Padilla) fijan el género en los 90: downtempo, trip hop de Bristol (Massive Attack, Portishead) y balearic. Los recopilatorios lo hicieron muebles de salón en los 2000.</li>
+<li><strong>Instrumentos:</strong> pad, teclas, arpegio, cuerdas, bajo y batería suave.</li>
+<li><strong>Sonido:</strong> reverb cálida, delay corto y compresión ligera.</li>
+<li><strong>Tempo:</strong> 70–110 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, dórico, mixolidio, menor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>triphop</code>, <code>balearic</code>, <code>lounge</code>, <code>nocturno-chill</code>, <code>horizonte-chill</code>.</li>
+<li><strong>Cuidado:</strong> no convertirlo en un lavado sin motivo.</li>
+</ul>
+<h4 id="lo-fi">Lo-Fi</h4>
+<ul>
+<li><strong>Base:</strong> swing retrasado, teclas/Rhodes, batería imperfecta y textura de cinta.</li>
+<li><strong>Historia:</strong> Del hip hop instrumental de J Dilla («Donuts», 2006) y Nujabes (Samurai Champloo) sale, hacia 2013-2017, una escena de YouTube (ChilledCow, «lofi hip hop radio – beats to relax/study to»): samples de jazz, vinilo, cinta y baterías que se arrastran. El defecto como estética.</li>
+<li><strong>Instrumentos:</strong> teclas, pad, arpegio, cuerdas, bajo y batería.</li>
+<li><strong>Sonido:</strong> cinta, vinilo, filtro, saturación leve y swing.</li>
+<li><strong>Tempo:</strong> 70–90 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, lidio, pentatónica mayor, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>intimo</code>, <code>luminoso</code>, <code>nocturno</code>, <code>cassette</code>, <code>horizonte</code>, <code>bruma</code>.</li>
+<li><strong>Cuidado:</strong> la imperfección debe ser coherente, no ruido aleatorio.</li>
+</ul>
+<h4 id="new-age">New Age</h4>
+<ul>
+<li><strong>Base:</strong> pads etéreos, flauta o arpa y acordes consonantes.</li>
+<li><strong>Historia:</strong> Años 70 y 80: Kitaro, Vangelis, Enya, Windham Hill (George Winston) y la música de meditación de los ashrams; sintetizadores, arpa, flauta y piano para la contemplación. En 1987 los Grammy le dan categoría propia.</li>
+<li><strong>Instrumentos:</strong> lead, pad, acordes, cuerdas, arpa y flauta.</li>
+<li><strong>Sonido:</strong> reverb amplia y agudos suaves.</li>
+<li><strong>Tempo:</strong> 64–88 BPM.</li>
+<li><strong>Escalas habituales:</strong> lidio, mayor, tonos enteros.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>eter</code>, <code>meditacion</code>, <code>luz</code>, <code>santuario</code>, <code>oceano</code>.</li>
+<li><strong>Cuidado:</strong> evitar picos y percusión agresiva.</li>
+</ul>
+<h4 id="ingravidez">Ingravidez</h4>
+<ul>
+<li><strong>Base:</strong> notas sostenidas, ecos y capas suspendidas sin suelo pesado.</li>
+<li><strong>Historia:</strong> No existe fuera de esta máquina. Nació aquí como el género del viaje: de la cueva ancestral al vacío del cosmos y de vuelta, con la reverb abriéndose por el camino. Su parentela real es el space ambient de Steve Roach y el drone, pero la idea del trayecto es propia.</li>
+<li><strong>Instrumentos:</strong> lead, pad, acordes, cuerdas y un bajo muy discreto.</li>
+<li><strong>Sonido:</strong> reverb larga, delay y sidechain mínimo.</li>
+<li><strong>Tempo:</strong> 48–66 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, frigio, eólico, lidio, árabe (hiyaz), japonesa, húngara (2ª aumentada), menor armónica, tonos enteros, mixolidio.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>nocturno</code>, <code>amanecer</code>, <code>abismo</code>, <code>dub</code>, <code>psiconauta</code>.</li>
+<li><strong>Cuidado:</strong> no introducir un sub dominante ni percusión seca.</li>
+</ul>
+<h4 id="sueno">Sueño</h4>
+<ul>
+<li><strong>Base:</strong> variante lenta y oscura de la ingravidez, con picos mínimos. **Sin percusión</li>
+<li><strong>Historia:</strong> Tampoco existe fuera de Ravero: es la cara de ingravidez pensada para dormirse, con las fases reales del sueño (ligero, profundo, REM, hipnagogia) como forma. Emparenta con la «Sleep» de Max Richter (2015, ocho horas) y la música de dormir de la tradición ambient. y sin bajo evidente**: es su naturaleza, no un fallo.</li>
+<li><strong>Instrumentos:</strong> pad, lead, cuerdas, acordes y texturas.</li>
+<li><strong>Sonido:</strong> reverb profunda, filtro de agudos y compresión suave.</li>
+<li><strong>Tempo:</strong> el suelo del rango de ingravidez, 48–66 BPM (sueño se queda pegado al mínimo).</li>
+<li><strong>Escalas habituales:</strong> una fija por fase — dórico, menor, lidio y frigio.</li>
+<li><strong>Fases:</strong> las canciones rotan por las fases reales del sueño. <em>Ligero</em>: dórico y nostalgia, el motivo vuelve entero. <em>Profundo</em>: menor y serenidad, casi silencio, notas contadas. <em>REM</em>: lidio y asombro, la melodía se derrite y el motivo vuelve mal recordado. <em>Hipnagogia</em>: frigio, la caída inquietante, frases que se van sin terminar.</li>
+<li><strong>Noche profunda:</strong> pasados 45 minutos reales con el modo activo, el solista calla del todo y quedan solo la cuna, el colchón y la respiración binaural.</li>
+<li><strong>Cuidado:</strong> evitar los ataques brillantes.</li>
+</ul>
+<h4 id="orbita">Órbita</h4>
+<ul>
+<li><strong>Base:</strong> atmósfera sideral con pulso amable, bajo audible y capas en oleada.</li>
+<li><strong>Historia:</strong> Género inventado aquí como el espejo bailable de ingravidez: el viaje espacial con pulso de club. Sus referencias reales son el dub techno de Basic Channel, el ambient house de The Orb, la nave del «Alien» de Ridley Scott y el trance ácido de nave; la misión de cuatro canciones es propia.</li>
+<li><strong>Instrumentos:</strong> lead, pad, acordes, cuerdas, bajo y batería suave.</li>
+<li><strong>Sonido:</strong> sidechain respirado, delay y reverb controlados, y filtro.</li>
+<li><strong>Tempo:</strong> rango propio de club, 128–144 BPM (no hereda el de ingravidez); cada cara ocupa una franja y las duras van arriba del todo.</li>
+<li><strong>Escalas habituales:</strong> cada cara fija la suya — eólico, dórico, frigio y menor armónica. Nunca mayor: rompería el misterio.</li>
+<li><strong>Caras:</strong> once recetas con carácter propio — <em>profunda</em> (la hipnótica), <em>amanecer</em> (la luminosa), <em>interestelar</em> y <em>portal</em> (las que elevan, con coro espectral y oleada de 16 compases), <em>oscura</em> (la cara dura, con bajo infernal y stab industrial), <em>lisérgica</em>, <em>pista</em> y <em>groove</em> (las de bailar), y <em>warehouse</em> y <em>rave</em> (techno puro y trance ácido de nave).</li>
+<li><strong>Misión:</strong> cada cuatro canciones cuentan un vuelo — <em>despegue</em> (rave, pista, groove), <em>crucero</em> (warehouse, interestelar, profunda), <em>anomalía</em> (oscura, lisérgica, rave) y <em>reentrada</em> (portal, amanecer, pista); cada vuelo alterna la cara de cada fase.</li>
+<li><strong>Cuidado:</strong> no perder el pulso bailable ni el bajo.</li>
+</ul>
+<h4 id="palimpsesto">Palimpsesto</h4>
+<ul>
+<li><strong>Base:</strong> citas de ataque definido, fondo aireado, peso en el sub y transformación de</li>
+<li><strong>Historia:</strong> No existe fuera de esta máquina. Un palimpsesto es un pergamino raspado y reescrito donde el texto antiguo asoma; aquí es el único género con memoria entre canciones: el solista cita y corrige un corpus que persiste. Sus parientes son la música de proceso (Reich, Basinski) y la memoria como forma. la memoria. El lead cita material de un corpus que persiste entre canciones.</li>
+<li><strong>Instrumentos:</strong> la cita (solista), el fondo (pad) y el peso (sub).</li>
+<li><strong>Solista:</strong> piano FM, vibráfono, arpa, kalimba o caja de música — voces de ataque definido y cola larga, porque la ley del corpus se oye en cómo empieza y cómo muere cada nota.</li>
+<li><strong>Sonido:</strong> reverb media, delay filtrado, compresión baja y percusión mínima.</li>
+<li><strong>Tempo:</strong> 70–124 BPM.</li>
+<li><strong>Escalas habituales:</strong> dórico, eólico, pentatónica mayor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>primera-tinta</code>, <code>cita</code>, <code>enmienda</code>, <code>raspadura</code>, <code>biblioteca</code>, <code>raspado</code>, <code>sobrescritura</code>.</li>
+<li><strong>Cuidado:</strong> no usar notas fuera de la zona natural del instrumento ni repetir el motivo literalmente.</li>
+</ul>
+<h4 id="palimpsesto-hard-palimpsesto-hard">Palimpsesto Hard (<code>🪓 Palimpsesto Hard</code>)</h4>
+<ul>
+<li><strong>Base:</strong> el mismo palimpsesto, pero solo con sus dos caras viscerales. Un palimpsesto</li>
+<li><strong>Historia:</strong> La cara visceral del palimpsesto: el raspado y la sobrescritura literal, donde la memoria se rompe en vez de asomar. Inventada aquí el 7 de agosto de 2026 al hacerla seleccionable. es un texto <em>raspado</em>: aquí la erosión es violenta en vez de contemplativa.</li>
+<li><strong>Formas de canción:</strong> rota únicamente entre <code>raspado</code> (la cuchilla sobre el pergamino, progresión de techno oscuro, furia) y <code>sobrescritura</code> (la voz nueva tapando a gritos la vieja, progresión industrial, agresividad).</li>
+<li><strong>Tempo:</strong> el tramo alto del rango de palimpsesto, 70–124 BPM.</li>
+<li><strong>Instrumentos:</strong> los mismos de palimpsesto — la cita (solista), el fondo (pad) y el peso (sub) —, aquí con percusión al frente.</li>
+<li><strong>Escalas habituales:</strong> dórico, eólico, pentatónica mayor.</li>
+<li><strong>Sonido:</strong> el mismo corpus de citas, con más empuje, más energía y percusión presente.</li>
+<li><strong>Cuidado:</strong> no confundirlo con industrial: la cita heredada sigue mandando, solo que raspada.</li>
+</ul>
+<h4 id="mixed-mixed">Mixed (<code>🎨 Mixed</code>)</h4>
+<ul>
+<li><strong>Base:</strong> perfil híbrido que combina dos géneros; sirve para pruebas y mezclas libres.</li>
+<li><strong>Historia:</strong> No es un género sino el modo mezcla de Ravero: el pool abierto del que sale cualquier cosa. Existe para las sesiones sin género fijo.</li>
+<li><strong>Instrumentos:</strong> lead, pad, acordes, cuerdas, bajo y batería, según la fusión.</li>
+<li><strong>Sonido:</strong> tratamiento equilibrado según el género dominante.</li>
+<li><strong>Tempo:</strong> 100–140 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, dórico, menor armónica, eólico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>abierta</code>, <code>oscura</code>, <code>luminosa</code>, <code>groovy</code>, <code>epica</code>.</li>
+<li><strong>Cuidado:</strong> no tomarlo como una identidad artística cerrada.</li>
+</ul>
+<h3 id="orquestal-y-cinematica">Orquestal y cinemática</h3>
+<h4 id="clasica-clasica">Clásica (<code>🎻 Clásica</code>)</h4>
+<ul>
+<li><strong>Base:</strong> tema, desarrollo, dinámica de arco y entradas por secciones.</li>
+<li><strong>Historia:</strong> El período clásico europeo (1750-1820): Haydn, Mozart y el primer Beethoven, la forma sonata, el minueto, el bajo de Alberti y la orquesta de cámara. Aquí también asoman el barroco y el romanticismo temprano cuando la cara lo pide.</li>
+<li><strong>Instrumentos:</strong> solista, cuerdas, viento, metales, piano y percusión orquestal.</li>
+<li><strong>Sonido:</strong> sala o auditorio natural, dinámica amplia y poca saturación.</li>
+<li><strong>Tempo:</strong> 88–120 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, lidio, eólico, dórico.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>camara</code>, <code>minueto</code>, <code>epico</code>, <code>oscuro</code>, <code>pastoral</code>, <code>suspense</code>, <code>heroico</code>.</li>
+<li><strong>Escritura:</strong> el segundo atril (flauta) hace contrapunto real con el solista: voz propia, movimiento contrario, consonante en lo fuerte, sin quintas paralelas. La madera dobla a la tercera y la cuerda sostiene la octava. El desarrollo puede modular a la dominante o al relativo y volver.</li>
+<li><strong>Cuidado:</strong> no usar capas permanentes ni batería moderna.</li>
+</ul>
+<h4 id="orquestal">Orquestal</h4>
+<ul>
+<li><strong>Base:</strong> tutti por secciones, tema conductor, crescendos y resolución.</li>
+<li><strong>Historia:</strong> La orquesta sinfónica romántica y post-romántica (Beethoven, Brahms, Tchaikovsky, Mahler, Strauss): tutti, marchas heroicas, adagios y scherzos. Es el idioma que después heredaron el cine y el videojuego.</li>
+<li><strong>Instrumentos:</strong> cuerdas, viento, metales, solista, teclas y percusión.</li>
+<li><strong>Sonido:</strong> auditorio, automatización de la dinámica y compresión mínima.</li>
+<li><strong>Tempo:</strong> 88–120 BPM.</li>
+<li><strong>Escalas habituales:</strong> mayor, lidio, menor, menor armónica, dórico, pentatónica mayor.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>tutti-epico</code>, <code>adagio</code>, <code>scherzo</code>, <code>marcha-heroica</code>, <code>nocturno-orq</code>.</li>
+<li><strong>Escritura:</strong> segundo atril en contrapunto con el solista; maderas y metales doblan a distinto intervalo (tercera, quinta) y la sección de cuerda sostiene la octava. Excursión a la dominante o al relativo en el desarrollo, con vuelta.</li>
+<li><strong>Cuidado:</strong> no lanzar toda la orquesta a la vez.</li>
+</ul>
+<h4 id="cinematic">Cinematic</h4>
+<ul>
+<li><strong>Base:</strong> cuerdas y pad híbrido con un tema simple que crece hasta el clímax.</li>
+<li><strong>Historia:</strong> La música de cine desde Max Steiner y Korngold (Hollywood, años 30) a Bernard Herrmann, John Williams, Morricone y, desde los 2000, Hans Zimmer y los tráilers de ostinato y percusión épica. Tensión creciente, asombro y batalla son sus formas.</li>
+<li><strong>Instrumentos:</strong> cuerdas, pad, acordes, lead, metales y percusión cinemática.</li>
+<li><strong>Sonido:</strong> risers, impactos, auditorio, delay y sub controlado.</li>
+<li><strong>Tempo:</strong> 70–96 BPM.</li>
+<li><strong>Escalas habituales:</strong> menor, frigio, dórico, menor armónica.</li>
+<li><strong>Formas de canción:</strong> cada tema sortea una de estas caras — <code>tension-creciente</code>, <code>pulso-ostinato</code>, <code>lamento-epico</code>, <code>asombro</code>, <code>batalla</code>.</li>
+<li><strong>Escritura:</strong> contrapunto en el segundo atril y excursión tonal en el desarrollo; el pulso ostinato no cambia de velocidad armónica (es su tensión).</li>
+<li><strong>Cuidado:</strong> no fabricar un tráiler genérico sin tema.</li>
+</ul>
+<h3 id="los-compases-que-no-van-en-cuatro">Los compases que no van en cuatro</h3>
+<p>Casi todo en Ravero se cuenta en cuatro, pero cinco géneros no, y es su seña más reconocible. Si intentas contarlos en cuatro vas a creer que van descuadrados.</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Género</th><th>Ciclo</th></tr></thead>
+<tbody>
+<tr><td>Balcánico y Balkan Beats</td><td>aksak 9/8 (2+2+2+3) y 7/8 (2+2+3), según la forma</td></tr>
+<tr><td>Flamenco</td><td>palos de 12 (apoyos 12-3-6-8-10), siguiriya en su amalgama, y palos en 4</td></tr>
+<tr><td>Atlántica (celta)</td><td>6/8 en jigs y muñeiras, 5/8 en el zortziko, 4/4 en reels, libre en los aires</td></tr>
+<tr><td>Árabe</td><td>el ciclo del <em>iqa</em> de cada forma; el taqsim va sin percusión</td></tr>
+</tbody></table></div>
+<p>Un detalle técnico que explica lo que se oye: el secuenciador trabaja sobre una rejilla de 16 pasos, o sea en cuatro. Los compases impares no caben ahí literalmente, así que se expresan como un <strong>esqueleto de acentos proporcional</strong> — el 9/8 cae en los pasos 0-4-7-11, el 7/8 en 0-5-9. El balanceo se oye, pero si cuentas los pasos de la rejilla no vas a encontrar nueve.</p>
+<p>En el celta el compás no lo impone el motor: lo trae la tonada del banco, que ya viene con su ritmo. Por eso un reel y un slip-jig del mismo género se cuentan distinto.</p>
+<h3 id="tempos-de-un-vistazo">Tempos de un vistazo</h3>
+<p>El rango de BPM del que sortea cada canción. Sirve para elegir género por energía: lo de arriba de la tabla es para escuchar sentado, lo de abajo para no parar.</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Género</th><th>Tempo (BPM)</th></tr></thead>
+<tbody>
+<tr><td>🌌 Ingravidez</td><td>48–66</td></tr>
+<tr><td>Ambient</td><td>60–90</td></tr>
+<tr><td>Medieval</td><td>60–132</td></tr>
+<tr><td>New Age</td><td>64–88</td></tr>
+<tr><td>Flamenco</td><td>64–104</td></tr>
+<tr><td>Reggae</td><td>65–90</td></tr>
+<tr><td>Lo-Fi</td><td>70–90</td></tr>
+<tr><td>Cinematic</td><td>70–96</td></tr>
+<tr><td>Blues</td><td>70–100</td></tr>
+<tr><td>Chillout</td><td>70–110</td></tr>
+<tr><td>📜 Palimpsesto</td><td>70–124</td></tr>
+<tr><td>Nativo Americano</td><td>72–96</td></tr>
+<tr><td>Acústico 🎸</td><td>72–104</td></tr>
+<tr><td>🪷 India</td><td>85–110</td></tr>
+<tr><td>HipHop</td><td>85–115</td></tr>
+<tr><td>Reggaeton</td><td>86–104</td></tr>
+<tr><td>Soul</td><td>86–106</td></tr>
+<tr><td>Raggamuffin</td><td>88–104</td></tr>
+<tr><td>🎻 Clásica</td><td>88–120</td></tr>
+<tr><td>Orquestal</td><td>88–120</td></tr>
+<tr><td>Synthwave</td><td>88–124</td></tr>
+<tr><td>Dark Ritual</td><td>90–120</td></tr>
+<tr><td>Arabic</td><td>90–130</td></tr>
+<tr><td>Atlántica 🍀</td><td>90–152</td></tr>
+<tr><td>🎺 Salsa</td><td>92–106</td></tr>
+<tr><td>Latin</td><td>92–116</td></tr>
+<tr><td>Funk Rock</td><td>95–125</td></tr>
+<tr><td>Afrobeats</td><td>96–116</td></tr>
+<tr><td>World</td><td>96–116</td></tr>
+<tr><td>Pop</td><td>96–124</td></tr>
+<tr><td>Funk</td><td>100–120</td></tr>
+<tr><td>Grunge</td><td>100–140</td></tr>
+<tr><td>🎨 Mixed (Combina 2)</td><td>100–140</td></tr>
+<tr><td>Jazz</td><td>100–160</td></tr>
+<tr><td>Gypsy Swing</td><td>100–220</td></tr>
+<tr><td>Balcánico / Aksak 🎺</td><td>104–152</td></tr>
+<tr><td>Rock</td><td>110–140</td></tr>
+<tr><td>Hard Rock</td><td>110–140</td></tr>
+<tr><td>Bossa Nova</td><td>115–140</td></tr>
+<tr><td>Deep House</td><td>118–126</td></tr>
+<tr><td>House</td><td>118–128</td></tr>
+<tr><td>Minimal</td><td>120–130</td></tr>
+<tr><td>Balkan Beats</td><td>120–140</td></tr>
+<tr><td>Metal</td><td>120–176</td></tr>
+<tr><td>Tech House</td><td>122–130</td></tr>
+<tr><td>EDM</td><td>124–132</td></tr>
+<tr><td>Ska</td><td>125–175</td></tr>
+<tr><td>Acid</td><td>128–140</td></tr>
+<tr><td>Industrial</td><td>130–150</td></tr>
+<tr><td>Techno</td><td>130–150</td></tr>
+<tr><td>Breakbeat</td><td>130–150</td></tr>
+<tr><td>Trap</td><td>130–150</td></tr>
+<tr><td>Drill</td><td>130–150</td></tr>
+<tr><td>Trance</td><td>135–145</td></tr>
+<tr><td>Dubstep</td><td>138–142</td></tr>
+<tr><td>Goa / Psy</td><td>138–150</td></tr>
+<tr><td>Psytrance</td><td>140–150</td></tr>
+<tr><td>Hard Techno</td><td>145–170</td></tr>
+<tr><td>Asian Dub</td><td>145–172</td></tr>
+<tr><td>Punk</td><td>150–190</td></tr>
+<tr><td>Hardcore</td><td>155–175</td></tr>
+<tr><td>Jungle</td><td>160–172</td></tr>
+<tr><td>Drum &amp; Bass</td><td>170–180</td></tr>
+<tr><td>Gabber</td><td>175–200</td></tr>
+</tbody></table></div>
+<p>El género virtual <code>😴 Sueño</code> hereda el rango de <code>🌌 Ingravidez</code> (48–66) y se queda pegado al suelo; <code>🛰 Órbita</code> tiene rango propio de club, 128–144. <code>🪓 Palimpsesto Hard</code> usa el tramo alto del rango de palimpsesto.</p>
+<h3 id="el-timbre-del-solista-cambia-en-cada-cancion">El timbre del solista cambia en cada canción</h3>
+<p>Ravero no le asigna a cada género un instrumento fijo para la melodía: sortea uno por canción de una paleta curada. Por eso dos temas del mismo género pueden sonar muy distintos sin que haya cambiado nada más — y por eso, si un timbre te gustó, conviene quedarse a escuchar esa canción entera.</p>
+<p>En las paletas conviven dos mundos. Los nombres de instrumento —<code>violin</code>, <code>oud</code>, <code>ney</code>, <code>trumpet</code>, <code>accordion</code>— son <strong>bancos de sonido real</strong>, grabados; los demás —<code>supersaw</code>, <code>acid</code>, <code>pluck</code>, <code>distorted</code>, <code>hoover</code>— son <strong>presets de síntesis</strong>. Un género puede tener los dos en la misma paleta.</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Género</th><th>Paleta del solista</th></tr></thead>
+<tbody>
+<tr><td>Acid</td><td><code>acid</code> <code>lead</code> <code>pluck</code> <code>distorted</code></td></tr>
+<tr><td>Acústico 🎸</td><td><code>guitar-spanish</code> <code>transverse-flute</code> <code>piano-acoustic</code></td></tr>
+<tr><td>Afrobeats</td><td><code>lead</code> <code>pluck</code> <code>organ</code> <code>trumpet</code> <code>sax</code> <code>accordion</code></td></tr>
+<tr><td>Ambient</td><td><code>violin</code> <code>transverse-flute</code> <code>accordion</code> <code>piano-acoustic</code> <code>harp</code> <code>glass</code> <code>kalimba</code> <code>pad</code> <code>darkpad</code> <code>bell</code></td></tr>
+<tr><td>Arabic</td><td><code>oud</code> <code>ney</code> <code>violin</code> <code>accordion</code> <code>qanun</code> <code>dantranh</code> <code>saz</code></td></tr>
+<tr><td>Asian Dub</td><td><code>sitar</code> <code>ney</code> <code>transverse-flute</code></td></tr>
+<tr><td>Atlántica 🍀</td><td><code>violin</code> <code>accordion</code> <code>flute</code> <code>folk-harp</code> <code>bagpipe</code></td></tr>
+<tr><td>Balcánico / Aksak 🎺</td><td><code>clarinet</code> <code>trumpet</code> <code>violin</code> <code>accordion</code> <code>transverse-flute</code> <code>saz</code></td></tr>
+<tr><td>Balkan Beats</td><td><code>violin</code> <code>clarinet</code> <code>trumpet</code> <code>accordion</code> <code>transverse-flute</code> <code>trombone</code></td></tr>
+<tr><td>Bossa Nova</td><td><code>guitar-spanish</code> <code>transverse-flute</code> <code>sax</code> <code>piano-acoustic</code> <code>vibraphone</code></td></tr>
+<tr><td>Breakbeat</td><td><code>rhodes</code> <code>lead</code> <code>pluck</code> <code>acid</code></td></tr>
+<tr><td>Chillout</td><td><code>violin</code> <code>transverse-flute</code> <code>rhodes</code> <code>piano-acoustic</code> <code>harp</code> <code>kalimba</code> <code>glass</code> <code>vibraphone</code></td></tr>
+<tr><td>Dark Ritual</td><td><code>distorted</code> <code>industrial-stab</code> <code>acid</code> <code>hoover</code></td></tr>
+<tr><td>Deep House</td><td><code>rhodes</code> <code>lead</code> <code>organ</code> <code>pluck</code></td></tr>
+<tr><td>Drill</td><td><code>bell</code> <code>pluck</code> <code>lead</code> <code>fm-piano</code></td></tr>
+<tr><td>Drum &amp; Bass</td><td><code>lead</code> <code>rhodes</code> <code>pluck</code> <code>acid</code> <code>distorted</code></td></tr>
+<tr><td>Dubstep</td><td><code>distorted</code> <code>lead</code> <code>pluck</code> <code>acid</code></td></tr>
+<tr><td>EDM</td><td><code>supersaw</code> <code>lead</code> <code>pluck</code> <code>acid</code></td></tr>
+<tr><td>Flamenco</td><td><code>guitar-spanish</code></td></tr>
+<tr><td>Funk</td><td><code>rhodes</code> <code>organ</code> <code>sax</code> <code>trumpet</code> <code>piano-acoustic</code></td></tr>
+<tr><td>Gabber</td><td><code>hoover</code> <code>distorted</code> <code>industrial-stab</code> <code>acid</code></td></tr>
+<tr><td>Goa / Psy</td><td><code>acid</code> <code>supersaw</code> <code>lead</code> <code>pluck</code></td></tr>
+<tr><td>Gypsy Swing</td><td><code>violin</code> <code>clarinet</code> <code>accordion</code> <code>trumpet</code> <code>guitar-spanish</code></td></tr>
+<tr><td>Hard Techno</td><td><code>industrial-stab</code> <code>acid</code> <code>distorted</code> <code>electro-arp</code></td></tr>
+<tr><td>Hardcore</td><td><code>hoover</code> <code>distorted</code> <code>industrial-stab</code> <code>acid</code></td></tr>
+<tr><td>HipHop</td><td><code>rhodes</code> <code>bell</code> <code>pluck</code> <code>organ</code> <code>piano-acoustic</code></td></tr>
+<tr><td>House</td><td><code>rhodes</code> <code>lead</code> <code>organ</code> <code>piano-acoustic</code></td></tr>
+<tr><td>Industrial</td><td><code>distorted</code> <code>industrial-stab</code> <code>acid</code> <code>hoover</code></td></tr>
+<tr><td>Jazz</td><td><code>trumpet</code> <code>sax</code> <code>clarinet</code> <code>transverse-flute</code> <code>piano-acoustic</code></td></tr>
+<tr><td>Jungle</td><td><code>strings-ensemble</code> <code>rhodes</code> <code>organ</code></td></tr>
+<tr><td>Latin</td><td><code>trumpet</code> <code>sax</code> <code>trombone</code> <code>piano-acoustic</code> <code>marimba</code> <code>xylophone</code></td></tr>
+<tr><td>Lo-Fi</td><td><code>piano-acoustic</code> <code>rhodes</code> <code>guitar-spanish</code> <code>vibraphone</code></td></tr>
+<tr><td>Medieval</td><td><code>oud</code> <code>qanun</code> <code>folk-harp</code> <code>flute</code> <code>bagpipe</code> <code>organ</code></td></tr>
+<tr><td>Minimal</td><td><code>pluck</code> <code>lead</code> <code>rhodes</code> <code>acid</code></td></tr>
+<tr><td>Nativo Americano</td><td><code>transverse-flute</code> <code>flute</code></td></tr>
+<tr><td>New Age</td><td><code>harp</code> <code>transverse-flute</code> <code>glass</code> <code>kalimba</code> <code>piano-acoustic</code> <code>bell</code> <code>pad</code></td></tr>
+<tr><td>Orquestal</td><td><code>violin</code> <code>cello</code> <code>trumpet</code> <code>transverse-flute</code> <code>harp</code></td></tr>
+<tr><td>Pop</td><td><code>pluck</code> <code>lead</code> <code>rhodes</code> <code>piano-acoustic</code></td></tr>
+<tr><td>Psytrance</td><td><code>supersaw</code> <code>acid</code> <code>lead</code> <code>pluck</code></td></tr>
+<tr><td>Raggamuffin</td><td><code>organ</code> <code>rhodes</code> <code>guitar-electric</code></td></tr>
+<tr><td>Reggae</td><td><code>organ</code> <code>rhodes</code> <code>trumpet</code> <code>guitar-electric</code></td></tr>
+<tr><td>Reggaeton</td><td><code>trumpet</code> <code>lead</code> <code>pluck</code> <code>piano-acoustic</code> <code>sax</code></td></tr>
+<tr><td>Ska</td><td><code>trumpet</code> <code>sax</code> <code>trombone</code> <code>organ</code></td></tr>
+<tr><td>Soul</td><td><code>sax</code> <code>rhodes</code> <code>organ</code> <code>trumpet</code></td></tr>
+<tr><td>Synthwave</td><td><code>supersaw</code> <code>lead</code> <code>pluck</code></td></tr>
+<tr><td>Tech House</td><td><code>lead</code> <code>pluck</code> <code>rhodes</code> <code>acid</code></td></tr>
+<tr><td>Techno</td><td><code>lead</code> <code>pluck</code> <code>acid</code> <code>distorted</code></td></tr>
+<tr><td>Trance</td><td><code>supersaw</code> <code>lead</code> <code>pluck</code></td></tr>
+<tr><td>Trap</td><td><code>bell</code> <code>pluck</code> <code>lead</code> <code>fm-piano</code></td></tr>
+<tr><td>World</td><td><code>marimba</code> <code>violin</code> <code>accordion</code> <code>kalimba</code> <code>xylophone</code> <code>transverse-flute</code></td></tr>
+<tr><td>🌌 Ingravidez</td><td><code>harp</code> <code>cello</code> <code>kalimba</code> <code>flute</code> <code>vibraphone</code></td></tr>
+<tr><td>🎺 Salsa</td><td><code>trumpet</code> <code>sax</code> <code>transverse-flute</code> <code>piano-acoustic</code> <code>clarinet</code> <code>xylophone</code></td></tr>
+<tr><td>🎻 Clásica</td><td><code>violin</code> <code>cello</code> <code>transverse-flute</code> <code>trumpet</code> <code>harp</code> <code>piano-acoustic</code> <code>xylophone</code></td></tr>
+<tr><td>📜 Palimpsesto</td><td><code>fm-piano</code> <code>vibraphone</code> <code>harp</code> <code>kalimba</code> <code>musicbox</code></td></tr>
+<tr><td>🪷 India</td><td><code>saz</code> <code>transverse-flute</code> <code>violin</code> <code>harmonium</code></td></tr>
+</tbody></table></div>
+<p>Dos avisos para que la tabla no engañe:</p>
+<ul>
+<li>Hay géneros cuya voz de arriba <strong>no es un solista sino un arpegio o un stab</strong>. Ahí el sorteo no se nota, por mucho que la paleta exista: el techno de Berlín no tiene un cantante, y es a propósito.</li>
+<li>La paleta dice qué <strong>puede</strong> salir, no qué sale hoy. Si esperabas la gaita y salió el acordeón, no está roto: espera al siguiente tema.</li>
+</ul>
+<h3 id="como-valorar-una-cancion">Cómo valorar una canción</h3>
+<p>Escucha una canción entera y comprueba:</p>
+<ul>
+<li><strong>Identidad:</strong> los instrumentos y el ritmo pertenecen al género.</li>
+<li><strong>Recorrido:</strong> hay intro, desarrollo, cambio, clímax y cierre con sentido.</li>
+<li><strong>Motivo:</strong> una idea vuelve transformada, no solo repetida.</li>
+<li><strong>Respiración:</strong> los instrumentos se turnan y dejan huecos.</li>
+<li><strong>Afinación:</strong> las notas y las muestras no producen batimentos ni intervalos accidentales.</li>
+<li><strong>Balance:</strong> bajo, batería, solista y ambiente tienen su sitio.</li>
+<li><strong>Variedad:</strong> dos canciones del mismo género no son el mismo arranque en otra tonalidad.</li>
+</ul>
+<p>Para problemas de carga o instrumentos raros, consulta <a href="#samples-instrumentos">Instrumentos y sonidos</a> y <a href="#troubleshooting">Solución de problemas</a>.</p>
+    </section>
+    <section>
+<h2 id="arrangement-pianoroll-clips">Arrangement, Piano Roll y clips</h2>
+<p><code>Arrangement</code> convierte patrones y motores generativos en una estructura de canción. <code>Piano Roll</code> permite corregir notas y frases. Los clips son la unidad práctica para ordenar material.</p>
+<p>Nada de esto hace falta para escuchar: es la capa de edición, para cuando quieres intervenir en lo que compone el AutoDJ.</p>
+<h3 id="arrangement">Arrangement</h3>
+<p>Úsalo para:</p>
+<ul>
+<li>ordenar intro, cuerpo, subida, break, clímax y salida;</li>
+<li>mover clips;</li>
+<li>lanzar secciones;</li>
+<li>revisar la estructura de un vistazo;</li>
+<li>pasar de loop a tema.</li>
+</ul>
+<p>El hub de arrangement tiene transporte, acceso a los paneles clave y una entrada JSON para operaciones técnicas.</p>
+<h3 id="piano-roll">Piano Roll</h3>
+<p>Úsalo para:</p>
+<ul>
+<li>editar notas;</li>
+<li>corregir melodías;</li>
+<li>ajustar duraciones;</li>
+<li>limpiar motivos;</li>
+<li>revisar registros demasiado graves o demasiado agudos.</li>
+</ul>
+<p>Si un género suena con notas que faltan, el piano roll es la forma rápida de distinguir un fallo de composición (no hay notas escritas) de un fallo de instrumento (hay notas y no suenan).</p>
+<h3 id="clips">Clips</h3>
+<p>Un clip puede representar una idea melódica, rítmica o armónica. Buenas prácticas:</p>
+<ul>
+<li>clips cortos para grooves;</li>
+<li>clips medios para motivos;</li>
+<li>clips largos para pads o atmósfera;</li>
+<li>nombres claros si vas a exportar o congelar;</li>
+<li>no depender de un único loop para todo el tema.</li>
+</ul>
+<h3 id="freeze-bounce">Freeze/Bounce</h3>
+<p><code>Freeze/Bounce</code> fija el audio de una pista que ya funciona. Reduce carga de CPU y evita que los cambios generativos posteriores destruyan una toma buena.</p>
+<p>Úsalo antes de:</p>
+<ul>
+<li>pruebas pesadas;</li>
+<li>exportar;</li>
+<li>cambiar de sampler;</li>
+<li>sesiones largas;</li>
+<li>comparar A/B.</li>
+</ul>
+<h3 id="entrada-json">Entrada JSON</h3>
+<p>La entrada JSON es una utilidad técnica para insertar o corregir datos del arrangement a mano. Guarda un snapshot antes si la sesión te importa: no hay red debajo.</p>
+    </section>
+    <section>
+<h2 id="master-mezcla-calidad">Máster, mezcla y calidad</h2>
+<p>El panel <code>Master FX</code> concentra la mezcla global, los buses, la recuperación, las escenas y el rendimiento. Es el sitio correcto cuando la app suena demasiado fuerte, enterrada, desequilibrada o inestable.</p>
+<h3 id="los-buses">Los buses</h3>
+<p>Toda la música pasa por dos buses antes del máster:</p>
+<ul>
+<li><strong>Drums</strong>: bombo, caja, hi-hat y palmas.</li>
+<li><strong>Music</strong>: bajo, armonía, leads, pads, instrumentos y capas tonales.</li>
+<li><strong>Master</strong>: la salida final, donde están el EQ global, el compresor y el limitador.</li>
+</ul>
+<p>Cuidado con una trampa al auditar: <strong>no todo lo que suena es una pista del mezclador</strong>. Algunos géneros atmosféricos levantan capas de ambiente con ruta propia, así que puedes tener todos los faders abajo y seguir oyendo algo. Si quieres aislar de verdad, apaga la fuente, no el fader.</p>
+<h3 id="controles-criticos">Controles críticos</h3>
+<ul>
+<li><strong>Volumen máster</strong>: el nivel global.</li>
+<li><strong>Compresión</strong>: pegada y control dinámico.</li>
+<li><strong>Sidechain</strong>: la relación entre bombo, bajo y música.</li>
+<li><strong>EQ global</strong>: el color general.</li>
+<li><strong>Techo / limitador</strong>: protección contra saturación.</li>
+<li><strong>Pánico</strong> (<code>Shift+P</code>): corta el sonido residual de golpe.</li>
+<li><strong>Snapshots</strong>: puntos de recuperación.</li>
+</ul>
+<h3 id="calidad-sonora">Calidad sonora</h3>
+<p>El botón 🎧 <code>Calidad sonora</code> abre el auditor del máster y el comparador A/B. Sirve para:</p>
+<ul>
+<li>detectar saturación o exceso de nivel;</li>
+<li>comparar dos estados;</li>
+<li>revisar la energía por bandas;</li>
+<li>descubrir si una capa está enterrada o atronando;</li>
+<li>comprobar que un arreglo respira.</li>
+</ul>
+<p>No sustituye a la escucha. Es una sonda, no un juez absoluto.</p>
+<h3 id="problemas-frecuentes">Problemas frecuentes</h3>
+<ul>
+<li><strong>El bajo atruena</strong>: baja el sub o el bajo, y revisa el sidechain y la ganancia de compensación.</li>
+<li><strong>Los pads quedan enterrados</strong>: reduce el cuerpo del bajo o sube los medios del bus musical.</li>
+<li><strong>El lead molesta</strong>: baja brillo, presencia o rango agudo.</li>
+<li><strong>El máster suena aplastado</strong>: reduce compresión, saturación o ganancia de compensación.</li>
+<li><strong>Queda audio residual al parar</strong>: usa <code>Panic</code> y revisa drones, reverbs largas y capas de ambiente.</li>
+</ul>
+<h3 id="flujo-recomendado">Flujo recomendado</h3>
+<ol>
+<li>Ajusta volúmenes sin compresión extrema.</li>
+<li>Deja margen antes del limitador.</li>
+<li>Escucha entre 30 y 60 segundos, no solo el primer compás.</li>
+<li>Compara con <code>Calidad sonora</code>.</li>
+<li>Guarda un snapshot cuando el estado sea bueno.</li>
+</ol>
+    </section>
+    <section>
+<h2 id="herramientas-utilidades-menus">Herramientas, utilidades y menús</h2>
+<p>Esta página es el mapa operativo de la app: qué hay en cada menú, qué hace el centro de control y qué partes son de uso diario, de directo, de estudio o de mantenimiento.</p>
+<p>Si solo quieres escuchar música, no necesitas nada de aquí: te basta con <code>Play</code>, <code>Auto DJ</code> y el selector de género.</p>
+<h3 id="barra-superior">Barra superior</h3>
+<p><strong>Sesión:</strong></p>
+<ul>
+<li><code>Play</code>: arranca la reproducción global.</li>
+<li><code>Stop</code>: detiene el transporte y las colas principales.</li>
+<li><code>Auto DJ</code>: activa o desactiva la generación automática por género.</li>
+<li>Deshacer / rehacer: <code>Ctrl+Z</code> y <code>Ctrl+Y</code>.</li>
+<li><strong>BPM</strong>: tempo de la sesión. Con el AutoDJ activo, cada género impone el suyo salvo que actives el bloqueo de BPM.</li>
+<li><strong>Volumen máster</strong>.</li>
+</ul>
+<p><strong>Sistema:</strong></p>
+<ul>
+<li><code>Tutorial</code>: recorrido guiado paso a paso por la interfaz.</li>
+<li><code>Manual</code>: esta guía.</li>
+<li><code>Instalar</code>: instala la app (PWA). Solo aparece si el navegador lo admite.</li>
+<li>🎧 <code>Calidad sonora</code>: auditor del máster y comparador A/B.</li>
+<li>🎵 <code>Canciones</code>: biblioteca de canciones guardadas. Ver <a href="#guardar-compartir">Guardar y compartir</a>.</li>
+<li>❤ Donar: apoyar el proyecto.</li>
+<li><strong>Audio: …</strong>: indicador de salud del audio; al pulsarlo abre Rendimiento.</li>
+<li><code>Dev</code>: controles técnicos ocultos. Solo con el modo desarrollo activo.</li>
+</ul>
+<h3 id="centro-de-control">Centro de control</h3>
+<p>El botón <code>Centro de control</code> abre el panel operativo grande, con buscador de acciones, resumen de escena y las secciones que siguen.</p>
+<h4 id="escena">Escena</h4>
+<p><strong>Perfiles</strong> — el contexto general, antes de tocar nada fino:</p>
+<ul>
+<li><code>Directo</code>: latencia baja y CPU moderado.</li>
+<li><code>Directo Pro</code>: directo con más efectos y visuales.</li>
+<li><code>Estudio</code>: máxima calidad; más efectos y más latencia.</li>
+<li><code>Móvil</code>: bajo consumo.</li>
+</ul>
+<p><strong>Escenas rápidas:</strong></p>
+<ul>
+<li><code>Directo mínimo</code>: reduce la superficie visible para actuar.</li>
+<li><code>Foco estudio</code>: concentra la app en producción y mezcla.</li>
+<li><code>Diseño sonoro</code>: expone las herramientas de timbre, laboratorio y modulación.</li>
+</ul>
+<h4 id="vista-y-ui">Vista y UI</h4>
+<ul>
+<li><code>Completa</code> / <code>Compacta</code> / <code>Solo Steps</code>: cuánta interfaz se ve.</li>
+<li><code>Crear</code> / <code>Configurar</code> / <code>Mixto</code>: el flujo de trabajo.</li>
+<li><code>Producción</code> / <code>Directo</code> / <code>Edición</code>: el modo del espacio de trabajo.</li>
+<li><code>Modo Pro</code>: aumenta el detalle de los controles.</li>
+<li><code>UI</code>: Esencial, Avanzado (por defecto) o Pro.</li>
+<li><code>Ayuda visible</code> y <code>Tips</code> (Básica / Pro): tooltips y su nivel de detalle.</li>
+<li><code>Idioma</code>: Español, English o Euskara.</li>
+<li><code>Enfoque guiado</code>: reduce el ruido visual.</li>
+<li><code>Ayuda al pasar</code> y <code>Hover</code> (Suave / Media / Fuerte / Max): asistencia al pasar el ratón.</li>
+<li><code>Contraste alto</code> y <code>Tema</code> (Default / Hi-Contrast / Studio Dim): accesibilidad y lectura.</li>
+</ul>
+<h4 id="sesion-y-edicion">Sesión y edición</h4>
+<ul>
+<li><code>Compás</code>: 4/4, 3/4, 2/4, 5/4, 6/4, 7/4, 6/8, 9/8, 12/8, 7/8, 5/8 y 11/8.</li>
+<li><code>Snap</code>: fija la edición a la rejilla. Con <code>Alt</code> se salta temporalmente.</li>
+<li><strong>Valor de snap</strong>: 1 compás, 1/2, 1/4, 1/8, 1/16, 1/32, tresillos (T) y valores con puntillo (D).</li>
+<li><code>Ir a MIDI</code>: salta al panel de mapeos, reloj y MIDI Learn.</li>
+</ul>
+<h4 id="navegacion-y-paneles">Navegación y paneles</h4>
+<ul>
+<li><code>Ir a Master</code>, <code>Ir a Rendimiento</code>, <code>Ir a Instrumento</code>, <code>Ir a Lab</code>.</li>
+<li><code>Master visible</code>, <code>Instrumento visible</code>, <code>Lab visible</code>: ocultan o muestran los bloques grandes.</li>
+</ul>
+<h4 id="rendimiento">Rendimiento</h4>
+<ul>
+<li><code>Monitor</code>: panel de rendimiento.</li>
+<li><code>HUD</code>: superposición rápida de estado.</li>
+<li><code>Auto-Ajuste</code>: deja que la app ajuste la carga según la presión del sistema.</li>
+<li><code>Calidad</code> / <code>CPU</code>: prioriza el audio o alivia equipos justos.</li>
+<li><code>Recalibrar Audio</code>: reevalúa latencia y sincronía.</li>
+<li><code>Guardia Visual</code>: limita los visuales si están afectando al audio.</li>
+<li><code>Auto Snapshot</code>: protege el estado antes de acciones arriesgadas.</li>
+<li><code>Sesión Larga</code>: favorece la estabilidad sostenida.</li>
+<li><code>Perfil Perf</code>: Ultra, Balanced o Eco.</li>
+<li><code>Modo Audio</code>: Auto, Live, Studio o Eco.</li>
+</ul>
+<h4 id="layout">Layout</h4>
+<ul>
+<li><code>Reset Layout</code>: devuelve la distribución base.</li>
+<li><code>Layout Slot L1/L2/L3</code>: tres huecos de guardado visual.</li>
+<li><code>Guardar Inicio</code> / <code>Aplicar Inicio</code>: define con qué escena visual arranca la app.</li>
+<li><code>Save Layout</code>, <code>Load Layout</code>, <code>Clear Layout</code>.</li>
+</ul>
+<h4 id="integridad-y-reparacion">Integridad y reparación</h4>
+<p>Esta sección es de mantenimiento: no cambia nada estético, sanea el estado interno.</p>
+<ul>
+<li><code>Run All Safe Repairs</code>: ejecuta todas las reparaciones seguras.</li>
+<li><code>Export Snapshot</code>: exporta un diagnóstico del estado crítico.</li>
+<li><code>Arrangement Diagnose/Repair</code>: clips inválidos, índices y caché.</li>
+<li><code>MIDI Diagnose/Repair</code>: referencias rotas, huérfanos y clips regenerables.</li>
+<li><code>Pattern Bank Diag/Repair</code>: banco de patrones roto o desalineado.</li>
+<li><code>Pattern Workspace Diag/Repair</code>: estado visual de los patrones frente al banco.</li>
+<li><code>Routing Inspect/Repair</code>: buses, envíos y almacenamiento de rutas.</li>
+<li><code>Compact</code> y <code>Clear Log</code>: vista compacta y limpieza del registro.</li>
+</ul>
+<p>Antes de dar por roto algo musical, si ves comportamiento raro de clips, patrones o rutas, pasa el diagnóstico específico y exporta el snapshot.</p>
+<h3 id="herramientas-avanzadas">Herramientas avanzadas</h3>
+<p>Abren paneles especializados:</p>
+<ul>
+<li><code>Comping</code>: gestión de tomas y carriles.</li>
+<li><code>Step Seq Pro</code>: secuenciación avanzada, swing y patrones euclidianos.</li>
+<li><code>Score Editor</code>: edición por notación.</li>
+<li><code>Spectral</code>: edición espectral.</li>
+<li><code>Spatial 3D</code>: posicionamiento espacial.</li>
+<li><code>Drum Kit</code>: diseño de kits.</li>
+<li><code>Modular</code>: enrutamiento modular.</li>
+<li><code>Video Sync</code>: sincronización con vídeo.</li>
+<li><code>Tempo Detect</code>: detección de tempo.</li>
+<li><code>Freeze/Bounce</code>: congelar pistas o exportar audio.</li>
+<li><code>Samples</code>: explorador de samples.</li>
+<li><code>Session</code>: clips lanzables.</li>
+<li><code>Templates</code>: plantillas de proyecto.</li>
+<li><code>Stem AI</code>: separación de stems.</li>
+</ul>
+<p>Algunas de estas herramientas son superficie de estudio o de prototipo. Para trabajo estable, prioriza <code>Auto DJ</code>, <code>Arrangement</code>, <code>Mixer</code>, <code>Master FX</code>, <code>Samples</code> y <code>Freeze/Bounce</code>.</p>
+<h3 id="paneles-del-espacio-de-trabajo-2">Paneles del espacio de trabajo</h3>
+<ul>
+<li><code>Gestor de Pistas</code>: pistas, pasos, mute/solo, patrones y variaciones.</li>
+<li><code>Master FX</code>: buses, mezcla global, sidechain, rendimiento y recuperación.</li>
+<li><code>Auto DJ</code>: género, intención, arreglo, evolución y depuración del motor generativo.</li>
+<li><code>Live Control</code>: control externo, medición, diagnóstico, escenas rápidas y atajos.</li>
+<li><code>Guia de Estilos</code>: guías, objetivos, examen y aplicación de estilo.</li>
+<li><code>Instrumento</code>: síntesis, sampler de micrófono, teclado y clip.</li>
+<li><code>Theremin</code>: superficie expresiva continua.</li>
+<li><code>Sierra Musical</code>: instrumento expresivo friccionado.</li>
+<li><code>Visualizador</code>: escena reactiva, medios y pantalla completa.</li>
+<li><code>Markov</code>: generación probabilística de patrones.</li>
+<li><code>Lab Sonico</code>: mapeos abstractos, drone y exploración tímbrica.</li>
+<li><code>MIDI</code>: mapeos, reloj, learn y control externo.</li>
+<li><code>Armonia</code>: acordes, escala, teoría y ayudas armónicas.</li>
+<li><code>AI Agent</code> / <code>AI Chat</code>: asistencia creativa y técnica dentro de la sesión.</li>
+<li><code>Freeverb</code>, <code>Automatizacion</code>, <code>Metering</code>, <code>Multiband</code>: efectos, automatización y medición.</li>
+<li><code>Export</code>, <code>Pro MIDI</code>, <code>Arrangement</code>, <code>Piano Roll</code>, <code>Recording</code>, <code>Loops</code>: producción y salida.</li>
+<li><code>Smart Instrument</code>, <code>Drummer AI</code>, <code>Amp</code>, <code>Pedalboard</code>: instrumentos y procesamiento especializado.</li>
+</ul>
+<h3 id="menus-de-flujo">Menús de flujo</h3>
+<ul>
+<li><code>Mezcla</code>: mixer, pistas y máster.</li>
+<li><code>Crear</code>: arrangement, piano roll y AutoDJ.</li>
+<li><code>Sonido</code>: instrumento, theremin, sierra, laboratorio y visuales.</li>
+<li><code>Directo</code>: MIDI, rendimiento, exportación, medición y utilidades.</li>
+</ul>
+<p>La regla práctica: si quieres <strong>escuchar</strong> música, entra por <code>Crear</code> y <code>Auto DJ</code>; si quieres <strong>corregir</strong> el sonido, por <code>Mezcla</code> y <code>Calidad sonora</code>; si algo <strong>no responde</strong>, por <code>Centro de control</code> &gt; <code>Integridad</code>.</p>
+<h3 id="atajos-de-teclado">Atajos de teclado</h3>
+<p>Los básicos:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td><code>Space</code></td><td>Play / Stop</td></tr>
+<tr><td><code>Ctrl/Cmd+Z</code></td><td>Deshacer</td></tr>
+<tr><td><code>Ctrl/Cmd+Y</code> o <code>Ctrl+Shift+Z</code></td><td>Rehacer</td></tr>
+<tr><td><code>Shift+P</code></td><td>Pánico: corta el sonido residual</td></tr>
+<tr><td><code>1</code> … <code>5</code></td><td>Silencia bombo, caja, hi-hat, bajo y palmas</td></tr>
+<tr><td><code>Esc</code></td><td>Suelta las notas del teclado que se hayan quedado enganchadas</td></tr>
+</tbody></table></div>
+<p>Escenas y macros:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td><code>Shift+A</code> / <code>Shift+B</code> / <code>Shift+C</code></td><td>Cargar escena A, B o C</td></tr>
+<tr><td><code>Shift+V</code> / <code>Shift+N</code></td><td>Cargar macro A o B</td></tr>
+<tr><td><code>Shift+Q</code> / <code>Shift+W</code></td><td>Armar macro / reproducir macro</td></tr>
+<tr><td><code>Shift+Z</code> / <code>Shift+X</code></td><td>Macro humanizar / invertir</td></tr>
+<tr><td><code>Shift+T</code></td><td>Grabación</td></tr>
+</tbody></table></div>
+<p>Patrones y generación:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td><code>Shift+F</code></td><td>Cambia la forma de canción del AutoDJ</td></tr>
+<tr><td><code>Shift+M</code></td><td>Mutar patrones</td></tr>
+<tr><td><code>Shift+R</code></td><td>Reiniciar patrones</td></tr>
+<tr><td><code>Shift+E</code></td><td>Activar o desactivar la evolución</td></tr>
+<tr><td><code>Shift+G</code></td><td>Siguiente guía de estilo</td></tr>
+<tr><td><code>Shift+D</code></td><td>Aplicar drone ritual</td></tr>
+<tr><td><code>Shift+L</code> / <code>Shift+H</code></td><td>Latch del reactor / golpe del reactor</td></tr>
+</tbody></table></div>
+<p>Navegación:</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Atajo</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td><code>Alt+1</code> … <code>Alt+6</code></td><td>Enfocar Mixer, Master, Instrumento, Lab, Theremin, Visualizador</td></tr>
+<tr><td><code>Alt+D</code></td><td>Mostrar u ocultar el centro de control</td></tr>
+<tr><td><code>Alt+P</code></td><td>Sacar el panel enfocado a una ventana aparte</td></tr>
+<tr><td><code>Alt+Shift+↑</code> / <code>Alt+Shift+↓</code></td><td>Desplegar o plegar las secciones del panel enfocado</td></tr>
+<tr><td><code>Shift+O</code> / <code>Shift+I</code></td><td>Theremin: activar / pantalla completa</td></tr>
+<tr><td><code>Shift+U</code></td><td>Visualizador a pantalla completa</td></tr>
+<tr><td><code>Ctrl+Shift+D</code></td><td>Modo depuración</td></tr>
+</tbody></table></div>
+<p>Cuando tocas con el teclado del ordenador, las teclas de nota tienen prioridad sobre los atajos, y <code>Z</code> y <code>X</code> bajan y suben la octava (con el mapa clásico).</p>
+<p>Todos estos atajos son <strong>editables</strong> en <code>Live Control</code> &gt; <code>Atajos y ayuda</code>: se captura una tecla, se asigna a una acción, y el perfil se puede exportar e importar.</p>
+    </section>
+    <section>
+<h2 id="samples-instrumentos">Instrumentos y sonidos</h2>
+<p>Ravero mezcla dos mundos: <strong>instrumentos sintetizados</strong>, que genera el propio motor, e <strong>instrumentos reales</strong>, que son grabaciones de instrumentos de verdad tocados nota a nota.</p>
+<h3 id="instrumentos-reales">Instrumentos reales</h3>
+<p>Un violín, un oud, una trompeta o un piano real no son un sintetizador imitando: son cientos de grabaciones, una por nota y por intensidad de ataque. Por eso una nota suave suena distinta de una fuerte, como en el instrumento auténtico.</p>
+<p>Cada género elige los suyos. El flamenco pide guitarra española, el celta un fiddle, la salsa una sección de metales.</p>
+<h4 id="que-generos-se-tocan-como-una-banda-de-verdad">Qué géneros se tocan como una banda de verdad</h4>
+<p>Dieciséis géneros no se generan como un secuenciador con pistas sueltas, sino como una <strong>banda real</strong>: rock, hard rock, punk, metal, grunge, funk rock, funk, blues, jazz, soul, pop, reggae, ska, salsa, latin y bossa nova. Ahí los instrumentos son grabaciones, las entradas y silencios se reparten como se los repartirían unos músicos, y el arreglo cambia de sección a sección en vez de repetir el mismo bloque.</p>
+<p>Es también el motivo de que estos géneros tarden más en arrancar la primera vez y de que en el móvil se noten más: hay que cargar los bancos antes de que suene la primera nota.</p>
+<h4 id="reales-sintetizados-o-los-dos">Reales, sintetizados, o los dos</h4>
+<p>No es una división por género sino por <strong>pista</strong>. Un mismo tema puede llevar el bajo y la batería sintetizados y el solista grabado — y el catálogo lo enseña: en la paleta del solista de cada género conviven nombres de instrumento (<code>violin</code>, <code>oud</code>, <code>trumpet</code>, <code>accordion</code>: bancos reales) con presets de síntesis (<code>supersaw</code>, <code>acid</code>, <code>pluck</code>, <code>distorted</code>). Ver <a href="#catalogo-generos">El timbre del solista cambia en cada canción</a>.</p>
+<p>Los géneros electrónicos son casi todo síntesis por diseño, los del mundo y los acústicos casi todo grabación, y los híbridos —asian dub, balkan beats, gypsy swing— llevan las dos cosas a la vez a propósito: esa mezcla <em>es</em> el género.</p>
+<h3 id="por-que-a-veces-tarda">Por qué a veces tarda</h3>
+<p>Esas grabaciones pesan. Al entrar en un género nuevo, Ravero carga sus instrumentos en segundo plano y da prioridad a lo que sostiene la música: primero el bajo y la base, después los detalles.</p>
+<p>Durante esos segundos puedes notar que un instrumento suena más pobre o no aparece. Se resuelve solo en cuanto termina la carga. Si tienes conexión lenta, dale una canción entera antes de juzgar el timbre.</p>
+<h3 id="elegir-el-sonido">Elegir el sonido</h3>
+<ul>
+<li>En el panel <strong>Instrumento</strong> puedes tocar tú con el teclado del ordenador o con un teclado MIDI.</li>
+<li>Los <strong>presets</strong> cambian el carácter completo del sonido.</li>
+<li>El <strong>sampler de micrófono</strong> graba lo que capte tu micro y lo convierte en instrumento tocable.</li>
+<li><strong>Theremin</strong> y <strong>Sierra Musical</strong> se tocan con el ratón o la webcam, con glissando continuo.</li>
+</ul>
+<h3 id="instrumentos-y-generos">Instrumentos y géneros</h3>
+<p>No todos los instrumentos encajan en todos los géneros, y Ravero lo tiene en cuenta: no pondrá una guitarra flamenca en un techno ni un supersaw en un cuarteto de cuerda. Si quieres esas mezclas, hazlas a mano desde el panel de instrumento: ahí mandas tú.</p>
+<h3 id="si-un-instrumento-suena-mal">Si un instrumento suena mal</h3>
+<ul>
+<li>Espera a que termine de cargar, sobre todo tras cambiar de género.</li>
+<li>Comprueba que no esté en un registro extremo: muy grave o muy agudo, cualquier banco real pierde calidad.</li>
+<li>Si sigue sonando desafinado o metálico pasada una canción entera, es un fallo real. Anota el género y el instrumento.</li>
+</ul>
+    </section>
+    <section>
+<h2 id="guardar-compartir">Guardar y compartir</h2>
+<p>El AutoDJ no se repite: cuando termina una canción, escribe otra. Si una te gusta, guárdala antes de que se vaya.</p>
+<h3 id="la-biblioteca-de-canciones">La biblioteca de canciones</h3>
+<p>El botón 🎵 de la barra superior abre <strong>Canciones</strong>. Desde ahí:</p>
+<ul>
+<li><strong><code>Guardar la actual</code></strong>: guarda la canción que está sonando. Si dejas el nombre vacío, usa el género y la fecha.</li>
+<li><strong><code>WAV</code></strong>: renderiza a audio lo que hay cargado en ese momento.</li>
+<li><strong><code>Importar</code></strong>: carga una canción desde un archivo <code>.json</code>.</li>
+<li>En cada fila: ⭐ marcarla como favorita, cargarla, descargarla como <code>.json</code> o borrarla.</li>
+</ul>
+<p>Lo que se guarda es la canción <strong>materializada</strong>: los clips, las notas y la mezcla. No es una semilla que se vuelva a generar, así que suena igual cada vez que la cargues.</p>
+<blockquote>Al cargar una canción, el AutoDJ se apaga. Es a propósito: si siguiera encendido,</blockquote>
+<blockquote>reescribiría encima en pocos compases. Vuelve a activarlo cuando quieras que evolucione</blockquote>
+<blockquote>desde ahí.</blockquote>
+<p>Las canciones viven en tu navegador (IndexedDB), no en un servidor. Si borras los datos del sitio, se van con ellos: descarga el <code>.json</code> de lo que no quieras perder.</p>
+<h3 id="comparar-dos-versiones">Comparar dos versiones</h3>
+<p>Guarda una canción, cambia lo que quieras, guárdala otra vez y compáralas con el panel 🎧 <code>Calidad sonora</code>, que tiene comparador A/B. Es la forma honesta de saber si un cambio ha mejorado algo o solo lo ha hecho más fuerte.</p>
+<h3 id="exportar-audio">Exportar audio</h3>
+<ul>
+<li><strong><code>WAV</code></strong> desde la biblioteca: la salida rápida de lo que está cargado.</li>
+<li><strong><code>Freeze/Bounce</code></strong>: congela pistas concretas. Útil para cerrar una parte que ya funciona, y de paso alivia la CPU.</li>
+<li><strong><code>Export</code></strong>: el panel de salida final, con más opciones.</li>
+</ul>
+<p>Antes de exportar, pasa por <code>Master FX</code> y deja margen antes del limitador: ver <a href="#master-mezcla-calidad">Máster, mezcla y calidad</a>.</p>
+<h3 id="snapshots">Snapshots</h3>
+<p>Los snapshots son puntos de recuperación del <strong>estado de la sesión</strong>, no canciones. Están en <code>Master FX</code> y en <code>Centro de control</code> &gt; <code>Integridad</code>. Guarda uno antes de cualquier cambio destructivo, y activa <code>Auto Snapshot</code> si vas a tocar en directo.</p>
+<h3 id="instalar-la-app">Instalar la app</h3>
+<p>Si el navegador lo admite, aparece el botón <code>Instalar</code> en la barra superior: deja Ravero como una aplicación, con su icono y sin barra de direcciones. Sigue siendo la misma app y tus canciones guardadas siguen ahí.</p>
+    </section>
+    <section>
+<h2 id="sesiones">Sesiones: guardar, retomar, pinchar y llevar el timón</h2>
+<p>Cada sesión de Ravero es única, y es tuya: lo que haces mientras suena (saltar, subir la energía, mover el timón, marcar emociones, mezclar con otro género) se apunta. Por eso una sesión se puede <strong>volver a oír</strong>, <strong>retomar</strong> donde la dejaste o <strong>llevar a otro sitio</strong> y pincharla allí.</p>
+<p>Todo está en la portada de Ravero, en dos cajones: <strong>🧭 TIMÓN</strong> y <strong>🗂️ SESIONES</strong>. El mando del móvil hace lo mismo y más cómodo, pero no hace falta.</p>
+<h3 id="el-timon">El timón</h3>
+<p>Cinco ejes que inclinan la música <strong>sin cambiar de género</strong>: cada estilo sigue sonando a sí mismo, pero a tu manera. Se nota en lo que viene (la canción siguiente, la sección siguiente), no de golpe.</p>
+<div class="tabla-envoltorio"><table>
+<thead><tr><th>Eje</th><th>Qué cambia</th></tr></thead>
+<tbody>
+<tr><td><strong>luminoso ↔ oscuro</strong></td><td>qué emociones salen: alegría, amor o esperanza hacia un lado; tristeza, furia o nostalgia hacia el otro</td></tr>
+<tr><td><strong>tranquilo ↔ a tope</strong></td><td>la energía (es el mismo deslizador de energía de siempre)</td></tr>
+<tr><td><strong>desnudo ↔ lleno</strong></td><td>cuánta gente suena en cada sección: una capa menos o una más</td></tr>
+<tr><td><strong>máquina ↔ orgánico</strong></td><td>hacia qué géneros rota el AutoDJ: club y electrónica, o banda, acústico y mundo</td></tr>
+<tr><td><strong>de siempre ↔ sorpréndeme</strong></td><td>con sorpresa alta, a veces salta a un género lejano en vez de a un vecino</td></tr>
+</tbody></table></div>
+<p>Debajo están las <strong>emociones de la sesión</strong>. Si marcas una o varias, la sesión rota solo entre esas. Si no marcas ninguna, cada género elige la suya, inclinada por el eje luminoso ↔ oscuro.</p>
+<p>También se le puede <strong>decir</strong>: «más oscuro», «más lleno», «más desnudo», «más orgánico», «más electrónico», «sorpréndeme», «más de lo mismo».</p>
+<p><strong>Ravero también aprende lo que te gusta sin que se lo digas.</strong> Saltar una canción en los primeros compases cuenta como un «no», y dejarla sonar entera, como un «sí» suave. Con eso, las caras y los géneros que saltas salen menos, y los que dejas sonar, más. Los 👍 y 👎 cuentan más.</p>
+<h3 id="sesiones">Sesiones</h3>
+<p>En el cajón <strong>🗂️ SESIONES</strong>:</p>
+<ul>
+<li><strong>Esta sesión.</strong> Ponle nombre y dale a <strong>💾 Guardar</strong>. Puedes copiar su <strong>🔗 Enlace</strong>, sacar un <strong>▦ QR</strong> o bajarte el <strong>⬇️ Archivo</strong> <code>.ravero</code>.</li>
+<li><strong>↩ Retomar la última.</strong> Abre la sesión de la última vez en la canción donde la dejaste, con tu timón, tu energía y tus emociones, y sigue apuntando en la misma sesión. Se retoma por canción, no a mitad de compás: entrar a mitad de un drop no suena bien.</li>
+<li><strong>Preestablecidas.</strong> Sesiones con nombre y recorrido: <em>Domingo lento</em>, <em>Nave industrial</em>, <em>Atardecer en la playa</em>, <em>Cena con amigos</em>, <em>Viaje por el mundo</em>, <em>Noche de club</em> y *Para dormir*. Cada una tiene tramos (cuántos minutos, entre qué géneros, con qué energía y emociones), y en el último tramo puede parar sola.</li>
+<li><strong>Mis sesiones.</strong> Las que guardaste. <strong>▶ Oír</strong> la pone desde el principio, como sonó; <strong>↩ Retomar</strong> sigue donde acabó.</li>
+</ul>
+<h4 id="volver-a-oir-una-sesion-y-tomar-el-mando">Volver a oír una sesión y tomar el mando</h4>
+<p>Al darle a <strong>▶ Oír</strong>, la sesión suena como fue: las mismas canciones, y tus gestos en el mismo sitio. <strong>En cuanto toques algo</strong> (un botón, el timón, la energía) <strong>tomas el mando</strong>: desde ahí sigues tú, y lo que hagas queda como <strong>tu versión</strong>. La original no se toca.</p>
+<h4 id="pinchar-tu-sesion-en-otro-sitio">Pinchar tu sesión en otro sitio</h4>
+<ol>
+<li>En casa, guarda la sesión o elige una preestablecida.</li>
+<li>Saca su <strong>▦ QR</strong>, o copia el <strong>🔗 Enlace</strong>.</li>
+<li>En el ordenador del sitio, abre el enlace (o apunta la cámara al QR). Suena lo mismo que en casa.</li>
+<li>Llévala con el mando: lo que desvíes queda como versión nueva («… · mi versión»).</li>
+</ol>
+<p>El enlace lleva la sesión <strong>dentro</strong>, comprimida: no hace falta subir nada a ningún servidor. Una sesión con muchísimos gestos puede no caber en un QR; entonces, el archivo <code>.ravero</code>.</p>
+<blockquote><strong>Igual de verdad.</strong> La misma sesión toma las mismas decisiones en cualquier aparato: canciones,</blockquote>
+<blockquote>caras, formas, acordes y notas. Dos excepciones. Un aparato muy justo de potencia compone un compás</blockquote>
+<blockquote>de cada dos, así que esa canción se desvía en ese aparato. Y la primera canción de una sesión</blockquote>
+<blockquote>normal arranca de lo que había en el estudio, así que puede no repetirse igual; las sesiones</blockquote>
+<blockquote>abiertas por enlace, QR o preestablecidas empiezan limpias y se repiten igual desde el principio.</blockquote>
+<blockquote>Al abrir una sesión, tu timón y tus gustos guardados no cuentan: esa sesión trae los suyos.</blockquote>
+<h3 id="con-el-mando">Con el mando</h3>
+<ul>
+<li>En <strong>Directo</strong>, la tarjeta <strong>🧭 Timón</strong> tiene los cinco ejes y las emociones. La pueden usar el máster y los ayudantes.</li>
+<li>En <strong>Votar</strong>, los invitados tienen <strong>🙌 Empuja la sesión</strong>: cada uno tira de un eje hacia un lado. Pesa poco y se apaga solo en un minuto más o menos, así que la sala colorea la sesión, pero no se la lleva. Una barrita enseña hacia dónde tira la sala. El máster decide qué ejes deja empujar.</li>
+<li>Lo que hace cada uno queda apuntado en la sesión, con su apodo.</li>
+</ul>
+<h3 id="donde-se-guarda">Dónde se guarda</h3>
+<p>Todo vive en tu navegador: la sesión en curso, la anterior, tus sesiones (hasta 60), tu timón y lo aprendido de tus gustos. Si borras los datos del sitio, se van con ellos. Bájate el archivo <code>.ravero</code> de lo que no quieras perder.</p>
+    </section>
+    <section>
+<h2 id="troubleshooting">Solución de problemas</h2>
+<p>Casos frecuentes, del más común al más raro. Casi todos se resuelven sin tocar nada técnico.</p>
+<h3 id="no-suena-nada">No suena nada</h3>
+<ol>
+<li>¿Está pulsado <strong>Play</strong>? El navegador bloquea el audio hasta que interactúas con la página.</li>
+<li>¿Hay alguna pista en <strong>Solo</strong>? Entonces todo lo demás está silenciado.</li>
+<li>Revisa el <strong>volumen general</strong> en el panel Master y el volumen del sistema.</li>
+<li>Si acabas de cambiar de género, puede estar en la intro. Dale unos compases.</li>
+<li>Si nada de lo anterior funciona, pulsa <strong>Pánico</strong> y vuelve a dar a Play: reinicia el motor de audio.</li>
+</ol>
+<h3 id="una-pista-concreta-esta-muda">Una pista concreta está muda</h3>
+<ul>
+<li>Comprueba su <strong>Mute</strong> y el <strong>Solo</strong> de las demás.</li>
+<li>Puede ser una sección donde ese instrumento no toca: un lead calla en el break a propósito.</li>
+<li>Algunos géneros no usan todas las pistas. Sueño no lleva batería; ambient apenas lleva bajo.</li>
+</ul>
+<h3 id="el-sonido-se-corta-o-entrecorta">El sonido se corta o entrecorta</h3>
+<p>Suele ser falta de potencia del equipo, sobre todo con muchas pestañas abiertas.</p>
+<ul>
+<li>Cierra otras pestañas pesadas.</li>
+<li>Cierra el <strong>Visualizer</strong> o baja la calidad visual.</li>
+<li>En móvil, acepta el modo de bajo consumo si aparece el aviso.</li>
+</ul>
+<h3 id="va-lento-en-el-movil">Va lento en el móvil</h3>
+<p>Ravero funciona en móvil, pero es exigente. Cierra apps en segundo plano, evita el visualizador y no abras varios paneles a la vez. Si el teléfono se calienta, la app reduce carga por su cuenta.</p>
+<h3 id="sueno-no-tiene-ritmo">Sueño no tiene ritmo</h3>
+<p>Es correcto: sueño busca profundidad y ausencia de picos, no beat. Si quieres pulso, cualquier género electrónico o de banda te lo dará.</p>
+<h3 id="arabe-empieza-casi-en-silencio">Árabe empieza casi en silencio</h3>
+<p>Puede estar en taqsim: una introducción libre, sin tempo fijo, con oud o ney y apenas percusión. Es idiomático del género. La percusión entra después.</p>
+<h3 id="he-cambiado-de-genero-y-sigue-sonando-el-anterior">He cambiado de género y sigue sonando el anterior</h3>
+<p>El cambio espera a un punto musical adecuado para no cortar la frase por la mitad, así que tarda unos compases. Si se alarga mucho más, pulsa <strong>Pánico</strong> y vuelve a dar a Play.</p>
+<h3 id="los-cambios-recientes-no-aparecen">Los cambios recientes no aparecen</h3>
+<p>El navegador guarda una copia de la aplicación. Fuerza una <strong>recarga completa</strong> con <code>Ctrl+Shift+R</code> (o <code>Cmd+Shift+R</code> en Mac).</p>
+<h3 id="un-instrumento-suena-raro-o-desafinado">Un instrumento suena raro o desafinado</h3>
+<p>Los instrumentos reales se cargan por partes. Justo al cambiar de género puede sonar unos segundos con un banco a medio cargar. Si sigue igual después de una canción entera, es un fallo: cuéntalo indicando género e instrumento.</p>
+    </section>
+    <section>
+<h2 id="creditos-samples">Créditos de los instrumentos</h2>
+<p>Ravero no graba sus propios instrumentos: los toma de bibliotecas que otras personas grabaron y publicaron con licencias libres. Esta página existe porque parte de ese material <strong>exige</strong> que se nombre a quien lo hizo, y porque el resto se lo merece igual.</p>
+<blockquote>Esta lista se genera desde los propios bancos de sonido</blockquote>
+<blockquote>(<code>node scripts/docs/generar-creditos-samples.js</code>). Si suena un instrumento, está aquí.</blockquote>
+<h3 id="atribucion-obligatoria-cc-by">Atribución obligatoria (CC BY)</h3>
+<p>La licencia de este material EXIGE nombrar al autor. Esta lista es esa atribución.</p>
+<p><strong>CC BY 3.0 — Greg Sullivan E-Pianos (atribución obligatoria: &quot;Greg Sullivan, sullivang.net&quot;); uso comercial permitido</strong></p>
+<ul>
+<li><code>epiano-cp80</code> — Yamaha CP80 (Greg Sullivan, CC BY 3.0)</li>
+<li><code>epiano-pianet</code> — Hohner Pianet T (Greg Sullivan, CC BY 3.0)</li>
+<li><code>epiano-wurli-gs</code> — Wurlitzer EP200 (Greg Sullivan, CC BY 3.0)</li>
+</ul>
+<h3 id="dominio-publico-y-cc0">Dominio público y CC0</h3>
+<p>Sin condiciones de uso. Se acreditan igual porque es de justicia: sin este trabajo no habría instrumentos.</p>
+<p><strong>CC0 1.0</strong></p>
+<ul>
+<li><code>bass-finger-kar</code> — Bajo a dedos (Karoryfer darkblack, p/mf/f)</li>
+<li><code>bass-ghost-kar</code> — Bajo ghost notes (Karoryfer darkblack, p/f)</li>
+<li><code>bass-pick-kar</code> — Bajo a púa (Karoryfer babyblue, f/ff)</li>
+<li><code>bass-stac-kar</code> — Bajo staccato (Karoryfer darkblack)</li>
+<li><code>guitar-kar-emily</code> — Guitarra Eléctrica Epiphone (Karoryfer Emily CC0, 4 capas)</li>
+<li><code>guitar-kar-steel</code> — Guitarra Acustica de Acero (Karoryfer Shinyguitar CC0, 4 capas)</li>
+<li><code>sax</code> — Saxofón alto (Weresax, Karoryfer CC0 — 2 capas, 2 tomas)</li>
+</ul>
+<p><strong>CC0 1.0 (VSCO-2 Community Edition, github.com/sgossner/VSCO-2-CE)</strong></p>
+<ul>
+<li><code>strings-ensemble</code> — Strings Ensemble (VSCO-2 CE, CC0 — 2 capas)</li>
+</ul>
+<p><strong>CC0 1.0 (VSCO-2 Community Edition; órgano grabado por Simon Dalzell / Ivy Audio, redistribución autorizada por Versilian Studios LLC)</strong></p>
+<ul>
+<li><code>pipe-organ</code> — Órgano de tubos — manual (VSCO-2 / Ivy Audio, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Button Accordion HN</strong></p>
+<ul>
+<li><code>accordion</code> — Acordeon Real</li>
+<li><code>accordion-with-rel</code> — Acordeon Real (base+rel)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Glass</strong></p>
+<ul>
+<li><code>glass</code> — glass</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Hang D minor 2022-03-30 (LICENSE.txt copiado)</strong></p>
+<ul>
+<li><code>hang</code> — Hang en re menor (FreePats, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Jaw Harp 2020-06-06 (readme copiado; la página declara CC0)</strong></p>
+<ul>
+<li><code>jaw-harp</code> — Arpa de boca (FreePats, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Kalimba</strong></p>
+<ul>
+<li><code>kalimba</code> — kalimba</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Ocarina 2024-10-02 (LICENSE.txt copiado)</strong></p>
+<ul>
+<li><code>ocarina</code> — Ocarina (FreePats, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Rock Organ Emulation (render de setBfree)</strong></p>
+<ul>
+<li><code>organ</code> — organ</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Spanish Classical Guitar 2019-06-18 (cc0.txt embebido)</strong></p>
+<ul>
+<li><code>guitar-classical</code> — Guitarra clásica (FreePats Spanish Classical Guitar, CC0)</li>
+<li><code>guitar-flamenca</code> — guitar-flamenca</li>
+<li><code>guitar-spanish</code> — Guitarra española (FreePats Spanish Classical Guitar, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Synthesizer Percussion 2022-07-18</strong></p>
+<ul>
+<li><code>drums-808-fp</code> — TR-808 (FreePats Synthesizer Percussion, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Tenor Saxophone 2020-07-17 (ensamblado por roberto@zenvoid.org sobre VCSL)</strong></p>
+<ul>
+<li><code>sax-tenor</code> — Saxofón tenor (FreePats CC0, muestras de VCSL)</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats Tubular Bells (material de VCSL / Versilian)</strong></p>
+<ul>
+<li><code>tubular-bells</code> — tubular-bells</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats World Percussion</strong></p>
+<ul>
+<li><code>bongo</code> — Bongo Percussion</li>
+</ul>
+<p><strong>CC0 1.0 — FreePats World Percussion (material de VCSL)</strong></p>
+<ul>
+<li><code>conga</code> — Conga Percussion</li>
+</ul>
+<p><strong>CC0 1.0 — Freesound pack 29512 (cabled_mess); midi del nombre cromático (earOk: free-reed)</strong></p>
+<ul>
+<li><code>harmonium</code> — Harmonium (Freesound cabled_mess, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Freesound pack 38695 (hollandm)</strong></p>
+<ul>
+<li><code>darbuka</code> — Darbuka / Riq (Arabic Percussion)</li>
+</ul>
+<p><strong>CC0 1.0 — Freesound pack 40093 (fcerim), afinación medida por doble método</strong></p>
+<ul>
+<li><code>saz</code> — Saz / Bağlama (Freesound fcerim, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Freesound pack 9826 &quot;Djembe Hits&quot; (carlmartin), licencia CC0 comprobada sonido a sonido en su página (2026-09-07)</strong></p>
+<ul>
+<li><code>djembe-fs</code> — Djembe (Freesound carlmartin, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Karoryfer Emily (guitarra eléctrica Epiphone, la misma del banco guitar-electric), carpeta «noises»: dedos-N ← fingering1_rrN (el roce de los dedos por las cuerdas), pua-N ← pickrest1_rrN (la púa posándose; los primeros 0,3 s), mano-M-N ← mutedM_rrN (la mano apagando las cuerdas). Copyright 2014 Karoryfer Lecolds, publicado con CC0 (assets/multisamples/raw/emilyguitar/LICENSE). Normalizado, recortado el silencio, 16 bits mono (2026-11-15). Notas: 36-39 dedos, 40-44 púa, 45-56 mano.</strong></p>
+<ul>
+<li><code>ruidos-de-guitarra</code> — Ruidos de guitarra (los dedos rozando las cuerdas, la púa que se posa y la mano que apaga: Karoryfer Emily)</li>
+</ul>
+<p><strong>CC0 1.0 — Karoryfer Growlybass (Squier Jazz Bass, cuerdas roundwound), carpeta «scrape» (pick scrapes, 4 round robins): raspado-N-T.wav ← scrape_N_rrT.wav. Copyright 2014 Karoryfer Lecolds, publicado con CC0 (assets/multisamples/raw/growlybass/LICENSE). Recortado el silencio, a 16 bits mono y picos a −3 dBFS (2026-11-15). Notas 36-51: raspado 1 (36-39, largos, 0,8-1,1 s), 2 (40-43), 3 (44-47) y 4 (48-51, cortos, ~0,25 s).</strong></p>
+<ul>
+<li><code>raspado-de-cuerda</code> — Raspado de cuerda (púa arrastrada por cuerdas entorchadas: 4 raspados × 4 tomas)</li>
+</ul>
+<p><strong>CC0 1.0 — Karoryfer Samples, Growlybass v1.002 (LICENSE.txt embebido)</strong></p>
+<ul>
+<li><code>bass-electric-cc0</code> — Electric Bass (Growlybass, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Karoryfer Samples, Growlybass v1.002 (muted)</strong></p>
+<ul>
+<li><code>bass-electric-muted</code> — Bajo Electrico Muted (Pastabass, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Karoryfer Samples, War Tuba (tuba de Jakub Lewicki, grabada por D. Smolken)</strong></p>
+<ul>
+<li><code>tuba</code> — Tuba (War Tuba, Karoryfer CC0 — 27 notas cromáticas, 3 capas)</li>
+</ul>
+<p><strong>CC0 1.0 — Karoryfer Shinyguitar</strong></p>
+<ul>
+<li><code>guitar-kar-black</code> — guitar-kar-black</li>
+<li><code>guitar-kar-green</code> — guitar-kar-green</li>
+<li><code>guitar-kar-jazz</code> — guitar-kar-jazz</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL</strong></p>
+<ul>
+<li><code>psaltery</code> — Salterio (VCSL, pulsado)</li>
+<li><code>renaissance-organ</code> — Órgano renacentista 8' (VCSL)</li>
+<li><code>xylophone</code> — Xilófono (VCSL CC0, mazas medias)</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL (Versilian Community Sample Library)</strong></p>
+<ul>
+<li><code>bagpipe</code> — Bagpipe (chanter, FreePats CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL (Versilian Community Sample Library), Tenor Saxophone staccato</strong></p>
+<ul>
+<li><code>sax-stac</code> — Saxofón staccato (VCSL tenor, CC0 — 2 capas, 2 tomas)</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL Concert Harp</strong></p>
+<ul>
+<li><code>harp</code> — harp</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL Gong + Signature Sounds Metal Scrapes/Industrial Percussion (CC0) + cencerro de Virtuosity Drums (CC0)</strong></p>
+<ul>
+<li><code>metal-perc</code> — Metal Percussion (gong + golpes industriales reales CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL Soprano Recorder</strong></p>
+<ul>
+<li><code>flute</code> — Flute (Soprano Recorder, VCSL CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — VCSL Timpani 1 / Hit (LICENSE.txt copiado)</strong></p>
+<ul>
+<li><code>timpani-vcsl</code> — Timpani (VCSL, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — VSCO-2 CE</strong></p>
+<ul>
+<li><code>trumpet-stac</code> — Trompeta staccato (VSCO-2 CE CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — VSCO-2 Community Edition (github.com/sgossner/VSCO-2-CE)</strong></p>
+<ul>
+<li><code>trumpet-stab</code> — Trompeta staccato (VSCO-2 CE — 2 capas, 2 tomas)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian Community Sample Library (Folk Harp)</strong></p>
+<ul>
+<li><code>folk-harp</code> — Folk Harp (Celtic harp, VCSL CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian Community Sample Library (Slit Drum / Log Drum)</strong></p>
+<ul>
+<li><code>tapa-de-madera</code> — Tapa de madera (slap del cajón, VCSL Slit Drum CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian Community Sample Library (Tambourine 1)</strong></p>
+<ul>
+<li><code>pandeireta</code> — Pandeireta (Galician tambourine, VCSL CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian VCSL (Bowed Psaltery, plucked)</strong></p>
+<ul>
+<li><code>qanun</code> — Qanun (salterio pulsado)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian VCSL Dan Tranh</strong></p>
+<ul>
+<li><code>dantranh</code> — Dan Tranh (cítara)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian VCSL Finger Cymbals</strong></p>
+<ul>
+<li><code>finger-cymbals</code> — Finger Cymbals (zills/sagat)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian VCSL Frame Drum</strong></p>
+<ul>
+<li><code>framedrum</code> — Frame Drum (bendir/def)</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian VCSL Marimba</strong></p>
+<ul>
+<li><code>marimba</code> — Marimba</li>
+</ul>
+<p><strong>CC0 1.0 — Versilian VCSL Vibraphone</strong></p>
+<ul>
+<li><code>vibraphone</code> — Vibraphone (soft mallets)</li>
+</ul>
+<p><strong>CC0 1.0 — Virtuosity Drums / Swirly Drums (Karoryfer)</strong></p>
+<ul>
+<li><code>drums-acoustic</code> — Acoustic Drums</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada en la página de cada sonido (pack «GameSoundCon2024 Walla XY-AKG214-96k», grabación de Shane Vincent); previas HQ recortadas, afinadas, transportadas con formantes conservados y niveladas (scripts/ingest/coro/): aah ← Freesound 763909 (ShangusBurger); aah ← Freesound 763910 (ShangusBurger); ooh ← Freesound 763893 (ShangusBurger); ooh ← Freesound 763894 (ShangusBurger); oh ← Freesound 763891 (ShangusBurger); oh ← Freesound 763892 (ShangusBurger); mmm ← Freesound 763890 (ShangusBurger); eh ← Freesound 763911 (ShangusBurger); eh ← Freesound 763912 (ShangusBurger); uh ← Freesound 763913 (ShangusBurger); uh ← Freesound 763914 (ShangusBurger); hup ← Freesound 763824 (ShangusBurger); ovacion ← Freesound 763830 (ShangusBurger)</strong></p>
+<ul>
+<li><code>coro</code> — Coro (un grupo de gente cantando vocales tenidas —aah, ooh, oh, eh, uh y mmm— y gritando golpes cortos; CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada en la página de cada sonido: prensa-1 ← Freesound 232597 (dnewtonjr); prensa-2 ← Freesound 232598 (dnewtonjr); prensa-3 ← Freesound 468094 (artinstitute); prensa-rapida ← Freesound 209217 (mark646); yunque-1 ← Freesound 270589 (michorvath); yunque-2 ← Freesound 270588 (michorvath); forja ← Freesound 667712 (EvilOldScratch); astillero-1 ← Freesound 179899 (timsc); astillero-2 ← Freesound 179900 (timsc); astillero-3 ← Freesound 179904 (timsc); plancha ← Freesound 784156 (loganzsound); clavadora ← Freesound 131304 (reg7783); llave-de-impacto ← Freesound 349398 (sevenbsb); llave-carraca ← Freesound 383887 (deleted_user_7146007); martillo-neumatico-1 ← Freesound 273697 (thomaspettigrew); martillo-neumatico-2 ← Freesound 271662 (HonorHunter); taladro-1 ← Freesound 147019 (xxqmanxx); taladro-2 ← Freesound 95562 (j1987); amoladora-1 ← Freesound 273722 (lextrack); amoladora-2 ← Freesound 461728 (domiscz); hormigonera-1 ← Freesound 464647 (Breviceps); hormigonera-2 ← Freesound 378673 (13FPanská_Tolar_David); locomotora-1 ← Freesound 387871 (vedas); locomotora-2 ← Freesound 125211 (keithpeter); silbato-de-vapor ← Freesound 71778 (Bidone); gas-1 ← Freesound 182359 (mrmccormack); gas-2 ← Freesound 131302 (reg7783); gas-3 ← Freesound 234782 (wubitog); cristales-1 ← Freesound 221528 (unfa); cristales-2 ← Freesound 244238 (chewiesmissus); cristales-3 ← Freesound 118198 (MegaPenguin13); chirrido-de-freno ← Freesound 147069 (metrostock99); manivela ← Freesound 395042 (AslakHostaker); mina-pico-1 ← Freesound 457585 (MiraclesHappen); mina-pico-2 ← Freesound 457585 (MiraclesHappen); mina-pico-3 ← Freesound 457585 (MiraclesHappen); mina-mazo-1 ← Freesound 876290 (TinaJackson); mina-mazo-2 ← Freesound 876290 (TinaJackson); mina-piedra ← Freesound 431019 (CamoMano); mina-perforadora ← Freesound 639019 (felix.blume); mina-vagoneta ← Freesound 351382 (wmquincy101); martinete-vapor-1 ← Freesound 609759 (Sempoo); martinete-vapor-2 ← Freesound 609759 (Sempoo); martinete-pilotes-1 ← Freesound 343693 (antfactor); martinete-pilotes-2 ← Freesound 131245 (Mark_Ian); martinete-marino ← Freesound 222037 (Sailor55); remachadora ← Freesound 675982 (craigsmith); remache-1 ← Freesound 378683 (13FPanská_Tolar_David); remache-2 ← Freesound 386332 (ldezem); cuadrilla-clavo-1 ← Freesound 351312 (petebuchwald); cuadrilla-clavo-2 ← Freesound 351312 (petebuchwald); cuadrilla-mazo ← Freesound 342888 (oscaraudiogeek); cuadrilla-obra ← Freesound 180937 (aerror); cuadrilla-nave ← Freesound 189817 (iankath); fundicion-dron ← Freesound 567148 (sarana); fundicion-fresadora ← Freesound 520956 (sirnox); chatarra-1 ← Freesound 587443 (SamsterBirdies); chatarra-2 ← Freesound 587443 (SamsterBirdies); derrumbe-rocas ← Freesound 567249 (iwanPlays); derrumbe-roca ← Freesound 202098 (spookymodem); explosion ← Freesound 132929 (deleted_user_1887925); cadena-gorda ← Freesound 199282 (qubodup); grua ← Freesound 524579 (bruno.auzet)</strong></p>
+<ul>
+<li><code>taller</code> — Taller (maquinaria y trabajo real: prensas, astillero, forja, mina, martinete, remachado, cuadrillas, fundición, derrumbes, gas, cristales)</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas (afinación pelog propia: cada tecla en su ranura MIDI, sin corregir a 12-TET): Freesound 398 (tedthetrumpet); Freesound 29659 (tedthetrumpet); Freesound 399 (tedthetrumpet); Freesound 29660 (tedthetrumpet); Freesound 400 (tedthetrumpet); Freesound 29661 (tedthetrumpet); Freesound 401 (tedthetrumpet); Freesound 29662 (tedthetrumpet); Freesound 402 (tedthetrumpet); Freesound 29663 (tedthetrumpet); Freesound 403 (tedthetrumpet); Freesound 29664 (tedthetrumpet); Freesound 404 (tedthetrumpet); Freesound 29658 (tedthetrumpet)</strong></p>
+<ul>
+<li><code>saron-pelog</code> — Saron y demung (gamelan de Java, pelog de 7 notas, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas (parejas pengumbang/pengisep mezcladas en estéreo: el ombak es de las grabaciones; afinación propia sin corregir): Freesound 249359 (cpolcyn); Freesound 249358 (cpolcyn); Freesound 249361 (cpolcyn); Freesound 249363 (cpolcyn); Freesound 249362 (cpolcyn); Freesound 249367 (cpolcyn); Freesound 249366 (cpolcyn); Freesound 249341 (cpolcyn); Freesound 249340 (cpolcyn); Freesound 249339 (cpolcyn); Freesound 249338 (cpolcyn); Freesound 249345 (cpolcyn); Freesound 249344 (cpolcyn); Freesound 249343 (cpolcyn); Freesound 249342 (cpolcyn); Freesound 249347 (cpolcyn); Freesound 249346 (cpolcyn); Freesound 249350 (cpolcyn); Freesound 249348 (cpolcyn); Freesound 249352 (cpolcyn); Freesound 249357 (cpolcyn); Freesound 249354 (cpolcyn); Freesound 249355 (cpolcyn); Freesound 249351 (cpolcyn); Freesound 249349 (cpolcyn); Freesound 249356 (cpolcyn)</strong></p>
+<ul>
+<li><code>gangsa</code> — Gangsa (gamelan gong kebyar de Bali: pemadé y kantilan, selisir, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas (una pieza por tecla: 36=gong-ageng; 37=gong-ageng-2; 38=kempur; 39=kempli; 40=kempli-2; 41=kajar; 42=ceng-ceng-1; 43=ceng-ceng-2; 44=ceng-ceng-3; 45=ceng-ceng-4; 46=gong-calido; 47=gong-magiar; 48=gong-sabi; 49=gong-grave; 50=dagu-centro-f; 51=dagu-centro-p; 52=dagu-borde-f; 53=dagu-borde-p; 54=dagu-aro-f; 55=dagu-aro-izq; 56=bloque-maza-1; 57=bloque-maza-2; 58=bloque-maza-3; 59=bloque-maza-4; 60=bloque-maza-5; 61=bloque-palillo-1; 62=bloque-palillo-2; 63=bloque-palillo-3; 64=bloque-palillo-4; 65=bloque-palillo-5; 66=taiko-1; 67=taiko-2; 68=taiko-3; 69=taiko-4; 70=taiko-5; 71=taiko-6): Freesound 249377 (cpolcyn); Freesound 249379 (cpolcyn); Freesound 249385 (cpolcyn); Freesound 249384 (cpolcyn); Freesound 249383 (cpolcyn); Freesound 249381 (cpolcyn); Freesound 249326 (cpolcyn); Freesound 249330 (cpolcyn); Freesound 249332 (cpolcyn); Freesound 249336 (cpolcyn); Freesound 207168 (Logicogonist); Freesound 537206 (Logicogonist); Freesound 209918 (Logicogonist); Freesound 735846 (Logicogonist); Freesound 856549 (sazanami12); Freesound 856550 (sazanami12); Freesound 856551 (sazanami12); Freesound 856552 (sazanami12); Freesound 856559 (sazanami12); Freesound 856558 (sazanami12); Freesound 863784 (sazanami12); Freesound 863783 (sazanami12); Freesound 261468 (dirtydowntowner)</strong></p>
+<ul>
+<li><code>percusion-asia</code> — Percusión de Asia (gongs de Bali y de China, ceng-ceng, kempli, dagu, temple blocks, taiko; CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas: Freesound 24551 (spt3125); Freesound 24552 (spt3125); Freesound 24553 (spt3125); Freesound 24554 (spt3125); Freesound 24555 (spt3125); Freesound 24556 (spt3125); Freesound 24557 (spt3125); Freesound 24558 (spt3125); Freesound 24559 (spt3125); Freesound 24560 (spt3125); Freesound 24561 (spt3125); Freesound 24562 (spt3125); Freesound 24563 (spt3125); Freesound 24564 (spt3125); Freesound 24565 (spt3125); Freesound 24566 (spt3125); Freesound 24567 (spt3125); Freesound 24568 (spt3125); Freesound 24569 (spt3125); Freesound 24570 (spt3125); Freesound 24571 (spt3125); Freesound 24572 (spt3125); Freesound 24573 (spt3125)</strong></p>
+<ul>
+<li><code>gayageum</code> — Gayageum (cítara coreana de 12 cuerdas, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas: Freesound 384937 (Hypnotriod); Freesound 384938 (Hypnotriod); Freesound 384939 (Hypnotriod); Freesound 384940 (Hypnotriod); Freesound 384941 (Hypnotriod); Freesound 384942 (Hypnotriod); Freesound 384943 (Hypnotriod); Freesound 384944 (Hypnotriod); Freesound 384945 (Hypnotriod); Freesound 384946 (Hypnotriod); Freesound 384948 (Hypnotriod); Freesound 384949 (Hypnotriod); Freesound 384950 (Hypnotriod); Freesound 384951 (Hypnotriod); Freesound 384952 (Hypnotriod); Freesound 384953 (Hypnotriod); Freesound 384954 (Hypnotriod); Freesound 384955 (Hypnotriod); Freesound 384956 (Hypnotriod); Freesound 384957 (Hypnotriod); Freesound 384958 (Hypnotriod); Freesound 384959 (Hypnotriod); Freesound 384960 (Hypnotriod); Freesound 384961 (Hypnotriod); Freesound 384962 (Hypnotriod)</strong></p>
+<ul>
+<li><code>dizi</code> — Dizi (flauta china de bambú con membrana, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — sfzinstruments/aliexpress-erhu (LICENSE copiado)</strong></p>
+<ul>
+<li><code>erhu</code> — Erhu (aliexpress-erhu, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — sfzinstruments/ganjo (LICENSE.txt copiado)</strong></p>
+<ul>
+<li><code>banjo-ganjo</code> — Banjo (ganjo, CC0)</li>
+</ul>
+<p><strong>CC0 1.0 — síntesis propia (scripts/build/generar-txalaparta.py)</strong></p>
+<ul>
+<li><code>txalaparta-hielo</code> — Txalaparta de hielo (cuatro tablas, síntesis modal)</li>
+<li><code>txalaparta-hierro</code> — Txalaparta de hierro (cuatro tablas, síntesis modal)</li>
+<li><code>txalaparta-piedra</code> — Txalaparta de piedra (cuatro tablas, síntesis modal)</li>
+</ul>
+<p><strong>CC0 1.0 — síntesis propia (scripts/build/generar-txalaparta.py) con los modos medidos en «Txalaparta» de kushif, Freesound 201160 (CC0)</strong></p>
+<ul>
+<li><code>txalaparta</code> — Txalaparta (cuatro tablas, síntesis modal)</li>
+</ul>
+<p><strong>CC0 1.0 — thgrund/samples-ukulele (Ortega lizard)</strong></p>
+<ul>
+<li><code>ukulele</code> — Ukulele (CC0)</li>
+</ul>
+<p><strong>Dominio público (informal) — U Iowa MIS</strong></p>
+<ul>
+<li><code>trumpet</code> — Trompeta Real (U Iowa MIS — 3 capas pp/mf/ff)</li>
+</ul>
+<p><strong>U Iowa MIS (dominio público)</strong></p>
+<ul>
+<li><code>clarinet</code> — Clarinete Bb (U Iowa MIS — 3 capas pp/mf/ff)</li>
+<li><code>transverse-flute</code> — Flauta travesera (U Iowa MIS vib — 3 capas pp/mf/ff)</li>
+<li><code>transverse-flute-recta</code> — Flauta travesera (U Iowa MIS vib — 3 capas pp/mf/ff)</li>
+<li><code>trombone</code> — Trombón Tenor (U Iowa MIS — 3 capas pp/mf/ff)</li>
+</ul>
+<p><strong>U Iowa MIS (dominio público, informal)</strong></p>
+<ul>
+<li><code>upright-bass</code> — Contrabajo Real PIZZICATO (U Iowa)</li>
+</ul>
+<p><strong>U Iowa MIS (dominio público: &quot;may be downloaded and used for any projects, without restrictions&quot;)</strong></p>
+<ul>
+<li><code>cello</code> — Cello arco (U Iowa MIS, cromática por cuerda — 3 dinámicas)</li>
+<li><code>double-bass</code> — Contrabajo con arco (U Iowa MIS, cromática por cuerda — 3 dinámicas)</li>
+<li><code>french-horn</code> — Trompa en fa (U Iowa MIS, cromática — 3 dinámicas)</li>
+<li><code>piano-acoustic</code> — Piano acústico (U Iowa MIS, cromática cada 2 semitonos — 3 dinámicas)</li>
+<li><code>viola</code> — Viola arco (U Iowa MIS, cromática por cuerda — 3 dinámicas)</li>
+<li><code>violin</code> — Violín (U Iowa MIS, cromática por cuerda — 3 dinámicas)</li>
+<li><code>violin-pizz</code> — Violín pizzicato (U Iowa MIS, cromática por cuerda — 3 dinámicas)</li>
+</ul>
+<p><strong>U Iowa MIS (dominio público: &quot;may be downloaded and used for any projects, without restrictions&quot;) (derivado)</strong></p>
+<ul>
+<li><code>cello-spic</code> — Cello spiccato (derivado del arco de U Iowa MIS — 3 capas, 2 tomas)</li>
+<li><code>french-horn-swell</code> — Trompa swell (derivada del sostenido de U Iowa MIS)</li>
+<li><code>violin-sord</code> — Violín con sordina (derivado del arco de U Iowa MIS)</li>
+<li><code>violin-spic</code> — Violín spiccato (derivado del arco de U Iowa MIS — 3 capas, 2 tomas)</li>
+<li><code>violin-trem</code> — Violín trémolo (derivado del arco de U Iowa MIS — 3 capas)</li>
+<li><code>violin-trill</code> — Violín trino (derivado del arco de U Iowa MIS)</li>
+</ul>
+<h3 id="licencia-mit">Licencia MIT</h3>
+<p>Uso libre conservando el aviso de licencia del original.</p>
+<p><strong>MIT</strong></p>
+<ul>
+<li><code>bass-slap</code> — Bajo Electrico Slap: pulgar + pop (FluidR3 GM, MIT)</li>
+</ul>
+<p><strong>MIT — FluidR3 GM (Frank Wen); LICENSE.txt en ready-lite/panflute-gm/</strong></p>
+<ul>
+<li><code>panflute</code> — Flauta de Pan (FluidR3, MIT)</li>
+</ul>
+<p><strong>MIT — FluidR3 GM SoundFont (Frank Wen)</strong></p>
+<ul>
+<li><code>celesta</code> — Celesta (FluidR3, MIT)</li>
+<li><code>clavinet</code> — Clavinet (FluidR3, MIT)</li>
+<li><code>musicbox</code> — Caja de Musica (FluidR3, MIT)</li>
+<li><code>sitar</code> — Sitar (FluidR3, MIT)</li>
+</ul>
+<h3 id="otras-licencias-libres-de-regalias">Otras licencias libres de regalías</h3>
+<p>Material que puede reproducirse dentro de la aplicación.</p>
+<p><strong>Material propio de mesa-mezclas, sintetizado offline sin material de terceros (misma licencia que el proyecto)</strong></p>
+<ul>
+<li><code>juno-stab</code> — Juno stab (sintetizado, mesa-mezclas)</li>
+</ul>
+<p><strong>Royalty-free freewavesamples.com — hospedable en una web app, NO ofrecer 'para descarga'; atribución agradecida</strong></p>
+<ul>
+<li><code>fm-piano</code> — FM Piano (DX7)</li>
+</ul>
+<h3 id="si-eres-autor-de-alguno-de-estos-sonidos">Si eres autor de alguno de estos sonidos</h3>
+<p>Si algo de aquí está mal atribuido, o no querías que se usara así, escríbenos y se retira. La procedencia completa de cada banco, con enlaces al original, está en el archivo <code>PROVENANCE.md</code> del proyecto.</p>
+    </section>
+  </main>
+</div>
+<footer>
+  ¿Algo no encaja con lo que ves en pantalla? La app cambia a menudo: avisa y se corrige.
+</footer>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

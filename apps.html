@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Apps de Ravero</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/textos-web.js). -->
+  <script src="idioma-ravero.js"></script>
+  <meta name="description" content="Todas las aplicaciones hechas con el motor de Ravero: radio generativa, música para dormir, composición para tu DAW y exploradores.">
+  <meta name="theme-color" content="#050a0d">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ravero">
+  <meta property="og:title" content="Apps de Ravero">
+  <meta property="og:description" content="Radio que no se repite, música para dormir, hilo musical para tu local y tu propia canción. Todo en el navegador.">
+  <meta property="og:url" content="https://gailu.net/desarrollo/ngmixer/apps.html">
+  <meta property="og:image" content="https://gailu.net/desarrollo/ngmixer/assets/brand/captura-hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <!--
+    DIRECTORIO DE APPS (2026-09-24). Un motor, muchas apps finas: cada tarjeta abre la MISMA
+    página del motor (index.html) con parámetros que ya existen —?renderprobe=1 fuerza la
+    radio, ?g=<género> fija el género— o una página que el build ya genera (composer.html).
+    Ninguna app copia el motor: si una necesita otra cosa, el cambio va al motor y lo notan
+    todas. Regla del escaparate: solo se cuelga lo que funciona, y como mucho dos "en camino".
+    Los colores son los de landing.html para que el paraguas y la app se reconozcan.
+  -->
+  <style>
+    :root {
+      --fondo: #050a0d;
+      --fondo-suave: #0a1419;
+      --panel: rgba(8, 24, 32, 0.85);
+      --linea: rgba(42, 247, 178, 0.22);
+      --texto: #eafff8;
+      --apagado: #7eb8aa;
+      --acento: #2af7b2;
+      --estable: #2af7b2;
+      --beta: #ffc857;
+      --camino: #7eb8aa;
+      --radio-tarjeta: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: radial-gradient(1200px 600px at 50% -200px, #0e2a2a 0%, var(--fondo) 60%) fixed, var(--fondo);
+      color: var(--texto);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .contenedor { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    header.cabecera { padding: 48px 0 28px; }
+    .firma { color: var(--apagado); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 10px; }
+    h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.05; margin: 0 0 14px; }
+    h1 span { color: var(--acento); }
+    .entradilla { color: var(--apagado); max-width: 640px; margin: 0; font-size: 1.05rem; }
+
+    .detalle-seccion { color: var(--apagado); margin: -8px 0 14px; font-size: 0.95rem; }
+    h2 { font-family: 'Syne', sans-serif; font-size: 1.15rem; margin: 36px 0 14px; color: var(--apagado); font-weight: 700; }
+
+    .rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .tarjeta[hidden] { display: none; }   /* sin esto el display:flex de .tarjeta pisa a hidden */
+    .tarjeta {
+      background: var(--panel);
+      border: 1px solid var(--linea);
+      border-radius: var(--radio-tarjeta);
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tarjeta.en-camino { opacity: 0.7; border-style: dashed; }
+    .tarjeta-cabeza { display: flex; align-items: center; gap: 12px; }
+    .icono { font-size: 1.8rem; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--fondo-suave); flex: none; }
+    .tarjeta h3 { font-family: 'Syne', sans-serif; margin: 0; font-size: 1.15rem; }
+    .estado { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; border: 1px solid currentColor; display: inline-block; margin-top: 3px; }
+    .estado-estable { color: var(--estable); }
+    .estado-beta { color: var(--beta); }
+    .estado-camino { color: var(--camino); }
+    .frase { margin: 0; }
+    .detalle { margin: 0; color: var(--apagado); font-size: 0.9rem; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .boton { text-decoration: none; font-weight: 600; font-size: 0.9rem; border-radius: 999px; padding: 9px 16px; border: 1px solid var(--acento); }
+    .boton-principal { background: var(--acento); color: #042018; }
+    .boton-secundario { color: var(--acento); }
+    .boton:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+    button.boton { font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: transparent; }
+    .boton-previa { color: var(--texto); border-color: var(--linea); }
+    .boton-previa[aria-pressed="true"] { border-color: var(--acento); color: var(--acento); }
+
+    footer.pie { margin: 56px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--linea); color: var(--apagado); font-size: 0.9rem; }
+    .pie-enlaces { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; }
+    .pie-enlaces a { text-decoration: none; }
+    .pie-enlaces a:hover { color: var(--texto); }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <p class="firma">Código Despierto · Ravero</p>
+      <h1>Un motor, <span>muchas formas de escucharlo</span></h1>
+      <p class="entradilla">Todas estas apps usan el mismo compositor: escribe cada compás justo antes de que suene, por género, con su forma y su intención. Nada es un bucle grabado. Funcionan en el navegador, sin cuenta y sin nube.</p>
+    </header>
+
+    <main>
+      <h2>Para escuchar</h2>
+      <div class="rejilla" id="apps-escuchar"></div>
+
+      <h2>Emisoras</h2>
+      <p class="detalle-seccion">La misma radio, fijada en un estilo para cada momento.</p>
+      <div class="rejilla" id="apps-emisoras"></div>
+
+      <h2>Para tu local</h2>
+      <div class="rejilla" id="apps-local"></div>
+
+      <h2>Para aprender</h2>
+      <p class="detalle-seccion">Para clase o por tu cuenta. Los ejercicios se corrigen solos con lo que el motor sabe de cada canción.</p>
+      <div class="rejilla" id="apps-aprender"></div>
+
+      <h2>Para tu móvil</h2>
+      <div class="rejilla" id="apps-movil"></div>
+
+      <h2>Para compartir</h2>
+      <div class="rejilla" id="apps-compartir"></div>
+
+      <h2>Para crear y aprender</h2>
+      <div class="rejilla" id="apps-crear"></div>
+
+      <h2>En camino</h2>
+      <div class="rejilla" id="apps-en-camino"></div>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-enlaces">
+        <a href="landing.html">Qué es Ravero</a>
+        <a href="ayuda.html">Guía de uso</a>
+        <a href="ayuda.html#como-funciona-el-motor">Cómo funciona el motor</a>
+        <a href="legal.html">Legal y licencias</a>
+        <a href="apoyar.html">Apoyar Ravero</a>
+      </div>
+      <p>© 2024-2026 Josu Gailu · Código Despierto. Instrumentos grabados por otras personas con licencias libres: créditos en la guía.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Catálogo del escaparate. `abrir` y `instalar` son rutas relativas a esta página:
+      // el directorio vive junto a index.html en el deploy.
+      const catalogoDeApps = [
+        {
+          seccion: 'apps-escuchar',
+          icono: '📻', nombre: 'Ravero Radio', estado: 'estable',
+          previa: 'radio',
+          frase: 'Música que no se repite. Eliges género y energía, y suena sin parar.',
+          detalle: 'Pensada para el móvil: se instala como una app y compone por delante para no cortarse.',
+          abrir: 'index.html?renderprobe=1',
+          instalar: 'radio.html',
+        },
+        {
+          seccion: 'apps-escuchar',
+          icono: '🌙', nombre: 'Dormir y calma', estado: 'beta',
+          previa: 'dormir',
+          frase: 'La radio fijada en el género de sueño: colchones lentos, sin golpes.',
+          detalle: 'Se apaga sola al tiempo que elijas, desvaneciéndose.',
+          abrir: 'index.html?renderprobe=1&g=sueno&apagar=30',
+          textoAbrir: '30 min',
+          otrosEnlaces: [['15 min', 'index.html?renderprobe=1&g=sueno&apagar=15'], ['1 hora', 'index.html?renderprobe=1&g=sueno&apagar=60']],
+        },
+        {
+          seccion: 'apps-escuchar',
+          icono: '🎛️', nombre: 'Ravero, la mesa completa', estado: 'estable',
+          frase: 'El AutoDJ con todo a la vista: mezclador, pistas, clips y más de sesenta géneros.',
+          detalle: 'Mejor en ordenador. En el móvil abre la radio.',
+          abrir: 'index.html',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '🎧', nombre: 'Concentración', estado: 'beta',
+          previa: 'concentracion',
+          frase: 'Lo-fi tranquilo para trabajar o estudiar sin que la música pida atención.',
+          abrir: 'index.html?renderprobe=1&g=lofi',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '🏃', nombre: 'Entrenar', estado: 'beta',
+          previa: 'entrenar',
+          frase: 'Techno de pulso fijo y constante: un tempo que no se cae para correr o hacer ejercicio.',
+          abrir: 'index.html?renderprobe=1&g=techno',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '🪩', nombre: 'Fiesta en casa', estado: 'beta',
+          previa: 'fiesta',
+          frase: 'House para una reunión: bombo a negras, groove y subidas.',
+          abrir: 'index.html?renderprobe=1&g=house',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '☕', nombre: 'Café jazz', estado: 'beta',
+          previa: 'cafe-jazz',
+          frase: 'Un combo de jazz de fondo: walking bass, piano y solos por turnos.',
+          abrir: 'index.html?renderprobe=1&g=jazz',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '🌿', nombre: 'Chill out', estado: 'beta',
+          previa: 'chillout',
+          frase: 'Atmósferas suaves con algo de pulso, para la tarde.',
+          abrir: 'index.html?renderprobe=1&g=chillout',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '💃', nombre: 'Flamenco', estado: 'beta',
+          previa: 'flamenco',
+          frase: 'Guitarra, palmas y cajón por palos: cada canción es una cara distinta.',
+          abrir: 'index.html?renderprobe=1&g=flamenco',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '🍀', nombre: 'Atlántica', estado: 'beta',
+          previa: 'celta',
+          frase: 'Violín, flauta y gaita sobre tonadas tradicionales.',
+          abrir: 'index.html?renderprobe=1&g=celtic',
+        },
+        {
+          seccion: 'apps-emisoras',
+          icono: '🎬', nombre: 'Banda sonora', estado: 'beta',
+          previa: 'banda-sonora',
+          frase: 'Cuerdas y metales que crecen hacia un clímax, como en el cine.',
+          abrir: 'index.html?renderprobe=1&g=cinematic',
+        },
+        {
+          seccion: 'apps-local',
+          icono: '🏪', nombre: 'Hilo musical', estado: 'beta',
+          frase: 'Música para tu bar, tienda o consulta que cambia sola según la hora.',
+          detalle: 'Plantillas para cafetería, bar, tienda, gimnasio y spa. Se guarda como un enlace para la tablet del local.',
+          abrir: 'hilo-musical.html',
+        },
+        {
+          seccion: 'apps-aprender',
+          icono: '🔬', nombre: 'Anatomía de una canción', estado: 'beta',
+          frase: 'Desmonta una canción: quita la batería, escucha solo el bajo, mira cuándo entra cada instrumento.',
+          abrir: 'anatomia.html',
+        },
+        {
+          seccion: 'apps-aprender',
+          icono: '👂', nombre: 'Entrena el oído', estado: 'beta',
+          frase: 'Estilos, tempo, mayor o menor, capas e instrumentos, en rondas de diez que se corrigen solas.',
+          abrir: 'oido.html',
+        },
+        {
+          seccion: 'apps-aprender',
+          icono: '🏫', nombre: 'Para clase o por tu cuenta', estado: 'beta',
+          frase: 'Docentes: enlaces, QR y fichas con soluciones. Quien aprende solo: un plan de seis sesiones.',
+          detalle: 'Sin cuentas: nada sale del navegador.',
+          abrir: 'clase.html',
+        },
+        {
+          seccion: 'apps-movil',
+          icono: '📱', nombre: 'Tonos para tu móvil', estado: 'beta',
+          frase: 'Llamada, mensaje o alarma: eliges estilo, carácter, emoción, duración y cómo empieza, y lo tienes al momento.',
+          detalle: '40 canciones de Ravero para cortar tu tono en un segundo, o compón uno que no exista. Listo para Android; en iPhone, pasando por GarageBand.',
+          abrir: 'tonos.html',
+        },
+        {
+          seccion: 'apps-compartir',
+          icono: '📅', nombre: 'La canción del día', estado: 'beta',
+          frase: 'Cada día, una canción nueva: la misma para todo el que entra ese día.',
+          abrir: 'tu-cancion.html?hoy=1',
+        },
+        {
+          seccion: 'apps-compartir',
+          icono: '💌', nombre: 'Tu canción', estado: 'beta',
+          frase: 'Escribe un nombre, una fecha o una frase y Ravero le compone su canción.',
+          detalle: 'Las mismas palabras dan la misma canción, y se comparte con un enlace.',
+          abrir: 'tu-cancion.html',
+        },
+        {
+          seccion: 'apps-crear',
+          icono: '🎼', nombre: 'Ravero Composer', estado: 'beta',
+          frase: 'Compón una canción entera y llévatela a tu DAW en .mid, o escúchala en .wav.',
+          detalle: 'Misma semilla, mismo género y mismos compases dan la misma canción.',
+          abrir: 'composer.html',
+        },
+        // Las tres de abajo enlazan archivos que prepara `npm run deploy:descargas`. Sus botones
+        // salen solo si el archivo figura en descargas/index.json, y la tarjeta entera se esconde
+        // si no hay ninguno: nunca un botón que dé 404.
+        {
+          seccion: 'apps-crear',
+          icono: '🎛️', nombre: 'Ravero Composer para Ableton Live', estado: 'beta',
+          frase: 'El Composer como dispositivo de Max for Live: compón y manda las notas a tu pista sin salir de Live.',
+          detalle: 'Funciona sin internet. Necesita Live Suite (o Max). Versión de prueba: cuéntanos cómo va en tu Live.',
+          siExiste: [['Descargar (.zip)', 'descargas/ravero-composer-max-for-live.zip', true]],
+        },
+        {
+          seccion: 'apps-crear',
+          icono: '💽', nombre: 'Ravero Composer para escritorio', estado: 'beta',
+          frase: 'El Composer instalable, con su propio puerto MIDI: cualquier DAW lo ve como un teclado más.',
+          detalle: 'Linux por ahora. Funciona sin internet.',
+          siExiste: [
+            ['Descargar .deb', 'descargas/ravero-composer_amd64.deb', true],
+            ['AppImage', 'descargas/ravero-composer_amd64.AppImage', false],
+          ],
+        },
+        {
+          seccion: 'apps-crear',
+          icono: '🎮', nombre: 'Juegos con música que responde', estado: 'beta',
+          frase: 'Cuatro juegos arcade sobre canciones del motor: una sombra que sube la música, un rompeladrillos que toca la melodía, un corredor que sale de la partitura y una serpiente que arma la banda.',
+          detalle: 'Para quien hace juegos: el reproductor es libre y sirve para cualquier juego web.',
+          siExiste: [['Jugar', 'juego/index.html', true]],
+        },
+        {
+          seccion: 'apps-crear',
+          icono: '📱', nombre: 'Mando Ravero para Android', estado: 'beta',
+          frase: 'El mando del móvil como app: lee el QR de Ravero y abre el mando a pantalla completa, con los botones de volumen del móvil.',
+          detalle: 'Opcional: el mando funciona igual desde el navegador, sin instalar nada. Android pedirá permiso para instalar apps de fuera de la tienda.',
+          siExiste: [['Descargar (.apk)', 'descargas/mando-ravero.apk', true]],
+        },
+        {
+          seccion: 'apps-crear',
+          icono: '🧭', nombre: 'Explorador de géneros', estado: 'estable',
+          frase: 'Qué tiene cada género por dentro: caras, tempo, escalas e instrumentos.',
+          abrir: 'explorador-generos.html',
+        },
+        {
+          seccion: 'apps-crear',
+          icono: '🎻', nombre: 'Explorador de instrumentos', estado: 'estable',
+          frase: 'Escucha uno a uno los instrumentos que usa el motor, con su origen y licencia.',
+          abrir: 'explorador-instrumentos.html',
+        },
+        {
+          seccion: 'apps-en-camino',
+          icono: '🎯', nombre: 'Adivina el género', estado: 'camino',
+          frase: 'Suenan quince segundos. ¿Qué género es? Un reto nuevo cada día.',
+        },
+        {
+          seccion: 'apps-en-camino',
+          icono: '💻', nombre: 'Ravero para escritorio', estado: 'camino',
+          frase: 'La mesa como programa instalable para Windows, macOS y Linux.',
+        },
+      ];
+
+      const etiquetaDeEstado = { estable: 'Estable', beta: 'Beta', camino: 'En camino' };
+
+      function crearElemento(etiqueta, clase, texto) {
+        const elemento = document.createElement(etiqueta);
+        if (clase) elemento.className = clase;
+        if (texto) elemento.textContent = texto;
+        return elemento;
+      }
+
+      function crearBoton(texto, destino, esPrincipal) {
+        const boton = crearElemento('a', 'boton ' + (esPrincipal ? 'boton-principal' : 'boton-secundario'), texto);
+        boton.href = destino;
+        return boton;
+      }
+
+      // PREVIAS: 20 s por emisora renderizados con el motor en Node
+      // (scripts/build/render-previas-apps.js). Solo se pinta el botón si la previa EXISTE en
+      // el índice: nunca un botón que dé 404. Un único reproductor: pulsar otra para la anterior.
+      const reproductorDePrevias = new Audio();
+      reproductorDePrevias.preload = 'none';
+      let botonQueSuena = null;
+      function pararPrevia() {
+        reproductorDePrevias.pause();
+        if (botonQueSuena) { botonQueSuena.textContent = '▶ Escuchar un trozo'; botonQueSuena.setAttribute('aria-pressed', 'false'); }
+        botonQueSuena = null;
+      }
+      reproductorDePrevias.addEventListener('ended', pararPrevia);
+      function crearBotonDePrevia(archivoDePrevia) {
+        const boton = crearElemento('button', 'boton boton-previa', '▶ Escuchar un trozo');
+        boton.type = 'button';
+        boton.setAttribute('aria-pressed', 'false');
+        boton.addEventListener('click', () => {
+          const eraEste = botonQueSuena === boton;
+          pararPrevia();
+          if (eraEste) return;
+          reproductorDePrevias.src = 'assets/previas/' + archivoDePrevia;
+          reproductorDePrevias.play().catch(() => pararPrevia());
+          botonQueSuena = boton;
+          boton.textContent = '■ Parar';
+          boton.setAttribute('aria-pressed', 'true');
+        });
+        return boton;
+      }
+      function anadirBotonesDePrevia(indiceDePrevias) {
+        const archivoPorClave = new Map((indiceDePrevias.previas || []).map((previa) => [previa.clave, previa.archivo]));
+        document.querySelectorAll('.tarjeta[data-previa]').forEach((tarjeta) => {
+          const archivo = archivoPorClave.get(tarjeta.dataset.previa);
+          if (!archivo) return;
+          let acciones = tarjeta.querySelector('.acciones');
+          if (!acciones) { acciones = crearElemento('div', 'acciones'); tarjeta.appendChild(acciones); }
+          acciones.appendChild(crearBotonDePrevia(archivo));
+        });
+      }
+
+      function crearTarjeta(app) {
+        const tarjeta = crearElemento('article', 'tarjeta' + (app.estado === 'camino' ? ' en-camino' : ''));
+        if (app.previa) tarjeta.dataset.previa = app.previa;
+        const cabeza = crearElemento('div', 'tarjeta-cabeza');
+        const icono = crearElemento('div', 'icono', app.icono);
+        icono.setAttribute('aria-hidden', 'true');
+        const titular = crearElemento('div');
+        titular.appendChild(crearElemento('h3', null, app.nombre));
+        titular.appendChild(crearElemento('span', 'estado estado-' + app.estado, etiquetaDeEstado[app.estado]));
+        cabeza.append(icono, titular);
+        tarjeta.appendChild(cabeza);
+        tarjeta.appendChild(crearElemento('p', 'frase', app.frase));
+        if (app.detalle) tarjeta.appendChild(crearElemento('p', 'detalle', app.detalle));
+        if (app.abrir || app.instalar) {
+          const acciones = crearElemento('div', 'acciones');
+          if (app.abrir) acciones.appendChild(crearBoton(app.textoAbrir || 'Abrir', app.abrir, true));
+          (app.otrosEnlaces || []).forEach(([texto, destino]) => acciones.appendChild(crearBoton(texto, destino, false)));
+          if (app.instalar) acciones.appendChild(crearBoton('Instalar', app.instalar, false));
+          tarjeta.appendChild(acciones);
+        }
+        if (app.siExiste) tarjeta.hidden = true;   // aparece cuando el índice de descargas confirma su archivo
+        return tarjeta;
+      }
+
+      const tarjetasConDescarga = [];
+      for (const app of catalogoDeApps) {
+        const contenedorDeSeccion = document.getElementById(app.seccion);
+        if (!contenedorDeSeccion) continue;
+        const tarjeta = crearTarjeta(app);
+        contenedorDeSeccion.appendChild(tarjeta);
+        if (app.siExiste) tarjetasConDescarga.push([tarjeta, app.siExiste]);
+      }
+
+      // DESCARGAS: el mismo principio que las previas. Solo se pinta el botón de un archivo que
+      // figure en descargas/index.json (lo escribe scripts/deploy/preparar-descargas.js con lo
+      // que existe de verdad); una tarjeta sin ninguno se queda oculta.
+      fetch('descargas/index.json', { cache: 'no-cache' })
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
+        .then((indiceDeDescargas) => {
+          const disponibles = new Set((indiceDeDescargas && indiceDeDescargas.archivos) || []);
+          for (const [tarjeta, enlaces] of tarjetasConDescarga) {
+            const presentes = enlaces.filter(([, destino]) => disponibles.has(destino));
+            if (!presentes.length) continue;
+            const acciones = crearElemento('div', 'acciones');
+            presentes.forEach(([texto, destino, principal]) => acciones.appendChild(crearBoton(texto, destino, principal)));
+            tarjeta.appendChild(acciones);
+            tarjeta.hidden = false;
+          }
+        })
+        .catch(() => { /* sin descargas publicadas: esas tarjetas siguen ocultas */ });
+
+      fetch('assets/previas/index.json', { cache: 'no-cache' })
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : null))
+        .then((indiceDePrevias) => { if (indiceDePrevias) anadirBotonesDePrevia(indiceDePrevias); })
+        .catch(() => { /* sin previas publicadas: las tarjetas funcionan igual */ });
+    })();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

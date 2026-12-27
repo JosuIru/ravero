@@ -1,0 +1,18 @@
+{
+  "name": "Violin",
+  "rootMidi": 67,
+  "files": [
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulG.G3B3.mono.wav", "midi": 55, "midiHigh": 59, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulG.C4B5.mono.wav", "midi": 60, "midiHigh": 65, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulD.D4B4.mono.wav", "midi": 62, "midiHigh": 68, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulA.A4B4.mono.wav", "midi": 69, "midiHigh": 71, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulA.C5B5.mono.wav", "midi": 72, "midiHigh": 77, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulD.C5B5.mono.wav", "midi": 72, "midiHigh": 77, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulE.E5B5.mono.wav", "midi": 76, "midiHigh": 83, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulA.C6Bb6.mono.wav", "midi": 84, "midiHigh": 94, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulD.C6D6.mono.wav", "midi": 84, "midiHigh": 86, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulE.C6B6.mono.wav", "midi": 84, "midiHigh": 95, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulG.C5F5.mono.wav", "midi": 72, "midiHigh": 77, "velLow": 1, "velHigh": 127 },
+    { "file": "assets/multisamples/ready-lite/violin/Violin.arco.mf.sulE.C7E7.mono.wav", "midi": 96, "midiHigh": 100, "velLow": 1, "velHigh": 127 }
+  ]
+}

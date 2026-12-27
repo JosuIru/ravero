@@ -1,0 +1,525 @@
+{
+ "name": "Strings Ensemble (VSCO-2 CE, CC0 — 2 capas)",
+ "rootMidi": 64,
+ "velocityLayers": true,
+ "license": "CC0 1.0 (VSCO-2 Community Edition, github.com/sgossner/VSCO-2-CE)",
+ "source": "scripts/build/build-strings-ensemble.js v2 (raw/vsco-strings, gitignored); nombres VSCO +12 (medido HPS)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-36-soft.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 3.173084,
+   "loopEnd": 3.49424
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-36-loud.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 5.651474,
+   "loopEnd": 6.048912
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-40-soft.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.411837,
+   "loopEnd": 5.907438,
+   "brilloDb": 3.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-40-loud.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.565442,
+   "loopEnd": 2.568231,
+   "centsDeAfinacion": -5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-43-soft.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.649184,
+   "loopEnd": 6.047166,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-43-loud.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 9.226259,
+   "loopEnd": 9.819683,
+   "brilloDb": 2.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-47-soft.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 6.257619,
+   "loopEnd": 6.702653,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-47-loud.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.647143,
+   "loopEnd": 1.640136,
+   "brilloDb": 3.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-48-soft.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 4.384014,
+   "loopEnd": 4.983016,
+   "brilloDb": -2.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-48-loud.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.835011,
+   "loopEnd": 8.232313,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-50-soft.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 3.198231,
+   "loopEnd": 3.525238,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-50-loud.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.445714,
+   "loopEnd": 1.772721,
+   "brilloDb": 3.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-52-soft.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 2.850658,
+   "loopEnd": 3.293855,
+   "brilloDb": -3.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-52-loud.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 9.307415,
+   "loopEnd": 9.708277,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-53-soft.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 4.794286,
+   "loopEnd": 5.691769,
+   "gainMulCapa": 0.676,
+   "brilloDb": 5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-53-loud.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 9.097211,
+   "loopEnd": 9.640952
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-55-soft.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.782041,
+   "loopEnd": 2.678685,
+   "brilloDb": -2.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-55-loud.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 10.351429,
+   "loopEnd": 10.74966,
+   "brilloDb": -1.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-57-soft.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 6.963265,
+   "loopEnd": 7.272494,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-57-loud.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.072041,
+   "loopEnd": 7.519683,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-59-soft.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.434331,
+   "loopEnd": 5.979093
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-59-loud.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 6.304014,
+   "loopEnd": 6.701224,
+   "brilloDb": -1.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-60-soft.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.352041,
+   "loopEnd": 5.749751,
+   "brilloDb": 3.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-60-loud.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.620703,
+   "loopEnd": 1.216984,
+   "brilloDb": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-62-soft.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 2.871088,
+   "loopEnd": 3.417166,
+   "brilloDb": -1.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-62-loud.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 5.240136,
+   "loopEnd": 5.837823,
+   "brilloDb": 1.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-64-soft.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.548027,
+   "loopEnd": 6.546893,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-64-loud.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 5.39127,
+   "loopEnd": 5.888526,
+   "brilloDb": 3.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-65-soft.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 2.327143,
+   "loopEnd": 2.826848
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-65-loud.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 11.538571,
+   "loopEnd": 11.937687,
+   "brilloDb": -1.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-66-soft.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 2.027619,
+   "loopEnd": 2.427778,
+   "brilloDb": -2.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-66-loud.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.950952,
+   "loopEnd": 2.950431,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-67-soft.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.596508,
+   "loopEnd": 6.192993
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-67-loud.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.825873,
+   "loopEnd": 8.374898
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-69-soft.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 6.899569,
+   "loopEnd": 7.44737,
+   "brilloDb": 4.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-69-loud.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 5.438639,
+   "loopEnd": 6.337324
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-71-soft.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 4.328367,
+   "loopEnd": 4.926916
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-71-loud.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 4.6478,
+   "loopEnd": 5.447619,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-72-soft.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 8.378095,
+   "loopEnd": 8.778322,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-72-loud.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 6.639524,
+   "loopEnd": 7.088821,
+   "brilloDb": -0.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-74-soft.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 3.708844,
+   "loopEnd": 4.308231,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-74-loud.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.034354,
+   "loopEnd": 2.364127,
+   "brilloDb": 3.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-76-soft.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 2.892948,
+   "loopEnd": 3.49195,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-76-loud.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 2.0561,
+   "loopEnd": 2.556508,
+   "brilloDb": -1.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-77-soft.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.947143,
+   "loopEnd": 6.277188,
+   "brilloDb": 3.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-77-loud.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 4.621429,
+   "loopEnd": 5.071587,
+   "brilloDb": 2.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-79-soft.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 6.824286,
+   "loopEnd": 7.153424,
+   "brilloDb": -2.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-79-loud.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 9.689048,
+   "loopEnd": 10.088367,
+   "brilloDb": -0.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-83-soft.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 3.185102,
+   "loopEnd": 4.185011,
+   "brilloDb": 2.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-83-loud.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 8.666122,
+   "loopEnd": 9.065692,
+   "brilloDb": 2.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-86-soft.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 9.391701,
+   "loopEnd": 9.990499,
+   "gainMulCapa": 0.602,
+   "brilloDb": -1.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/strings-ensemble-loop/strings-86-loud.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 8.589615,
+   "loopEnd": 9.139002,
+   "brilloDb": -3.8
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 52 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 2 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -4 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda",
+ "__brillo": "brilloDb por archivo: scripts/build/igualar-brillo-por-muestra.py (2026-11-12)"
+}

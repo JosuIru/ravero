@@ -1,0 +1,387 @@
+{
+ "violin:celtic:lead": {
+  "bandas": [
+   -49.32,
+   -42.18,
+   -38.92,
+   -3.14,
+   -5.43,
+   -9.86,
+   -12.21,
+   -12.76,
+   -19.32,
+   -37.02
+  ],
+  "nivel_db": -18.61,
+  "movimiento": {
+   "desviacion": 15.16,
+   "arco_0_5_3hz": 51.3,
+   "vibrato_4_8hz": 31.38,
+   "aleteo_8_16hz": 8.2,
+   "salto_del_brillo": 0.143,
+   "temblor_cents": 3.21,
+   "cuadro_a_cuadro_cents": 2,
+   "parpadeo_db": 0.34
+  },
+  "ruido_db": 0,
+  "commit": "14088cda1+sin-commit",
+  "fecha": "2026-11-15"
+ },
+ "violin:classical:lead": {
+  "bandas": [
+   -49.57,
+   -42.45,
+   -39.85,
+   -3.59,
+   -5.23,
+   -10.04,
+   -10.63,
+   -12.44,
+   -17.02,
+   -35.46
+  ],
+  "nivel_db": -16.4,
+  "movimiento": {
+   "desviacion": 16.14,
+   "arco_0_5_3hz": 48.43,
+   "vibrato_4_8hz": 28.42,
+   "aleteo_8_16hz": 12.96,
+   "salto_del_brillo": 0.151,
+   "temblor_cents": 4.16,
+   "cuadro_a_cuadro_cents": 2,
+   "parpadeo_db": 0.73
+  },
+  "ruido_db": 0,
+  "commit": "e1ab5a7ec",
+  "fecha": "2026-12-19"
+ },
+ "strings-ensemble:classical:strings": {
+  "bandas": [
+   -48.09,
+   -36.86,
+   -28.9,
+   -3.33,
+   -6.09,
+   -11.08,
+   -9.16,
+   -10.86,
+   -22.11,
+   -38.64
+  ],
+  "nivel_db": -20.28,
+  "movimiento": {
+   "desviacion": 9.05,
+   "arco_0_5_3hz": 44.54,
+   "vibrato_4_8hz": 24.29,
+   "aleteo_8_16hz": 16.2,
+   "salto_del_brillo": 0.08
+  },
+  "ruido_db": 0,
+  "commit": "d07e814b2+sin-commit",
+  "fecha": "2026-12-19"
+ },
+ "cello:celtic:strings": {
+  "bandas": [
+   -75.93,
+   -58.59,
+   -19.78,
+   -4.86,
+   -6.24,
+   -8.15,
+   -6.22,
+   -15.07,
+   -27.37,
+   -38.66
+  ],
+  "nivel_db": -18.55,
+  "movimiento": {
+   "desviacion": 10.71,
+   "arco_0_5_3hz": 43.1,
+   "vibrato_4_8hz": 19.03,
+   "aleteo_8_16hz": 22.86,
+   "salto_del_brillo": 0.099
+  },
+  "ruido_db": 0.07,
+  "commit": "072fea757+sin-commit",
+  "fecha": "2026-11-13"
+ },
+ "transverse-flute:classical:instrument": {
+  "bandas": [
+   -45.51,
+   -52.32,
+   -52.11,
+   -6.29,
+   -4.03,
+   -5.49,
+   -10.89,
+   -23.06,
+   -31.99,
+   -40.21
+  ],
+  "nivel_db": -21.2,
+  "movimiento": {
+   "desviacion": 15.05,
+   "arco_0_5_3hz": 74.53,
+   "vibrato_4_8hz": 13.43,
+   "aleteo_8_16hz": 4.56,
+   "salto_del_brillo": 0.15,
+   "temblor_cents": 4.27,
+   "cuadro_a_cuadro_cents": 2,
+   "parpadeo_db": 0.32
+  },
+  "ruido_db": 0,
+  "commit": "c4a245c04",
+  "fecha": "2026-11-14"
+ },
+ "guitar-electric:rock:guitar_rhythm": {
+  "bandas": [
+   -49.95,
+   -29.96,
+   -8.73,
+   -1.91,
+   -9.79,
+   -13.13,
+   -13.92,
+   -17.5,
+   -20.84,
+   -37.81
+  ],
+  "nivel_db": -14.74,
+  "movimiento": {
+   "desviacion": 6.92,
+   "arco_0_5_3hz": 46.39,
+   "vibrato_4_8hz": 30.58,
+   "aleteo_8_16hz": 11.18
+  },
+  "ruido_db": 0,
+  "commit": "635e411df",
+  "fecha": "2026-11-12",
+  "nota": "12-19: nivel +2.19 dB al deshacer el anti-recorte del export en el banco de timbre; bandas y ruido, los de 635e411df"
+ },
+ "guitar-electric-clean:rock:guitar_lead": {
+  "bandas": [
+   -58.41,
+   -28.09,
+   -10.35,
+   -2.66,
+   -6.51,
+   -10.64,
+   -14.82,
+   -18.87,
+   -20.83,
+   -38.83
+  ],
+  "nivel_db": -9.08,
+  "movimiento": {
+   "desviacion": 4.58,
+   "arco_0_5_3hz": 61.47,
+   "vibrato_4_8hz": 17.75,
+   "aleteo_8_16hz": 9
+  },
+  "ruido_db": 0.43,
+  "commit": "635e411df",
+  "fecha": "2026-11-12",
+  "nota": "12-19: nivel +5.93 dB al deshacer el anti-recorte del export en el banco de timbre; bandas y ruido, los de 635e411df"
+ },
+ "sax:jazz:lead": {
+  "bandas": [
+   -51.7,
+   -52.48,
+   -14.54,
+   -2.21,
+   -7.47,
+   -10.58,
+   -13.46,
+   -13.85,
+   -20.39,
+   -26.28
+  ],
+  "nivel_db": -18.32,
+  "movimiento": {
+   "desviacion": 5.52,
+   "arco_0_5_3hz": 65.06,
+   "vibrato_4_8hz": 17.39,
+   "aleteo_8_16hz": 9.35
+  },
+  "ruido_db": 0,
+  "commit": "635e411df",
+  "fecha": "2026-11-12"
+ },
+ "trumpet:jazz:brass": {
+  "bandas": [
+   -54.73,
+   -53.01,
+   -38.98,
+   -11.19,
+   -8.35,
+   -4.2,
+   -5.41,
+   -9.85,
+   -22.06,
+   -32.36
+  ],
+  "nivel_db": -23.84,
+  "movimiento": {
+   "desviacion": 12.44,
+   "arco_0_5_3hz": 46.69,
+   "vibrato_4_8hz": 27.2,
+   "aleteo_8_16hz": 10.24,
+   "salto_del_brillo": 0.11,
+   "temblor_cents": 1.85,
+   "cuadro_a_cuadro_cents": 0,
+   "parpadeo_db": 0.39
+  },
+  "ruido_db": 0,
+  "commit": "c4a245c04",
+  "fecha": "2026-11-14"
+ },
+ "piano-acoustic:jazz:keys": {
+  "bandas": [
+   -59.03,
+   -42.08,
+   -18.49,
+   -2.56,
+   -5.06,
+   -10.3,
+   -17.23,
+   -21.37,
+   -36.79,
+   -47.18
+  ],
+  "nivel_db": -16.08,
+  "movimiento": {
+   "desviacion": 1.36,
+   "arco_0_5_3hz": 44.12,
+   "vibrato_4_8hz": 17.07,
+   "aleteo_8_16hz": 19.29,
+   "salto_del_brillo": 0.012
+  },
+  "ruido_db": 0.01,
+  "commit": "e1ab5a7ec",
+  "fecha": "2026-12-19"
+ },
+ "upright-bass:jazz:bass": {
+  "bandas": [
+   -11.73,
+   -2.44,
+   -8.94,
+   -6.35,
+   -24.81,
+   -36.72,
+   -44.27,
+   -52.96,
+   -62.87,
+   -70.58
+  ],
+  "nivel_db": -28.72,
+  "movimiento": {
+   "desviacion": 0.05,
+   "arco_0_5_3hz": 17.68,
+   "vibrato_4_8hz": 19.3,
+   "aleteo_8_16hz": 31.16
+  },
+  "ruido_db": 0.02,
+  "commit": "635e411df",
+  "fecha": "2026-11-12"
+ },
+ "guitar-spanish:flamenco:lead": {
+  "bandas": [
+   -37.36,
+   -29.93,
+   -5.47,
+   -1.69,
+   -15.18,
+   -25.43,
+   -29.24,
+   -27.21,
+   -35.97,
+   -33.08
+  ],
+  "nivel_db": -26.03,
+  "movimiento": {
+   "desviacion": 0.71,
+   "arco_0_5_3hz": 80.38,
+   "vibrato_4_8hz": 6.41,
+   "aleteo_8_16hz": 6.96
+  },
+  "ruido_db": 0,
+  "commit": "635e411df",
+  "fecha": "2026-11-12"
+ },
+ "accordion:celtic:pad": {
+  "bandas": [
+   -62.9,
+   -52.65,
+   -19.97,
+   -2.6,
+   -7.97,
+   -12.55,
+   -8.33,
+   -12.77,
+   -16.55,
+   -25.2
+  ],
+  "nivel_db": -17.59,
+  "movimiento": {
+   "desviacion": 12.2,
+   "arco_0_5_3hz": 52.66,
+   "vibrato_4_8hz": 27.3,
+   "aleteo_8_16hz": 8.58
+  },
+  "ruido_db": 0,
+  "commit": "635e411df",
+  "fecha": "2026-11-12"
+ },
+ "french-horn:classical:brass": {
+  "bandas": [
+   -52.94,
+   -36.58,
+   -23.06,
+   -2.6,
+   -3.7,
+   -18.41,
+   -25.04,
+   -29.36,
+   -37.09,
+   -53.09
+  ],
+  "nivel_db": -16.7,
+  "movimiento": {
+   "desviacion": 0.2,
+   "arco_0_5_3hz": 63.22,
+   "vibrato_4_8hz": 17.58,
+   "aleteo_8_16hz": 7.76
+  },
+  "ruido_db": 0,
+  "commit": "635e411df",
+  "fecha": "2026-11-12"
+ },
+ "clarinet:manouche:lead": {
+  "bandas": [
+   -47.38,
+   -51.58,
+   -10.94,
+   -4.15,
+   -5.46,
+   -6.73,
+   -15.95,
+   -19.53,
+   -29.55,
+   -37.08
+  ],
+  "nivel_db": -17.8,
+  "movimiento": {
+   "desviacion": 1.79,
+   "arco_0_5_3hz": 36.87,
+   "vibrato_4_8hz": 26.78,
+   "aleteo_8_16hz": 21.75,
+   "salto_del_brillo": 0.011,
+   "temblor_cents": 3.74,
+   "cuadro_a_cuadro_cents": 2,
+   "parpadeo_db": 0.21
+  },
+  "ruido_db": 0,
+  "commit": "69c765209",
+  "fecha": "2026-11-16"
+ }
+}

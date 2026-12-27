@@ -1,0 +1,14 @@
+{
+  "name": "Finger Cymbals (zills/sagat)",
+  "rootMidi": 42,
+  "license": "CC0 1.0 — Versilian VCSL Finger Cymbals",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/finger-cymbals/finger-cymbals_42.wav",
+      "midi": 42,
+      "midiHigh": 96,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+/* layout.css — carcasa del documento: scrollbars globales, html/body (grid de
+   espaciados de los docks), temas del body (hi-contrast, studio-dim, desktop) y
+   fondo decorativo. SEGUNDA pieza de la modularización de styles.css: se carga
+   DESPUÉS de base.css y ANTES de styles.css para conservar la cascada exacta. */
+/* ====== SCROLLBAR GLOBAL STYLES ====== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-2) 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--accent-2);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body {
+  --panel-dock-width: 75px; /* Ancho del Panel Dock derecho */
+  --quick-dock-height: 70px; /* Altura del Quick Dock inferior */
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  padding-right: var(--panel-dock-width); /* Espacio para Panel Dock */
+  padding-bottom: var(--quick-dock-height); /* Espacio para Quick Dock */
+  box-sizing: border-box;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% -20%, #124454 0%, transparent 70%),
+    radial-gradient(1000px 550px at 110% 120%, #0f4f68 0%, transparent 68%),
+    linear-gradient(145deg, #061017 0%, #0b1f27 50%, #07131a 100%);
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+/* Ajustes exclusivos para runtime desktop (Tauri). */
+body.desktop-runtime {
+  --hover-assist-scale: 1.16;
+  --hover-assist-scale-soft: 1.08;
+}
+
+body.theme-hi-contrast {
+  --bg: #010305;
+  --bg-soft: #08141a;
+  --panel: rgba(8, 18, 24, 0.92);
+  --line: rgba(210, 255, 245, 0.58);
+  --text: #f5fffd;
+  --muted: #c3e6dd;
+  --accent: #56ffd0;
+  --accent-2: #7de8ff;
+  --danger: #ff8ea6;
+  --step-off: #1a2a31;
+}
+
+body.theme-studio-dim {
+  --bg: #05080a;
+  --bg-soft: #0b1216;
+  --panel: rgba(10, 18, 22, 0.86);
+  --line: rgba(150, 188, 195, 0.28);
+  --text: #d7e5e3;
+  --muted: #8fa7a3;
+  --accent: #6fd1bd;
+  --accent-2: #6cbdd1;
+  --danger: #db7a8f;
+  --step-off: #162228;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(24px);
+  opacity: 0.25;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bg-shape-a {
+  width: 280px;
+  height: 280px;
+  background: #00d3ff;
+  top: 12px;
+  left: 12px;
+}
+
+.bg-shape-b {
+  width: 320px;
+  height: 320px;
+  background: #2af7b2;
+  bottom: 12px;
+  right: 12px;
+}

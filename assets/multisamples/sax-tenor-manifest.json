@@ -1,0 +1,425 @@
+{
+ "name": "Saxofón tenor (FreePats CC0, muestras de VCSL)",
+ "rootMidi": 66,
+ "velocityLayers": true,
+ "license": "CC0 1.0 — FreePats Tenor Saxophone 2020-07-17 (ensamblado por roberto@zenvoid.org sobre VCSL)",
+ "source": "scripts/build/build-sfz-bank.py sobre raw/freepats-dl/TenorSaxophone-SFZ+FLAC-20200717, bucles horneados",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_44_v0_rr1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.382109,
+   "loopEnd": 2.374195
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_44_v1_rr1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.62932,
+   "loopEnd": 1.621383
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_46_v0_rr1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.484286,
+   "loopEnd": 1.479592
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_46_v1_rr1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.537143,
+   "loopEnd": 2.532517
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_48_v0_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.576712,
+   "loopEnd": 1.570431
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_48_v1_rr1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.987007,
+   "loopEnd": 1.980771
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_50_v0_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.076395,
+   "loopEnd": 2.077506
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_50_v1_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.19483,
+   "loopEnd": 2.195918
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_52_v0_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.234263,
+   "loopEnd": 2.229229
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_52_v1_rr1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.06941,
+   "loopEnd": 2.064558
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_54_v0_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.623492,
+   "loopEnd": 1.623537
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_54_v1_rr1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.554127,
+   "loopEnd": 2.554127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_56_v0_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.542177,
+   "loopEnd": 2.54381
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_56_v1_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.226145,
+   "loopEnd": 1.227914
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_58_v0_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.864286,
+   "loopEnd": 1.863923
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_58_v1_rr1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.277143,
+   "loopEnd": 2.276871
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_60_v0_rr1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.181973,
+   "loopEnd": 1.17941
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_60_v1_rr1.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.232449,
+   "loopEnd": 1.23
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_62_v0_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.212449,
+   "loopEnd": 2.213492
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_62_v1_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.031769,
+   "loopEnd": 2.033016
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_64_v0_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.527234,
+   "loopEnd": 2.528299
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_64_v1_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.87483,
+   "loopEnd": 1.875918
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_66_v0_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.029048,
+   "loopEnd": 2.026395
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_66_v1_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.173651,
+   "loopEnd": 2.17093
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_68_v0_rr1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.132404,
+   "loopEnd": 2.131587
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_68_v1_rr1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.526213,
+   "loopEnd": 2.525578
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_70_v0_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.568549,
+   "loopEnd": 2.568118
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_70_v1_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.208798,
+   "loopEnd": 2.208435
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_72_v0_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.168095,
+   "loopEnd": 2.167574
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_72_v1_rr1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.913333,
+   "loopEnd": 1.912971
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_74_v0_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.78068,
+   "loopEnd": 1.780113
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_74_v1_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.357619,
+   "loopEnd": 2.356961
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_76_v0_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 1.13424,
+   "loopEnd": 2.1339
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_76_v1_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.329478,
+   "loopEnd": 2.329048
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_78_v0_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.816939,
+   "loopEnd": 1.817007
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_78_v1_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.149796,
+   "loopEnd": 1.14966
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_80_v0_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.599615,
+   "loopEnd": 1.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_80_v1_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.361542,
+   "loopEnd": 2.361995
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_82_v0_rr1.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.312585,
+   "loopEnd": 1.312154
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_82_v1_rr1.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.3922,
+   "loopEnd": 2.391905
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_84_v0_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.588095,
+   "loopEnd": 1.587619
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_84_v1_rr1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.43381,
+   "loopEnd": 1.433401
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_86_v0_rr1.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.56,
+   "loopEnd": 1.56034
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_86_v1_rr1.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 0.274286,
+   "loopEnd": 1.274558
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_88_v0_rr1.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 0.297642,
+   "loopEnd": 1.297619
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-tenor-cc0-loop/sax-tenor-cc0_88_v1_rr1.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.552177,
+   "loopEnd": 2.552562
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 46 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "__sustituye": "Philharmonia tenor sax (retirado 2026-09-16 por licencia: no redistribuible as is)"
+}

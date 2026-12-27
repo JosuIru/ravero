@@ -1,0 +1,453 @@
+# Secretos locales: aquí va la CLAUDE_API_KEY real del proxy. Sin esta línea,
+# `git add .` versionaría la clave en cuanto se cree api/config.php.
+api/config.php
+
+# Deploy build output (generated, ~1.5GB)
+web-deploy/
+
+# Generated multisample workspace data (temporary build artifacts)
+assets/multisamples/raw/
+assets/multisamples/ready/
+assets/multisamples/ready-lite/*
+# cello-phil: 147 muestras a 44.1 kHz que SUSTITUYEN al banco `cello` (8 a 22.05 kHz,
+# techo fisico 11 kHz). Sin esta excepcion el manifest apunta a ficheros ausentes en
+# clon/deploy y el cello cae a fallback.
+# VCSL CC0: salterio y órgano renacentista para el género medieval.
+# Guitarras Karoryfer CC0 (2026-08-04): 3 capas de velocidad — sin la excepción, el
+# manifest apuntaría a archivos ausentes en el clone/deploy y el banco caería a fallback.
+!assets/multisamples/ready-lite/guitar-kar-green/
+!assets/multisamples/ready-lite/guitar-kar-green/**
+!assets/multisamples/ready-lite/guitar-kar-black/
+!assets/multisamples/ready-lite/guitar-kar-black/**
+!assets/multisamples/ready-lite/guitar-kar-emily/
+!assets/multisamples/ready-lite/guitar-kar-emily/**
+!assets/multisamples/ready-lite/guitar-kar-steel/
+!assets/multisamples/ready-lite/guitar-kar-steel/**
+!assets/multisamples/ready-lite/guitar-kar-jazz/
+!assets/multisamples/ready-lite/guitar-kar-jazz/**
+# Kit de club (2026-09-09): sintetizado offline por scripts/build/generar-kit-club.py, licencia propia.
+!assets/multisamples/ready-lite/drumkit-club/
+!assets/multisamples/ready-lite/drumkit-club/**
+# Stab Juno de house (2026-10-14): sintetizado offline por scripts/build/generar-juno-stab.py, material propio.
+!assets/multisamples/ready-lite/juno-stab/
+!assets/multisamples/ready-lite/juno-stab/**
+# Kit 909 de house y deep (CC0, Freesound pack 23395; scripts/build/generar-kit-909.py)
+!assets/multisamples/ready-lite/drumkit-909/
+!assets/multisamples/ready-lite/drumkit-909/**
+# Máquinas de ritmo enteras (808/909/707/727/CR-78) sintetizadas offline por scripts/build/generar-maquinas-de-ritmo.py (9 MB)
+!assets/multisamples/ready-lite/maquina-*/
+!assets/multisamples/ready-lite/maquina-*/**
+!assets/multisamples/ready-lite/psaltery/
+!assets/multisamples/ready-lite/psaltery/**
+!assets/multisamples/ready-lite/renaissance-organ/
+!assets/multisamples/ready-lite/renaissance-organ/**
+!assets/multisamples/ready-lite/cello-phil/
+!assets/multisamples/ready-lite/cello-phil/**
+!assets/multisamples/ready-lite/bass-electric-cc0/
+!assets/multisamples/ready-lite/bass-electric-cc0/**
+!assets/multisamples/ready-lite/accordion-with-rel/
+!assets/multisamples/ready-lite/accordion-with-rel/**
+!assets/multisamples/ready-lite/accordion/
+!assets/multisamples/ready-lite/accordion/**
+!assets/multisamples/ready-lite/latin-aux/
+!assets/multisamples/ready-lite/latin-aux/**
+!assets/multisamples/ready-lite/strings-ensemble/
+!assets/multisamples/ready-lite/strings-ensemble/**
+!assets/multisamples/ready-lite/french-horn/
+!assets/multisamples/ready-lite/french-horn/**
+!assets/multisamples/ready-lite/tuba-phil/
+!assets/multisamples/ready-lite/tuba-phil/**
+# trumpet-stab-phil: stabs f/ff de trompeta (Philharmonia, 4 MB) — "trompetas cansadas" 2026-08-23
+!assets/multisamples/ready-lite/trumpet-stab-phil/
+!assets/multisamples/ready-lite/trumpet-stab-phil/**
+# violin-lead-phil: violín solista con ataque de arco (Philharmonia, 17 MB) 2026-08-23
+!assets/multisamples/ready-lite/violin-lead-phil/
+!assets/multisamples/ready-lite/violin-lead-phil/**
+# Karoryfer Black and Blue Basses (CC0, 2026-08-23): dedos 20 MB, púa 14 MB, ghost 3 MB, stac 1 MB
+!assets/multisamples/ready-lite/bass-finger-kar/
+!assets/multisamples/ready-lite/bass-finger-kar/**
+!assets/multisamples/ready-lite/bass-pick-kar/
+!assets/multisamples/ready-lite/bass-pick-kar/**
+!assets/multisamples/ready-lite/bass-ghost-kar/
+!assets/multisamples/ready-lite/bass-ghost-kar/**
+!assets/multisamples/ready-lite/bass-stac-kar/
+!assets/multisamples/ready-lite/bass-stac-kar/**
+# pipe-organ: órgano de tubos VSCO-2 / Ivy Audio (CC0, 27 MB) — 2026-08-23
+!assets/multisamples/ready-lite/pipe-organ/
+!assets/multisamples/ready-lite/pipe-organ/**
+!assets/multisamples/ready-lite/guitar-electric/
+!assets/multisamples/ready-lite/guitar-electric/**
+!assets/multisamples/ready-lite/guitar-electric-clean/
+!assets/multisamples/ready-lite/guitar-electric-clean/**
+!assets/multisamples/ready-lite/guitar-electric-jazz/
+!assets/multisamples/ready-lite/guitar-electric-jazz/**
+!assets/multisamples/ready-lite/ukulele/
+!assets/multisamples/ready-lite/ukulele/**
+!assets/multisamples/ready-lite/xylophone/
+!assets/multisamples/ready-lite/xylophone/**
+!assets/multisamples/ready-lite/trumpet-uiowa/
+!assets/multisamples/ready-lite/trumpet-uiowa/**
+!assets/multisamples/ready-lite/transverse-flute/
+!assets/multisamples/ready-lite/transverse-flute/**
+!assets/multisamples/ready-lite/trumpet-stac/
+!assets/multisamples/ready-lite/trumpet-stac/**
+!assets/multisamples/ready-lite/qanun/
+!assets/multisamples/ready-lite/qanun/**
+!assets/multisamples/ready-lite/saz/
+!assets/multisamples/ready-lite/saz/**
+!assets/multisamples/ready-lite/harmonium/
+!assets/multisamples/ready-lite/harmonium/**
+!assets/multisamples/ready-lite/guitar-spanish/
+!assets/multisamples/ready-lite/guitar-spanish/**
+!assets/multisamples/ready-lite/guitar-flamenca/
+!assets/multisamples/ready-lite/guitar-flamenca/**
+!assets/multisamples/ready-lite/bass-electric/
+!assets/multisamples/ready-lite/bass-electric/**
+!assets/multisamples/ready-lite/trumpet/
+!assets/multisamples/ready-lite/trumpet/**
+!assets/multisamples/ready-lite/violin/
+!assets/multisamples/ready-lite/violin/**
+!assets/multisamples/ready-lite/violin-split/
+!assets/multisamples/ready-lite/violin-split/**
+!assets/multisamples/ready-lite/cello/
+!assets/multisamples/ready-lite/cello/**
+
+# Tauri / desktop build artifacts
+src-tauri/target/
+escritorio/composer/target/
+tauri-frontend-dist/
+
+# Salida de build (deb, bundle del motor, web empaquetada, paquete de distribución):
+# TODO se regenera y pesa ~1,3 GB. Se ignora el directorio ENTERO a propósito: las
+# reglas por subcarpeta dejaban fuera dist/paquete/ y el árbol de dist/web/, y un
+# `git add .` metía mil archivos de audio en la historia sin vuelta atrás.
+dist/
+assets/multisamples/packs/*.zip
+
+# Node modules
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+.codex
+
+# Subsistema simbolico — artefactos regenerables
+# (scripts/ingest/* y scripts/train/* los reconstruyen cuando se necesiten)
+assets/training/ingested/
+# Los modelos n-gram y de groove SÍ van en git (2026-09-29): sin ellos el motor compone OTRA canción
+# para la misma semilla, y un clon o un worktree no los tenía. Salen de assets/training/*.json
+# (versionados) y `npm run check:modelos` vigila que sigan coincidiendo con su corpus.
+assets/models/musicgpt.onnx
+assets/models/musicgpt-vocab.json
+assets/models/*.int8.onnx
+
+# Datasets crudos descargados (regenerables; ver scripts/ingest/*)
+data-raw/
+# Backups locales de corpus (redundantes con el historial git)
+assets/training/*.backup.json
+
+# Python transformer pipeline
+scripts/transformer/__pycache__/
+scripts/transformer/.venv/
+scripts/transformer/ckpt/
+scripts/transformer/*.npy
+!assets/multisamples/ready-lite/framedrum/
+!assets/multisamples/ready-lite/framedrum/**
+!assets/multisamples/ready-lite/pandeireta/
+!assets/multisamples/ready-lite/pandeireta/**
+!assets/multisamples/ready-lite/txalaparta/
+!assets/multisamples/ready-lite/txalaparta/**
+!assets/multisamples/ready-lite/txalaparta-tablas/
+!assets/multisamples/ready-lite/txalaparta-tablas/**
+!assets/multisamples/ready-lite/txalaparta-piedra/
+!assets/multisamples/ready-lite/txalaparta-piedra/**
+!assets/multisamples/ready-lite/txalaparta-hierro/
+!assets/multisamples/ready-lite/txalaparta-hierro/**
+!assets/multisamples/ready-lite/txalaparta-hielo/
+!assets/multisamples/ready-lite/txalaparta-hielo/**
+!assets/multisamples/ready-lite/folk-harp/
+!assets/multisamples/ready-lite/folk-harp/**
+!assets/multisamples/ready-lite/vibraphone/
+!assets/multisamples/ready-lite/vibraphone/**
+!assets/multisamples/ready-lite/marimba/
+!assets/multisamples/ready-lite/marimba/**
+!assets/multisamples/ready-lite/finger-cymbals/
+!assets/multisamples/ready-lite/finger-cymbals/**
+!assets/multisamples/ready-lite/dantranh/
+!assets/multisamples/ready-lite/dantranh/**
+!assets/multisamples/ready-lite/metal-perc/
+!assets/multisamples/ready-lite/metal-perc/**
+# Taller de industrial (2026-11-04): maquinaria grabada, Freesound CC0 (taller-manifest.json).
+!assets/multisamples/ready-lite/taller/
+!assets/multisamples/ready-lite/taller/**
+# Coro de voces (2026-12-07): un grupo de gente cantando vocales, Freesound CC0 (coro-manifest.json).
+!assets/multisamples/ready-lite/coro/
+!assets/multisamples/ready-lite/coro/**
+# Raspado de cuerda (2026-11-15): púa por cuerdas entorchadas, Karoryfer Growlybass CC0 (raspado-de-cuerda-manifest.json).
+!assets/multisamples/ready-lite/raspado-de-cuerda/
+!assets/multisamples/ready-lite/raspado-de-cuerda/**
+# Ruidos de guitarra (2026-11-15): dedos, púa y mano grabados, Karoryfer Emily CC0 (ruidos-de-guitarra-manifest.json).
+!assets/multisamples/ready-lite/ruidos-de-guitarra/
+!assets/multisamples/ready-lite/ruidos-de-guitarra/**
+# Asia oriental y sudeste (2026-11-09): Freesound CC0 (scripts/ingest/asia/).
+!assets/multisamples/ready-lite/dizi/
+!assets/multisamples/ready-lite/dizi/**
+!assets/multisamples/ready-lite/gayageum/
+!assets/multisamples/ready-lite/gayageum/**
+!assets/multisamples/ready-lite/saron-pelog/
+!assets/multisamples/ready-lite/saron-pelog/**
+!assets/multisamples/ready-lite/gangsa/
+!assets/multisamples/ready-lite/gangsa/**
+!assets/multisamples/ready-lite/percusion-asia/
+!assets/multisamples/ready-lite/percusion-asia/**
+!assets/multisamples/ready-lite/flute/
+!assets/multisamples/ready-lite/flute/**
+!assets/multisamples/ready-lite/bagpipe/
+!assets/multisamples/ready-lite/bagpipe/**
+!assets/multisamples/ready-lite/sax/
+!assets/multisamples/ready-lite/sax/**
+!assets/multisamples/ready-lite/trombone/
+!assets/multisamples/ready-lite/trombone/**
+!assets/multisamples/ready-lite/trumpet-vsco/
+!assets/multisamples/ready-lite/trumpet-vsco/**
+!assets/multisamples/ready-lite/piano-acoustic/
+!assets/multisamples/ready-lite/piano-acoustic/**
+!assets/multisamples/ready-lite/organ/
+!assets/multisamples/ready-lite/organ/**
+!assets/multisamples/ready-lite/clarinet/
+!assets/multisamples/ready-lite/clarinet/**
+!assets/multisamples/ready-lite/upright-bass/
+!assets/multisamples/ready-lite/upright-bass/**
+!assets/multisamples/ready-lite/upright-bass-pizz/
+!assets/multisamples/ready-lite/upright-bass-pizz/**
+!assets/multisamples/ready-lite/oud/
+!assets/multisamples/ready-lite/oud/**
+!assets/multisamples/ready-lite/ney/
+!assets/multisamples/ready-lite/ney/**
+!assets/multisamples/ready-lite/harp/
+!assets/multisamples/ready-lite/harp/**
+!assets/multisamples/ready-lite/glass/
+!assets/multisamples/ready-lite/glass/**
+!assets/multisamples/ready-lite/kalimba/
+!assets/multisamples/ready-lite/kalimba/**
+!assets/multisamples/ready-lite/tubular-bells/
+!assets/multisamples/ready-lite/tubular-bells/**
+!assets/multisamples/ready-lite/guitar-classical/
+!assets/multisamples/ready-lite/guitar-classical/**
+!assets/multisamples/ready-lite/fm-piano/
+!assets/multisamples/ready-lite/fm-piano/**
+!assets/multisamples/ready-lite/timpani/
+!assets/multisamples/ready-lite/timpani/**
+!assets/multisamples/ready-lite/drumkit/
+!assets/multisamples/ready-lite/drumkit/**
+!assets/multisamples/ready-lite/drumkit-rock/
+!assets/multisamples/ready-lite/drumkit-rock/**
+!assets/multisamples/ready-lite/drumkit-brush/
+!assets/multisamples/ready-lite/drumkit-brush/**
+reportes/
+__pycache__/
+!assets/multisamples/ready-lite/trombone-uiowa/
+!assets/multisamples/ready-lite/trombone-uiowa/**
+!assets/multisamples/ready-lite/clarinet-uiowa/
+!assets/multisamples/ready-lite/clarinet-uiowa/**
+!assets/multisamples/ready-lite/transverse-flute-uiowa/
+!assets/multisamples/ready-lite/transverse-flute-uiowa/**
+reportes/audita/
+
+# Candidatos CC0 (2026-09-07, PENDIENTES DE OÍDO) para sustituir djembe y drums-808 sin procedencia
+!assets/multisamples/ready-lite/djembe-fs/
+!assets/multisamples/ready-lite/drums-808-fp/
+!assets/multisamples/ready-lite/epiano-wurli-gs/
+!assets/multisamples/ready-lite/timpani-vcsl/
+!assets/multisamples/ready-lite/banjo-ganjo/
+!assets/multisamples/ready-lite/epiano-cp80/
+!assets/multisamples/ready-lite/epiano-pianet/
+!assets/multisamples/ready-lite/erhu/
+!assets/multisamples/ready-lite/hang/
+!assets/multisamples/ready-lite/ocarina/
+!assets/multisamples/ready-lite/jaw-harp/
+
+# LOOPS HORNEADOS (2026-09-09, scripts/build/hornear-loops.py): mismas muestras que sus
+# predecesores versionados (ney, tuba-phil, trombone-uiowa, clarinet-uiowa, transverse-flute-
+# uiowa, bagpipe, flute, trumpet-uiowa, violin-lead-phil, viola-phil, cello-phil, violin-split)
+# con la costura del bucle fundida y loopStart/loopEnd en el manifest. Los manifests apuntan
+# aquí; sin la excepción, en un clone caerían a fallback (check:bancosgit).
+!assets/multisamples/ready-lite/ney-loop/
+!assets/multisamples/ready-lite/ney-loop/**
+!assets/multisamples/ready-lite/tuba-loop/
+!assets/multisamples/ready-lite/tuba-loop/**
+!assets/multisamples/ready-lite/trombone-loop/
+!assets/multisamples/ready-lite/trombone-loop/**
+!assets/multisamples/ready-lite/clarinet-loop/
+!assets/multisamples/ready-lite/clarinet-loop/**
+!assets/multisamples/ready-lite/transverse-flute-loop/
+!assets/multisamples/ready-lite/transverse-flute-loop/**
+!assets/multisamples/ready-lite/french-horn-swell-loop/
+!assets/multisamples/ready-lite/french-horn-swell-loop/**
+!assets/multisamples/ready-lite/bagpipe-loop/
+!assets/multisamples/ready-lite/bagpipe-loop/**
+!assets/multisamples/ready-lite/flute-loop/
+!assets/multisamples/ready-lite/flute-loop/**
+!assets/multisamples/ready-lite/trumpet-loop/
+!assets/multisamples/ready-lite/trumpet-loop/**
+!assets/multisamples/ready-lite/violin-lead-loop/
+!assets/multisamples/ready-lite/violin-lead-loop/**
+!assets/multisamples/ready-lite/viola-loop/
+!assets/multisamples/ready-lite/viola-loop/**
+!assets/multisamples/ready-lite/cello-loop/
+!assets/multisamples/ready-lite/cello-loop/**
+!assets/multisamples/ready-lite/violin-loop/
+!assets/multisamples/ready-lite/violin-loop/**
+
+# KITS DE MUNDO POR SÍNTESIS MODAL (2026-09-09, scripts/build/generar-percusion-modal.py):
+# licencia propia, regenerables desde el script, ~2 MB. Van a git como el kit de club: son
+# parte del sonido del motor, no material descargado.
+!assets/multisamples/ready-lite/drumkit-flamenco/
+!assets/multisamples/ready-lite/drumkit-flamenco/**
+!assets/multisamples/ready-lite/drumkit-tabla/
+!assets/multisamples/ready-lite/drumkit-tabla/**
+!assets/multisamples/ready-lite/drumkit-asia/
+!assets/multisamples/ready-lite/drumkit-asia/**
+!assets/multisamples/ready-lite/drumkit-bodhran/
+!assets/multisamples/ready-lite/drumkit-bodhran/**
+!assets/multisamples/ready-lite/drumkit-tapan/
+!assets/multisamples/ready-lite/drumkit-tapan/**
+!assets/multisamples/ready-lite/drumkit-riq/
+!assets/multisamples/ready-lite/drumkit-riq/**
+# Bucles horneados 2026-09-11 (hornear-loops.py): acordeón, ocarina y erhu — los manifests ya apuntan aquí.
+!assets/multisamples/ready-lite/accordion-loop/
+!assets/multisamples/ready-lite/accordion-loop/**
+!assets/multisamples/ready-lite/accordion-with-rel-loop/
+!assets/multisamples/ready-lite/accordion-with-rel-loop/**
+!assets/multisamples/ready-lite/ocarina-loop/
+!assets/multisamples/ready-lite/ocarina-loop/**
+!assets/multisamples/ready-lite/erhu-loop/
+!assets/multisamples/ready-lite/erhu-loop/**
+
+# BANCOS CC0 QUE SUSTITUYEN A PHILHARMONIA (2026-09-16). Ver PROVENANCE.md: los
+# originales prohibían distribuir los samples 'as is' y la app los sirve por HTTP.
+!assets/multisamples/ready-lite/violin-lead-cc0/
+!assets/multisamples/ready-lite/violin-lead-cc0/**
+!assets/multisamples/ready-lite/violin-lead-cc0-loop/
+!assets/multisamples/ready-lite/violin-lead-cc0-loop/**
+!assets/multisamples/ready-lite/violin-pizz-cc0/
+!assets/multisamples/ready-lite/violin-pizz-cc0/**
+!assets/multisamples/ready-lite/violin-trem-cc0/
+!assets/multisamples/ready-lite/violin-trem-cc0/**
+!assets/multisamples/ready-lite/violin-trem-cc0-loop/
+!assets/multisamples/ready-lite/violin-trem-cc0-loop/**
+!assets/multisamples/ready-lite/violin-spic-cc0/
+!assets/multisamples/ready-lite/violin-spic-cc0/**
+!assets/multisamples/ready-lite/violin-sord-cc0/
+!assets/multisamples/ready-lite/violin-sord-cc0/**
+!assets/multisamples/ready-lite/violin-trill-cc0/
+!assets/multisamples/ready-lite/violin-trill-cc0/**
+!assets/multisamples/ready-lite/viola-cc0/
+!assets/multisamples/ready-lite/viola-cc0/**
+!assets/multisamples/ready-lite/viola-cc0-loop/
+!assets/multisamples/ready-lite/viola-cc0-loop/**
+!assets/multisamples/ready-lite/cello-cc0/
+!assets/multisamples/ready-lite/cello-cc0/**
+!assets/multisamples/ready-lite/cello-cc0-loop/
+!assets/multisamples/ready-lite/cello-cc0-loop/**
+!assets/multisamples/ready-lite/cello-spic-cc0/
+!assets/multisamples/ready-lite/cello-spic-cc0/**
+!assets/multisamples/ready-lite/double-bass-cc0/
+!assets/multisamples/ready-lite/double-bass-cc0/**
+!assets/multisamples/ready-lite/double-bass-cc0-loop/
+!assets/multisamples/ready-lite/double-bass-cc0-loop/**
+!assets/multisamples/ready-lite/french-horn-cc0/
+!assets/multisamples/ready-lite/french-horn-cc0/**
+!assets/multisamples/ready-lite/french-horn-cc0-loop/
+!assets/multisamples/ready-lite/french-horn-cc0-loop/**
+!assets/multisamples/ready-lite/french-horn-swell-cc0/
+!assets/multisamples/ready-lite/french-horn-swell-cc0/**
+!assets/multisamples/ready-lite/tuba-cc0/
+!assets/multisamples/ready-lite/tuba-cc0/**
+!assets/multisamples/ready-lite/tuba-cc0-loop/
+!assets/multisamples/ready-lite/tuba-cc0-loop/**
+!assets/multisamples/ready-lite/trumpet-stab-cc0/
+!assets/multisamples/ready-lite/trumpet-stab-cc0/**
+!assets/multisamples/ready-lite/sax-alto-cc0/
+!assets/multisamples/ready-lite/sax-alto-cc0/**
+!assets/multisamples/ready-lite/sax-alto-cc0-loop/
+!assets/multisamples/ready-lite/sax-alto-cc0-loop/**
+!assets/multisamples/ready-lite/sax-tenor-cc0/
+!assets/multisamples/ready-lite/sax-tenor-cc0/**
+!assets/multisamples/ready-lite/sax-tenor-cc0-loop/
+!assets/multisamples/ready-lite/sax-tenor-cc0-loop/**
+
+# Round-robins, tuba densa y saxo staccato (2026-09-16)
+!assets/multisamples/ready-lite/epiano-wurli-gs-loop/
+!assets/multisamples/ready-lite/epiano-wurli-gs-loop/**
+!assets/multisamples/ready-lite/sax-stac-cc0/
+!assets/multisamples/ready-lite/sax-stac-cc0/**
+
+# Cuerda y trompa de U Iowa MIS (2026-09-16): dominio público y el doble de densidad
+!assets/multisamples/ready-lite/horn-iowa/
+!assets/multisamples/ready-lite/horn-iowa/**
+!assets/multisamples/ready-lite/horn-iowa-loop/
+!assets/multisamples/ready-lite/horn-iowa-loop/**
+!assets/multisamples/ready-lite/cello-iowa/
+!assets/multisamples/ready-lite/cello-iowa/**
+!assets/multisamples/ready-lite/cello-iowa-loop/
+!assets/multisamples/ready-lite/cello-iowa-loop/**
+!assets/multisamples/ready-lite/viola-iowa/
+!assets/multisamples/ready-lite/viola-iowa/**
+!assets/multisamples/ready-lite/viola-iowa-loop/
+!assets/multisamples/ready-lite/viola-iowa-loop/**
+!assets/multisamples/ready-lite/double-bass-iowa/
+!assets/multisamples/ready-lite/double-bass-iowa/**
+!assets/multisamples/ready-lite/double-bass-iowa-loop/
+!assets/multisamples/ready-lite/double-bass-iowa-loop/**
+
+# Swell de trompa derivado del banco de Iowa (2026-09-16)
+!assets/multisamples/ready-lite/french-horn-swell-iowa/
+!assets/multisamples/ready-lite/french-horn-swell-iowa/**
+
+# Familia de violín de U Iowa (2026-09-16): un solo violín, articulaciones del mismo
+!assets/multisamples/ready-lite/violin-iowa/
+!assets/multisamples/ready-lite/violin-iowa/**
+!assets/multisamples/ready-lite/violin-iowa-loop/
+!assets/multisamples/ready-lite/violin-iowa-loop/**
+!assets/multisamples/ready-lite/violin-pizz-iowa/
+!assets/multisamples/ready-lite/violin-pizz-iowa/**
+!assets/multisamples/ready-lite/violin-sord-iowa/
+!assets/multisamples/ready-lite/violin-sord-iowa/**
+!assets/multisamples/ready-lite/violin-trill-iowa/
+!assets/multisamples/ready-lite/violin-trill-iowa/**
+
+# Bucles horneados en los sostenidos que no los tenían (2026-09-16): sus notas se
+# acababan cuando se acababa la muestra.
+!assets/multisamples/ready-lite/harmonium-loop/
+!assets/multisamples/ready-lite/harmonium-loop/**
+!assets/multisamples/ready-lite/organ-loop/
+!assets/multisamples/ready-lite/organ-loop/**
+!assets/multisamples/ready-lite/pipe-organ-loop/
+!assets/multisamples/ready-lite/pipe-organ-loop/**
+!assets/multisamples/ready-lite/renaissance-organ-loop/
+!assets/multisamples/ready-lite/renaissance-organ-loop/**
+!assets/multisamples/ready-lite/strings-ensemble-loop/
+!assets/multisamples/ready-lite/strings-ensemble-loop/**
+
+# Piano de U Iowa reconstruido y bancos rehechos sin recorte (2026-09-16)
+!assets/multisamples/ready-lite/piano-iowa/
+!assets/multisamples/ready-lite/piano-iowa/**
+
+# Informes de la segunda pantalla (monitor.html → «Guardar informe»): datos de sesión, no código.
+reports/monitor/
+
+# La colección del usuario para la ronda ciega (PLAN-DIEZ): nunca al repo
+referencias/
+# spiccato y trémolo derivados del arco de U Iowa (derivar-articulaciones.py, 2026-10-21)
+!assets/multisamples/ready-lite/violin-spic-iowa/
+!assets/multisamples/ready-lite/violin-spic-iowa/**
+!assets/multisamples/ready-lite/violin-trem-iowa/
+!assets/multisamples/ready-lite/violin-trem-iowa/**
+!assets/multisamples/ready-lite/cello-spic-iowa/
+!assets/multisamples/ready-lite/cello-spic-iowa/**

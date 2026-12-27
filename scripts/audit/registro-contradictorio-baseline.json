@@ -1,0 +1,4 @@
+{
+  "descripcion": "Generos donde PHRASE_REGISTER_HINTS (donde ESCRIBE el generador) y el atril (donde debe ACABAR la voz) apenas se solapan (menos de 12 semitonos). El plan ya prefiere el atril, asi que no rompe nada; pero la discrepancia significa que el hint de ese genero esta describiendo otra cosa. Deuda conocida: no debe crecer.",
+  "conocidos": []
+}

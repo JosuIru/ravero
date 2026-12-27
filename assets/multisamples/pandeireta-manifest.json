@@ -1,0 +1,23 @@
+{
+ "name": "Pandeireta (Galician tambourine, VCSL CC0)",
+ "rootMidi": 38,
+ "license": "CC0 1.0 — Versilian Community Sample Library (Tambourine 1)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/pandeireta/pandeireta_38.wav",
+   "midi": 36,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/pandeireta/pandeireta_42.wav",
+   "midi": 41,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+  "name": "Marimba",
+  "rootMidi": 72,
+  "license": "CC0 1.0 \u2014 Versilian VCSL Marimba",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_29.wav",
+      "midi": 41,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_43d.flac",
+      "midi": 43,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_46d.flac",
+      "midi": 46,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_36.wav",
+      "midi": 48,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_50d.flac",
+      "midi": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 52
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_53d.flac",
+      "midi": 53,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 54
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_43.wav",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_57d.flac",
+      "midi": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 58
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_47.wav",
+      "midi": 59,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_53.wav",
+      "midi": 65,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_67d.flac",
+      "midi": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_70d.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_60.wav",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 76
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_77d.flac",
+      "midi": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_67.wav",
+      "midi": 79,
+      "midiHigh": 80,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_81d.flac",
+      "midi": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 82
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_71.wav",
+      "midi": 83,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 88
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_77.wav",
+      "midi": 89,
+      "midiHigh": 90,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_91d.flac",
+      "midi": 91,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 93
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_94d.flac",
+      "midi": 94,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/marimba/marimba_84.wav",
+      "midi": 96,
+      "midiHigh": 108,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    }
+  ],
+  "__nota": "Densificado 14 zonas via rubberband (densify-bank.py, hueco-max 3)."
+}

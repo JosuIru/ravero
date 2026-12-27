@@ -1,0 +1,394 @@
+{
+  "name": "Arpa de boca (FreePats, CC0)",
+  "license": "CC0 1.0 — FreePats Jaw Harp 2020-06-06 (readme copiado; la página declara CC0)",
+  "source": "freepats.zenvoid.org/Ethnic/jaw-harp.html — un golpe por tecla; color percusivo; 2026-09-07",
+  "rootMidi": 48,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp27.flac",
+      "midi": 36,
+      "midiHigh": 36,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 36
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp28.flac",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 37
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp31.flac",
+      "midi": 38,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 38
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp32.flac",
+      "midi": 39,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 39
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp35.flac",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 40
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp39.flac",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 41
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp40.flac",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp43.flac",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 43
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp45.flac",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp44.flac",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp48.flac",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 46
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp26.flac",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp29.flac",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 48
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp30.flac",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp33.flac",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 50
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp34.flac",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp36.flac",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 52
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp37.flac",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 53
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp38.flac",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 54
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp41.flac",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 55
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp42.flac",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 56
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp46.flac",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 57
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp47.flac",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 58
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp1.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp2.flac",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 60
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp3.flac",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 61
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp4.flac",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 62
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp5.flac",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp6.flac",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp7.flac",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp8.flac",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 66
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp18.flac",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 67
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp23.flac",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp9.flac",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp10.flac",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 70
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp11.flac",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp12.flac",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 72
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp13.flac",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 73
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp14.flac",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp15.flac",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp16.flac",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 76
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp17.flac",
+      "midi": 77,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 77
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp22.flac",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp24.flac",
+      "midi": 79,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 79
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp19.flac",
+      "midi": 80,
+      "midiHigh": 80,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp20.flac",
+      "midi": 81,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 81
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp21.flac",
+      "midi": 82,
+      "midiHigh": 82,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 82
+    },
+    {
+      "file": "assets/multisamples/ready-lite/jaw-harp/jaw_harp25.flac",
+      "midi": 83,
+      "midiHigh": 83,
+      "velLow": 1,
+      "velHigh": 127,
+      "__lokey": 83
+    }
+  ],
+  "type": "percussion"
+}

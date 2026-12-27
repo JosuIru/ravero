@@ -1,0 +1,308 @@
+/* piano-roll.css — editor piano roll. Pieza 23 de la modularización de
+   styles.css: carga tras editors.css, antes de styles.css (cascada intacta). */
+/* ==========================================
+   PIANO ROLL EDITOR
+   ========================================== */
+
+.piano-roll-panel {
+  display: none;
+  flex-direction: column;
+  background: rgba(20, 25, 35, 0.95);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 400px;
+  max-height: 600px;
+}
+
+.piano-roll-panel[style*="display: flex"],
+.piano-roll-panel.active {
+  display: flex !important;
+}
+
+.piano-roll-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: rgba(30, 35, 50, 0.9);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.piano-roll-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.piano-roll-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.piano-roll-clip-info {
+  padding: 0.25rem 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--accent-primary);
+}
+
+.piano-roll-tools {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+}
+
+.piano-roll-tool-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.piano-roll-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.piano-roll-tool-btn.active {
+  background: var(--accent-primary);
+  color: var(--bg-primary);
+  border-color: var(--accent-primary);
+}
+
+.piano-roll-quantize,
+.piano-roll-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.piano-roll-quantize select,
+.piano-roll-scale select {
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.piano-roll-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 93, 125, 0.2);
+  border: 1px solid rgba(255, 93, 125, 0.3);
+  border-radius: var(--radius-sm);
+  color: var(--accent-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.piano-roll-close-btn:hover {
+  background: rgba(255, 93, 125, 0.4);
+  border-color: var(--accent-secondary);
+}
+
+.piano-roll-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.piano-roll-keyboard {
+  width: 60px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, rgba(40, 45, 60, 0.9), rgba(30, 35, 50, 0.9));
+  border-right: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.piano-roll-key {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.piano-roll-key:hover {
+  background: rgba(154, 255, 228, 0.2);
+}
+
+.piano-roll-key.white-key {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.9));
+  color: #333;
+}
+
+.piano-roll-key.black-key {
+  background: linear-gradient(90deg, rgba(30, 30, 35, 0.95), rgba(45, 45, 55, 0.95));
+  color: var(--text-secondary);
+  height: 14px;
+}
+
+.piano-roll-key.in-scale {
+  border-left: 3px solid var(--accent-primary);
+}
+
+.piano-roll-key.playing {
+  background: var(--accent-primary) !important;
+  color: var(--bg-primary) !important;
+}
+
+.piano-roll-grid-container {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.piano-roll-canvas {
+  display: block;
+  background: rgba(20, 25, 35, 0.95);
+}
+
+.piano-roll-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: rgba(30, 35, 50, 0.9);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.piano-roll-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.piano-roll-actions button {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.piano-roll-actions button:hover {
+  background: rgba(154, 255, 228, 0.15);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.piano-roll-velocity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.piano-roll-velocity input[type="range"] {
+  width: 100px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.piano-roll-velocity input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--accent-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.piano-roll-velocity span {
+  min-width: 30px;
+  text-align: right;
+  color: var(--accent-primary);
+}
+
+/* Piano Roll Note Styles (para canvas) */
+.piano-roll-note {
+  position: absolute;
+  height: 14px;
+  background: linear-gradient(180deg, var(--accent-primary), rgba(154, 255, 228, 0.7));
+  border: 1px solid var(--accent-primary);
+  border-radius: 2px;
+  cursor: move;
+}
+
+.piano-roll-note.selected {
+  background: linear-gradient(180deg, var(--accent-secondary), rgba(255, 93, 125, 0.7));
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 8px rgba(255, 93, 125, 0.5);
+}
+
+.piano-roll-note:hover {
+  filter: brightness(1.2);
+}
+
+/* Selection rectangle */
+.piano-roll-selection {
+  position: absolute;
+  border: 1px dashed var(--accent-primary);
+  background: rgba(154, 255, 228, 0.1);
+  pointer-events: none;
+}
+
+/* Grid lines overlay */
+.piano-roll-grid-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.piano-roll-grid-line.beat {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.piano-roll-grid-line.bar {
+  background: rgba(154, 255, 228, 0.2);
+}
+
+/* Playhead */
+.piano-roll-playhead {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--accent-secondary);
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 0 8px var(--accent-secondary);
+}
+

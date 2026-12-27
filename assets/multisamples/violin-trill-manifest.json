@@ -1,0 +1,978 @@
+{
+ "name": "Violín trino (derivado del arco de U Iowa MIS)",
+ "rootMidi": 77,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público: \"may be downloaded and used for any projects, without restrictions\") (derivado)",
+ "source": "scripts/build/derivar-articulaciones.py trino sobre violin",
+ "__derivado": "Trino sintetizado: la propia nota alternada con un tono por encima cada 65 ms. No hay trinos muestreados en CC0.",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_55_v0.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -7.3,
+   "gainMulCapa": 0.517,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_55_v1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 84,
+   "brilloDb": -2.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_55_v2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": -0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_56_v0.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -45.9,
+   "brilloDb": 1.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_56_v1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -9.1,
+   "brilloDb": -2.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_56_v2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -35.7,
+   "brilloDb": 3.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_57_v1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -9.6,
+   "brilloDb": 2.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_57_v2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -21.6,
+   "brilloDb": 2.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_58_v0.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -37.1,
+   "gainMulCapa": 0.623,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_58_v1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -34.9,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_58_v2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -23.4,
+   "brilloDb": -0.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_59_v0.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 37.9,
+   "brilloDb": -3.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_59_v1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 33.2,
+   "brilloDb": -5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_59_v2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -23.1,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_60_v2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -14.3,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_61_v0.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -36.7,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_61_v1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 44.1,
+   "brilloDb": 5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_62_v0.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -39.8,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_62_v1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -14.3,
+   "brilloDb": 3.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_62_v2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -14.8,
+   "brilloDb": -2.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_63_v0.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 19.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_63_v1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -8.0,
+   "brilloDb": -5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_63_v2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -39.2,
+   "brilloDb": -5.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_64_v0.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -13.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_64_v2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 127,
+   "centsDeAfinacion": 6.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_65_v0.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -33.1,
+   "gainMulCapa": 0.523,
+   "brilloDb": 1.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_65_v1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 19.8,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_65_v2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -32.6,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_66_v0.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -32.7,
+   "gainMulCapa": 0.5,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_66_v1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 7.4,
+   "brilloDb": -1.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_67_v0.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -21.4,
+   "gainMulCapa": 0.5,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_67_v1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -17.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_67_v2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": -2.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_68_v0.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -43.1,
+   "gainMulCapa": 0.606,
+   "brilloDb": 2.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_68_v1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 84,
+   "brilloDb": 2.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_68_v2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": -2.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_69_v0.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.538,
+   "brilloDb": -2.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_69_v1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -6.0,
+   "brilloDb": 1.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_69_v2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": 0.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_70_v0.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -16.1,
+   "brilloDb": 2.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_70_v1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -33.8,
+   "brilloDb": 5.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_70_v2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": 2.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_71_v0.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -8.2,
+   "gainMulCapa": 0.5,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_71_v1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -22.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_71_v2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 28.9,
+   "brilloDb": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_72_v0.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -20.7,
+   "gainMulCapa": 0.551,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_72_v1.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -34.8,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_72_v2.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 21.1,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_73_v0.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.665,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_73_v1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -47.1,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_73_v2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 16.3,
+   "brilloDb": 0.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_74_v0.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -26.9,
+   "gainMulCapa": 0.5,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_74_v1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 46.4,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_74_v2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 24.6,
+   "brilloDb": -3.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_75_v1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -30.3,
+   "brilloDb": -1.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_75_v2.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": 3.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_76_v0.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42,
+   "brilloDb": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_76_v1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 43,
+   "velHigh": 84,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_76_v2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": 3.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_77_v0.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -46.6,
+   "brilloDb": -5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_77_v1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -29.2,
+   "brilloDb": -0.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_77_v2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -9.9,
+   "brilloDb": 1.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_78_v0.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 18.2,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_78_v1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 43,
+   "velHigh": 84,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_78_v2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 85,
+   "velHigh": 127,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_79_v0.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -46.7,
+   "gainMulCapa": 0.591,
+   "brilloDb": 3.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_79_v1.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -13.7,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_79_v2.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -14.1,
+   "brilloDb": 3.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_80_v0.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 28.5,
+   "brilloDb": 4.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_80_v1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -17.9,
+   "brilloDb": 2.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_80_v2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -25.8,
+   "brilloDb": 2.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_81_v0.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -29.6,
+   "brilloDb": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_81_v1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 13.9,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_81_v2.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 11.1,
+   "brilloDb": 2.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_82_v0.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.654,
+   "brilloDb": -1.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_82_v2.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -16.6,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_83_v0.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 42,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_83_v1.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 43,
+   "velHigh": 84,
+   "brilloDb": 6.0,
+   "centsDeAfinacion": 7.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_83_v2.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -30.9,
+   "brilloDb": 3.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_84_v0.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 16.6,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_84_v1.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 43,
+   "velHigh": 84,
+   "brilloDb": -3.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_84_v2.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -20.1,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_85_v0.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 37.0,
+   "brilloDb": 5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_85_v1.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 41.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_85_v2.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 47.1,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_86_v2.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 25.0,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_87_v0.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 42,
+   "brilloDb": -6.0,
+   "centsDeAfinacion": -7.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_87_v1.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 11.2,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_87_v2.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 19.9,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_88_v0.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 42,
+   "brilloDb": 4.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_88_v1.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_88_v2.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 29.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_89_v0.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -18.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_89_v2.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": -40.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_90_v0.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -38.6,
+   "gainMulCapa": 0.531
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_90_v1.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_90_v2.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 8.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_91_v0.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": -21.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_91_v1.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 20.0,
+   "gainMulCapa": 0.703
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_91_v2.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 35.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_92_v0.flac",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 32.1,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_92_v1.flac",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_93_v1.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 43,
+   "velHigh": 84,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_93_v2.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_94_v0.flac",
+   "midi": 94,
+   "midiHigh": 94,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_95_v2.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_96_v0.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 25.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_96_v2.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 16.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_97_v1.flac",
+   "midi": 97,
+   "midiHigh": 97,
+   "velLow": 43,
+   "velHigh": 84,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_97_v2.flac",
+   "midi": 97,
+   "midiHigh": 97,
+   "velLow": 85,
+   "velHigh": 127,
+   "centsDeAfinacion": 31.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-trill-iowa/violin-trill-iowa-iowa_100_v1.flac",
+   "midi": 100,
+   "midiHigh": 100,
+   "velLow": 43,
+   "velHigh": 84,
+   "centsDeAfinacion": -16.4
+  }
+ ],
+ "__sustituye": "Violín trino (derivado del arco de VSCO-2 CE, CC0) — retirado 2026-09-16: el violín de la familia pasó a U Iowa y sus articulaciones tenían que ser del MISMO violín",
+ "__fuera": "2026-10-21 (muestras-otra-nota.py): fuera violin-trill-iowa-iowa_75_v0.flac (D#5+0) otra nota: D5-21",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 18 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -11 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda || 2026-10-22: rangos de velocidad solapados recortados: violin-trill-iowa-iowa_64_v2.flac vel 1-127 → 43-127",
+ "__brillo": "brilloDb por archivo: scripts/build/igualar-brillo-por-muestra.py (2026-11-12)"
+}

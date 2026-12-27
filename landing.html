@@ -1,0 +1,4192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ravero — Mesa generativa en vivo</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/textos-web.js). -->
+  <script src="idioma-ravero.js"></script>
+  <meta name="description" content="Mesa generativa en vivo: eliges un estilo y Ravero compone y mezcla mientras suena. Diriges intensidad, rumbo y pistas en directo, en el navegador.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+
+  <style>
+    :root {
+      --bg: #050a0d;
+      --bg-soft: #0a1419;
+      --panel: rgba(8, 24, 32, 0.85);
+      --line: rgba(42, 247, 178, 0.25);
+      --text: #eafff8;
+      --muted: #7eb8aa;
+      --accent: #2af7b2;
+      --accent-2: #00d3ff;
+      --accent-3: #ff2d7c;
+      --danger: #ff5d7d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transition: transform 0.1s ease, width 0.2s, height 0.2s, border-color 0.2s;
+      mix-blend-mode: difference;
+    }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10001;
+    }
+
+    .cursor.hover {
+      width: 50px;
+      height: 50px;
+      border-color: var(--accent-2);
+      background: rgba(0, 211, 255, 0.1);
+    }
+
+    .cursor.click {
+      transform: scale(0.8);
+      border-color: var(--accent-3);
+    }
+
+    /* Cursor Trail */
+    .cursor-trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+      filter: blur(2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
+      border-radius: 3px;
+    }
+
+    /* Canvas Backgrounds */
+    #particleCanvas, #matrixCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #matrixCanvas {
+      opacity: 0.15;
+    }
+
+    /* Animated Grid Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(42, 247, 178, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(42, 247, 178, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+      animation: gridPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes gridPulse {
+      0%, 100% { opacity: 0.5; background-size: 60px 60px; }
+      50% { opacity: 0.8; background-size: 62px 62px; }
+    }
+
+    /* Scanning Line */
+    .scan-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+      z-index: 1;
+      animation: scanDown 3s linear infinite;
+      filter: blur(1px);
+      box-shadow: 0 0 30px var(--accent), 0 0 60px var(--accent-2);
+    }
+
+    @keyframes scanDown {
+      0% { top: -10px; opacity: 0; }
+      5% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { top: 100vh; opacity: 0; }
+    }
+
+    /* Floating Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: -200px; left: -200px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+      bottom: -150px; right: -150px;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--accent-3) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -14s;
+      opacity: 0.3;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(100px, -50px) scale(1.1); }
+      50% { transform: translate(-50px, 100px) scale(0.9); }
+      75% { transform: translate(80px, 80px) scale(1.05); }
+    }
+
+    /* Glitch Text Effect */
+    .glitch {
+      position: relative;
+      animation: glitchShake 5s infinite;
+    }
+
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .glitch::before {
+      color: var(--accent-2);
+      animation: glitchLeft 2s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    }
+
+    .glitch::after {
+      color: var(--accent-3);
+      animation: glitchRight 2.5s infinite;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    }
+
+    @keyframes glitchShake {
+      0%, 100% { transform: translate(0); }
+      2% { transform: translate(-2px, 1px); }
+      4% { transform: translate(2px, -1px); }
+      6% { transform: translate(0); }
+    }
+
+    @keyframes glitchLeft {
+      0%, 100% { transform: translate(0); opacity: 0.8; }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-1px, 1px); }
+      80% { transform: translate(2px, -1px); }
+    }
+
+    @keyframes glitchRight {
+      0%, 100% { transform: translate(0); opacity: 0.8; }
+      20% { transform: translate(3px, -2px); }
+      40% { transform: translate(-3px, 2px); }
+      60% { transform: translate(1px, -1px); }
+      80% { transform: translate(-2px, 1px); }
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 10, 13, 0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    header.scrolled {
+      padding: 10px 40px;
+      background: rgba(5, 10, 13, 0.95);
+      box-shadow: 0 10px 40px rgba(42, 247, 178, 0.1);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      width: 0%;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover { color: var(--accent); text-shadow: 0 0 30px var(--accent); }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: logoShine 3s ease-in-out infinite;
+    }
+
+    @keyframes logoShine {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      50%, 100% { transform: translateX(100%) rotate(45deg); }
+    }
+
+    .nav-cta { display: flex; gap: 16px; align-items: center; }
+    #navIdioma select { background: transparent; color: inherit; border: 1px solid rgba(42,247,178,.35); border-radius: 14px;
+      padding: 10px 12px; font: 600 .9rem 'Space Grotesk', sans-serif; cursor: pointer; }
+    #navIdioma option { background: #07131a; }
+    /* En el móvil no cabe junto a «Abrir App»: ahí el idioma está arriba del menú ☰ Ravero. */
+    @media (max-width: 600px) { #navIdioma { display: none; } }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
+
+    .btn:hover::before { transform: translateX(100%); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--bg);
+      box-shadow: 0 0 30px rgba(42, 247, 178, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 50px rgba(42, 247, 178, 0.6), 0 0 80px rgba(0, 211, 255, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(42, 247, 178, 0.1);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 30px rgba(42, 247, 178, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 40px 80px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 30px;
+      animation: badgePulse 2s ease-in-out infinite, fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(42, 247, 178, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(42, 247, 178, 0.5); }
+    }
+
+    .hero-badge .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: dotPulse 1s ease-in-out infinite;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(4rem, 12vw, 8rem);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 40%, var(--accent-2) 70%, var(--accent-3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 1s ease 0.2s forwards, textGlow 3s ease-in-out infinite;
+      opacity: 0;
+      filter: drop-shadow(0 0 30px rgba(42, 247, 178, 0.3));
+    }
+
+    @keyframes textGlow {
+      0%, 100% { filter: drop-shadow(0 0 30px rgba(42, 247, 178, 0.3)); }
+      50% { filter: drop-shadow(0 0 50px rgba(0, 211, 255, 0.5)); }
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 50px;
+      line-height: 1.8;
+      animation: fadeInUp 1s ease 0.4s forwards;
+      opacity: 0;
+    }
+
+    .hero-captura { margin: 2.5rem auto 0; max-width: 1100px; padding: 0 1rem; }
+    .hero-captura img { display: block; width: 100%; height: auto; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,255,200,0.06); }
+    .hero-captura figcaption { margin-top: 0.8rem; font-size: 0.85rem; opacity: 0.6; text-align: center; }
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeInUp 1s ease 0.6s forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Piano Keyboard Navigation */
+    .piano-nav {
+      margin-top: 80px;
+      padding: 40px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      backdrop-filter: blur(30px);
+      animation: fadeInUp 1s ease 0.8s forwards, pianoGlow 4s ease-in-out infinite;
+      opacity: 0;
+      position: relative;
+    }
+
+    @keyframes pianoGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(42, 247, 178, 0.1), inset 0 0 30px rgba(42, 247, 178, 0.05); }
+      50% { box-shadow: 0 0 50px rgba(0, 211, 255, 0.2), inset 0 0 50px rgba(0, 211, 255, 0.1); }
+    }
+
+    .piano-nav-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .piano-keys {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .piano-key {
+      width: 70px;
+      height: 160px;
+      background: linear-gradient(180deg, #ffffff 0%, #e8e8e8 50%, #d0d0d0 100%);
+      border: none;
+      border-radius: 0 0 10px 10px;
+      cursor: none;
+      position: relative;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 14px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--bg);
+      box-shadow:
+        0 8px 15px rgba(0,0,0,0.4),
+        inset 0 -6px 0 rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .piano-key:hover {
+      background: linear-gradient(180deg, var(--accent) 0%, #20c990 50%, #18a070 100%);
+      transform: translateY(4px);
+      box-shadow:
+        0 4px 10px rgba(0,0,0,0.4),
+        0 0 40px rgba(42, 247, 178, 0.6),
+        inset 0 -3px 0 rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    .piano-key:active, .piano-key.active {
+      transform: translateY(6px);
+      box-shadow:
+        0 2px 5px rgba(0,0,0,0.4),
+        0 0 60px rgba(0, 211, 255, 0.8),
+        inset 0 -1px 0 rgba(0,0,0,0.15);
+      background: linear-gradient(180deg, var(--accent-2) 0%, #00b8e0 50%, #0090b0 100%);
+    }
+
+    .piano-key.black {
+      width: 45px;
+      height: 100px;
+      background: linear-gradient(180deg, #303030 0%, #1a1a1a 50%, #0a0a0a 100%);
+      color: var(--text);
+      margin: 0 -22px;
+      z-index: 2;
+      border-radius: 0 0 8px 8px;
+      box-shadow:
+        0 6px 12px rgba(0,0,0,0.6),
+        inset 0 -4px 0 rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .piano-key.black:hover {
+      background: linear-gradient(180deg, var(--accent-2) 0%, #00a0c8 50%, #007090 100%);
+      box-shadow:
+        0 3px 8px rgba(0,0,0,0.6),
+        0 0 30px rgba(0, 211, 255, 0.6),
+        inset 0 -2px 0 rgba(0,0,0,0.4);
+    }
+
+    .piano-key.black:active, .piano-key.black.active {
+      background: linear-gradient(180deg, var(--accent-3) 0%, #d01060 50%, #a00840 100%);
+      box-shadow: 0 0 50px rgba(255, 45, 124, 0.8);
+    }
+
+    .piano-key-label { text-align: center; pointer-events: none; }
+    .piano-key-note { font-size: 0.65rem; opacity: 0.6; margin-top: 5px; }
+
+    /* Sections */
+    .section {
+      padding: 150px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 100px;
+    }
+
+    .section-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--text), var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    /* Demo Grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 40px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .demo-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px;
+      backdrop-filter: blur(30px);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .demo-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .demo-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(42, 247, 178, 0.1) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: var(--accent);
+      box-shadow: 0 30px 60px rgba(42, 247, 178, 0.2), 0 0 100px rgba(42, 247, 178, 0.1);
+    }
+
+    .demo-card:hover::before { transform: scaleX(1); }
+    .demo-card:hover::after { opacity: 1; }
+
+    .demo-card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .demo-card-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    /* Step Sequencer Demo */
+    .step-sequencer { display: flex; flex-direction: column; gap: 10px; }
+
+    .seq-track {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .seq-label {
+      width: 55px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .seq-steps { display: flex; gap: 4px; flex: 1; }
+
+    .seq-step {
+      flex: 1;
+      aspect-ratio: 1;
+      min-width: 22px;
+      background: var(--bg-soft);
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      cursor: none;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .seq-step::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 3px;
+      background: transparent;
+      transition: background 0.2s;
+    }
+
+    .seq-step:hover {
+      border-color: var(--accent);
+      transform: scale(1.15);
+      z-index: 2;
+    }
+
+    .seq-step.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(42, 247, 178, 0.6);
+    }
+
+    .seq-step.active::after {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .seq-step.playing {
+      background: var(--accent-2) !important;
+      border-color: var(--accent-2) !important;
+      transform: scale(1.25);
+      box-shadow: 0 0 30px rgba(0, 211, 255, 0.8), 0 0 60px rgba(0, 211, 255, 0.4);
+      animation: stepFlash 0.15s ease;
+    }
+
+    @keyframes stepFlash {
+      0% { filter: brightness(2); }
+      100% { filter: brightness(1); }
+    }
+
+    /* Knobs */
+    .knobs-container {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .knob-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .knob {
+      width: 80px;
+      height: 80px;
+      background:
+        radial-gradient(circle at 30% 30%, #2a3a45, #0d1f28),
+        linear-gradient(145deg, #1a3040, #0a1520);
+      border-radius: 50%;
+      border: 4px solid var(--line);
+      position: relative;
+      cursor: none;
+      transition: all 0.3s ease;
+      box-shadow:
+        0 8px 20px rgba(0,0,0,0.5),
+        inset 0 2px 4px rgba(255,255,255,0.1);
+    }
+
+    .knob::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 3px;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .knob:hover {
+      border-color: var(--accent);
+      box-shadow:
+        0 8px 20px rgba(0,0,0,0.5),
+        0 0 40px rgba(42, 247, 178, 0.4),
+        inset 0 2px 4px rgba(255,255,255,0.1);
+    }
+
+    .knob:hover::before {
+      box-shadow: 0 0 20px var(--accent);
+    }
+
+    .knob-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .knob-value {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-shadow: 0 0 10px var(--accent);
+    }
+
+    /* Waveform */
+    .waveform-container {
+      height: 120px;
+      background: var(--bg-soft);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .wave-bar {
+      width: 5px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
+      border-radius: 3px;
+      transition: height 0.1s ease;
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    /* Spectrum */
+    .spectrum-container {
+      height: 100px;
+      background: var(--bg-soft);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 4px;
+      border: 1px solid var(--line);
+    }
+
+    .spectrum-bar {
+      width: 10px;
+      background: linear-gradient(180deg, var(--danger), var(--accent-3), var(--accent-2), var(--accent));
+      border-radius: 3px 3px 0 0;
+      transition: height 0.1s ease;
+      box-shadow: 0 0 15px currentColor;
+    }
+
+    /* Theremin */
+    .theremin-container {
+      height: 120px;
+      background: linear-gradient(135deg, rgba(42, 247, 178, 0.05), rgba(0, 211, 255, 0.05));
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .theremin-container::before {
+      content: 'Mueve aquí';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--muted);
+      font-size: 0.85rem;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .theremin-dot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+      pointer-events: none;
+      transition: box-shadow 0.1s;
+    }
+
+    /* Piano Demo */
+    .piano-demo-container {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+      padding: 16px 8px;
+      background: var(--bg-soft);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .piano-demo-key {
+      width: 36px;
+      height: 100px;
+      background: linear-gradient(180deg, #f8f8f8, #e8e8e8);
+      border: 1px solid #ccc;
+      border-radius: 0 0 6px 6px;
+      cursor: pointer;
+      transition: all 0.1s;
+      position: relative;
+    }
+
+    .piano-demo-key:hover {
+      background: linear-gradient(180deg, #fff, #f0f0f0);
+    }
+
+    .piano-demo-key:active, .piano-demo-key.active {
+      background: linear-gradient(180deg, var(--accent), #1a9e6e);
+      transform: translateY(2px);
+    }
+
+    .piano-demo-key.black {
+      width: 24px;
+      height: 65px;
+      background: linear-gradient(180deg, #333, #111);
+      border-color: #000;
+      margin: 0 -12px;
+      z-index: 1;
+    }
+
+    .piano-demo-key.black:hover {
+      background: linear-gradient(180deg, #444, #222);
+    }
+
+    .piano-demo-key.black:active, .piano-demo-key.black.active {
+      background: linear-gradient(180deg, var(--accent-2), #0099cc);
+    }
+
+    /* Genre Buttons */
+    .genre-btn {
+      padding: 8px 14px;
+      background: rgba(42, 247, 178, 0.1);
+      border: 1px solid rgba(42, 247, 178, 0.3);
+      border-radius: 20px;
+      color: var(--accent);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .genre-btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+      transform: scale(1.05);
+    }
+
+    /* Botón con demo REAL detrás (assets/demos): el puntito avisa de que esto
+       suena a la máquina de verdad, no al sintetizador de juguete de la página.
+       Sin demos renderizados la clase no se pone y el botón se ve como siempre. */
+    .genre-btn.con-demo::before {
+      content: '';
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      vertical-align: middle;
+    }
+
+    /* AI Chat */
+    .ai-chat-demo {
+      background: var(--bg-soft);
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 0.9rem;
+      border: 1px solid var(--line);
+    }
+
+    .ai-message {
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-message.user {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      margin-left: 40px;
+    }
+
+    .ai-message.ai {
+      background: linear-gradient(135deg, rgba(42, 247, 178, 0.15), rgba(0, 211, 255, 0.1));
+      border: 1px solid rgba(42, 247, 178, 0.3);
+      margin-right: 40px;
+    }
+
+    .ai-message.ai::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232af7b2' stroke-width='1.5'%3E%3Crect x='4' y='4' width='16' height='16' rx='2'/%3E%3Ccircle cx='9' cy='10' r='1.5' fill='%232af7b2'/%3E%3Ccircle cx='15' cy='10' r='1.5' fill='%232af7b2'/%3E%3Cpath d='M9 15h6'/%3E%3Cline x1='12' y1='1' x2='12' y2='4'/%3E%3Ccircle cx='12' cy='1' r='1' fill='%232af7b2'/%3E%3C/svg%3E");
+      background-size: contain;
+      vertical-align: middle;
+    }
+
+    .typing-indicator {
+      display: flex;
+      gap: 6px;
+      padding: 14px 18px;
+    }
+
+    .typing-indicator span {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-8px); opacity: 1; }
+    }
+
+    /* Features List */
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: none;
+    }
+
+    .feature-item:hover {
+      border-color: var(--accent);
+      transform: translateX(12px);
+      box-shadow: 0 20px 40px rgba(42, 247, 178, 0.15), -10px 0 30px rgba(42, 247, 178, 0.1);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, rgba(42, 247, 178, 0.2), rgba(0, 211, 255, 0.2));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    a.feature-item { text-decoration: none; color: inherit; }
+    .apps-ver-todas { text-align: center; margin-top: 40px; }
+    .feature-item:hover .feature-icon {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 0 30px rgba(42, 247, 178, 0.4);
+    }
+
+    .feature-content h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-content p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Stats */
+    .stats-section {
+      background: linear-gradient(180deg, transparent, rgba(42, 247, 178, 0.03), transparent);
+      position: relative;
+    }
+
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(42, 247, 178, 0.05) 0%, transparent 70%);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 40px 20px;
+      min-width: 300px;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 0 20px rgba(42, 247, 178, 0.3));
+      animation: statPulse 3s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes statPulse {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(42, 247, 178, 0.3)); }
+      50% { filter: drop-shadow(0 0 40px rgba(0, 211, 255, 0.5)); }
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 180px 40px;
+    }
+
+    .cta-box {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 80px 60px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      backdrop-filter: blur(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      background: conic-gradient(from 0deg, transparent, var(--accent), transparent, var(--accent-2), transparent);
+      animation: ctaSpin 10s linear infinite;
+      opacity: 0.1;
+    }
+
+    @keyframes ctaSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      margin-bottom: 40px;
+      font-size: 1.2rem;
+      position: relative;
+    }
+
+    .cta-box .btn { position: relative; font-size: 1.15rem; padding: 18px 50px; }
+
+    .cta-badges {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .cta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(42, 247, 178, 0.1);
+      border: 1px solid rgba(42, 247, 178, 0.3);
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      animation: badgeFloat 3s ease-in-out infinite;
+    }
+
+    .cta-badge:nth-child(2) { animation-delay: 0.5s; }
+    .cta-badge:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .cta-button-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .cta-pulse-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      transform: translate(-50%, -50%);
+      animation: ctaPulse 2s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-pulse-ring.delay {
+      animation-delay: 1s;
+    }
+
+    @keyframes ctaPulse {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-cta svg {
+      transition: transform 0.3s ease;
+    }
+
+    .btn-cta:hover svg {
+      transform: translateX(4px) scale(1.1);
+    }
+
+    .cta-hint {
+      font-size: 0.85rem !important;
+      color: var(--muted) !important;
+      margin-top: 24px !important;
+      margin-bottom: 0 !important;
+      opacity: 0.7;
+      animation: hintBlink 2s ease-in-out infinite;
+    }
+
+    @keyframes hintBlink {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* Footer */
+    footer {
+      padding: 80px 40px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+    }
+
+    .footer-links a:hover::after { width: 100%; }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    /* Sound Toggle */
+    .sound-toggle {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: none;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      color: var(--accent);
+    }
+
+    .sound-toggle svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .sound-toggle:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 30px rgba(42, 247, 178, 0.4);
+      transform: scale(1.1);
+      color: var(--text);
+    }
+
+    .sound-toggle.muted {
+      opacity: 0.5;
+      color: var(--muted);
+    }
+
+    /* Click Effects */
+    .click-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      animation: ringExpand 0.6s ease-out forwards;
+    }
+
+    @keyframes ringExpand {
+      0% { width: 0; height: 0; opacity: 1; }
+      100% { width: 150px; height: 150px; opacity: 0; margin: -75px 0 0 -75px; }
+    }
+
+    .spark-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+      animation: sparkFly 0.8s ease-out forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* Musical Notes Click Effect */
+    .music-note {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 24px;
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+      animation: noteFloat 1.2s ease-out forwards;
+      font-family: 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+    }
+
+    .music-note.cyan { color: var(--accent-2); text-shadow: 0 0 10px var(--accent-2), 0 0 20px var(--accent-2); }
+    .music-note.pink { color: var(--accent-3); text-shadow: 0 0 10px var(--accent-3), 0 0 20px var(--accent-3); }
+
+    @keyframes noteFloat {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(0.5);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal.visible.delay-1 { transition-delay: 0.1s; }
+    .reveal.visible.delay-2 { transition-delay: 0.2s; }
+    .reveal.visible.delay-3 { transition-delay: 0.3s; }
+
+    /* Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 15, 20, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .popup-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup {
+      background: linear-gradient(145deg, rgba(15, 30, 40, 0.98), rgba(8, 20, 28, 0.99));
+      border: 1px solid rgba(42, 247, 178, 0.4);
+      border-radius: 24px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+      transform: scale(0.7) translateY(50px);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow:
+        0 0 40px rgba(42, 247, 178, 0.15),
+        0 25px 80px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Custom scrollbar for popup */
+    .popup::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .popup::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+
+    .popup::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .popup::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-2);
+    }
+
+    .popup-overlay.active .popup {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .popup::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent));
+      border-radius: 25px;
+      z-index: -1;
+      opacity: 0.15;
+      animation: popupGlow 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes popupGlow {
+      0%, 100% { opacity: 0.1; filter: blur(15px); }
+      50% { opacity: 0.2; filter: blur(20px); }
+    }
+
+    @keyframes popupParticleFly {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    .popup-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      transition: all 0.3s ease;
+      color: var(--muted);
+    }
+
+    .popup-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      transform: rotate(90deg);
+    }
+
+    .popup-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, rgba(42, 247, 178, 0.2), rgba(0, 211, 255, 0.15));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      color: var(--accent);
+      animation: popupIconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes popupIconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .popup-icon svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .popup-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: popupTitleGlitch 0.5s ease forwards;
+    }
+
+    @keyframes popupTitleGlitch {
+      0% {
+        opacity: 0;
+        transform: translateX(-20px);
+        filter: blur(10px);
+      }
+      20% {
+        opacity: 1;
+        transform: translateX(5px) skewX(-5deg);
+        filter: blur(2px);
+      }
+      40% {
+        transform: translateX(-3px) skewX(3deg);
+        filter: blur(0);
+      }
+      60% {
+        transform: translateX(2px) skewX(-2deg);
+      }
+      80% {
+        transform: translateX(-1px) skewX(1deg);
+      }
+      100% {
+        transform: translateX(0) skewX(0);
+      }
+    }
+
+    .popup-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .popup-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .popup-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(42, 247, 178, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(42, 247, 178, 0.15);
+      opacity: 0;
+      transform: translateX(-20px);
+      animation: popupFeatureIn 0.5s ease forwards;
+    }
+
+    .popup-feature:nth-child(1) { animation-delay: 0.1s; }
+    .popup-feature:nth-child(2) { animation-delay: 0.2s; }
+    .popup-feature:nth-child(3) { animation-delay: 0.3s; }
+    .popup-feature:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes popupFeatureIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .popup-feature-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--bg);
+    }
+
+    .popup-feature-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .popup-feature-text h4 {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .popup-feature-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .popup-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .popup-tag {
+      padding: 6px 14px;
+      background: rgba(0, 211, 255, 0.1);
+      border: 1px solid rgba(0, 211, 255, 0.3);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--accent-2);
+      animation: tagPulse 2s ease-in-out infinite;
+    }
+
+    .popup-tag:nth-child(even) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes tagPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .popup-cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .popup-cta .btn {
+      flex: 1;
+    }
+
+    /* Clickable card indicator */
+    .feature-item, .demo-card {
+      cursor: none;
+      position: relative;
+    }
+
+    .feature-item::after, .demo-card::after {
+      content: '';
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 24px;
+      height: 24px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%232af7b2' stroke-width='1.5' viewBox='0 0 24 24'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-9 9M3 21l9-9'/%3E%3C/svg%3E") center/contain no-repeat;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover::after, .demo-card:hover::after {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor, .cursor-dot, .cursor-trail { display: none; }
+
+      /* Header */
+      header { padding: 12px 16px; }
+      .logo { font-size: 1.2rem; gap: 10px; }
+      .logo-icon { width: 36px; height: 36px; }
+      .nav-cta .btn-secondary { display: none; }
+      .nav-cta .btn-secondary.btn-apps { display: inline-flex; }
+      .nav-cta .btn { padding: 10px 20px; font-size: 0.85rem; }
+
+      /* Hero */
+      .hero { padding: 90px 16px 50px; }
+      .hero h1 { font-size: clamp(2rem, 10vw, 3.5rem); margin-bottom: 20px; }
+      .hero p { font-size: 1rem; margin-bottom: 30px; line-height: 1.6; }
+      .hero-badge { font-size: 0.75rem; padding: 8px 14px; }
+      .hero-buttons { gap: 12px; }
+      .hero-buttons .btn { padding: 12px 24px; font-size: 0.9rem; }
+
+      /* Piano */
+      .piano-nav { padding: 20px 10px; margin-top: 40px; }
+      .piano-nav-label { font-size: 0.75rem; }
+      .piano-key { width: 38px; height: 90px; font-size: 0.6rem; }
+      .piano-key.black { width: 28px; height: 55px; margin: 0 -14px; }
+      .piano-key-label { font-size: 0.55rem; }
+      .piano-key-note { font-size: 0.6rem; }
+
+      /* Sections */
+      .section { padding: 60px 16px; }
+      .section-header { margin-bottom: 50px; }
+      .section-header h2 { font-size: clamp(1.6rem, 6vw, 2.5rem); margin-bottom: 16px; }
+      .section-header p { font-size: 0.95rem; }
+
+      /* Features */
+      .features-list { gap: 16px; }
+      .feature-item { padding: 20px; gap: 14px; }
+      .feature-icon { width: 44px; height: 44px; }
+      .feature-content h3 { font-size: 1rem; }
+      .feature-content p { font-size: 0.85rem; }
+
+      /* Demo Grid */
+      .demo-grid { grid-template-columns: 1fr; gap: 20px; }
+      .demo-card { padding: 24px; }
+      .demo-card-title { font-size: 1.1rem; }
+      .demo-card-desc { font-size: 0.85rem; }
+
+      /* Knobs */
+      .knobs-container { gap: 24px; }
+      .knob { width: 60px; height: 60px; }
+      .knob-label { font-size: 0.7rem; }
+      .knob-value { font-size: 0.85rem; }
+
+      /* Stats */
+      .stats-grid { gap: 30px; }
+      .stat-item { min-width: auto; padding: 30px 15px; }
+      .stat-number { font-size: 2.8rem; }
+      .stat-label { font-size: 0.8rem; }
+
+      /* CTA */
+      .cta-section { padding: 80px 16px; }
+      .cta-box { padding: 40px 24px; border-radius: 20px; }
+      .cta-box h2 { font-size: 1.6rem; }
+      .cta-box p { font-size: 1rem; }
+      .cta-badges { gap: 10px; }
+      .cta-badge { padding: 6px 12px; font-size: 0.75rem; }
+      .btn-cta { padding: 14px 28px; font-size: 1rem; }
+      .cta-hint { font-size: 0.75rem !important; }
+
+      /* Footer */
+      footer { padding: 50px 16px; }
+      .footer-links { gap: 24px; flex-direction: column; }
+      .footer-copy { font-size: 0.8rem; }
+
+      /* Sound Toggle */
+      .sound-toggle { width: 50px; height: 50px; bottom: 20px; right: 20px; }
+
+      /* Popup */
+      .popup { padding: 24px 20px; margin: 16px; max-height: 90vh; }
+      .popup-icon { width: 60px; height: 60px; margin-bottom: 16px; }
+      .popup-icon svg { width: 30px; height: 30px; }
+      .popup-title { font-size: 1.3rem; }
+      .popup-subtitle { font-size: 0.9rem; margin-bottom: 20px; }
+      .popup-feature { padding: 12px; gap: 12px; }
+      .popup-feature-icon { width: 28px; height: 28px; }
+      .popup-feature-text h4 { font-size: 0.9rem; }
+      .popup-feature-text p { font-size: 0.8rem; }
+      .popup-tags { gap: 8px; margin-bottom: 20px; }
+      .popup-tag { padding: 5px 10px; font-size: 0.7rem; }
+      .popup-cta { flex-direction: column; gap: 10px; }
+      .popup-cta .btn { padding: 12px 20px; }
+
+      /* Cursors */
+      .btn, .seq-step, .knob, .piano-key, .feature-item, .sound-toggle, .popup-close, .demo-card { cursor: pointer; }
+
+      /* Music notes smaller on mobile */
+      .music-note { font-size: 18px; }
+    }
+
+    /* Extra small screens */
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 1.8rem; }
+      .section-header h2 { font-size: 1.4rem; }
+      .piano-key { width: 32px; height: 75px; }
+      .piano-key.black { width: 24px; height: 45px; margin: 0 -12px; }
+      .cta-box h2 { font-size: 1.4rem; }
+      .popup { padding: 20px 16px; }
+      .popup-title { font-size: 1.1rem; }
+    }
+
+    /* EL MANDO EN EL MÓVIL (2026-11-12): el vídeo en el centro y cuatro capturas a los lados, todo
+       grabado con Ravero de verdad sonando (mando-ravero/rele-nube/grabar-landing.js). El marco del
+       móvil es CSS: sin imágenes de marco que pesen ni que envejezcan. */
+    .mando-escaparate {
+      display: flex; align-items: center; justify-content: center; gap: 28px;
+      max-width: 1300px; margin: 0 auto 70px;
+    }
+    .movil-marco {
+      margin: 0; flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    .movil-marco .pantalla {
+      display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; background: #04141b;
+      border: 9px solid #0c1114; border-radius: 34px;
+      box-shadow: 0 0 0 1px rgba(42, 247, 178, 0.25), 0 30px 60px rgba(0, 0, 0, 0.55);
+    }
+    .movil-marco figcaption { color: var(--muted); font-size: 0.85rem; text-align: center; max-width: 220px; line-height: 1.4; }
+    .movil-marco.principal { width: 300px; }
+    .movil-marco.principal .pantalla { box-shadow: 0 0 0 1px var(--accent), 0 0 60px rgba(42, 247, 178, 0.25), 0 30px 60px rgba(0, 0, 0, 0.55); }
+    .movil-marco.lateral { width: 190px; opacity: 0.92; }
+    .movil-marco.lejos { width: 160px; opacity: 0.7; }
+    @media (max-width: 1100px) {
+      .movil-marco.lejos { display: none; }
+    }
+    /* En el móvil: el vídeo arriba, y las capturas en una fila que se pasa con el dedo. */
+    @media (max-width: 768px) {
+      .mando-escaparate { flex-direction: column; gap: 24px; margin-bottom: 40px; }
+      .movil-marco.principal { width: min(280px, 78vw); }
+      .mando-capturas {
+        order: 4; /* el vídeo (order 3) va primero */
+        display: flex; gap: 16px; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+        padding: 4px 16px 12px; -webkit-overflow-scrolling: touch;
+      }
+      .mando-capturas .movil-marco { scroll-snap-align: center; width: 170px; opacity: 1; }
+      .mando-capturas .movil-marco.lejos { display: flex; }
+    }
+    @media (min-width: 769px) {
+      .mando-capturas { display: contents; }
+    }
+    .mando-conectar { text-align: center; margin: -30px auto 60px; padding: 0 16px; }
+    /* inline-block: en un <a> en línea, el overflow:hidden de .btn no recorta su brillo ::before. */
+    .mando-conectar .btn { display: inline-block; max-width: 100%; }
+    .mando-conectar-nota { color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
+    @media (max-width: 768px) {
+      .mando-conectar { margin: -10px auto 40px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="scan-line"></div>
+  <canvas id="particleCanvas"></canvas>
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Popup Modal -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup" id="popup">
+      <button class="popup-close" id="popupClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="popup-icon" id="popupIcon"></div>
+      <h2 class="popup-title" id="popupTitle"></h2>
+      <p class="popup-subtitle" id="popupSubtitle"></p>
+      <div class="popup-features" id="popupFeatures"></div>
+      <div class="popup-tags" id="popupTags"></div>
+      <div class="popup-cta">
+        <a href="index.html" class="btn btn-primary">Probar Ahora</a>
+        <button class="btn btn-secondary" id="popupCloseBtn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="8" y1="8" x2="8" y2="16"/><circle cx="8" cy="12" r="2" fill="currentColor"/>
+          <line x1="16" y1="8" x2="16" y2="16"/><circle cx="16" cy="10" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <span>Ravero</span>
+    </a>
+    <nav class="nav-cta">
+      <button class="btn btn-secondary" data-section="features">Características</button>
+      <button class="btn btn-secondary" data-section="mando">Mando</button>
+      <a href="apps.html" class="btn btn-secondary btn-apps">Apps</a>
+      <span id="navIdioma"></span>
+      <a href="index.html" class="btn btn-primary">Abrir App</a>
+    </nav>
+    <script>document.getElementById('navIdioma').appendChild(window.IdiomaRavero.crearSelector());</script>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span>Beta · Mesa generativa en vivo</span>
+    </div>
+
+    <h1 class="glitch" data-text="Dale al play. Dirige la banda.">Dale al play.<br>Dirige la banda.</h1>
+
+    <p>
+      No escribes un prompt y esperas: eliges un estilo y Ravero compone y mezcla
+      mientras suena. Sube la intensidad, cámbiale el rumbo, interviene una pista.
+      En directo, en el navegador, sin instalar nada.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="index.html" class="btn btn-primary">Escuchar ahora</a>
+      <button class="btn btn-secondary" data-section="demos">Escuchar estilos</button>
+    </div>
+
+    <!-- Captura REAL del hub (assets/brand/captura-hub.webp, Chrome headless 1440×900 sobre
+         index.html, 2026-09-07; scripts/build/captura-hub.js). La auditoría del 09-04 lo dijo:
+         una herramienta que se justifica sonando no puede venderse solo con texto y glitch. -->
+    <figure class="hero-captura">
+      <img src="assets/brand/captura-hub.webp" width="1600" height="1000" loading="eager" decoding="async"
+           alt="Ravero al abrirse: un Play grande, Sorpréndeme, y trece estilos destacados agrupados en Para bailar, Para viajar y Músicas del mundo">
+      <figcaption>Esto es lo que se abre al entrar: eliges un estilo y suena.</figcaption>
+    </figure>
+
+    <!-- Piano Navigation -->
+    <nav class="piano-nav">
+      <p class="piano-nav-label">Toca las teclas para navegar</p>
+      <div class="piano-keys" id="pianoKeys">
+        <button class="piano-key" data-note="C4" data-section="features">
+          <span class="piano-key-label">Dirigir</span>
+          <span class="piano-key-note">C</span>
+        </button>
+        <button class="piano-key black" data-note="C#4" data-section="demos">
+          <span class="piano-key-label">Oír</span>
+        </button>
+        <button class="piano-key" data-note="D4" data-section="demos">
+          <span class="piano-key-label">Estilos</span>
+          <span class="piano-key-note">D</span>
+        </button>
+        <button class="piano-key black" data-note="D#4" data-section="cta">
+          <span class="piano-key-label">Beta</span>
+        </button>
+        <button class="piano-key" data-note="E4" data-section="cta">
+          <span class="piano-key-label">Empezar</span>
+          <span class="piano-key-note">E</span>
+        </button>
+        <button class="piano-key" data-note="F4" data-href="index.html">
+          <span class="piano-key-label">App</span>
+          <span class="piano-key-note">F</span>
+        </button>
+        <button class="piano-key black" data-note="F#4" data-section="mando">
+          <span class="piano-key-label">Mandos</span>
+        </button>
+        <button class="piano-key" data-note="G4" data-section="demos">
+          <span class="piano-key-label">Escuchar</span>
+          <span class="piano-key-note">G</span>
+        </button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Features: SOLO lo que un oyente encuentra al abrir, sin entrar en Estudio (2026-09-16, antes
+       de la beta: la versión anterior prometía secuenciador, chat de IA y "100 % local" que no están
+       a la vista o no son ciertos). -->
+  <section id="features" class="section">
+    <div class="section-header reveal">
+      <h2>Así se dirige</h2>
+      <p>No programas nada: pides y la banda responde en la siguiente frase.</p>
+    </div>
+
+    <div class="features-list">
+      <div class="feature-item reveal delay-1">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        <div class="feature-content">
+          <h3>Eliges un estilo y suena</h3>
+          <p>Techno, flamenco, celta, cinemático… Cada canción es nueva y no se repite.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-2">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg></div>
+        <div class="feature-content">
+          <h3>Drop</h3>
+          <p>Adelanta el pico a la siguiente frase, cuadrado al compás.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-3">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <div class="feature-content">
+          <h3>Energía</h3>
+          <p>Sube la intensidad sin cortar la música.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-1">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="feature-content">
+          <h3>Tema</h3>
+          <p>La melodía principal vuelve.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-2">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg></div>
+        <div class="feature-content">
+          <h3>Siguiente y Sorpréndeme</h3>
+          <p>Otra canción del mismo estilo, o un estilo que no esperabas.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-3">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <div class="feature-content">
+          <h3>Lista de sesión</h3>
+          <p>Encadena estilos y Ravero hace las transiciones como un DJ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mando (2026-10-28): el móvil como superficie de directo, que la landing no contaba desde el
+       09-25. Solo lo que se abre con el botón «📱 Mando» de la fachada (mando-nube.js): QR, sin
+       instalar nada; la app de Android es opcional. -->
+  <section id="mando" class="section">
+    <div class="section-header reveal">
+      <h2>Dirige desde el móvil</h2>
+      <p>Pulsa «📱 Mando», escanea el QR y tu móvil es la mesa. Sin instalar nada, y Ravero sabe en qué parte de la canción estás.</p>
+    </div>
+
+    <!-- Grabado el 2026-11-12 con Ravero sonando de verdad (rock, 154 BPM): mando-ravero/rele-nube/grabar-landing.js.
+         El vídeo no lleva sonido (autoplay solo va en silencio); con «reducir movimiento» no arranca solo. -->
+    <div class="mando-escaparate reveal">
+      <figure class="movil-marco principal" style="order: 3">
+        <video class="pantalla" id="mandoVideo" autoplay muted loop playsinline preload="metadata"
+               poster="assets/brand/mando/mando-poster.webp" width="390" height="844"
+               aria-label="Recorrido por el mando del móvil: un botón de Ahora, mantener para subir hasta el drop, Energía, un fader de la Mesa, el dial del filtro, la rejilla de instrumentos y un glissando en el teclado">
+          <source src="assets/brand/mando/mando.mp4" type="video/mp4">
+        </video>
+        <figcaption>El círculo es tu dedo. Todo cae a tiempo con la música.</figcaption>
+      </figure>
+      <div class="mando-capturas">
+        <figure class="movil-marco lateral" style="order: 2">
+          <img class="pantalla" src="assets/brand/mando/instrumentos.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="Tocar: la rejilla de instrumentos, del teclado y la txalaparta al txistu, la alboka o el theremín">
+          <figcaption>Más de veinte instrumentos para tocar encima</figcaption>
+        </figure>
+        <figure class="movil-marco lateral" style="order: 4">
+          <img class="pantalla" src="assets/brand/mando/efectos.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="Efectos: la Mesa con cuatro faders (energía, batería, bajo y melodía) y los diales de filtro y resonancia">
+          <figcaption>La Mesa y los diales de efectos</figcaption>
+        </figure>
+        <figure class="movil-marco lejos" style="order: 1">
+          <img class="pantalla" src="assets/brand/mando/caracter.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="El Carácter: un pad para llevar la sesión hacia más luminosa u oscura, más tranquila o a tope">
+          <figcaption>El carácter de la sesión, con un dedo</figcaption>
+        </figure>
+        <figure class="movil-marco lejos" style="order: 5">
+          <img class="pantalla" src="assets/brand/mando/invitado.webp" width="390" height="844" loading="lazy" decoding="async"
+               alt="Lo que ve un invitado: reacciones, la gramola con sus monedas y la votación del siguiente estilo">
+          <figcaption>Lo que ve un invitado: votar, reaccionar, pedir</figcaption>
+        </figure>
+      </div>
+    </div>
+    <script>
+      // Con «reducir movimiento», el vídeo no arranca solo: se queda en su imagen y con sus controles.
+      (function () {
+        var video = document.getElementById('mandoVideo');
+        if (video && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          video.removeAttribute('autoplay');
+          video.pause();
+          video.controls = true;
+        }
+      })();
+    </script>
+
+    <!-- 12-11: un botón que abre Ravero con el QR ya en pantalla (mando-nube.js, ?conectar=movil).
+         Desde el móvil no hay dónde sonar: se ofrece mandarse el enlace al ordenador. -->
+    <div class="mando-conectar reveal">
+      <a class="btn btn-primary" id="mandoConectar" href="index.html?conectar=movil">📱 Ábrelo y conecta tu móvil</a>
+      <p class="mando-conectar-nota" id="mandoConectarNota">Se abre Ravero con el QR en pantalla: escanéalo con la cámara del móvil.</p>
+    </div>
+    <script>
+      (function () {
+        var esUnMovil = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+        if (!esUnMovil) return;
+        var boton = document.getElementById('mandoConectar');
+        var nota = document.getElementById('mandoConectarNota');
+        var enlace = new URL('index.html?conectar=movil', document.baseURI).href;
+        boton.textContent = navigator.share ? '💻 Pásalo al ordenador' : '📋 Copiar el enlace';
+        nota.textContent = 'Ravero suena en el ordenador y este móvil lo dirige. Ábrelo allí y escanea el QR.';
+        boton.addEventListener('click', function (evento) {
+          evento.preventDefault();
+          if (navigator.share) {
+            navigator.share({ title: 'Ravero', text: 'Abre Ravero y conecta el móvil', url: enlace }).catch(function () {});
+            return;
+          }
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(enlace).then(function () { boton.textContent = '✓ Copiado'; }, function () {});
+          }
+        });
+      })();
+    </script>
+
+    <div class="features-list">
+      <div class="feature-item reveal delay-1">
+        <div class="feature-icon" aria-hidden="true">🧭</div>
+        <div class="feature-content">
+          <h3>Carácter y efectos</h3>
+          <p>Un dedo lleva el carácter de la sesión: más luminosa u oscura, más tranquila o a tope. Y en Efectos, una mesa de cuatro faders y diales que vuelven solos al soltar.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-2">
+        <div class="feature-icon" aria-hidden="true">🗺️</div>
+        <div class="feature-content">
+          <h3>El mapa de la canción</h3>
+          <p>Ves la forma de lo que suena y saltas al siguiente tramo, siempre al final de la frase. Los botones de «Ahora» cambian con la canción: soltar el drop, tensar el break…</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-3">
+        <div class="feature-icon" aria-hidden="true">🔀</div>
+        <div class="feature-content">
+          <h3>Escenas A↔B</h3>
+          <p>Guarda dos mezclas y cruza de una a otra con un fader, o deja que el cambio llegue con la frase.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-1">
+        <div class="feature-icon" aria-hidden="true">🥁</div>
+        <div class="feature-content">
+          <h3>Tu ritmo</h3>
+          <p>Pinta tu propio patrón de golpes, con pasos que suenan siempre, a veces o cada dos vueltas.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-2">
+        <div class="feature-icon" aria-hidden="true">🎹</div>
+        <div class="feature-content">
+          <h3>Toca encima</h3>
+          <p>Teclado, guitarra, bajo, violín, metales, txalaparta, txistu, alboka, trikitixa, theremín… más de veinte instrumentos, afinados a la canción y a tiempo. Lo que tocas puede volver como tema en la siguiente.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-3">
+        <div class="feature-icon" aria-hidden="true">🙌</div>
+        <div class="feature-content">
+          <h3>La sala decide</h3>
+          <p>Invita a la gente con otro QR: entran en una pantalla sencilla para votar el siguiente estilo, pedir el suyo a la gramola, reaccionar y tocar, dentro de los límites que pones tú.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-1">
+        <div class="feature-icon" aria-hidden="true">🎛</div>
+        <div class="feature-content">
+          <h3>Makina y el técnico</h3>
+          <p>Una caja de ritmos con cinco máquinas, línea de bajo ácido y arpegiador, cogidos al compás de Ravero. Y la mesa del técnico de dub, con sus ecos y cortes, en cualquier estilo.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-2">
+        <div class="feature-icon" aria-hidden="true">🎉</div>
+        <div class="feature-content">
+          <h3>Modo fiesta</h3>
+          <p>Cada uno con su móvil: Ravero reparte un instrumento por persona y todos tocáis sobre la misma canción. Con cuenta atrás a toda pantalla para el momento grande.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-3">
+        <div class="feature-icon" aria-hidden="true">💡</div>
+        <div class="feature-content">
+          <h3>Luces e imagen</h3>
+          <p>El móvil entero como luz, al pulso de la música: con varios en alto la sala late a la vez. Y una pantalla que late con la canción, para un proyector o para la sala entera.</p>
+        </div>
+      </div>
+    </div>
+    <p class="section-header reveal" style="margin-top: 32px;"><small>¿Android? También hay <a href="descargas/mando-ravero.apk" style="color: var(--accent);">app del mando</a>, con los botones de volumen y sin barra del navegador.</small></p>
+  </section>
+
+  <!-- Estilos: los botones reproducen clips renderizados con el motor real (assets/demos). -->
+  <section id="demos" class="section">
+    <div class="section-header reveal">
+      <h2>Más de 70 estilos</h2>
+      <p>De la pista de baile a la sesión celta, el maqam árabe o la orquesta, con instrumentos sampleados reales.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-card reveal">
+        <h3 class="demo-card-title">Escucha un trozo</h3>
+        <p class="demo-card-desc">Cada botón suena tal cual lo toca Ravero.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;" id="genreButtons"></div>
+      </div>
+    </div>
+    <p class="section-header reveal" style="margin-top: 32px;"><small>¿Produces? El modo <b>Estudio</b> abre la mesa completa (avanzado).</small></p>
+  </section>
+
+  <!-- Apps: la misma radio para cada momento. El catálogo entero vive en apps.html. -->
+  <section id="apps" class="section">
+    <div class="section-header reveal">
+      <h2>Más formas de escucharlo</h2>
+      <p>El mismo motor, preparado para cada momento. Todo en el navegador, sin cuenta.</p>
+    </div>
+    <div class="features-list">
+      <a class="feature-item reveal delay-1" href="radio.html">
+        <div class="feature-icon" aria-hidden="true">📻</div>
+        <div class="feature-content">
+          <h3>Ravero Radio</h3>
+          <p>Instálala en el móvil: música por estilos que no se repite.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-2" href="index.html?renderprobe=1&amp;g=sueno&amp;apagar=30">
+        <div class="feature-icon" aria-hidden="true">🌙</div>
+        <div class="feature-content">
+          <h3>Dormir y calma</h3>
+          <p>Colchones lentos que se apagan solos a los 30 minutos.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-3" href="hilo-musical.html">
+        <div class="feature-icon" aria-hidden="true">🏪</div>
+        <div class="feature-content">
+          <h3>Hilo musical</h3>
+          <p>Para tu bar o tienda: cambia de estilo sola según la hora.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-1" href="tu-cancion.html?hoy=1">
+        <div class="feature-icon" aria-hidden="true">📅</div>
+        <div class="feature-content">
+          <h3>La canción del día</h3>
+          <p>Una canción nueva cada día, la misma para todo el que entra.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-2" href="tu-cancion.html">
+        <div class="feature-icon" aria-hidden="true">💌</div>
+        <div class="feature-content">
+          <h3>Tu canción</h3>
+          <p>Un nombre o una fecha se convierten en su canción, para compartir.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-2" href="clase.html">
+        <div class="feature-icon" aria-hidden="true">🏫</div>
+        <div class="feature-content">
+          <h3>Aprender música</h3>
+          <p>Desmonta canciones y entrena el oído. Para clase o por tu cuenta.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-3" href="juego/index.html">
+        <div class="feature-icon" aria-hidden="true">🎮</div>
+        <div class="feature-content">
+          <h3>Juegos con música</h3>
+          <p>Once juegos sin fin donde la música la haces tú: jugando bien subes de canción, fallando vuelves.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-1" href="tonos.html">
+        <div class="feature-icon" aria-hidden="true">📱</div>
+        <div class="feature-content">
+          <h3>Tonos para tu móvil</h3>
+          <p>Tu tono de llamada, aviso o alarma, compuesto para ti.</p>
+        </div>
+      </a>
+      <a class="feature-item reveal delay-3" href="composer.html">
+        <div class="feature-icon" aria-hidden="true">🎼</div>
+        <div class="feature-content">
+          <h3>Composer</h3>
+          <p>Compón una canción entera y llévatela a tu DAW en MIDI o WAV.</p>
+        </div>
+      </a>
+    </div>
+    <div class="apps-ver-todas reveal">
+      <a href="apps.html" class="btn btn-secondary">Ver todas las apps</a>
+    </div>
+  </section>
+
+  <!-- Contenedores de las demos retiradas: su script no comprueba si existen y sin ellos rompería
+       el resto de la página (navegación, estilos). Ocultos hasta limpiar ese script. -->
+  <div hidden aria-hidden="true">
+    <div id="demoSequencer"></div><div id="knobsContainer"></div><div id="demoWaveform"></div>
+    <div id="demoSpectrum"></div><div id="aiChatDemo"></div><div id="harmonyDemo"></div><div id="autoDjButtons"></div>
+  </div>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-section">
+    <div class="cta-box reveal">
+      <div class="cta-badges">
+        <span class="cta-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Beta abierta
+        </span>
+        <span class="cta-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Sin Registro
+        </span>
+        <span class="cta-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+          100% Web
+        </span>
+        <span class="cta-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Código abierto
+        </span>
+      </div>
+      <h2>Abre y dale al play</h2>
+      <p>Sin registro, sin instalar, en el navegador, y con el motor en código abierto. Es una beta: si algo falla o te encanta, cuéntanoslo.</p>
+      <div class="cta-button-wrapper">
+        <div class="cta-pulse-ring"></div>
+        <div class="cta-pulse-ring delay"></div>
+        <a href="index.html" class="btn btn-primary btn-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Abrir Ravero
+        </a>
+      </div>
+      <p class="cta-hint">Presiona cualquier tecla o haz clic para empezar</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Aplicación</a>
+      <a href="apps.html">Todas las apps</a>
+      <a href="explorador-generos.html">Explorador de géneros</a>
+      <a href="explorador-instrumentos.html">Explorador de instrumentos</a>
+      <a href="ayuda.html">Guía de uso</a>
+      <a href="apoyar.html" style="display: inline-flex; align-items: center; gap: 6px;">Apoyar <svg viewBox="0 0 24 24" fill="var(--accent)" stroke="none" width="16" height="16"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></a>
+    </div>
+    <div class="footer-links" aria-label="Ravero en redes">
+      <a href="https://x.com/RaveroStudio" target="_blank" rel="me noopener">X</a>
+      <a href="https://www.instagram.com/raverostudioapp/" target="_blank" rel="me noopener">Instagram</a>
+      <a href="https://bsky.app/profile/ravero-studio.bsky.social" target="_blank" rel="me noopener">Bluesky</a>
+      <a href="https://www.youtube.com/@RaveroStudio" target="_blank" rel="me noopener">YouTube</a>
+      <a href="https://github.com/JosuIru/ravero" target="_blank" rel="me noopener">Código (AGPL)</a>
+    </div>
+    <p class="footer-copy" style="display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;">© 2026 Ravero. Hecho con <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" width="16" height="16"><circle cx="6" cy="18" r="2"/><circle cx="14" cy="18" r="2"/><path d="M14 18V7l6-2v11"/><path d="M6 18V9l8-2.67"/></svg> y JavaScript vanilla.</p>
+  </footer>
+
+  <!-- Sound Toggle -->
+  <button class="sound-toggle" id="soundToggle" title="Toggle Sound">
+    <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+    <svg class="sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20" style="display:none;">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  </button>
+
+  <script>
+    // =============================================
+    // AUDIO ENGINE - SIMPLIFIED & ROBUST
+    // =============================================
+    const AudioEngine = {
+      ctx: null,
+      masterGain: null,
+      masterFilter: null,
+      enabled: true,
+      ready: false,
+      tempo: 180, // ms between steps
+
+      init() {
+        if (this.ctx) {
+          console.log('🔊 Audio already initialized, state:', this.ctx.state);
+          return true;
+        }
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) {
+            console.error('❌ No AudioContext support!');
+            return false;
+          }
+          this.ctx = new AudioContextClass();
+
+          // Master filter (lowpass)
+          this.masterFilter = this.ctx.createBiquadFilter();
+          this.masterFilter.type = 'lowpass';
+          this.masterFilter.frequency.value = 20000;
+          this.masterFilter.Q.value = 0.7;
+
+          // Master gain
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.7;
+
+          // Chain: masterFilter -> masterGain -> destination
+          this.masterFilter.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+
+          this.ready = true;
+          console.log('✅ Audio Engine Created - State:', this.ctx.state);
+          return true;
+        } catch (e) {
+          console.error('❌ Audio init failed:', e);
+          return false;
+        }
+      },
+
+      setVolume(value) {
+        // value: 0-100
+        if (this.masterGain) {
+          this.masterGain.gain.value = value / 100;
+        }
+      },
+
+      setFilter(value) {
+        // value: 0-100, mapped to 200Hz - 20000Hz
+        if (this.masterFilter) {
+          const minFreq = 200;
+          const maxFreq = 20000;
+          const freq = minFreq * Math.pow(maxFreq / minFreq, value / 100);
+          this.masterFilter.frequency.value = freq;
+        }
+      },
+
+      setTempo(value) {
+        // value: 0-100, mapped to 300ms - 80ms (slower to faster)
+        this.tempo = 300 - (value / 100) * 220;
+      },
+
+      unlock() {
+        if (!this.ctx) this.init();
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().then(() => {
+            console.log('🔓 Audio unlocked');
+            this.ready = true;
+          });
+        }
+      },
+
+      demoSonando: false,   // un clip real de los estilos manda: los efectos de juguete se callan
+
+      play(callback) {
+        if (!this.enabled || this.demoSonando) return;
+        if (!this.ctx) {
+          this.init();
+          if (!this.ctx) return;
+        }
+        // Always try to resume if suspended
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().then(() => {
+            try { callback(); } catch(e) { console.warn('Audio error:', e); }
+          });
+        } else {
+          try { callback(); } catch(e) { console.warn('Audio error:', e); }
+        }
+      },
+
+      playTone(freq, duration = 0.15, type = 'sine', volume = 0.3) {
+        this.play(() => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = this.ctx.currentTime;
+
+          osc.type = type;
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(volume, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+          osc.connect(gain);
+          gain.connect(this.masterFilter);
+          osc.start(t);
+          osc.stop(t + duration);
+        });
+      },
+
+      playClick() {
+        this.play(() => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = this.ctx.currentTime;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1200, t);
+          osc.frequency.exponentialRampToValueAtTime(600, t + 0.08);
+          gain.gain.setValueAtTime(0.25, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+
+          osc.connect(gain);
+          gain.connect(this.masterFilter);
+          osc.start(t);
+          osc.stop(t + 0.1);
+        });
+      },
+
+      playHover() {
+        this.play(() => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = this.ctx.currentTime;
+
+          osc.type = 'sine';
+          osc.frequency.value = 1800;
+          gain.gain.setValueAtTime(0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+
+          osc.connect(gain);
+          gain.connect(this.masterFilter);
+          osc.start(t);
+          osc.stop(t + 0.05);
+        });
+      },
+
+      playKick() {
+        this.play(() => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const t = this.ctx.currentTime;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(150, t);
+          osc.frequency.exponentialRampToValueAtTime(30, t + 0.1);
+          gain.gain.setValueAtTime(1, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+
+          osc.connect(gain);
+          gain.connect(this.masterFilter);
+          osc.start(t);
+          osc.stop(t + 0.25);
+        });
+      },
+
+      playSnare() {
+        this.play(() => {
+          const t = this.ctx.currentTime;
+
+          // Noise
+          const bufferSize = this.ctx.sampleRate * 0.12;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2);
+          }
+
+          const noise = this.ctx.createBufferSource();
+          const noiseGain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+
+          noise.buffer = buffer;
+          filter.type = 'highpass';
+          filter.frequency.value = 2500;
+          noiseGain.gain.setValueAtTime(0.6, t);
+          noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+
+          noise.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(this.masterGain);
+          noise.start(t);
+        });
+      },
+
+      playHihat() {
+        this.play(() => {
+          const t = this.ctx.currentTime;
+          const bufferSize = this.ctx.sampleRate * 0.06;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 3);
+          }
+
+          const noise = this.ctx.createBufferSource();
+          const gain = this.ctx.createGain();
+          const hpf = this.ctx.createBiquadFilter();
+
+          noise.buffer = buffer;
+          hpf.type = 'highpass';
+          hpf.frequency.value = 8000;
+          gain.gain.setValueAtTime(0.35, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+
+          noise.connect(hpf);
+          hpf.connect(gain);
+          gain.connect(this.masterFilter);
+          noise.start(t);
+        });
+      },
+
+      playBass() {
+        this.play(() => {
+          const t = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+
+          osc.type = 'sawtooth';
+          osc.frequency.value = 55;
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(600, t);
+          filter.frequency.exponentialRampToValueAtTime(150, t + 0.15);
+          filter.Q.value = 4;
+          gain.gain.setValueAtTime(0.5, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterFilter);
+          osc.start(t);
+          osc.stop(t + 0.25);
+        });
+      },
+
+      playNote(note) {
+        const frequencies = {
+          'C4': 261.63, 'C#4': 277.18, 'D4': 293.66, 'D#4': 311.13,
+          'E4': 329.63, 'F4': 349.23, 'F#4': 369.99, 'G4': 392.00
+        };
+        if (frequencies[note]) {
+          this.playTone(frequencies[note], 0.5, 'triangle', 0.5);
+        }
+      },
+
+      toggle() {
+        this.enabled = !this.enabled;
+        return this.enabled;
+      },
+
+      playPopupOpen() {
+        this.play(() => {
+          const t = this.ctx.currentTime;
+
+          // Sweep up sound
+          const osc1 = this.ctx.createOscillator();
+          const gain1 = this.ctx.createGain();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(200, t);
+          osc1.frequency.exponentialRampToValueAtTime(800, t + 0.15);
+          gain1.gain.setValueAtTime(0.2, t);
+          gain1.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          osc1.connect(gain1);
+          gain1.connect(this.masterFilter);
+          osc1.start(t);
+          osc1.stop(t + 0.25);
+
+          // Shimmer
+          const osc2 = this.ctx.createOscillator();
+          const gain2 = this.ctx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(1200, t + 0.05);
+          osc2.frequency.exponentialRampToValueAtTime(2000, t + 0.2);
+          gain2.gain.setValueAtTime(0.1, t + 0.05);
+          gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+          osc2.connect(gain2);
+          gain2.connect(this.masterFilter);
+          osc2.start(t + 0.05);
+          osc2.stop(t + 0.35);
+        });
+      },
+
+      playPopupClose() {
+        this.play(() => {
+          const t = this.ctx.currentTime;
+
+          // Sweep down sound
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, t);
+          osc.frequency.exponentialRampToValueAtTime(150, t + 0.12);
+          gain.gain.setValueAtTime(0.15, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+          osc.connect(gain);
+          gain.connect(this.masterFilter);
+          osc.start(t);
+          osc.stop(t + 0.2);
+        });
+      }
+    };
+
+    // Alias for compatibility
+    const audio = AudioEngine;
+
+    // Initialize audio on ANY user interaction - runs on EVERY click to ensure resume works
+    function unlockAudio() {
+      if (!AudioEngine.ctx) {
+        AudioEngine.init();
+      }
+      if (AudioEngine.ctx && AudioEngine.ctx.state === 'suspended') {
+        AudioEngine.ctx.resume().then(() => {
+          console.log('🔓 Audio context resumed, state:', AudioEngine.ctx.state);
+        });
+      }
+    }
+
+    // Run on EVERY click, not just once
+    document.addEventListener('click', unlockAudio);
+    document.addEventListener('touchstart', unlockAudio);
+    document.addEventListener('keydown', unlockAudio);
+    document.addEventListener('mousedown', unlockAudio);
+
+    // =============================================
+    // CUSTOM CURSOR
+    // =============================================
+    const cursor = document.getElementById('cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    const trailCount = 8;
+    const trails = [];
+
+    // Create trail elements
+    for (let i = 0; i < trailCount; i++) {
+      const trail = document.createElement('div');
+      trail.className = 'cursor-trail';
+      trail.style.opacity = (1 - i / trailCount) * 0.5;
+      trail.style.transform = `scale(${1 - i / trailCount * 0.5})`;
+      document.body.appendChild(trail);
+      trails.push({ el: trail, x: 0, y: 0 });
+    }
+
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function updateCursor() {
+      // Smooth cursor follow
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+
+      cursor.style.left = cursorX - 10 + 'px';
+      cursor.style.top = cursorY - 10 + 'px';
+      cursorDot.style.left = mouseX - 3 + 'px';
+      cursorDot.style.top = mouseY - 3 + 'px';
+
+      // Update trails
+      let prevX = mouseX, prevY = mouseY;
+      trails.forEach((trail, i) => {
+        const speed = 0.3 - i * 0.02;
+        trail.x += (prevX - trail.x) * speed;
+        trail.y += (prevY - trail.y) * speed;
+        trail.el.style.left = trail.x - 4 + 'px';
+        trail.el.style.top = trail.y - 4 + 'px';
+        prevX = trail.x;
+        prevY = trail.y;
+      });
+
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+
+    // Hover state for cursor
+    const hoverElements = 'a, button, .btn, .piano-key, .seq-step, .knob, .feature-item, .demo-card';
+    document.querySelectorAll(hoverElements).forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+    });
+
+    document.addEventListener('mousedown', () => cursor.classList.add('click'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+
+    // Musical notes on click
+    const musicNotes = ['♪', '♫', '♬', '♩', '🎵', '🎶'];
+    const noteColors = ['', 'cyan', 'pink'];
+
+    function createMusicNotes(x, y) {
+      const noteCount = 3 + Math.floor(Math.random() * 3); // 3-5 notes
+
+      for (let i = 0; i < noteCount; i++) {
+        const note = document.createElement('div');
+        note.className = 'music-note ' + noteColors[Math.floor(Math.random() * noteColors.length)];
+        note.textContent = musicNotes[Math.floor(Math.random() * musicNotes.length)];
+
+        // Random direction
+        const angle = (Math.random() * Math.PI * 2);
+        const distance = 60 + Math.random() * 80;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 40; // Bias upward
+        const rot = (Math.random() - 0.5) * 60;
+
+        note.style.left = x + 'px';
+        note.style.top = y + 'px';
+        note.style.setProperty('--tx', tx + 'px');
+        note.style.setProperty('--ty', ty + 'px');
+        note.style.setProperty('--rot', rot + 'deg');
+        note.style.animationDelay = (i * 0.05) + 's';
+        note.style.fontSize = (18 + Math.random() * 14) + 'px';
+
+        document.body.appendChild(note);
+
+        // Remove after animation
+        setTimeout(() => note.remove(), 1300);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      createMusicNotes(e.clientX, e.clientY);
+    });
+
+    // =============================================
+    // PARTICLE SYSTEM
+    // =============================================
+    const particleCanvas = document.getElementById('particleCanvas');
+    const pCtx = particleCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeParticleCanvas() {
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    }
+    resizeParticleCanvas();
+    window.addEventListener('resize', resizeParticleCanvas);
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * particleCanvas.width;
+        this.y = Math.random() * particleCanvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5 + 0.2;
+        this.hue = Math.random() > 0.5 ? 160 : 190; // Cyan or green
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        // Mouse interaction
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          const force = (150 - dist) / 150;
+          this.x -= dx * force * 0.02;
+          this.y -= dy * force * 0.02;
+        }
+
+        if (this.x < 0 || this.x > particleCanvas.width ||
+            this.y < 0 || this.y > particleCanvas.height) {
+          this.reset();
+        }
+      }
+
+      draw() {
+        pCtx.beginPath();
+        pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        pCtx.fillStyle = `hsla(${this.hue}, 100%, 70%, ${this.opacity})`;
+        pCtx.fill();
+      }
+    }
+
+    // Create particles
+    for (let i = 0; i < 100; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      // Draw connections
+      particles.forEach((p1, i) => {
+        particles.slice(i + 1).forEach(p2 => {
+          const dx = p1.x - p2.x;
+          const dy = p1.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 100) {
+            pCtx.beginPath();
+            pCtx.moveTo(p1.x, p1.y);
+            pCtx.lineTo(p2.x, p2.y);
+            pCtx.strokeStyle = `rgba(42, 247, 178, ${0.1 * (1 - dist / 100)})`;
+            pCtx.stroke();
+          }
+        });
+      });
+
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // =============================================
+    // MATRIX RAIN
+    // =============================================
+    const matrixCanvas = document.getElementById('matrixCanvas');
+    const mCtx = matrixCanvas.getContext('2d');
+    let matrixColumns = [];
+    const matrixChars = '01アイウエオカキクケコサシスセソタチツテト';
+
+    function resizeMatrixCanvas() {
+      matrixCanvas.width = window.innerWidth;
+      matrixCanvas.height = window.innerHeight;
+      matrixColumns = [];
+      const cols = Math.floor(matrixCanvas.width / 20);
+      for (let i = 0; i < cols; i++) {
+        matrixColumns.push({
+          x: i * 20,
+          y: Math.random() * matrixCanvas.height,
+          speed: 1 + Math.random() * 3
+        });
+      }
+    }
+    resizeMatrixCanvas();
+    window.addEventListener('resize', resizeMatrixCanvas);
+
+    function animateMatrix() {
+      mCtx.fillStyle = 'rgba(5, 10, 13, 0.1)';
+      mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+      mCtx.font = '14px monospace';
+
+      matrixColumns.forEach(col => {
+        const char = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+        mCtx.fillStyle = `rgba(42, 247, 178, ${0.3 + Math.random() * 0.4})`;
+        mCtx.fillText(char, col.x, col.y);
+
+        col.y += col.speed;
+        if (col.y > matrixCanvas.height) {
+          col.y = 0;
+        }
+      });
+
+      requestAnimationFrame(animateMatrix);
+    }
+    animateMatrix();
+
+    // =============================================
+    // CLICK EFFECTS
+    // =============================================
+    function createClickEffect(x, y) {
+      // Ring
+      const ring = document.createElement('div');
+      ring.className = 'click-ring';
+      ring.style.left = x + 'px';
+      ring.style.top = y + 'px';
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 600);
+
+      // Sparks
+      const burst = document.createElement('div');
+      burst.className = 'spark-burst';
+      burst.style.left = x + 'px';
+      burst.style.top = y + 'px';
+
+      for (let i = 0; i < 12; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        const angle = (i / 12) * Math.PI * 2;
+        const dist = 50 + Math.random() * 50;
+        spark.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        spark.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        spark.style.background = ['#2af7b2', '#00d3ff', '#ff2d7c'][Math.floor(Math.random() * 3)];
+        burst.appendChild(spark);
+      }
+
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 800);
+    }
+
+    document.addEventListener('click', (e) => {
+      createClickEffect(e.clientX, e.clientY);
+      // Ensure audio is initialized and play click
+      if (!AudioEngine.ctx) AudioEngine.init();
+      AudioEngine.playClick();
+    });
+
+    // =============================================
+    // PIANO KEYBOARD
+    // =============================================
+    document.querySelectorAll('.piano-key').forEach(key => {
+      key.addEventListener('mouseenter', () => {
+        audio.playHover();
+      });
+
+      key.addEventListener('mousedown', () => {
+        const note = key.dataset.note;
+        if (note) {
+          audio.playNote(note);
+        }
+        key.classList.add('active');
+
+        // Navigation
+        const section = key.dataset.section;
+        const href = key.dataset.href;
+
+        if (href) {
+          setTimeout(() => window.location.href = href, 300);
+        } else if (section) {
+          setTimeout(() => {
+            document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+          }, 200);
+        }
+      });
+
+      key.addEventListener('mouseup', () => key.classList.remove('active'));
+      key.addEventListener('mouseleave', () => key.classList.remove('active'));
+    });
+
+    // Keyboard shortcuts
+    const keyMap = { 'c': 'C4', 'd': 'D4', 'e': 'E4', 'f': 'F4', 'g': 'G4', 'a': 'A4', 'b': 'B4' };
+    document.addEventListener('keydown', (e) => {
+      const note = keyMap[e.key.toLowerCase()];
+      if (note) {
+        audio.playNote(note);
+        const key = document.querySelector(`.piano-key[data-note="${note}"]`);
+        if (key) {
+          key.classList.add('active');
+          setTimeout(() => key.classList.remove('active'), 200);
+        }
+      }
+    });
+
+    // =============================================
+    // STEP SEQUENCER
+    // =============================================
+    const tracks = ['kick', 'snare', 'hihat', 'bass'];
+
+    // Multiple rhythm presets
+    const rhythmPresets = [
+      { // House
+        kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+        snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+        hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+        bass:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0]
+      },
+      { // Techno
+        kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0],
+        snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
+        hihat: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+        bass:  [1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0]
+      },
+      { // Breakbeat
+        kick:  [1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,0],
+        snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0],
+        hihat: [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,1,1,0],
+        bass:  [1,0,0,1, 0,0,0,0, 1,0,0,0, 0,1,0,0]
+      },
+      { // Trap
+        kick:  [1,0,0,0, 0,0,0,0, 1,1,0,0, 0,0,0,0],
+        snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+        hihat: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+        bass:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0]
+      },
+      { // Drum & Bass
+        kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+        snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
+        hihat: [1,0,1,1, 0,1,1,0, 1,0,1,1, 0,1,1,0],
+        bass:  [1,0,0,1, 0,0,0,0, 1,0,0,0, 1,0,0,1]
+      },
+      { // Funk
+        kick:  [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0],
+        snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0],
+        hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+        bass:  [1,0,0,0, 0,1,0,1, 0,0,1,0, 0,0,0,1]
+      },
+      { // Minimal
+        kick:  [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+        snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0],
+        hihat: [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+        bass:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0]
+      },
+      { // Reggaeton
+        kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0],
+        snare: [0,0,0,1, 0,0,0,0, 0,0,0,1, 0,0,0,0],
+        hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+        bass:  [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0]
+      }
+    ];
+
+    let currentRhythm = 0;
+    const patterns = { ...rhythmPresets[0] };
+
+    const rhythmNames = ['House', 'Techno', 'Breakbeat', 'Trap', 'D&B', 'Funk', 'Minimal', 'Reggaeton'];
+
+    // Change rhythm function
+    function changeRhythm() {
+      currentRhythm = (currentRhythm + 1) % rhythmPresets.length;
+      const newPattern = rhythmPresets[currentRhythm];
+
+      // Update patterns
+      tracks.forEach(track => {
+        patterns[track] = [...newPattern[track]];
+      });
+
+      // Update visual steps
+      document.querySelectorAll('.seq-track').forEach(trackEl => {
+        const trackName = trackEl.dataset.track;
+        const steps = trackEl.querySelectorAll('.seq-step');
+        steps.forEach((step, i) => {
+          step.classList.toggle('active', patterns[trackName][i] === 1);
+        });
+      });
+
+      // Show rhythm name with flash effect
+      showRhythmName(rhythmNames[currentRhythm]);
+    }
+
+    // Visual feedback for rhythm change
+    function showRhythmName(name) {
+      let indicator = document.getElementById('rhythmIndicator');
+      if (!indicator) {
+        indicator = document.createElement('div');
+        indicator.id = 'rhythmIndicator';
+        indicator.style.cssText = `
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          font-family: 'Syne', sans-serif;
+          font-size: 4rem;
+          font-weight: 800;
+          color: var(--accent);
+          text-shadow: 0 0 40px var(--accent), 0 0 80px var(--accent-2);
+          pointer-events: none;
+          z-index: 10000;
+          opacity: 0;
+          transition: opacity 0.2s, transform 0.3s;
+        `;
+        document.body.appendChild(indicator);
+      }
+
+      indicator.textContent = name;
+      indicator.style.opacity = '1';
+      indicator.style.transform = 'translate(-50%, -50%) scale(1.2)';
+
+      setTimeout(() => {
+        indicator.style.opacity = '0';
+        indicator.style.transform = 'translate(-50%, -50%) scale(1)';
+      }, 600);
+    }
+
+    const drumSounds = {
+      kick: () => audio.playKick(),
+      snare: () => audio.playSnare(),
+      hihat: () => audio.playHihat(),
+      bass: () => audio.playBass()
+    };
+
+    const sequencer = document.getElementById('demoSequencer');
+    tracks.forEach(track => {
+      const row = document.createElement('div');
+      row.className = 'seq-track';
+      row.dataset.track = track;
+
+      const label = document.createElement('span');
+      label.className = 'seq-label';
+      label.textContent = track;
+      row.appendChild(label);
+
+      const steps = document.createElement('div');
+      steps.className = 'seq-steps';
+
+      for (let i = 0; i < 16; i++) {
+        const step = document.createElement('button');
+        step.className = 'seq-step';
+        if (patterns[track][i]) step.classList.add('active');
+
+        step.addEventListener('click', (e) => {
+          e.stopPropagation();
+          step.classList.toggle('active');
+          patterns[track][i] = step.classList.contains('active') ? 1 : 0;
+
+          if (step.classList.contains('active')) {
+            drumSounds[track]();
+          }
+        });
+
+        step.addEventListener('mouseenter', () => audio.playHover());
+        steps.appendChild(step);
+      }
+
+      row.appendChild(steps);
+      sequencer.appendChild(row);
+    });
+
+    // Sequencer playback - only starts after first user interaction
+    let seqStep = 0;
+    let seqPlaying = false;
+    let seqInterval = null;
+
+    function startSequencer() {
+      if (seqPlaying) return;
+      seqPlaying = true;
+
+      seqInterval = setInterval(() => {
+        document.querySelectorAll('.seq-step.playing').forEach(s => s.classList.remove('playing'));
+
+        document.querySelectorAll('.seq-track').forEach(track => {
+          const trackName = track.dataset.track;
+          const steps = track.querySelectorAll('.seq-step');
+          if (steps[seqStep]) {
+            steps[seqStep].classList.add('playing');
+
+            if (patterns[trackName][seqStep] && audio.ctx) {
+              drumSounds[trackName]();
+            }
+          }
+        });
+
+        seqStep = (seqStep + 1) % 16;
+      }, AudioEngine.tempo);
+    }
+
+    // El secuenciador de juguete YA NO ARRANCA (2026-10-28). Era la demo de un panel retirado
+    // (#demoSequencer, oculto): con el primer clic en cualquier parte se ponía a sonar bombo y caja
+    // sin fin, sin nada a la vista, y se pegaba con los clips reales de los estilos («se pegan con el
+    // sonido de fondo de la landing»). El primer clic solo despierta el audio para los efectos.
+    document.addEventListener('click', () => {
+      AudioEngine.init();
+      AudioEngine.unlock();
+    }, { once: true });
+
+    // Change rhythm on background click (not on interactive elements)
+    document.addEventListener('click', (e) => {
+      if (!seqPlaying) return;
+
+      // Only change rhythm if clicking on background, not buttons/inputs
+      const tag = e.target.tagName.toLowerCase();
+      const isInteractive = tag === 'button' || tag === 'a' || tag === 'input' ||
+                           e.target.closest('.btn') ||
+                           e.target.closest('.piano-key') ||
+                           e.target.closest('.seq-step') ||
+                           e.target.closest('.knob') ||
+                           e.target.closest('.sound-toggle') ||
+                           e.target.closest('.demo-card');
+
+      if (!isInteractive) {
+        changeRhythm();
+      }
+    });
+
+    // =============================================
+    // KNOBS
+    // =============================================
+    const knobsContainer = document.getElementById('knobsContainer');
+    const knobConfigs = [
+      { id: 'volume', label: 'Volume', value: 70, unit: '%', action: (v) => AudioEngine.setVolume(v) },
+      { id: 'filter', label: 'Filter', value: 100, unit: 'Hz', action: (v) => AudioEngine.setFilter(v), formatValue: (v) => {
+        const freq = 200 * Math.pow(100, v / 100);
+        return freq >= 1000 ? (freq / 1000).toFixed(1) + 'k' : Math.round(freq);
+      }},
+      { id: 'tempo', label: 'Tempo', value: 55, unit: 'BPM', action: (v) => {
+        AudioEngine.setTempo(v);
+        updateSequencerTempo();
+      }, formatValue: (v) => Math.round(60000 / (300 - (v / 100) * 220)) }
+    ];
+
+    // Update sequencer interval with new tempo
+    function updateSequencerTempo() {
+      if (seqInterval) {
+        clearInterval(seqInterval);
+        seqInterval = setInterval(() => {
+          document.querySelectorAll('.seq-step.playing').forEach(s => s.classList.remove('playing'));
+
+          document.querySelectorAll('.seq-track').forEach(track => {
+            const trackName = track.dataset.track;
+            const steps = track.querySelectorAll('.seq-step');
+            if (steps[seqStep]) {
+              steps[seqStep].classList.add('playing');
+
+              if (patterns[trackName][seqStep] && audio.ctx) {
+                drumSounds[trackName]();
+              }
+            }
+          });
+
+          seqStep = (seqStep + 1) % 16;
+        }, AudioEngine.tempo);
+      }
+    }
+
+    knobConfigs.forEach(config => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'knob-wrapper';
+
+      const knob = document.createElement('div');
+      knob.className = 'knob';
+      knob.id = `knob-${config.id}`;
+
+      const label = document.createElement('span');
+      label.className = 'knob-label';
+      label.textContent = config.label;
+
+      const valueDisplay = document.createElement('span');
+      valueDisplay.className = 'knob-value';
+
+      let value = config.value;
+      let dragging = false;
+      let startY, startValue;
+
+      const updateKnob = (v) => {
+        value = Math.max(0, Math.min(100, v));
+        const rotation = (value / 100) * 270 - 135;
+        knob.style.transform = `rotate(${rotation}deg)`;
+
+        // Update display
+        const displayValue = config.formatValue
+          ? config.formatValue(value)
+          : Math.round(value);
+        valueDisplay.textContent = displayValue + (config.formatValue ? '' : config.unit);
+
+        // Apply actual audio change
+        if (config.action) {
+          config.action(value);
+        }
+      };
+
+      updateKnob(value);
+
+      knob.addEventListener('mousedown', (e) => {
+        e.stopPropagation();
+        dragging = true;
+        startY = e.clientY;
+        startValue = value;
+        knob.style.cursor = 'grabbing';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const delta = (startY - e.clientY) * 0.5;
+        updateKnob(startValue + delta);
+      });
+
+      document.addEventListener('mouseup', () => {
+        if (dragging) {
+          dragging = false;
+          knob.style.cursor = 'grab';
+          audio.playClick();
+        }
+      });
+
+      knob.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        updateKnob(config.id === 'filter' ? 100 : 50);
+        audio.playClick();
+      });
+
+      wrapper.appendChild(knob);
+      wrapper.appendChild(label);
+      wrapper.appendChild(valueDisplay);
+      knobsContainer.appendChild(wrapper);
+    });
+
+    // =============================================
+    // WAVEFORM
+    // =============================================
+    const waveformContainer = document.getElementById('demoWaveform');
+    const waveBarCount = 50;
+
+    for (let i = 0; i < waveBarCount; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'wave-bar';
+      waveformContainer.appendChild(bar);
+    }
+
+    const waveBars = waveformContainer.querySelectorAll('.wave-bar');
+    function animateWaveform() {
+      waveBars.forEach((bar, i) => {
+        const height = 15 + Math.sin(Date.now() / 150 + i * 0.4) * 40 + Math.random() * 15;
+        bar.style.height = height + 'px';
+      });
+      requestAnimationFrame(animateWaveform);
+    }
+    animateWaveform();
+
+    // =============================================
+    // SPECTRUM
+    // =============================================
+    const spectrumContainer = document.getElementById('demoSpectrum');
+    const spectrumBarCount = 24;
+
+    for (let i = 0; i < spectrumBarCount; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'spectrum-bar';
+      spectrumContainer.appendChild(bar);
+    }
+
+    const spectrumBars = spectrumContainer.querySelectorAll('.spectrum-bar');
+    function animateSpectrum() {
+      spectrumBars.forEach((bar, i) => {
+        const baseHeight = 70 - Math.abs(i - 10) * 4;
+        const height = Math.max(8, baseHeight + Math.sin(Date.now() / 100 + i * 0.5) * 25 + Math.random() * 15);
+        bar.style.height = height + 'px';
+      });
+      requestAnimationFrame(animateSpectrum);
+    }
+    animateSpectrum();
+
+    // =============================================
+    // AI CHAT DEMO
+    // =============================================
+    const chatMessages = [
+      { type: 'user', text: 'Necesito un patrón de hi-hat más interesante' },
+      { type: 'ai', text: 'Te sugiero usar offbeats en pasos 2, 6, 10, 14 con velocidad reducida y añadir probabilidad del 60% en pasos impares para más groove.' }
+    ];
+
+    const harmonyMessages = [
+      { type: 'user', text: 'Tengo Cm - Gm, ¿qué sigue?' },
+      { type: 'ai', text: 'Para mantener tensión: Ab → Bb. Para resolver: Fm → G7 → Cm. Para sorprender: Eb → Dm7b5.' }
+    ];
+
+    function animateChat(containerId, messages) {
+      const container = document.getElementById(containerId);
+      let index = 0;
+
+      function showMessage() {
+        if (index < messages.length) {
+          const msg = document.createElement('div');
+          msg.className = `ai-message ${messages[index].type}`;
+          msg.textContent = messages[index].text;
+          msg.style.animation = 'fadeInUp 0.5s ease forwards';
+          container.appendChild(msg);
+          index++;
+          setTimeout(showMessage, 1500);
+        }
+      }
+
+      // Show typing indicator first
+      const typing = document.createElement('div');
+      typing.className = 'typing-indicator';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      container.appendChild(typing);
+
+      setTimeout(() => {
+        typing.remove();
+        showMessage();
+      }, 1000);
+    }
+
+    // Intersection observer to trigger chat animation
+    const chatObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (entry.target.id === 'aiChatDemo' && !entry.target.dataset.animated) {
+            entry.target.dataset.animated = 'true';
+            animateChat('aiChatDemo', chatMessages);
+          }
+          if (entry.target.id === 'harmonyDemo' && !entry.target.dataset.animated) {
+            entry.target.dataset.animated = 'true';
+            animateChat('harmonyDemo', harmonyMessages);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    chatObserver.observe(document.getElementById('aiChatDemo'));
+    chatObserver.observe(document.getElementById('harmonyDemo'));
+
+    // Auto DJ buttons
+    const autoDjContainer = document.getElementById('autoDjButtons');
+    ['Build Up', 'Drop', 'Break', 'Fill'].forEach(label => {
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-secondary';
+      btn.style.fontSize = '0.85rem';
+      btn.textContent = label;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audio.playClick();
+        btn.style.background = 'var(--accent)';
+        btn.style.color = 'var(--bg)';
+        setTimeout(() => {
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 300);
+      });
+      autoDjContainer.appendChild(btn);
+    });
+
+    // =============================================
+    // THEREMIN DEMO
+    // =============================================
+    const thereminContainer = document.getElementById('demoTheremin');
+    if (thereminContainer) {
+      let thereminActive = false;
+      let thereminOsc = null;
+      let thereminGain = null;
+      const thereminDot = document.createElement('div');
+      thereminDot.className = 'theremin-dot';
+      thereminDot.style.opacity = '0';
+      thereminContainer.appendChild(thereminDot);
+
+      thereminContainer.addEventListener('mouseenter', () => {
+        thereminActive = true;
+        thereminDot.style.opacity = '1';
+        if (AudioEngine.ctx && AudioEngine.ready) {
+          thereminOsc = AudioEngine.ctx.createOscillator();
+          thereminGain = AudioEngine.ctx.createGain();
+          thereminOsc.type = 'sine';
+          thereminOsc.frequency.value = 440;
+          thereminGain.gain.value = 0;
+          thereminOsc.connect(thereminGain);
+          thereminGain.connect(AudioEngine.masterFilter);
+          thereminOsc.start();
+        }
+      });
+
+      thereminContainer.addEventListener('mouseleave', () => {
+        thereminActive = false;
+        thereminDot.style.opacity = '0';
+        if (thereminOsc) {
+          thereminOsc.stop();
+          thereminOsc = null;
+        }
+      });
+
+      thereminContainer.addEventListener('mousemove', (e) => {
+        if (!thereminActive) return;
+        const rect = thereminContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const xPercent = x / rect.width;
+        const yPercent = 1 - (y / rect.height);
+
+        thereminDot.style.left = x + 'px';
+        thereminDot.style.top = y + 'px';
+
+        // Map X to frequency (200Hz - 2000Hz)
+        const frequency = 200 + xPercent * 1800;
+        // Map Y to volume (0 - 0.3)
+        const volume = yPercent * 0.3;
+
+        if (thereminOsc && thereminGain && AudioEngine.enabled) {
+          thereminOsc.frequency.setTargetAtTime(frequency, AudioEngine.ctx.currentTime, 0.01);
+          thereminGain.gain.setTargetAtTime(volume, AudioEngine.ctx.currentTime, 0.01);
+        }
+
+        // Visual feedback
+        const hue = 160 + xPercent * 40;
+        thereminDot.style.background = `hsl(${hue}, 100%, 60%)`;
+        thereminDot.style.boxShadow = `0 0 ${20 + yPercent * 30}px hsl(${hue}, 100%, 60%)`;
+      });
+    }
+
+    // =============================================
+    // PIANO DEMO
+    // =============================================
+    const pianoContainer = document.getElementById('demoPiano');
+    if (pianoContainer) {
+      const pianoNotes = [
+        { note: 'C4', black: false },
+        { note: 'C#4', black: true },
+        { note: 'D4', black: false },
+        { note: 'D#4', black: true },
+        { note: 'E4', black: false },
+        { note: 'F4', black: false },
+        { note: 'F#4', black: true },
+        { note: 'G4', black: false },
+        { note: 'G#4', black: true },
+        { note: 'A4', black: false },
+        { note: 'A#4', black: true },
+        { note: 'B4', black: false },
+        { note: 'C5', black: false }
+      ];
+
+      pianoNotes.forEach(({ note, black }) => {
+        const key = document.createElement('div');
+        key.className = 'piano-demo-key' + (black ? ' black' : '');
+        key.dataset.note = note;
+
+        key.addEventListener('mousedown', () => {
+          key.classList.add('active');
+          audio.playNote(note);
+        });
+
+        key.addEventListener('mouseup', () => key.classList.remove('active'));
+        key.addEventListener('mouseleave', () => key.classList.remove('active'));
+
+        pianoContainer.appendChild(key);
+      });
+    }
+
+    // =============================================
+    // GENRE BUTTONS
+    // =============================================
+    const genreContainer = document.getElementById('genreButtons');
+    if (genreContainer) {
+      // DEMOS REALES (2026-08-31). Estos botones hacían un `playClick()` del motor de
+      // juguete de esta página: pitidos de oscilador que no se parecen en nada a lo que
+      // hace Ravero. Ahora cada botón reproduce un clip RENDERIZADO CON EL MOTOR DE
+      // VERDAD (scripts/build/render-demos-landing.js pasa por exportarCancionOffline,
+      // el mismo camino que el export del usuario).
+      //
+      // Si assets/demos/index.json no está —nadie ha corrido el render todavía— los
+      // botones siguen funcionando con el click sintético de antes. Degradar a lo que
+      // había es preferible a un botón muerto, y así la landing nunca depende de un
+      // artefacto que puede no existir.
+      const genres = ['Techno', 'Drum & Bass', 'Atlántica', 'Flamenco', 'Maqam árabe', 'Balcánico', 'Orquestal', 'Jazz'];
+      const demosPorEtiqueta = new Map();
+      let demoSonando = null;
+
+      function pararDemo() {
+        if (!demoSonando) return;
+        try { demoSonando.pause(); demoSonando.currentTime = 0; } catch (e) {}
+        demoSonando = null;
+      }
+
+      fetch('assets/demos/index.json')
+        .then(r => r.ok ? r.json() : null)
+        .then(indice => {
+          if (!indice || !Array.isArray(indice.demos)) return;
+          indice.demos.forEach(d => demosPorEtiqueta.set(d.etiqueta, 'assets/demos/' + d.archivo));
+          genreContainer.querySelectorAll('.genre-btn').forEach(b => {
+            if (demosPorEtiqueta.has(b.textContent)) b.classList.add('con-demo');
+          });
+        })
+        .catch(() => { /* sin demos: se queda el click sintético */ });
+
+      genres.forEach(genre => {
+        const btn = document.createElement('button');
+        btn.className = 'genre-btn';
+        btn.textContent = genre;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+
+          // Visual feedback
+          genreContainer.querySelectorAll('.genre-btn').forEach(b => {
+            b.style.background = '';
+            b.style.color = '';
+          });
+          btn.style.background = 'var(--accent)';
+          btn.style.color = 'var(--bg)';
+
+          pararDemo();
+          const fuente = demosPorEtiqueta.get(genre);
+          if (!fuente || !AudioEngine.enabled) { audio.playClick(); return; }
+          // El clip real manda: el motor de juguete se calla mientras suena, o se
+          // oirían los dos a la vez y volveríamos a la impresión de "pitidos".
+          const clip = new Audio(fuente);
+          clip.volume = 0.9;
+          const alTerminar = () => {
+            if (demoSonando !== clip) return;
+            demoSonando = null;
+            AudioEngine.demoSonando = false;
+          };
+          clip.addEventListener('ended', alTerminar);
+          clip.addEventListener('pause', alTerminar);
+          clip.play().catch(() => { AudioEngine.demoSonando = false; audio.playClick(); });
+          demoSonando = clip;
+          AudioEngine.demoSonando = true;
+        });
+        genreContainer.appendChild(btn);
+      });
+    }
+
+    // =============================================
+    // STATS COUNTER
+    // =============================================
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.count);
+      const duration = 2000;
+      const start = performance.now();
+
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        const current = Math.floor(target * eased);
+
+        if (target >= 1000) {
+          el.textContent = (current / 1000).toFixed(current >= 10000 ? 0 : 1) + 'K+';
+        } else {
+          el.textContent = current;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.counted) {
+          entry.target.dataset.counted = 'true';
+          animateCounter(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => statsObserver.observe(el));
+
+    // =============================================
+    // SCROLL EFFECTS
+    // =============================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Header scroll & progress bar
+    const scrollProgressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('scrolled', window.scrollY > 50);
+
+      // Update scroll progress bar
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+      scrollProgressBar.style.width = scrollPercent + '%';
+    });
+
+    // =============================================
+    // NAVIGATION BUTTONS
+    // =============================================
+    document.querySelectorAll('[data-section]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const section = btn.dataset.section;
+        document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // =============================================
+    // SOUND TOGGLE
+    // =============================================
+    const soundToggle = document.getElementById('soundToggle');
+    const soundOnIcon = soundToggle.querySelector('.sound-on');
+    const soundOffIcon = soundToggle.querySelector('.sound-off');
+    soundToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const enabled = audio.toggle();
+      soundOnIcon.style.display = enabled ? 'block' : 'none';
+      soundOffIcon.style.display = enabled ? 'none' : 'block';
+      soundToggle.classList.toggle('muted', !enabled);
+    });
+
+    // =============================================
+    // CARD MOUSE TRACKING
+    // =============================================
+    document.querySelectorAll('.demo-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mouse-x', x + '%');
+        card.style.setProperty('--mouse-y', y + '%');
+      });
+    });
+
+    // =============================================
+    // HOVER SOUNDS FOR ALL INTERACTIVE ELEMENTS
+    // =============================================
+    document.querySelectorAll('.btn, .feature-item, .demo-card').forEach(el => {
+      el.addEventListener('mouseenter', () => audio.playHover());
+    });
+
+    // Show audio status on first interaction
+    document.addEventListener('click', function showAudioStatus() {
+      setTimeout(() => {
+        const status = AudioEngine.ctx
+          ? `Audio: ${AudioEngine.ctx.state}`
+          : 'Audio: not initialized';
+        console.log('🔊 ' + status);
+
+        // Flash the sound toggle to indicate audio is ready
+        const toggle = document.getElementById('soundToggle');
+        if (toggle && AudioEngine.ctx?.state === 'running') {
+          toggle.style.background = 'var(--accent)';
+          toggle.style.color = 'var(--bg)';
+          setTimeout(() => {
+            toggle.style.background = '';
+            toggle.style.color = '';
+          }, 500);
+        }
+      }, 300);
+    }, { once: true });
+
+    // =============================================
+    // POPUP SYSTEM
+    // =============================================
+    const popupData = {
+      // Features
+      'Secuenciador 16 pasos': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M9 9v6M12 8v8M15 9v6M18 10v4"/></svg>',
+        subtitle: 'El corazón rítmico de tu producción. Un secuenciador de pasos versátil diseñado para crear patrones complejos con facilidad.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: '5 Pistas Simultáneas', desc: 'Kick, snare, hihat, bass y percusión extra trabajando en sincronía' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12s2-4 8-4 8 4 8 4-2 4-8 4-8-4-8-4z"/><circle cx="12" cy="12" r="3"/></svg>', title: 'Swing & Humanize', desc: 'Añade groove natural con controles de swing y humanización por paso' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>', title: 'Probabilidad por Paso', desc: 'Cada paso puede tener su propia probabilidad de disparo (0-100%)' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/></svg>', title: 'Velocidad Variable', desc: 'Control de velocity individual para dinámicas expresivas' }
+        ],
+        tags: ['Drums', 'Patterns', 'MIDI', 'Polyrhythm']
+      },
+      'Síntesis completa': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4"/></svg>',
+        subtitle: 'Motor de síntesis profesional con arquitectura modular. Crea desde pads atmosféricos hasta leads penetrantes.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s2-6 10-6 10 6 10 6"/></svg>', title: '4 Osciladores', desc: 'Sine, saw, square, triangle con detune y phase independiente' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M4 20L20 4"/></svg>', title: 'Filtros Avanzados', desc: 'LP, HP, BP, Notch con resonancia y drive' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>', title: 'Envolventes ADSR', desc: '2 envolventes independientes para amp y filtro' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>', title: '3 LFOs', desc: 'Modulación con sync, shapes y ruteo flexible' }
+        ],
+        tags: ['Synth', 'Modular', 'Wavetable', 'FM']
+      },
+      'Master FX Pro': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>',
+        subtitle: 'Suite de masterización completa para dar el toque final profesional a tus producciones.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16"/></svg>', title: 'Compresor Multibanda', desc: '4 bandas con ratio, threshold y makeup independientes' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>', title: 'EQ Paramétrico', desc: '8 bandas con Q variable y tipos de curva seleccionables' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Reverb Algorítmico', desc: 'Hall, room, plate con pre-delay y damping' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 12l10 10 10-10z"/></svg>', title: 'Limiter Brickwall', desc: 'True peak limiting con lookahead para streaming' }
+        ],
+        tags: ['Mastering', 'Dynamics', 'EQ', 'Loudness']
+      },
+      'Instrumentos Sampled': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        subtitle: 'Biblioteca de instrumentos acústicos grabados con múltiples capas de velocidad para máximo realismo.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="10" width="20" height="8"/></svg>', title: 'Piano de Cola', desc: '88 teclas con 4 capas de velocity y resonancia simpática' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M8 6l4-4 4 4"/></svg>', title: 'Guitarra Acústica', desc: 'Fingerpicking y strumming con articulaciones' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="4" ry="8"/></svg>', title: 'Cuerdas Orquestales', desc: 'Violín, viola, cello con legato y pizzicato' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>', title: 'Metales', desc: 'Trompeta, trombón con articulaciones realistas' }
+        ],
+        tags: ['Acoustic', 'Multisampled', 'Realistic', 'Orchestral']
+      },
+      'Control MIDI': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="4" height="20" rx="1"/><rect x="10" y="6" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>',
+        subtitle: 'Integración total con controladores MIDI. Mapea cualquier parámetro con un solo clic.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'MIDI Learn', desc: 'Haz clic en cualquier control y mueve tu knob/fader para mapear' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/></svg>', title: 'Pads & Keys', desc: 'Soporte para pads de drum y teclados MIDI' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg>', title: 'MPE Support', desc: 'Compatible con expresión polifónica (Seaboard, Linnstrument)' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>', title: 'Curvas de Respuesta', desc: 'Ajusta la sensibilidad de velocity a tu gusto' }
+        ],
+        tags: ['MIDI', 'Controllers', 'Hardware', 'MPE']
+      },
+      'Metering Profesional': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 6-6"/></svg>',
+        subtitle: 'Herramientas de medición de nivel profesional para cumplir con los estándares de la industria.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16"/></svg>', title: 'LUFS Integrado', desc: 'Medición de loudness según EBU R128 y AES' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'True Peak', desc: 'Detección de picos inter-sample en tiempo real' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>', title: 'Analizador FFT', desc: 'Espectro de frecuencias con resolución variable' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>', title: 'Correlación Stereo', desc: 'Visualiza la imagen estéreo y detecta problemas de fase' }
+        ],
+        tags: ['Loudness', 'LUFS', 'Spectrum', 'Mastering']
+      },
+      // Demos
+      'Secuenciador de Pasos': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10v4M9 9v6M12 8v8M15 9v6M18 10v4"/></svg>',
+        subtitle: 'Prueba el secuenciador en vivo. Haz clic en los pads para activar/desactivar pasos. El ritmo cambia al hacer clic en el fondo.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>', title: '16 Pasos × 4 Pistas', desc: 'Kick, snare, hihat y bass sincronizados' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: '8 Ritmos Preset', desc: 'House, Techno, Breakbeat, Trap, D&B, Funk, Minimal, Reggaeton' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Click para Cambiar', desc: 'Haz clic en cualquier parte del fondo para cambiar de ritmo' }
+        ],
+        tags: ['Interactive', 'Live', 'Drums']
+      },
+      'Control de Parámetros': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',
+        subtitle: 'Arrastra los knobs arriba/abajo para modificar parámetros en tiempo real. Doble clic para resetear al centro.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/></svg>', title: 'Volume', desc: 'Controla el volumen master del audio' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>', title: 'Filter', desc: 'Filtro lowpass de 200Hz a 20kHz' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>', title: 'Tempo', desc: 'Ajusta la velocidad del secuenciador en BPM' }
+        ],
+        tags: ['Knobs', 'Real-time', 'Audio']
+      },
+      'Visualizador de Onda': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>',
+        subtitle: 'Visualización de forma de onda animada. En la app real, responde al audio en tiempo real.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-8 10-8 10 8 10 8"/></svg>', title: '50 Barras', desc: 'Resolución visual de alta definición' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Reactivo', desc: 'Responde a la amplitud del audio' }
+        ],
+        tags: ['Visual', 'Waveform', 'Animated']
+      },
+      'Analizador de Espectro': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="14" width="3" height="6"/><rect x="9" y="10" width="3" height="10"/><rect x="14" y="6" width="3" height="14"/><rect x="19" y="12" width="3" height="8"/></svg>',
+        subtitle: 'Analizador de frecuencias FFT. Visualiza las frecuencias de tu mix en tiempo real.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/></svg>', title: '24 Bandas', desc: 'Desde graves hasta agudos con precisión' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/></svg>', title: 'Gradiente Neón', desc: 'Colores que van del cyan al verde' }
+        ],
+        tags: ['FFT', 'Spectrum', 'Frequencies']
+      },
+      'Chat Creativo': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="10" r="1.5" fill="currentColor"/><circle cx="15" cy="10" r="1.5" fill="currentColor"/><path d="M9 15h6"/></svg>',
+        subtitle: 'Asistente de IA integrado para ayudarte con ideas creativas, sugerencias de patrones y resolución de problemas.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-17 0"/></svg>', title: 'Multi-proveedor', desc: 'GPT-4, Claude, Mistral o modelos locales' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Genera Patrones', desc: 'Pide un ritmo y la IA lo crea para ti' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Contexto Musical', desc: 'Entiende escalas, acordes y géneros' }
+        ],
+        tags: ['AI', 'GPT-4', 'Claude', 'Creative']
+      },
+      'Harmony Engine': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        subtitle: 'Motor de sugerencias armónicas basado en teoría musical y machine learning.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Progresiones', desc: 'Sugiere acordes que funcionan con tu secuencia' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Análisis Tonal', desc: 'Detecta la tonalidad de tu proyecto' }
+        ],
+        tags: ['Harmony', 'Chords', 'Theory']
+      },
+      'Auto DJ': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+        subtitle: 'Generación automática de arreglos y transiciones para mantener la energía de tu set.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 12l10 10 10-10z"/></svg>', title: 'Build Ups', desc: 'Genera tensión con filtros y risers' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Drops', desc: 'Explosiones de energía automáticas' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/></svg>', title: 'Breaks', desc: 'Pausas dramáticas bien colocadas' }
+        ],
+        tags: ['Automation', 'Arrangement', 'DJ']
+      },
+      'Privacidad Primero': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>',
+        subtitle: 'Tu música, tus datos. Ravero respeta tu privacidad con opciones de procesamiento 100% local.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>', title: 'Modelos Locales', desc: 'Usa Ollama, LM Studio o cualquier modelo local' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', title: 'Sin rastreo personal', desc: 'Sin cookies ni identificadores: solo contadores anónimos de visitas y de qué géneros se escuchan' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Offline First', desc: 'Funciona completamente sin conexión' }
+        ],
+        tags: ['Privacy', 'Local', 'Offline', 'Secure']
+      },
+      // New Feature Cards
+      'Automatización Total': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h4l3-9 4 18 3-9h4"/><circle cx="20" cy="12" r="2"/></svg>',
+        subtitle: 'Sistema de automatización profesional con múltiples modos de grabación y edición precisa de curvas.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Lanes Ilimitados', desc: 'Cada parámetro puede tener su propia curva de automatización' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/></svg>', title: 'Modos Read/Write', desc: 'Graba en tiempo real o edita punto por punto' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Touch & Latch', desc: 'Modos profesionales para grabación expresiva' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>', title: 'Curvas Bezier', desc: 'Interpolación suave con puntos de control' }
+        ],
+        tags: ['Automation', 'DAW', 'Curves', 'Lanes']
+      },
+      'Theremin & Sawblade': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M12 13v8"/><path d="M8 17h8"/><path d="M7 21h10"/></svg>',
+        subtitle: 'Instrumentos experimentales con control expresivo por gestos del ratón y pad táctil.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Theremin Digital', desc: 'Control de tono y volumen con posición X/Y' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 12l10 10 10-10z"/></svg>', title: 'Sawblade Synth', desc: 'Oscilador circular con modulación angular' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-8 10-8 10 8 10 8"/></svg>', title: 'Visualización', desc: 'Feedback visual que responde a tus gestos' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Expresivo', desc: 'Perfecto para texturas y efectos de sonido' }
+        ],
+        tags: ['Experimental', 'Gestural', 'Theremin', 'Creative']
+      },
+      // New Demo Cards
+      'Theremin Virtual': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="5"/><path d="M12 13v8"/></svg>',
+        subtitle: 'Controla un theremin virtual moviendo el cursor. El eje X controla la frecuencia y el eje Y el volumen.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/></svg>', title: 'Eje X → Frecuencia', desc: 'De 200Hz a 2000Hz según la posición horizontal' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/></svg>', title: 'Eje Y → Volumen', desc: 'Arriba = más alto, abajo = silencio' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>', title: 'Feedback Visual', desc: 'El color y brillo del punto responde al sonido' }
+        ],
+        tags: ['Interactive', 'Theremin', 'Gestural', 'Audio']
+      },
+      'Teclado Musical': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M6 6v10M10 6v10M14 6v10M18 6v10"/></svg>',
+        subtitle: 'Un octava completa de piano interactivo. Haz clic en las teclas o usa el teclado del ordenador.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="12"/></svg>', title: '13 Teclas', desc: 'Octava completa de C4 a C5 con sostenidos' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Click o Teclas', desc: 'Usa C, D, E, F, G, A, B del teclado' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Sintetizador Real', desc: 'Cada nota genera audio con Web Audio API' }
+        ],
+        tags: ['Piano', 'Interactive', 'Keys', 'Audio']
+      },
+      // New AI Cards
+      '67 Géneros': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+        subtitle: 'Sesenta y siete géneros con idioma propio: cada uno trae su compás, su escala, sus instrumentos y su manera de frasear.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/></svg>', title: 'Electrónica y club', desc: 'Techno, house, trance, goa, acid, D&B, dubstep, jungle, trap, drill...' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Músicas del mundo', desc: 'Maqam árabe, raga india, flamenco, aksak balcánico, sesión celta, salsa, medieval...' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>', title: 'Banda y orquesta', desc: 'Rock, metal, punk, blues, jazz, funk, soul, reggae, ska, clásica, cine' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/></svg>', title: 'Y los que no existen', desc: 'Ingravidez, Órbita, Sueño, Palimpsesto: géneros inventados para esta máquina' }
+        ],
+        tags: ['67 géneros', 'Mundo', 'Banda', 'Electrónica']
+      },
+      'Markov Patterns': {
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6M6 9v6M18 9v6M9 18h6"/></svg>',
+        subtitle: 'Generación procedural de patrones usando cadenas de Markov para variaciones naturales e infinitas.',
+        features: [
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>', title: 'Transiciones Suaves', desc: 'Las variaciones fluyen naturalmente del patrón original' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>', title: 'Probabilístico', desc: 'Cada mutación es única pero coherente con el estilo' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg>', title: 'Configurable', desc: 'Ajusta la "locura" de las variaciones' },
+          { icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/></svg>', title: 'Evolución', desc: 'Los patrones evolucionan durante la reproducción' }
+        ],
+        tags: ['Markov', 'Generative', 'Procedural', 'Variation']
+      }
+    };
+
+    const popupOverlay = document.getElementById('popupOverlay');
+    const popup = document.getElementById('popup');
+    const popupClose = document.getElementById('popupClose');
+    const popupCloseBtn = document.getElementById('popupCloseBtn');
+
+    // Popup particle burst effect
+    function createPopupParticles() {
+      const particleCount = 20;
+      const container = document.getElementById('popup');
+      const rect = container.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.style.cssText = `
+          position: fixed;
+          width: 8px;
+          height: 8px;
+          background: var(--accent);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 10001;
+          left: ${centerX}px;
+          top: ${centerY}px;
+          box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+        `;
+
+        const angle = (i / particleCount) * Math.PI * 2;
+        const velocity = 150 + Math.random() * 100;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity;
+
+        particle.style.setProperty('--tx', tx + 'px');
+        particle.style.setProperty('--ty', ty + 'px');
+        particle.style.animation = 'popupParticleFly 0.6s ease-out forwards';
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 600);
+      }
+    }
+
+    function openPopup(title) {
+      const data = popupData[title];
+      if (!data) return;
+
+      audio.playPopupOpen();
+
+      // Fill content
+      document.getElementById('popupIcon').innerHTML = data.icon;
+      document.getElementById('popupTitle').textContent = title;
+      document.getElementById('popupSubtitle').textContent = data.subtitle;
+
+      // Features
+      const featuresContainer = document.getElementById('popupFeatures');
+      featuresContainer.innerHTML = '';
+      data.features.forEach(feature => {
+        const featureEl = document.createElement('div');
+        featureEl.className = 'popup-feature';
+        featureEl.innerHTML = `
+          <div class="popup-feature-icon">${feature.icon}</div>
+          <div class="popup-feature-text">
+            <h4>${feature.title}</h4>
+            <p>${feature.desc}</p>
+          </div>
+        `;
+        featuresContainer.appendChild(featureEl);
+      });
+
+      // Tags
+      const tagsContainer = document.getElementById('popupTags');
+      tagsContainer.innerHTML = '';
+      data.tags.forEach(tag => {
+        const tagEl = document.createElement('span');
+        tagEl.className = 'popup-tag';
+        tagEl.textContent = tag;
+        tagsContainer.appendChild(tagEl);
+      });
+
+      // Show
+      popupOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      // Trigger particle effect after popup appears
+      setTimeout(createPopupParticles, 100);
+    }
+
+    function closePopup() {
+      audio.playPopupClose();
+      popupOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Event listeners
+    popupClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePopup();
+    });
+
+    popupCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closePopup();
+    });
+
+    popupOverlay.addEventListener('click', (e) => {
+      if (e.target === popupOverlay) {
+        closePopup();
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popupOverlay.classList.contains('active')) {
+        closePopup();
+      }
+    });
+
+    // Add click handlers to feature items
+    document.querySelectorAll('.feature-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const title = item.querySelector('h3')?.textContent;
+        if (title) openPopup(title);
+      });
+    });
+
+    // Add click handlers to demo cards (on title click, not the whole card to avoid conflicts with interactive elements)
+    document.querySelectorAll('.demo-card').forEach(card => {
+      const title = card.querySelector('.demo-card-title');
+      if (title) {
+        title.style.cursor = 'none';
+        title.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const titleText = title.textContent;
+          if (titleText) openPopup(titleText);
+        });
+      }
+    });
+
+    console.log('🎛️ Ravero Landing initialized - Click anywhere to enable audio');
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>

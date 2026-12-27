@@ -1,0 +1,157 @@
+{
+  "name": "Xilófono (VCSL CC0, mazas medias)",
+  "license": "CC0 1.0 — VCSL",
+  "source": "VCSL Xylophone; fuente cruda en data-raw/vcsl-xylophone (16/16 nombres en el árbol del repo, verificado 2026-09-07)",
+  "rootMidi": 84,
+  "velocityLayers": true,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_G3_ff.wav",
+      "midi": 67,
+      "midiMin": 65,
+      "midiMax": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "midiHigh": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_69d.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_C4_ff.wav",
+      "midi": 72,
+      "midiMin": 70,
+      "midiMax": 75,
+      "velLow": 71,
+      "velHigh": 127,
+      "midiHigh": 73
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 76
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_77d.flac",
+      "midi": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_G4_ff.wav",
+      "midi": 79,
+      "midiMin": 76,
+      "midiMax": 81,
+      "velLow": 71,
+      "velHigh": 127,
+      "midiHigh": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_81d.flac",
+      "midi": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_C5_ff.wav",
+      "midi": 84,
+      "midiMin": 82,
+      "midiMax": 87,
+      "velLow": 71,
+      "velHigh": 127,
+      "midiHigh": 85
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 88
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_89d.flac",
+      "midi": 89,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 90
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_G5_ff.wav",
+      "midi": 91,
+      "midiMin": 88,
+      "midiMax": 93,
+      "velLow": 71,
+      "velHigh": 127,
+      "earOk": true,
+      "midiHigh": 92
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_93d.flac",
+      "midi": 93,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 95
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_C6_ff.wav",
+      "midi": 96,
+      "midiMin": 94,
+      "midiMax": 99,
+      "velLow": 71,
+      "velHigh": 127,
+      "midiHigh": 97
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_98d.flac",
+      "midi": 98,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 100
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_101d.flac",
+      "midi": 101,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 102
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_G6_ff.wav",
+      "midi": 103,
+      "midiMin": 100,
+      "midiMax": 105,
+      "velLow": 71,
+      "velHigh": 127,
+      "earOk": true,
+      "midiHigh": 104
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylophone_105d.flac",
+      "midi": 105,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 107
+    },
+    {
+      "file": "assets/multisamples/ready-lite/xylophone/xylo_C7_ff.wav",
+      "midi": 108,
+      "midiMin": 106,
+      "midiMax": 111,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true,
+      "midiHigh": 108
+    }
+  ],
+  "_source": "VCSL (Versilian Community Sample Library), CC0. Xylophone Medium Mallets, pp/ff = capas de velocidad.",
+  "__nota": "Densificado 10 zonas via rubberband (densify-bank.py, hueco-max 3)."
+}

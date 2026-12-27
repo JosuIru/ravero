@@ -1,0 +1,105 @@
+{
+  "name": "Djembe (Freesound carlmartin, CC0)",
+  "license": "CC0 1.0 — Freesound pack 9826 \"Djembe Hits\" (carlmartin), licencia CC0 comprobada sonido a sonido en su página (2026-09-07)",
+  "source": "freesound.org/people/carlmartin/packs/9826/ — previews HQ (mismo criterio que saz/harmonium); ids 158958, 158959, 158960, 158961, 158962, 158963, 158964, 158965, 158966, 158967, 158968, 158969. Zonas como el djembe actual: Center=grave 55-57, Rim=medio 58-62, Hi Rim=agudo 63-65, Center closed=66-68; varios golpes por zona = round-robin",
+  "rootMidi": 60,
+  "type": "percussion",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_2_Hi_Rim.flac",
+      "midi": 63,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158958
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_2_Center.flac",
+      "midi": 55,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158959
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_7_Center.flac",
+      "midi": 55,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158960
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_7_Center_closed.flac",
+      "midi": 66,
+      "midiHigh": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158961
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_5_Center.flac",
+      "midi": 55,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158962
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_5_Center_closed.flac",
+      "midi": 66,
+      "midiHigh": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158963
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_5_Rim.flac",
+      "midi": 58,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158964
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_5_Hi_Rim.flac",
+      "midi": 63,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158965
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_6_Center.flac",
+      "midi": 55,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158966
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_6_Center_closed.flac",
+      "midi": 66,
+      "midiHigh": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158967
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_6_Rim.flac",
+      "midi": 58,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158968
+    },
+    {
+      "file": "assets/multisamples/ready-lite/djembe-fs/Djembe_Hit_6_Hi_Rim.flac",
+      "midi": 63,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "__freesound": 158969
+    }
+  ]
+}

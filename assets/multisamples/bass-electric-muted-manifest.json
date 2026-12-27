@@ -1,0 +1,278 @@
+{
+ "name": "Bajo Electrico Muted (Pastabass, CC0)",
+ "__licencia": "Karoryfer Pastabass, CC0 1.0. El readme autoriza expresamente conversion de formato y redistribucion dentro de librerias mayores.",
+ "rootMidi": 36,
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_37_vl1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_37_vl2.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_37_vl3.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_40_vl1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 9.0,
+   "gainMulCapa": 0.671
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_40_vl2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 85,
+   "centsDeAfinacion": 9.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_40_vl3.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 11.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_43_vl1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_43_vl2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 85,
+   "centsDeAfinacion": 7.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_43_vl3.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 8.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_46_vl1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_46_vl2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 85,
+   "centsDeAfinacion": 5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_46_vl3.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_49_vl1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.689
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_49_vl2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_49_vl3.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_52_vl1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_52_vl2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_52_vl3.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_55_vl1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_55_vl2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_55_vl3.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_58_vl1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_58_vl2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_61_vl1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_61_vl2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_61_vl3.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_64_vl1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_64_vl2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_64_vl3.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_67_vl1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_67_vl2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 43,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_70_vl1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_70_vl2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 85
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_70_vl3.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_73_vl1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42,
+   "centsDeAfinacion": 10.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-muted/muted_73_vl2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 127,
+   "centsDeAfinacion": 10.7
+  }
+ ],
+ "license": "CC0 1.0 — Karoryfer Samples, Growlybass v1.002 (muted)",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 2 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -3 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

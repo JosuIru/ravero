@@ -1,0 +1,659 @@
+{
+ "name": "Yamaha CP80 (Greg Sullivan, CC BY 3.0)",
+ "license": "CC BY 3.0 — Greg Sullivan E-Pianos (atribución obligatoria: \"Greg Sullivan, sullivang.net\"); uso comercial permitido",
+ "source": "github.com/sfzinstruments/GregSullivan.E-Pianos carpeta CP80 — piano eléctrico de cola de los 80; 3 capas; zonas del sfz original; 2026-09-07",
+ "rootMidi": 60,
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/027-Ds1-PP.flac",
+   "midi": 27,
+   "midiHigh": 30,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 21
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/034-As1-PP.flac",
+   "midi": 34,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 31
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/042-Fs2-PP.flac",
+   "midi": 42,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 38
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/050-D3-PP.flac",
+   "midi": 50,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 46
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/057-A3-PP.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 54
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/063-Ds4-PP.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 60
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/065-F4-PP.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/068-Gs4-PP.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 67
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/072-C5-PP.flac",
+   "midi": 72,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 70
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/080-Gs5-PP.flac",
+   "midi": 80,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 76
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/085-Cs6-PP.flac",
+   "midi": 85,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 83
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/091-G6-PP.flac",
+   "midi": 91,
+   "midiHigh": 93,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 88
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/097-Cs7-PP.flac",
+   "midi": 97,
+   "midiHigh": 99,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 94
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/102-Fs7-PP.flac",
+   "midi": 102,
+   "midiHigh": 104,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 100
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/107-B7-PP.flac",
+   "midi": 107,
+   "midiHigh": 108,
+   "velLow": 1,
+   "velHigh": 49,
+   "__lokey": 105
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/027-Ds1-MP.flac",
+   "midi": 27,
+   "midiHigh": 30,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 21
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/034-As1-MP.flac",
+   "midi": 34,
+   "midiHigh": 37,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 31
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/042-Fs2-MP.flac",
+   "midi": 42,
+   "midiHigh": 43,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 38
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/046-As2-MP.flac",
+   "midi": 46,
+   "midiHigh": 47,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 44
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/050-D3-MP.flac",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 48
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/053-F3-MP.flac",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 52,
+   "gainMulCapa": 0.707
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/057-A3-MP.flac",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 55
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/060-C4-MP.flac",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 59
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/063-Ds4-MP.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 62
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/065-F4-MP.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/068-Gs4-MP.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 67
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/072-C5-MP.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 70
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/076-E5-MP.flac",
+   "midi": 76,
+   "midiHigh": 77,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 74
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/080-Gs5-MP.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 78
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/082-As5-MP.flac",
+   "midi": 82,
+   "midiHigh": 83,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 81
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/085-Cs6-MP.flac",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/088-E6-MP.flac",
+   "midi": 88,
+   "midiHigh": 89,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 87
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/091-G6-MP.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 90
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/095-B6-MP.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 93
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/097-Cs7-MP.flac",
+   "midi": 97,
+   "midiHigh": 99,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 96
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/102-Fs7-MP.flac",
+   "midi": 102,
+   "midiHigh": 104,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 100
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/107-B7-MP.flac",
+   "midi": 107,
+   "midiHigh": 108,
+   "velLow": 50,
+   "velHigh": 81,
+   "__lokey": 105
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/027-Ds1-F.flac",
+   "midi": 27,
+   "midiHigh": 30,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 21
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/035-B1-F.flac",
+   "midi": 35,
+   "midiHigh": 38,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 31
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/042-Fs2-F.flac",
+   "midi": 42,
+   "midiHigh": 43,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 39
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/046-As2-F.flac",
+   "midi": 46,
+   "midiHigh": 47,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 44
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/050-D3-F.flac",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 48
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/053-F3-F.flac",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 52
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/057-A3-F.flac",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 55
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/060-C4-F.flac",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 59
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/063-Ds4-F.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 62
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/065-F4-F.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/068-Gs4-F.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 67
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/072-C5-F.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 70
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/076-E5-F.flac",
+   "midi": 76,
+   "midiHigh": 77,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 74
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/080-Gs5-F.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 78
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/082-As5-F.flac",
+   "midi": 82,
+   "midiHigh": 83,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 81
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/085-Cs6-F.flac",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/088-E6-F.flac",
+   "midi": 88,
+   "midiHigh": 89,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 87
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/091-G6-F.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 90
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/095-B6-F.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 93
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/097-Cs7-F.flac",
+   "midi": 97,
+   "midiHigh": 99,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 96
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/102-Fs7-F.flac",
+   "midi": 102,
+   "midiHigh": 104,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 100
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/107-B7-F.flac",
+   "midi": 107,
+   "midiHigh": 108,
+   "velLow": 82,
+   "velHigh": 103,
+   "__lokey": 105
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/027-Ds1-FF.flac",
+   "midi": 27,
+   "midiHigh": 30,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 21
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/035-B1-FF.flac",
+   "midi": 35,
+   "midiHigh": 38,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 31
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/042-Fs2-FF.flac",
+   "midi": 42,
+   "midiHigh": 43,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 39
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/046-As2-FF.flac",
+   "midi": 46,
+   "midiHigh": 47,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 44
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/050-D3-FF.flac",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 48
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/053-F3-FF.flac",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 52
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/057-A3-FF.flac",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 55
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/060-C4-FF.flac",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 59
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/063-Ds4-FF.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 62
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/065-F4-FF.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/068-Gs4-FF.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 67
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/072-C5-FF.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 70
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/076-E5-FF.flac",
+   "midi": 76,
+   "midiHigh": 77,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 74
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/080-Gs5-FF.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 78
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/082-As5-FF.flac",
+   "midi": 82,
+   "midiHigh": 83,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 81
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/085-Cs6-FF.flac",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/088-E6-FF.flac",
+   "midi": 88,
+   "midiHigh": 89,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 87
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/091-G6-FF.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 90
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/095-B6-FF.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 93
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/097-Cs7-FF.flac",
+   "midi": 97,
+   "midiHigh": 99,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 96
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/102-Fs7-FF.flac",
+   "midi": 102,
+   "midiHigh": 104,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 100
+  },
+  {
+   "file": "assets/multisamples/ready-lite/epiano-cp80/107-B7-FF.flac",
+   "midi": 107,
+   "midiHigh": 108,
+   "velLow": 104,
+   "velHigh": 127,
+   "__lokey": 105
+  }
+ ],
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 1 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -3 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

@@ -1,0 +1,171 @@
+{
+ "maquina": "cr78",
+ "piezas": {
+  "kick": [
+   [
+    "kick-v1-1.wav",
+    "kick-v1-2.wav"
+   ],
+   [
+    "kick-v2-1.wav",
+    "kick-v2-2.wav"
+   ],
+   [
+    "kick-v3-1.wav",
+    "kick-v3-2.wav"
+   ]
+  ],
+  "snare": [
+   [
+    "snare-v1-1.wav",
+    "snare-v1-2.wav"
+   ],
+   [
+    "snare-v2-1.wav",
+    "snare-v2-2.wav"
+   ],
+   [
+    "snare-v3-1.wav",
+    "snare-v3-2.wav"
+   ]
+  ],
+  "rimshot": [
+   [
+    "rimshot-v1-1.wav"
+   ],
+   [
+    "rimshot-v2-1.wav"
+   ],
+   [
+    "rimshot-v3-1.wav"
+   ]
+  ],
+  "hihat": [
+   [
+    "hihat-v1-1.wav",
+    "hihat-v1-2.wav"
+   ],
+   [
+    "hihat-v2-1.wav",
+    "hihat-v2-2.wav"
+   ],
+   [
+    "hihat-v3-1.wav",
+    "hihat-v3-2.wav"
+   ]
+  ],
+  "hihat-open": [
+   [
+    "hihat-open-v1-1.wav",
+    "hihat-open-v1-2.wav"
+   ],
+   [
+    "hihat-open-v2-1.wav",
+    "hihat-open-v2-2.wav"
+   ],
+   [
+    "hihat-open-v3-1.wav",
+    "hihat-open-v3-2.wav"
+   ]
+  ],
+  "cowbell": [
+   [
+    "cowbell-v1-1.wav"
+   ],
+   [
+    "cowbell-v2-1.wav"
+   ],
+   [
+    "cowbell-v3-1.wav"
+   ]
+  ],
+  "claves": [
+   [
+    "claves-v1-1.wav"
+   ],
+   [
+    "claves-v2-1.wav"
+   ],
+   [
+    "claves-v3-1.wav"
+   ]
+  ],
+  "bongo": [
+   [
+    "bongo-v1-1.wav"
+   ],
+   [
+    "bongo-v2-1.wav"
+   ],
+   [
+    "bongo-v3-1.wav"
+   ]
+  ],
+  "conga": [
+   [
+    "conga-v1-1.wav"
+   ],
+   [
+    "conga-v2-1.wav"
+   ],
+   [
+    "conga-v3-1.wav"
+   ]
+  ],
+  "tom-hi": [
+   [
+    "tom-hi-v1-1.wav"
+   ],
+   [
+    "tom-hi-v2-1.wav"
+   ],
+   [
+    "tom-hi-v3-1.wav"
+   ]
+  ],
+  "tom-lo": [
+   [
+    "tom-lo-v1-1.wav"
+   ],
+   [
+    "tom-lo-v2-1.wav"
+   ],
+   [
+    "tom-lo-v3-1.wav"
+   ]
+  ],
+  "guiro": [
+   [
+    "guiro-v1-1.wav"
+   ],
+   [
+    "guiro-v2-1.wav"
+   ],
+   [
+    "guiro-v3-1.wav"
+   ]
+  ],
+  "maracas": [
+   [
+    "maracas-v1-1.wav"
+   ],
+   [
+    "maracas-v2-1.wav"
+   ],
+   [
+    "maracas-v3-1.wav"
+   ]
+  ],
+  "tambourine": [
+   [
+    "tambourine-v1-1.wav"
+   ],
+   [
+    "tambourine-v2-1.wav"
+   ],
+   [
+    "tambourine-v3-1.wav"
+   ]
+  ]
+ }
+}

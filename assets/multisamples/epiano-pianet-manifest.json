@@ -1,0 +1,273 @@
+{
+  "name": "Hohner Pianet T (Greg Sullivan, CC BY 3.0)",
+  "license": "CC BY 3.0 — Greg Sullivan E-Pianos (atribución obligatoria: \"Greg Sullivan, sullivang.net\"); uso comercial permitido",
+  "source": "github.com/sfzinstruments/GregSullivan.E-Pianos carpeta \"Pianet T\" — piano eléctrico de lengüeta de los 60/70; 2 capas; zonas del sfz original; 2026-09-07",
+  "rootMidi": 60,
+  "velocityLayers": true,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/29_F1_P.flac",
+      "midi": 29,
+      "midiHigh": 30,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 29
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/33_A1_P.flac",
+      "midi": 33,
+      "midiHigh": 34,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/37_Cs2_P.flac",
+      "midi": 37,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 35
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/41_F2_P.flac",
+      "midi": 41,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 39
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/45_A2_P.flac",
+      "midi": 45,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 43
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/49_Cs3_P.flac",
+      "midi": 49,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/52_E3_P.flac",
+      "midi": 52,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/57_A3_P.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 55
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/61_Cs4_P.flac",
+      "midi": 61,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/65_F4_P.flac",
+      "midi": 65,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/69_A4_P.flac",
+      "midi": 69,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 67
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/73_Cs5_P.flac",
+      "midi": 73,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/77_F5_P.flac",
+      "midi": 77,
+      "midiHigh": 78,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/81_A5_P.flac",
+      "midi": 81,
+      "midiHigh": 82,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 79
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/85_Cs6_P.flac",
+      "midi": 85,
+      "midiHigh": 86,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/88_E6_P.flac",
+      "midi": 88,
+      "midiHigh": 88,
+      "velLow": 1,
+      "velHigh": 82,
+      "__lokey": 87
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/29_F1_FF.flac",
+      "midi": 29,
+      "midiHigh": 30,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 29
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/33_A1_FF.flac",
+      "midi": 33,
+      "midiHigh": 34,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 31
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/37_Cs2_FF.flac",
+      "midi": 37,
+      "midiHigh": 38,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 35
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/41_F2_FF.flac",
+      "midi": 41,
+      "midiHigh": 42,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 39
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/45_A2_FF.flac",
+      "midi": 45,
+      "midiHigh": 46,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 43
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/47_B2_FF.flac",
+      "midi": 47,
+      "midiHigh": 48,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/49_Cs3_FF.flac",
+      "midi": 49,
+      "midiHigh": 50,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/53_F3_FF.flac",
+      "midi": 53,
+      "midiHigh": 54,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/57_A3_FF.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 55
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/61_Cs4_FF.flac",
+      "midi": 61,
+      "midiHigh": 62,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/65_F4_FF.flac",
+      "midi": 65,
+      "midiHigh": 66,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/69_A4_FF.flac",
+      "midi": 69,
+      "midiHigh": 70,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 67
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/73_Cs5_FF.flac",
+      "midi": 73,
+      "midiHigh": 74,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/77_F5_FF.flac",
+      "midi": 77,
+      "midiHigh": 78,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 75
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/81_A5_FF.flac",
+      "midi": 81,
+      "midiHigh": 82,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 79
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/85_Cs6_FF.flac",
+      "midi": 85,
+      "midiHigh": 86,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/epiano-pianet/88_E6_FF.flac",
+      "midi": 88,
+      "midiHigh": 88,
+      "velLow": 83,
+      "velHigh": 127,
+      "__lokey": 87
+    }
+  ]
+}

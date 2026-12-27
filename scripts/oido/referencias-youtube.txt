@@ -1,0 +1,285 @@
+# REFERENCIAS DE YOUTUBE (2026-10-22). género|nombre-de-archivo|búsqueda. `npm run referencias:bajar` baja el audio
+# con yt-dlp (el de ~/.local/bin, el de apt está caducado), recorta 90 s de la mitad y lo deja en referencias/<género>/
+# (gitignorado: no se versiona nada con derechos). Las líneas con # se saltan. Añade pistas que te gusten aquí.
+psytrance|full-on-vini-vici-great-spirit|Vini Vici Great Spirit
+psytrance|progressive-ace-ventura-presence|Ace Ventura Presence original mix
+psytrance|darkpsy-psykovsky-tanto|Psykovsky Tanto
+psytrance|forest-infected-mushroom-becoming-insane|Infected Mushroom Becoming Insane
+acid|clasico-phuture-acid-tracks|Phuture Acid Tracks 1987
+acid|hardfloor-acperience|Hardfloor Acperience 1
+acid|josh-wink-higher-state|Josh Wink Higher State of Consciousness
+acid|plastikman-spastik|Plastikman Spastik
+trance|uplifting-above-and-beyond-sun-and-moon|Above and Beyond Sun and Moon
+trance|clasico-robert-miles-children|Robert Miles Children dream version
+trance|progressive-way-out-west-the-gift|Way Out West The Gift
+trance|epico-ferry-corsten-punk|Ferry Corsten Punk
+techno|detroit-jeff-mills-the-bells|Jeff Mills The Bells
+techno|berlin-ben-klock-subzero|Ben Klock Subzero
+techno|oscuro-amelie-lens-higher|Amelie Lens Higher
+techno|melodico-charlotte-de-witte-sgadi-li-mi|Charlotte de Witte Sgadi Li Mi
+house|progressive-sasha-xpander|Sasha Xpander
+house|progressive-john-digweed-heaven-scent|Bedrock Heaven Scent
+house|classic-frankie-knuckles-your-love|Frankie Knuckles Your Love
+house|peak-disclosure-white-noise|Disclosure White Noise
+house|dark-ame-rej|Âme Rej
+deephouse|larry-heard-can-you-feel-it|Mr Fingers Can You Feel It
+deephouse|kerri-chandler-rain|Kerri Chandler Rain
+deephouse|moodymann-shades-of-jae|Moodymann Shades of Jae
+techhouse|green-velvet-flash|Green Velvet Flash
+techhouse|fisher-losing-it|Fisher Losing It
+techhouse|hot-since-82-buggin|Hot Since 82 Buggin
+drumandbass|liquid-high-contrast-if-we-ever|High Contrast If We Ever original
+drumandbass|neuro-noisia-stigma|Noisia Stigma
+drumandbass|jump-up-pendulum-tarantula|Pendulum Tarantula
+dubstep|skream-midnight-request-line|Skream Midnight Request Line
+dubstep|brostep-skrillex-scary-monsters|Skrillex Scary Monsters and Nice Sprites
+dubstep|deep-burial-archangel|Burial Archangel
+edm|festival-swedish-house-mafia-one|Swedish House Mafia One
+edm|big-room-martin-garrix-animals|Martin Garrix Animals
+minimal|richie-hawtin-minus-orange|Richie Hawtin Minus Orange 2
+minimal|robert-hood-minimal-nation|Robert Hood Minimal Nation
+hardtechno|999999999-x|999999999 X
+hardtechno|nico-moreno-hard-techno|Nico Moreno Bitch Party
+synthwave|kavinsky-nightcall|Kavinsky Nightcall
+synthwave|the-midnight-sunset|The Midnight Sunset
+synthwave|carpenter-brut-turbo-killer|Carpenter Brut Turbo Killer
+# PUNK, METAL Y ROCK DURO (2026-10-24, lista del usuario: «eskorbuto, dead kennedys, hertzainak, negu gorriak, la polla…»)
+# (si la búsqueda es un id de vídeo, yt-dlp lo encuentra tal cual: así se fija la versión de estudio cuando el primer resultado es un directo)
+punk|eskorbuto-mucha-policia|Eskorbuto Mucha policia poca diversion
+punk|dead-kennedys-holiday-in-cambodia|Dead Kennedys Holiday in Cambodia
+punk|hertzainak-pakean-utzi-arte|Hertzainak Pakean utzi arte
+punk|la-polla-records-ellos-dicen-mierda|bXfP9D6XFNA
+punk|cicatriz-en-comisaria|qQHXg1NY9Ak
+punk|toy-dolls-nellie-the-elephant|Toy Dolls Nellie the Elephant
+punk|bad-religion-21st-century-digital-boy|Bad Religion 21st Century Digital Boy
+punk|nofx-linoleum|NOFX Linoleum
+punk|negu-gorriak-esan-ozenki|Negu Gorriak Esan ozenki
+metal|sepultura-roots-bloody-roots|Sepultura Roots Bloody Roots
+metal|machine-head-davidian|Machine Head Davidian
+metal|suicidal-tendencies-institutionalized|Suicidal Tendencies Institutionalized official audio
+funkrock|ratm-killing-in-the-name|Rage Against the Machine Killing in the Name
+funkrock|beastie-boys-sabotage|Beastie Boys Sabotage
+funkrock|senser-eject|Senser Eject
+grunge|janes-addiction-been-caught-stealing|Jane's Addiction Been Caught Stealing
+hardrock|skunk-anansie-weak|Skunk Anansie Weak
+rock|el-corazon-del-sapo-la-noche-de-los-cristales-rotos|El Corazon del Sapo La noche de los cristales rotos
+hiphop|public-enemy-fight-the-power|Public Enemy Fight the Power
+hiphop|beastie-boys-intergalactic|Beastie Boys Intergalactic
+balkanbeats|balkan-beat-box-hermetico|Balkan Beat Box Hermetico
+dark|the-knife-silent-shout|The Knife Silent Shout
+industrial|bjork-army-of-me|Bjork Army of Me
+metal|hamlet-el-inferno|s_Lih3v1Q_A
+metal|soziedad-alkoholika-jaulas-de-tierra|txyW3Px0bqM
+# FUSIÓN (2026-10-25): los referentes que dio el usuario (PLAN-FUSION-MESTIZA, memoria). Una por referente; las bases
+# (industrial, synthwave, hardtechno, dark…) se comparan con las referencias de su género, ya bajadas.
+fusion|prodigy-breathe|The Prodigy Breathe official
+fusion|prodigy-breathe-stickmen|The Prodigy Breathe Stickmen remix
+fusion|chemical-block-rockin-beats|The Chemical Brothers Block Rockin Beats
+fusion|justice-genesis|Justice Genesis
+fusion|orbital-halcyon|Orbital Halcyon On and On
+fusion|atari-teenage-riot-revolution-action|Atari Teenage Riot Revolution Action
+fusion|bjork-joga|Bjork Joga
+fusion|the-knife-silent-shout|The Knife Silent Shout
+fusion|junkie-xl-zerotonine|Junkie XL Zerotonine
+fusion|ez3kiel-volfoni|Ez3kiel Volfoni's Revenge
+fusion|the-do-on-my-shoulders|The Do On My Shoulders
+fusion|kavinsky-nightcall|Kavinsky Nightcall
+fusion|bomba-estereo-fuego|Bomba Estereo Fuego
+fusion|fun-da-mental-dog-tribe|Fun-Da-Mental Dog Tribe
+fusion|asian-dub-foundation-fortress-europe|Asian Dub Foundation Fortress Europe
+fusion|balkan-beat-box-hermetico|Balkan Beat Box Hermetico
+fusion|dunkelbunt-cinnamon-girl|dunkelbunt Cinnamon Girl
+fusion|deladap-dance-dance|DelaDap Dance Dance
+fusion|nicola-cruz-colibria|Nicola Cruz Colibria
+fusion|massive-attack-angel|Massive Attack Angel
+fusion|don-tobol-na-na|Don Tobol Na Na
+fusion|alan-walker-better-off|Alan Walker Better Off Alone Pt III
+# FUSIÓN — propuestas de Claude (2026-10-25, el usuario: «puedes añadir tú más referencias si quieres»). Con su criterio:
+# banda mestiza, temazos épicos y cañeros que juntan lo mejor de cada mundo. Quitar las que no encajen.
+fusion|pendulum-propane-nightmares|Pendulum Propane Nightmares
+fusion|bloody-beetroots-warp|The Bloody Beetroots Warp 1.9
+fusion|crystal-castles-baptism|Crystal Castles Baptism
+fusion|underworld-born-slippy|Underworld Born Slippy NUXX
+fusion|leftfield-afro-left|Leftfield Afro-Left
+fusion|fatboy-slim-right-here-right-now|Fatboy Slim Right Here Right Now
+fusion|gogol-bordello-start-wearing-purple|Gogol Bordello Start Wearing Purple
+fusion|shantel-disko-partizani|Shantel Disko Partizani
+fusion|ojos-de-brujo-tiempo-de-solea|Ojos de Brujo Tiempo de Solea
+fusion|gotan-project-santa-maria|Gotan Project Santa Maria del Buen Ayre
+fusion|transglobal-underground-temple-head|Transglobal Underground Temple Head
+fusion|thievery-corporation-lebanese-blonde|Thievery Corporation Lebanese Blonde
+fusion|bonobo-kerala|Bonobo Kerala
+fusion|mia-paper-planes|M.I.A. Paper Planes
+# ─── 2026-10-27: punto 3 de la auditoría de géneros — los 33 géneros que no tenían referencia, por cara ───
+country|outlaw-waylon-jennings-good-hearted-woman|Waylon Jennings Good Hearted Woman
+country|bluegrass-bill-monroe-blue-moon-of-kentucky|Bill Monroe Blue Moon of Kentucky
+country|western-swing-bob-wills-san-antonio-rose|Bob Wills New San Antonio Rose
+country|honky-tonk-hank-williams-hey-good-lookin|Hank Williams Hey Good Lookin
+gospel|balada-hammond-aretha-amazing-grace|Aretha Franklin Amazing Grace live 1972
+gospel|coro-kirk-franklin-stomp|Kirk Franklin Stomp
+gospel|clasico-mahalia-jackson-how-i-got-over|Mahalia Jackson How I Got Over
+rnb|neo-soul-dangelo-untitled|D'Angelo Untitled How Does It Feel
+rnb|slow-jam-boyz-ii-men-ill-make-love-to-you|Boyz II Men I'll Make Love To You
+rnb|moderno-frank-ocean-thinkin-bout-you|Frank Ocean Thinkin Bout You
+disco|classic-chic-good-times|Chic Good Times
+disco|nu-disco-daft-punk-get-lucky|Daft Punk Get Lucky
+disco|italo-giorgio-moroder-i-feel-love|Donna Summer I Feel Love
+disco|philly-mfsb-love-is-the-message|MFSB Love Is the Message
+blues|delta-robert-johnson-cross-road|Robert Johnson Cross Road Blues
+blues|chicago-muddy-waters-mannish-boy|Muddy Waters Mannish Boy
+blues|slow-blues-bb-king-the-thrill-is-gone|BB King The Thrill Is Gone
+blues|shuffle-stevie-ray-vaughan-pride-and-joy|Stevie Ray Vaughan Pride and Joy
+bossanova|clasico-joao-gilberto-chega-de-saudade|João Gilberto Chega de Saudade
+bossanova|moderna-stan-getz-girl-from-ipanema|Getz Gilberto Garota de Ipanema
+bossanova|slow-bossa-tom-jobim-corcovado|Tom Jobim Corcovado
+reggae|roots-bob-marley-natural-mystic|Bob Marley Natural Mystic
+reggae|rockers-burning-spear-marcus-garvey|Burning Spear Marcus Garvey
+reggae|dub-king-tubby-dub-fi-gwan|King Tubby Dub Fi Gwan
+reggae|lovers-gregory-isaacs-night-nurse|Gregory Isaacs Night Nurse
+ska|two-tone-the-specials-a-message-to-you-rudy|The Specials A Message To You Rudy
+ska|jamaicano-skatalites-guns-of-navarone|The Skatalites Guns of Navarone
+ska|ska-punk-reel-big-fish-sell-out|Reel Big Fish Sell Out
+raggamuffin|dancehall-shabba-ranks-ting-a-ling|Shabba Ranks Ting A Ling
+raggamuffin|slengteng-wayne-smith-under-me-sleng-teng|Wayne Smith Under Me Sleng Teng
+raggamuffin|digital-tenor-saw-ring-the-alarm|Tenor Saw Ring The Alarm
+latin|son-cubano-buena-vista-chan-chan|Buena Vista Social Club Chan Chan
+latin|merengue-juan-luis-guerra-la-bilirrubina|Juan Luis Guerra La Bilirrubina
+latin|bachata-aventura-obsesion|Aventura Obsesión
+latin|cumbia-los-angeles-azules-nunca-es-suficiente|Los Ángeles Azules Nunca Es Suficiente
+salsa|dura-hector-lavoe-el-cantante|Héctor Lavoe El Cantante
+salsa|mambo-tito-puente-oye-como-va|Tito Puente Oye Como Va
+salsa|romantica-marc-anthony-vivir-mi-vida|Marc Anthony Vivir Mi Vida
+reggaeton|clasico-daddy-yankee-gasolina|Daddy Yankee Gasolina
+reggaeton|moderno-bad-bunny-titi-me-pregunto|Bad Bunny Tití Me Preguntó
+reggaeton|perreo-tego-calderon-pa-que-retozen|Tego Calderón Pa Que Retozen
+trap|atlanta-future-mask-off|Future Mask Off
+trap|migos-bad-and-boujee|Migos Bad and Boujee
+trap|oscuro-travis-scott-sicko-mode|Travis Scott Sicko Mode
+drill|uk-drill-headie-one-know-better|Headie One Know Better
+drill|ny-drill-pop-smoke-dior|Pop Smoke Dior
+drill|chicago-chief-keef-love-sosa|Chief Keef Love Sosa
+afrobeats|afropop-burna-boy-ye|Burna Boy Ye
+afrobeats|wizkid-essence|Wizkid Essence
+afrobeats|afroswing-rema-calm-down|Rema Calm Down
+lofi|clasico-nujabes-feather|Nujabes Feather
+lofi|jinsang-affection|jinsang affection
+lofi|idealism-controlla|idealism controlla
+chillout|balearic-cafe-del-mar-chicane-offshore|Chicane Offshore
+chillout|downtempo-zero-7-destiny|Zero 7 Destiny
+chillout|thievery-corporation-lebanese-blonde|Thievery Corporation Lebanese Blonde
+newage|enya-orinoco-flow|Enya Orinoco Flow
+newage|kitaro-silk-road|Kitaro Silk Road
+newage|ludovico-einaudi-nuvole-bianche|Ludovico Einaudi Nuvole Bianche
+cinematic|hans-zimmer-time|Hans Zimmer Time Inception
+cinematic|oscuro-ludwig-goransson-can-you-hear-the-music|Ludwig Göransson Can You Hear The Music
+cinematic|epico-two-steps-from-hell-heart-of-courage|Two Steps From Hell Heart of Courage
+orchestral|nocturno-barber-adagio-for-strings|Samuel Barber Adagio for Strings
+orchestral|heroico-holst-jupiter|Holst The Planets Jupiter
+orchestral|dvorak-new-world-symphony-largo|Dvorak New World Symphony Largo
+nativeamerican|flauta-carlos-nakai-earth-spirit|R Carlos Nakai Earth Spirit
+nativeamerican|canto-tambor-northern-cree-round-dance|Northern Cree round dance
+nativeamerican|meditativo-mary-youngblood-offering|Mary Youngblood Beneath the Raven Moon
+arabic|baladi-umm-kulthum-enta-omri|Umm Kulthum Enta Omri
+arabic|taqsim-oud-munir-bashir|Munir Bashir oud taqsim
+arabic|andalusi-fairuz-aatini-al-nay|Fairuz Aatini Al Nay
+indian|raga-ravi-shankar-raga-jog|Ravi Shankar Raga Jog
+indian|hindustani-hariprasad-chaurasia-bansuri|Hariprasad Chaurasia bansuri raga
+indian|carnatic-l-subramaniam-violin|L Subramaniam carnatic violin
+asiandub|meditacion-tanpura-anoushka-shankar-traces-of-you|Anoushka Shankar Traces of You
+asiandub|dub-asian-dub-foundation-flyover|Asian Dub Foundation Flyover
+asiandub|templo-tibetan-singing-bowls-meditation|Tibetan singing bowls meditation music
+balkan|cocek-goran-bregovic-ederlezi|Goran Bregović Ederlezi
+balkan|kopanica-ivo-papazov-bulgarian-wedding|Ivo Papasov Bulgarian wedding music
+balkan|brass-band-fanfare-ciocarlia-asfalt-tango|Fanfare Ciocărlia Asfalt Tango
+gypsyswing|django-reinhardt-minor-swing|Django Reinhardt Minor Swing
+gypsyswing|bireli-lagrene-made-in-france|Biréli Lagrène Made in France
+gypsyswing|rosenberg-trio-seresta|Rosenberg Trio Seresta
+medieval|organum-perotin-viderunt-omnes|Pérotin Viderunt Omnes
+medieval|danza-estampie-saltarello|Saltarello medieval dance
+medieval|cantiga-alfonso-x-santa-maria-strela-do-dia|Cantigas de Santa Maria Santa Maria Strela do Dia
+world|afro-oeste-ali-farka-toure-diaraby|Ali Farka Touré Diaraby
+world|andina-inti-illimani-el-condor-pasa|Inti Illimani El Cóndor Pasa
+world|saz-semai-anatolian-saz-taksim|saz taksim Turkish
+acustico|cantautor-silvio-rodriguez-ojala|Silvio Rodríguez Ojalá
+acustico|copla-concha-piquer-ojos-verdes|Concha Piquer Ojos Verdes
+acustico|romance-jose-gonzalez-heartbeats|José González Heartbeats
+jungle|raggajungle-shy-fx-original-nuttah|Shy FX Original Nuttah
+jungle|goldie-inner-city-life|Goldie Inner City Life
+jungle|ltj-bukem-horizons|LTJ Bukem Horizons
+breakbeat|big-beat-chemical-brothers-block-rockin-beats|Chemical Brothers Block Rockin Beats
+breakbeat|funky-the-prodigy-out-of-space|The Prodigy Out of Space
+breakbeat|nu-skool-plump-djs-scram|Plump DJs Scram
+hardcore|rave-altern-8-activ-8|Altern 8 Activ 8
+hardcore|happy-hardcore-scooter-how-much-is-the-fish|Scooter How Much Is the Fish
+hardcore|uk-hardcore-dj-hixxy-toytown|Hixxy Toytown
+gabber|rotterdam-euromasters-alles-naar-de-klote|Euromasters Alles Naar De Klote
+gabber|doom-angerfist-raise-your-fist|Angerfist Raise Your Fist
+gabber|neophyte-braincracking|Neophyte Braincracking
+metal|sepultura-ratamahatta|Sepultura Ratamahatta
+metal|fear-factory-replica|Fear Factory Replica official audio
+metal|metallica-master-of-puppets|Metallica Master of Puppets remastered audio
+
+# CLUB PARA EL DETECTOR (2026-11-09, aprobadas por el usuario desde referencias-club-propuesta.txt)
+house|classic-mr-fingers-can-you-feel-it|Mr Fingers Can You Feel It
+house|classic-frankie-knuckles-your-love|Frankie Knuckles Your Love
+house|kerri-chandler-rain|Kerri Chandler Rain
+house|moodymann-shades-of-jae|Moodymann Shades of Jae
+house|theo-parrish-falling-up|Theo Parrish Falling Up Carl Craig remix
+house|masters-at-work-the-ha-dance|Masters At Work The Ha Dance
+house|omar-s-psychotic-photosynthesis|Omar S Psychotic Photosynthesis
+house|floating-points-vacuum-boogie|Floating Points Vacuum Boogie
+deephouse|larry-heard-the-sun-cant-compare|Larry Heard The Sun Can't Compare
+deephouse|pepe-bradock-deep-burnt|Pépé Bradock Deep Burnt
+deephouse|st-germain-rose-rouge|St Germain Rose Rouge
+deephouse|motor-city-drum-ensemble-raw-cuts-2|Motor City Drum Ensemble Raw Cuts 2
+deephouse|dj-koze-pick-up|DJ Koze Pick Up
+deephouse|john-talabot-destiny|John Talabot Destiny
+techhouse|mr-g-transient|Mr G Transient
+techhouse|paul-woolford-erotic-discourse|Paul Woolford Erotic Discourse
+techhouse|dubfire-ribcage|Dubfire Ribcage
+techhouse|loco-dice-seeing-through-shadows|Loco Dice Seeing Through Shadows
+techhouse|cassy-toy-tonics|Cassy Toy Tonics
+techno|jeff-mills-the-bells|Jeff Mills The Bells
+techno|robert-hood-minus|Robert Hood Minus
+techno|basic-channel-phylyps-trak|Basic Channel Phylyps Trak
+techno|surgeon-la-real|Surgeon La Real
+techno|ben-klock-subzero|Ben Klock Subzero
+techno|marcel-dettmann-quicksand|Marcel Dettmann Quicksand
+techno|donato-dozzy-k|Donato Dozzy K
+techno|blawan-why-they-hide-their-bodies|Blawan Why They Hide Their Bodies Under My Garage
+hardtechno|regal-the-last-drop|Regal The Last Drop
+hardtechno|dax-j-the-invisible-man|Dax J The Invisible Man
+hardtechno|perc-look-what-your-love-has-done|Perc Look What Your Love Has Done To Me
+hardtechno|ancient-methods-first-method|Ancient Methods First Method
+hardtechno|paula-temple-colonized|Paula Temple Colonized
+minimal|ricardo-villalobos-dexter|Ricardo Villalobos Dexter
+minimal|robert-hood-the-pace|Robert Hood The Pace
+minimal|richie-hawtin-minus-orange|Richie Hawtin Minus Orange
+minimal|akufen-deck-the-house|Akufen Deck The House
+minimal|rhadoo-pangea|Rhadoo Pangea
+minimal|zip-untitled-perlon|Zip Perlon
+trance|jam-and-spoon-stella|Jam & Spoon Stella
+trance|hardfloor-mahogany-roots|Hardfloor Mahogany Roots
+trance|humate-love-stimulation|Humate Love Stimulation Paul van Dyk Löve Mix
+trance|cygnus-x-the-orange-theme|Cygnus X The Orange Theme
+trance|age-of-love-watch-out-for-stella|Age of Love Age of Love Jam & Spoon mix
+trance|sasha-xpander|Sasha Xpander
+trance|john-digweed-heaven-scent|Bedrock Heaven Scent
+psytrance|hallucinogen-lsd|Hallucinogen LSD
+psytrance|astrix-deep-jungle-walk|Astrix Deep Jungle Walk
+psytrance|talamasca-made-in-trance|Talamasca Made in Trance
+psytrance|xenomorph-cassandras-nightmare|Xenomorph Cassandra's Nightmare
+psytrance|derango-tumult|Derango Tumult
+psytrance|electric-universe-online-information|Electric Universe Online Information
+psytrance|shpongle-divine-moments-of-truth|Shpongle Divine Moments of Truth
+goa|man-with-no-name-floor-essence|Man With No Name Floor Essence
+goa|etnica-vimana|Etnica Vimana
+goa|cosmosis-howling-at-the-moon|Cosmosis Howling at the Moon
+goa|the-infinity-project-stimuli|The Infinity Project Stimuli
+goa|pleiadians-maia|Pleiadians Maia
+acid|dj-pierre-box-energy|DJ Pierre Box Energy
+acid|luke-vibert-i-love-acid|Luke Vibert I Love Acid
+acid|tin-man-no-new-violence|Tin Man No New Violence
+acid|aphex-twin-analogue-bubblebath|Aphex Twin Analogue Bubblebath
+acid|ceephax-acid-crew-mediterranean-acid|Ceephax Acid Crew Mediterranean Acid
+acid|mike-dred-machine-codes|Mike Dred Machine Codes

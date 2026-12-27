@@ -1,0 +1,410 @@
+{
+ "name": "Erhu (aliexpress-erhu, CC0)",
+ "license": "CC0 1.0 — sfzinstruments/aliexpress-erhu (LICENSE copiado)",
+ "source": "github.com/sfzinstruments/aliexpress-erhu — solo la articulación SOSTENIDA (Samples/sus, 20 notas × 2 round-robin); mapa erhu_sus_map.sfz; 2026-09-07. OCTAVA: el sfz declara pitch_keycenter=50 para erhu_d5 y compensa con un control de octava (cc34); medido con la sonda: 291 Hz = D4 → +12 st sobre el keycenter del sfz (28/40 muestras acusaban OCTAVE(+1) antes de corregir)",
+ "rootMidi": 74,
+ "velocityLayers": false,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_d5_sus_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 62,
+   "centsDeAfinacion": -6.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_d5_sus_rr2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 62,
+   "loopStart": 2.3,
+   "loopEnd": 2.528526
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_eb5_sus_rr1.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_eb5_sus_rr2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 63,
+   "loopStart": 1.087891,
+   "loopEnd": 2.085238,
+   "centsDeAfinacion": -6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_e5_sus_rr1.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 64
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_e5_sus_rr2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 64,
+   "loopStart": 0.659161,
+   "loopEnd": 1.657438
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_f5_sus_rr1.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 65,
+   "loopStart": 0.601429,
+   "loopEnd": 1.60195
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_f5_sus_rr2.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 65,
+   "loopStart": 0.755714,
+   "loopEnd": 1.754422
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_gb5_sus_rr1.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 66,
+   "loopStart": 1.252653,
+   "loopEnd": 2.2522,
+   "centsDeAfinacion": -7.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_gb5_sus_rr2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 66,
+   "loopStart": 0.970612,
+   "loopEnd": 1.970181,
+   "centsDeAfinacion": -12.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_g5_sus_rr1.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 67,
+   "loopStart": 0.764127,
+   "loopEnd": 1.763333,
+   "centsDeAfinacion": 6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_g5_sus_rr2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 67,
+   "loopStart": 0.943537,
+   "loopEnd": 1.942018
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_ab5_sus_rr1.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 68,
+   "loopStart": 1.280408,
+   "loopEnd": 2.279433,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_ab5_sus_rr2.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 68,
+   "loopStart": 1.20805,
+   "loopEnd": 2.209116,
+   "centsDeAfinacion": 10.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_a5_sus_rr1.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 69,
+   "loopStart": 0.92839,
+   "loopEnd": 1.92746,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_a5_sus_rr2.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 69,
+   "loopStart": 0.510408,
+   "loopEnd": 1.509728,
+   "centsDeAfinacion": 10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_bb5_sus_rr1.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 70,
+   "loopStart": 0.42,
+   "loopEnd": 1.419138
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_bb5_sus_rr2.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 70,
+   "loopStart": 0.627098,
+   "loopEnd": 1.625805
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_b5_sus_rr1.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 71,
+   "loopStart": 0.600454,
+   "loopEnd": 1.599705
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_b5_sus_rr2.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 71,
+   "loopStart": 0.463741,
+   "loopEnd": 1.462562,
+   "centsDeAfinacion": 16.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_db6_sus_rr1.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 73,
+   "loopStart": 0.362404,
+   "loopEnd": 1.361383
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_db6_sus_rr2.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 73,
+   "loopStart": 0.852063,
+   "loopEnd": 1.851224,
+   "centsDeAfinacion": 8.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_d6_sus_rr1.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 74,
+   "loopStart": 0.445578,
+   "loopEnd": 1.443537,
+   "centsDeAfinacion": 18.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_d6_sus_rr2.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 74,
+   "loopStart": 0.648141,
+   "loopEnd": 1.647052,
+   "centsDeAfinacion": 16.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_eb6_sus_rr1.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 75,
+   "loopStart": 0.33322,
+   "loopEnd": 1.333764
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_eb6_sus_rr2.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 75,
+   "loopStart": 0.26576,
+   "loopEnd": 1.265964,
+   "centsDeAfinacion": -6.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_e6_sus_rr1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 76,
+   "loopStart": 0.298254,
+   "loopEnd": 1.2978
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_e6_sus_rr2.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 76,
+   "loopStart": 0.421066,
+   "loopEnd": 1.421179,
+   "centsDeAfinacion": 5.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_f6_sus_rr1.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 77,
+   "loopStart": 0.418571,
+   "loopEnd": 1.418821,
+   "centsDeAfinacion": 16.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_f6_sus_rr2.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 77,
+   "loopStart": 0.285125,
+   "loopEnd": 1.284059,
+   "centsDeAfinacion": 18.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_gb6_sus_rr1.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 78,
+   "loopStart": 1.007256,
+   "loopEnd": 2.006871,
+   "centsDeAfinacion": 10.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_gb6_sus_rr2.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 78,
+   "loopStart": 0.968934,
+   "loopEnd": 1.968322,
+   "centsDeAfinacion": 13.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_g6_sus_rr1.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 79,
+   "loopStart": 0.517937,
+   "loopEnd": 1.517188,
+   "centsDeAfinacion": 7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_g6_sus_rr2.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 79,
+   "loopStart": 0.556984,
+   "loopEnd": 1.556304,
+   "centsDeAfinacion": -6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_ab6_sus_rr1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 80,
+   "loopStart": 0.837619,
+   "loopEnd": 1.838662,
+   "centsDeAfinacion": 19.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_ab6_sus_rr2.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 80,
+   "loopStart": 0.628934,
+   "loopEnd": 1.629297,
+   "centsDeAfinacion": 32.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_a6_sus_rr1.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 81,
+   "loopStart": 0.759433,
+   "loopEnd": 1.759161,
+   "centsDeAfinacion": 25.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/erhu-loop/erhu_a6_sus_rr2.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 81,
+   "loopStart": 0.13907,
+   "loopEnd": 1.139637,
+   "centsDeAfinacion": 28.3
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 37 con bucle, 3 sin sostenido suficiente (copiados tal cual)",
+ "__fuera": "2026-10-21 (muestras-otra-nota.py): fuera erhu_c6_sus_rr1.flac (C7+0) otra nota: C5+16; erhu_c6_sus_rr2.flac (C7+0) ruido"
+}

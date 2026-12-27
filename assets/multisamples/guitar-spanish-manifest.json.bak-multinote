@@ -1,0 +1,340 @@
+{
+ "name": "Spanish Guitar",
+ "rootMidi": 52,
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulE.E2B2.wav",
+   "midi": 40,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulE.E2B2.wav",
+   "midi": 40,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulE.E2B2.wav",
+   "midi": 40,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulA.A2B2.wav",
+   "midi": 45,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulA.A2B2.wav",
+   "midi": 45,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulA.A2B2.wav",
+   "midi": 45,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulE.C3B3.wav",
+   "midi": 48,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulE.C3B3.wav",
+   "midi": 48,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulE.C3B3.wav",
+   "midi": 48,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulA.C3B3.wav",
+   "midi": 48,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulA.C3B3.wav",
+   "midi": 48,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulA.C3B3.wav",
+   "midi": 48,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulD.D3B3.wav",
+   "midi": 50,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "earOk": true,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulD.D3B3.wav",
+   "midi": 50,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulD.D3B3.wav",
+   "midi": 50,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulG.G3B3.wav",
+   "midi": 55,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulG.G3B3.wav",
+   "midi": 55,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulG.G3B3.wav",
+   "midi": 55,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulB.B3.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulB.B3.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulB.B3.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulA.C4E4.wav",
+   "midi": 60,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulA.C4E4.wav",
+   "midi": 60,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulA.C4E4.wav",
+   "midi": 60,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127,
+   "gainMul": 0.638
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulD.C4Ab4.wav",
+   "midi": 60,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulD.C4Ab4.wav",
+   "midi": 60,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulD.C4Ab4.wav",
+   "midi": 60,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulG.C4B4.wav",
+   "midi": 60,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulG.C4B4.wav",
+   "midi": 60,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulG.C4B4.wav",
+   "midi": 60,
+   "midiHigh": 71,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulB.C4B4.wav",
+   "midi": 60,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulB.C4B4.wav",
+   "midi": 60,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulB.C4B4.wav",
+   "midi": 60,
+   "midiHigh": 71,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sul_E.E4B4.wav",
+   "midi": 64,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 42,
+   "earOk": true,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sul_E.E4B4.wav",
+   "midi": 64,
+   "midiHigh": 71,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sul_E.E4B4.wav",
+   "midi": 64,
+   "midiHigh": 71,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulG.C5Db5.wav",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulG.C5Db5.wav",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 43,
+   "velHigh": 84,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulG.C5Db5.wav",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 85,
+   "velHigh": 127,
+   "earOk": true,
+   "gainMul": 0.501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sulB.C5Gb5.wav",
+   "midi": 72,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sulB.C5Gb5.wav",
+   "midi": 72,
+   "midiHigh": 78,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sulB.C5Gb5.wav",
+   "midi": 72,
+   "midiHigh": 78,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.pp.sul_E.C5B5.wav",
+   "midi": 72,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 42,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.mf.sul_E.C5B5.wav",
+   "midi": 72,
+   "midiHigh": 83,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/guitar-spanish/Guitar.ff.sul_E.C5Bb5.wav",
+   "midi": 72,
+   "midiHigh": 82,
+   "velLow": 85,
+   "velHigh": 127
+  }
+ ]
+}

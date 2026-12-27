@@ -1,0 +1,116 @@
+{
+  "56cb8a2206a6": {
+    "lineas": 20,
+    "sitios": [
+      "src/ui/autodj-controls.js registerListener",
+      "src/ui/instrument-controls.js registerListener"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "0ca98874bd77": {
+    "lineas": 14,
+    "sitios": [
+      "src/subsystems/arrangement/helpers.js getTrackBaseNote",
+      "src/subsystems/arrangement/utils.js getTrackBaseNote"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "f34c3d48ded7": {
+    "lineas": 14,
+    "sitios": [
+      "src/ui/lab-controls.js registerListener",
+      "src/ui/theremin-sawblade-controls.js registerListener",
+      "src/ui/workspace-controls.js registerListener"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "2de709016358": {
+    "lineas": 11,
+    "sitios": [
+      "src/autocomposer/balkan-idiom.js set",
+      "src/autocomposer/celta-idiom.js set"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "626bd8c4953c": {
+    "lineas": 11,
+    "sitios": [
+      "src/autocomposer/premisa-de-cancion.js hash",
+      "src/autocomposer/transgresion.js hash"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "b8f0997f8cb6": {
+    "lineas": 11,
+    "sitios": [
+      "src/ui/navigation-controls.js getStats",
+      "src/ui/piano-roll-controls.js getStats"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "952df7351ae7": {
+    "lineas": 10,
+    "sitios": [
+      "src/autocomposer/balkan-idiom.js mkNota",
+      "src/autocomposer/celta-idiom.js mkNota"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "684e057d57d7": {
+    "lineas": 9,
+    "sitios": [
+      "src/audio/altavoz-y-phaser.js montar",
+      "src/audio/coro-de-maquina.js montar"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "c32357ed5115": {
+    "lineas": 9,
+    "sitios": [
+      "src/audio/arabic-percussion.js pickZoneForMidi",
+      "src/audio/industrial-metal.js pickZone",
+      "src/audio/latin-percussion.js pickZoneForMidi"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "43d270393ec2": {
+    "lineas": 9,
+    "sitios": [
+      "src/ui/arrangement-controls.js removeAllListeners",
+      "src/ui/navigation-controls.js removeAllListeners"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "0489626832cf": {
+    "lineas": 8,
+    "sitios": [
+      "src/autocomposer/apply-instrument-effects.js setInputSmooth",
+      "src/autocomposer/apply-mix-enhancements.js setInputSmooth"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "4d22092ed902": {
+    "lineas": 8,
+    "sitios": [
+      "src/motor/tonos-ui.js hashDeTexto",
+      "src/ui/cancion-de-frase.js hash"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "297a3fc18dfc": {
+    "lineas": 8,
+    "sitios": [
+      "src/subsystems/arrangement/clips-editing.js setClipFadeIn",
+      "src/subsystems/arrangement/clips-operations.js setClipFadeIn"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  },
+  "b78a6514277f": {
+    "lineas": 8,
+    "sitios": [
+      "src/subsystems/arrangement/clips-editing.js setClipFadeOut",
+      "src/subsystems/arrangement/clips-operations.js setClipFadeOut"
+    ],
+    "nota": "PENDIENTE DE EXPLICAR"
+  }
+}

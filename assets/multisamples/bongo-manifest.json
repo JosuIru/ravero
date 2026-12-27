@@ -1,0 +1,240 @@
+{
+  "name": "Bongo Percussion",
+  "license": "CC0 1.0 — FreePats World Percussion",
+  "source": "FreePats World Percussion 2020-09-05 (bongo grabado en ene. 2019 por Xavimart, Gonzalo y Roberto) — freepats.zenvoid.org/Percussion/world-and-rare-percussion.html; 33/33 ficheros idénticos (correlación 1,0) a samples/Bongos/*.flac del pack WorldPercussion-SFZ+FLAC-20200905",
+  "rootMidi": 60,
+  "type": "percussion",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_01.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_02.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_03.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_04.flac",
+      "midi": 55,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_05.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_06.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_07.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_08.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_09.flac",
+      "midi": 57,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_10.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_11.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_12.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/1_13.flac",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_01.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_02.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_03.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_04.flac",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_05.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_06.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_07.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_08.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_09.flac",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_10.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_11.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_12.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_13.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_14.flac",
+      "midi": 64,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_15.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_16.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_17.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_18.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_19.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/bongo/2_20.flac",
+      "midi": 67,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

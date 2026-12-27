@@ -1,0 +1,252 @@
+/* pattern-bank.css — selector de patrones estilo GarageBand, longitud de patrón e
+   indicador de sesión diatónica. Pieza 20 de la modularización de styles.css:
+   carga tras mobile-perf.css, antes de styles.css (cascada intacta). */
+/* ============================================================================
+   PATTERN BANK: Selector de patrones estilo GarageBand
+   ============================================================================ */
+
+.pattern-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+  padding: 0.25rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.pattern-selector::-webkit-scrollbar {
+  height: 4px;
+}
+
+.pattern-selector::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.pattern-selector-buttons {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: nowrap;
+}
+
+.pattern-btn {
+  min-width: 2rem;
+  height: 1.75rem;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font-mono, monospace);
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.pattern-btn:hover {
+  background: rgba(154, 255, 228, 0.1);
+  box-shadow: 0 2px 8px rgba(154, 255, 228, 0.2);
+}
+
+.pattern-btn.active {
+  color: var(--bg-dark);
+  font-weight: 700;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.pattern-btn-add {
+  border-style: dashed;
+  opacity: 0.6;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.pattern-btn-add:hover {
+  opacity: 1;
+  border-style: solid;
+}
+
+/* Context Menu para Pattern Bank */
+.context-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 140px;
+  padding: 0.35rem 0;
+  background: rgba(10, 25, 32, 0.96);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.context-menu-item {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.85rem;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.context-menu-item:hover {
+  background: rgba(154, 255, 228, 0.15);
+  color: var(--accent);
+}
+
+.context-menu-item.danger {
+  color: var(--alert);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(255, 93, 125, 0.15);
+}
+
+.context-menu-divider {
+  height: 1px;
+  margin: 0.3rem 0;
+  background: rgba(154, 255, 228, 0.15);
+}
+
+/* Opción destacada en menú contextual */
+.context-menu-item.highlight {
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(154, 255, 228, 0.08);
+}
+
+.context-menu-item.highlight:hover {
+  background: rgba(154, 255, 228, 0.2);
+}
+
+/* Responsive: En móvil, hacer los botones un poco más grandes */
+@media (max-width: 600px) {
+  .pattern-btn {
+    min-width: 2.2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+  }
+
+  .pattern-selector {
+    padding: 0.35rem;
+  }
+}
+
+/* ============================================================================
+   PATTERN LENGTH: Selector de longitud de patrón
+   ============================================================================ */
+
+.pattern-length-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+  padding: 0.2rem 0.35rem;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+.pattern-length-label {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.25rem;
+}
+
+.pattern-length-btn {
+  min-width: 1.6rem;
+  height: 1.4rem;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  font-family: var(--font-mono, monospace);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(154, 255, 228, 0.3);
+  border-radius: 3px;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.pattern-length-btn:hover {
+  background: rgba(154, 255, 228, 0.1);
+  border-color: var(--accent);
+}
+
+.pattern-length-btn.active {
+  background: var(--accent);
+  color: var(--bg-dark);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+/* Steps extendidos (más de 16) - scroll horizontal */
+.steps.pattern-extended {
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  padding-bottom: 0.35rem;
+}
+
+.steps.pattern-extended::-webkit-scrollbar {
+  height: 4px;
+}
+
+.steps.pattern-extended::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Marca visual para inicio de beat (cada 4 pasos) */
+.step.beat-start {
+  border-left: 2px solid rgba(154, 255, 228, 0.35);
+}
+
+/* Marca visual para inicio de compás (cada 16 pasos) */
+.step.bar-start {
+  border-left: 3px solid var(--accent);
+  margin-left: 0.25rem;
+}
+
+/* ============================================================================
+   DIATONIC SESSION: Indicador de sesión diatónica
+   ============================================================================ */
+
+#diatonicSessionIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(154, 255, 228, 0.2);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#diatonicSessionIndicator.active {
+  background: rgba(93, 156, 255, 0.15);
+  border-color: var(--blue-accent, #5d9cff);
+  color: var(--blue-accent, #5d9cff);
+}
+
+#diatonicSessionIndicator:hover {
+  background: rgba(154, 255, 228, 0.1);
+  border-color: var(--accent);
+}
+

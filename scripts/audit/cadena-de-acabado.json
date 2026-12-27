@@ -1,0 +1,331 @@
+[
+  {
+    "nombre": "aplicarFraseoAlSalir",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarAnticiposDeFrase",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "sostenerFinalesDeFrase",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarAcentoMetrico",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarLlamadaRespuestaInvitado",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarTemaEnPortadora",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "plegarRegistroDeCapasAgudas",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarStutterPreDrop",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "rellenarClipHastaSuDuracion",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "recortarSolapesDeVozUnica",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "suavizarDinamicaDeFrase",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarAireDeFinDeFrase",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "ColchonPorExcepcion.ritmizarClip",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "FuerteEsAcorde.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "IdiomasCruzados.aplicar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "PeriodoDelSolista.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "aplicarCadenciaDePeriodo",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "aplicarDinamicaDeSeccion",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "FuerteEsAcorde.aplicarSolista",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "quitarUnisonosExactos",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "alternarRitmicaConElArp",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "sostenerElPadEnVezDeReatacar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "resolverLaSuspensionDelClip",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarRespiracionOrquestal",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "digitarSiEsGuitarra",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "barrerCuerdasSiEsGuitarra",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "doblarCuerdasSiEsSolistaDeGuitarra",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: BENDS Y SLIDES",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "sanearRoceIngravidez",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "LeadConModelo.adaptarLaVozDelAlmaEnElPuntoUnico",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "PasoDelSolista.caminarSiEsSolista",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "CierreDeFrase.cerrarSiEsSolista",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "SitioDelSolista.hacerSitio",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: CONTORNO EMOCIONAL EN EL PUNTO ÚNICO",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: ASPEREZA EMOCIONAL",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: EL RIFF AVISA A SUS DEPENDIENTES",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "aplicarDirectorDeFrasePorPapel",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "EnsembleListening.aplicarEscucha",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "sanearAcordeonBalkanFinal",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "sanearVozBalkanMonofonica",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: EL COLCHÓN RITMIZADO YA TRAE SU ARTICULACIÓN",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "EscenasAB.aplicar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "DeejayInstrumental.aplicar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "FiddleDeBluegrass.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "VozQueCanta.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "EstribilloSube.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "Escalofrio.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "LaAjenaResuelve.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "AcabadoFraseoYDinamica.devolverDinamicaAlSolista",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "GestoDeFinal.posarElLead",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "GestoDeFinal.posarElLead",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "PasoDelSolista.volverSiEsSolista",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "RegistroNegociado.aplicar",
+    "escribeAltura": true
+  },
+  {
+    "nombre": "en línea: RED FINAL DE SEMITONOS EN EL ACOMPAÑAMIENTO",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "PasadaDeVirtuoso.aplicar",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: UNA carrera por canción, en el compás anterior al clímax, sobre la voz principal y por la escala viva desde donde estaba la voz; va antes del retorno de sección y del rubato. Medido 2026-10-07: desemboca en el clímax del plan (rock compás 64 = clímax 64). NO medido: si la carrera se sale de la franja del registro negociado"
+  },
+  {
+    "nombre": "CuerpoDelColchon.aplicar",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "va antes de la sección que vuelve para que lo que vuelva ya lleve su acorde; añade 3ª/5ª a pistas de sostén sin pasar por el registro negociado. Medido 2026-10-07 (roce/afinación, 2 canciones × 5 géneros, CUERPO_DEL_COLCHON on/off): sin roce atribuible"
+  },
+  {
+    "nombre": "ProcesoDeTechno.clavarAPedal",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: clava las voces tonales de techno a la tónica (cambia la clase de altura, no el registro) antes de que la sección que vuelve las recuerde"
+  },
+  {
+    "nombre": "VoicingAbiertoEnElGrave.aplicar",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: abre el voicing de los colchones electrónicos en el grave (una voz a 1-6 st de otra bajo Do3 sube una octava) DESPUÉS de todo lo que coloca alturas —atril, registro negociado, cuerpo del colchón, pedal de techno—, porque es la suma de esas decisiones la que deja la tríada cerrada abajo; antes de la sección que vuelve para que lo recordado ya vaya abierto. Medido 2026-10-15 (censo 12 electrónicos × 2 canciones, mismo arnés): BARRO-GRAVE pad 9→3 avisos, sin roce ni afinación nuevos en los pads"
+  },
+  {
+    "nombre": "TanpuraEnQuintas.aplicar",
+    "escribeAltura": false,
+    "motivoTrasElRegistro": "a propósito: solo QUITA notas (la tercera del pad con timbre de tanpura: Sa-Pa, nunca un acorde) después de que el cuerpo del colchón la haya añadido; no mueve ninguna altura"
+  },
+  {
+    "nombre": "SolistaInstrumental.aplicar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "SeccionQueVuelve.recordarODevolver",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: repite notas que ya pasaron por el registro negociado; el traslado es el de la tonalidad de la sección y va antes del rubato para que el desvío se escriba sobre lo que suena"
+  },
+  {
+    "nombre": "MelodicoSecundario.conducirLaSegundaVoz",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: conduce por grados la voz de apoyo de una sola línea de la familia orquestal (cantaPorGrados). Tiene que ir después de la sección que vuelve, que pega el primer compás de la primera vez con el segundo de ahora. Se probó antes al escribir (adelgazar caminando: 79 % de paso al salir) y el período del solista y la vuelta lo dejaban en 51 %; aquí, 83-100 %. No cambia de octava salvo el clip entero hacia la nota con la que llega la pista, dentro de su ventana efectiva; la tenida que mordería al acorde se queda o cede al otro lado. Medido 2026-12-04 (lectores melodia y roce, 8 canciones de orquestal, clásica, cinematic y medieval): orquestal sin hallazgos, el resto igual. NO oído. Sube el tope de pasadas que escriben alturas de 36 a 37"
+  },
+  {
+    "nombre": "SegundaMitadDelCompas.aplicar",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: no corrige, COMPONE el segundo acorde del compás (acorde de paso de la gramática) en armonía y bajo. Tiene que ir después de la sección que vuelve, que devuelve notas de una vuelta sin segundo acorde (medido 2026-11-22: antes de ella, piano y guitarra de pop volvían sin el cambio). Mueve cada nota del acorde a su función en el acorde nuevo, a menos de una quinta: no cambia de octava. Medido 2026-11-22 (lectores afinacion/roce/no-acordes/apoyo/una-armonia/paralelas, 8 canciones de pop, soul, gospel y country, con/sin): ningún hallazgo nuevo. NO oído"
+  },
+  {
+    "nombre": "RiffQueTropieza.aplicar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "MiedoDeDark.gritar",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: el grito de dark SUBE un semitono (la disonancia es el gesto) y va tras la sección que vuelve para no memorizarse como riff; si fuera antes, el registro negociado y la red de semitonos lo deshacerían"
+  },
+  {
+    "nombre": "FraseBajoElTecho.aplicar",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: es la ÚLTIMA que mueve alturas porque mira lo que va a sonar — cualquier pasada anterior puede dejar el solista de sinte sobre el techo de direccion-seria, que al sonar lo pliega NOTA A NOTA; aquí la frase que pasa baja entera una octava (solo voces sin ventana de banco, familia electrónica). Medido 2026-10-15 sobre el arnés: edm 24-40 roturas de frase por canción"
+  },
+  {
+    "nombre": "ElectronicaQuePulsa.turnarLas303DeAcid",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito y sin tocar alturas (el analizador lo ve porque reasigna la lista de notas): solo en acid con las dos pistas en banco acid, quita las notas de los compases en que a esa 303 no le toca el turno; ninguna nota cambia de altura. Va después de la sección que vuelve para que no memorice el silencio de un turno (2026-11-10)"
+  },
+  {
+    "nombre": "PlanDeCancion.encajarClipEnElInvitado",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: solo las notas de los compases en que la pista suena con el banco de un INVITADO del plan de canción; las mueve juntas por octavas enteras (nunca cambia la clase de altura) hasta que caben en la tesitura de ese banco. El registro negociado pliega al banco de la pista, no al del invitado, así que tiene que ir después (c205b724f, 2026-11-09)"
+  },
+  {
+    "nombre": "FuerteEsAcorde.revisarTenidas",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito: lo último que cambia CLASE de altura (FraseBajoElTecho mueve octavas, no clases). El fraseo, la sección que vuelve y el techo alargan o traen notas después de aplicarSolista (dnb: Si de 2 pasos → 6-10 sobre La♭ y Si♭, sobre el clip sellado por el tema); aquí solo la nota TENIDA a un semitono de una nota del acorde se posa en ella, un semitono, sin salir de la franja del registro. Respeta el grito de dark (__grito). Fuera de bandas y celta. Medido 2026-10-17 (censo 8 géneros × 3): ROCE-TENIDO del instrumento de dnb 2 → 0; bandas y celta idénticas"
+  },
+  {
+    "nombre": "RubatoNarrativo.aplicar",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "limpiarClipEn58",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: LA HETEROFONÍA SALE COMO LA ESCRIBIÓ SU RUTA",
+    "escribeAltura": false,
+    "motivoTrasElRegistro": "a propósito: solo el violín de balkan que dobla al clarinete (__heterofonia); deshace lo que la cadena le hizo, registro negociado incluido, porque su altura ES la del clarinete. Medido 2026-10-19 (censo balkan ×3): 46 → 89 % de sus notas en la clase del clarinete, 0 notas por debajo de Sol3"
+  },
+  {
+    "nombre": "en línea: EL RIFF DE BANDA SALE COMO LO ESCRIBIÓ",
+    "escribeAltura": false,
+    "motivoTrasElRegistro": "a propósito: solo el riff de banda de fusión (guitarra-del-riff.js, __notasDelRiffDeBanda) en la pista lead; deshace lo que la cadena de solista le hizo, registro negociado incluido. Medido 2026-10-29 (crossover-rage s7): el atril lo subía 45 → 69 y el director lo raleaba 24 → 9 notas; restaurado, crest 8,1 → 9,6"
+  },
+  {
+    "nombre": "AsiaIdioma.frasearClip",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito y sin tocar alturas (el analizador lo ve porque el módulo asia-idioma.js escribe `pitch:` en sus golpes de percusión y en el peking): solo en el lead de las caras de Asia, elige qué ataques se tocan y cuánto duran —balungan a negras, ma del koto, movimientos del sanjo, aliento del erhu—; ninguna nota cambia de altura. Va lo último porque el motor de tema y el período del solista reescriben la línea después de la ruta del lead (medido 2026-11-09: en la ruta, el balungan solo sobrevivía en la intro)"
+  },
+  {
+    "nombre": "ElectronicaQuePulsa.ligarElAcidoDeGoa",
+    "escribeAltura": true,
+    "motivoTrasElRegistro": "a propósito y sin tocar alturas (el analizador lo ve porque escribe en las notas): solo alarga durationSteps del lead 303 de goa hasta la nota siguiente (tope 8 pasos). Va lo último para que ningún pase vuelva a picarlo (medido 2026-10-25: la cadena raleaba y recortaba y nadie religaba)"
+  },
+  {
+    "nombre": "en línea: EL 303 DEL GOA SE ESTIRA",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: LA VOZ SIGUE CALLADA EN EL PASAJE",
+    "escribeAltura": false
+  },
+  {
+    "nombre": "en línea: LA VOZ SIGUE CALLADA EN EL PASAJE",
+    "escribeAltura": false
+  }
+]

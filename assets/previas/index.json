@@ -1,0 +1,99 @@
+{
+  "generado": "2026-09-25T00:02:51.924Z",
+  "segundos": 20,
+  "desde": 16,
+  "cancion": 3,
+  "motor": "node --como-la-app",
+  "previas": [
+    {
+      "clave": "radio",
+      "genero": "deephouse",
+      "archivo": "radio.ogg",
+      "bpm": 120,
+      "escala": "minor",
+      "cara": "lofi-deep",
+      "archivoMp3": "radio.mp3"
+    },
+    {
+      "clave": "dormir",
+      "genero": "sueno",
+      "archivo": "dormir.ogg",
+      "bpm": 60,
+      "escala": "dorian",
+      "cara": "sueno-ligero",
+      "archivoMp3": "dormir.mp3"
+    },
+    {
+      "clave": "concentracion",
+      "genero": "lofi",
+      "archivo": "concentracion.ogg",
+      "bpm": 82,
+      "escala": "lydian",
+      "cara": "horizonte",
+      "archivoMp3": "concentracion.mp3"
+    },
+    {
+      "clave": "entrenar",
+      "genero": "techno",
+      "archivo": "entrenar.ogg",
+      "bpm": 144,
+      "escala": "minor",
+      "cara": "industrial-push",
+      "archivoMp3": "entrenar.mp3"
+    },
+    {
+      "clave": "fiesta",
+      "genero": "house",
+      "archivo": "fiesta.ogg",
+      "bpm": 124,
+      "escala": "minor",
+      "cara": "jackin",
+      "archivoMp3": "fiesta.mp3"
+    },
+    {
+      "clave": "cafe-jazz",
+      "genero": "jazz",
+      "archivo": "cafe-jazz.ogg",
+      "bpm": 152,
+      "escala": "blues",
+      "cara": "bebop",
+      "archivoMp3": "cafe-jazz.mp3"
+    },
+    {
+      "clave": "chillout",
+      "genero": "chillout",
+      "archivo": "chillout.ogg",
+      "bpm": 86,
+      "escala": "dorian",
+      "cara": "lounge",
+      "archivoMp3": "chillout.mp3"
+    },
+    {
+      "clave": "flamenco",
+      "genero": "flamenco",
+      "archivo": "flamenco.ogg",
+      "bpm": 81,
+      "escala": "phrygian",
+      "cara": "fandango",
+      "archivoMp3": "flamenco.mp3"
+    },
+    {
+      "clave": "celta",
+      "genero": "celtic",
+      "archivo": "celta.ogg",
+      "bpm": 99,
+      "escala": "dorian",
+      "cara": "alala",
+      "archivoMp3": "celta.mp3"
+    },
+    {
+      "clave": "banda-sonora",
+      "genero": "cinematic",
+      "archivo": "banda-sonora.ogg",
+      "bpm": 78,
+      "escala": "minor",
+      "cara": "tension-creciente",
+      "archivoMp3": "banda-sonora.mp3"
+    }
+  ]
+}

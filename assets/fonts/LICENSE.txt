@@ -1,0 +1,23 @@
+Fuentes de esta carpeta — licencia SIL Open Font License 1.1 (OFL)
+====================================================================
+
+UnicaOne-Regular.woff2
+  Unica One — Copyright (c) 2012, Eduardo Tunni (www.tipo.net.ar)
+  https://fonts.google.com/specimen/Unica+One
+
+AtkinsonHyperlegible-Regular.woff2 / AtkinsonHyperlegible-Bold.woff2
+  Atkinson Hyperlegible — Copyright (c) 2020, Braille Institute of America, Inc.
+  https://fonts.google.com/specimen/Atkinson+Hyperlegible
+
+SpaceGrotesk-latin.woff2 / SpaceGrotesk-latin-ext.woff2
+  Space Grotesk — Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+Syne-latin.woff2 / Syne-latin-ext.woff2
+  Syne — Copyright 2017 The Syne Project Authors (https://gitlab.com/bonjour-monde/fonderie/syne-typeface)
+
+JetBrainsMono-latin.woff2 / JetBrainsMono-latin-ext.woff2
+  JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+Todas las familias se distribuyen bajo la SIL Open Font License, Version 1.1.
+Texto completo: https://openfontlicense.org
+(subsets latin en woff2 tal y como los sirve Google Fonts)

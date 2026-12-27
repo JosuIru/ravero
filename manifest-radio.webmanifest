@@ -1,0 +1,21 @@
+{
+  "id": "./radio",
+  "name": "Ravero Radio",
+  "short_name": "Radio",
+  "description": "Radio generativa: música por géneros que no se repite.",
+  "start_url": "./index.html?renderprobe=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07131a",
+  "theme_color": "#07131a",
+  "lang": "es-ES",
+  "icons": [
+    {
+      "src": "assets/brand/ravero-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

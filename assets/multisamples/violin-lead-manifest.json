@@ -1,0 +1,310 @@
+{
+ "name": "Violín solista (VSCO-2 CE, arco vibrato — 2 capas)",
+ "rootMidi": 76,
+ "velocityLayers": true,
+ "license": "CC0 1.0 — VSCO-2 Community Edition (github.com/sgossner/VSCO-2-CE)",
+ "source": "scripts/build/build-banco-por-nombre.py assets/multisamples/raw/vsco2-ce/Strings/Solo Violin/Arco Vib",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_55_v0.flac",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 10.740952,
+   "loopEnd": 11.068118,
+   "centsDeAtaque": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_55_v1.flac",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 12.371633,
+   "loopEnd": 12.820499
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_57_v0.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 10.168617,
+   "loopEnd": 10.618005
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_57_v1.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 12.932154,
+   "loopEnd": 13.331814
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_60_v0.flac",
+   "midi": 60,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 2.870091,
+   "loopEnd": 3.319501,
+   "centsDeAfinacion": 21.1,
+   "centsDeAtaque": 27.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_60_v1.flac",
+   "midi": 60,
+   "midiHigh": 63,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 8.123946,
+   "loopEnd": 8.448118
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_64_v0.flac",
+   "midi": 64,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.229365,
+   "loopEnd": 5.727642,
+   "centsDeAfinacion": 8.8,
+   "centsDeAtaque": 3.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_64_v1.flac",
+   "midi": 64,
+   "midiHigh": 66,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 11.359342,
+   "loopEnd": 11.757846,
+   "centsDeAtaque": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_67_v0.flac",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 6.261043,
+   "loopEnd": 7.161224
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_67_v1.flac",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 8.295873,
+   "loopEnd": 8.69551
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_69_v0.flac",
+   "midi": 69,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 9.088209,
+   "loopEnd": 9.488299,
+   "centsDeAtaque": 5.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_69_v1.flac",
+   "midi": 69,
+   "midiHigh": 71,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.830794,
+   "loopEnd": 8.22907,
+   "centsDeAtaque": 9.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_72_v0.flac",
+   "midi": 72,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 9.526667,
+   "loopEnd": 9.926531
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_72_v1.flac",
+   "midi": 72,
+   "midiHigh": 75,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 8.79619,
+   "loopEnd": 9.79576
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_76_v0.flac",
+   "midi": 76,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 6.644875,
+   "loopEnd": 7.044331,
+   "centsDeAfinacion": 5.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_76_v1.flac",
+   "midi": 76,
+   "midiHigh": 78,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 4.050884,
+   "loopEnd": 5.050544,
+   "centsDeAfinacion": 11.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_79_v0.flac",
+   "midi": 79,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 12.398889,
+   "loopEnd": 12.897642,
+   "centsDeAtaque": 7.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_79_v1.flac",
+   "midi": 79,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.646508,
+   "loopEnd": 8.045283,
+   "centsDeAtaque": 6.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_81_v0.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 8.444104,
+   "loopEnd": 8.89254,
+   "centsDeAfinacion": 5.2,
+   "centsDeAtaque": -3.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_81_v1.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 4.961202,
+   "loopEnd": 5.961429,
+   "centsDeAfinacion": 11.8,
+   "centsDeAtaque": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_84_v0.flac",
+   "midi": 84,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 10.775238,
+   "loopEnd": 11.175215,
+   "centsDeAfinacion": -5.4,
+   "centsDeAtaque": -1.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_84_v1.flac",
+   "midi": 84,
+   "midiHigh": 87,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 1.774535,
+   "loopEnd": 2.473265,
+   "centsDeAfinacion": -8.6,
+   "centsDeAtaque": 2.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_88_v0.flac",
+   "midi": 88,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 11.403401,
+   "loopEnd": 11.853243,
+   "centsDeAfinacion": 6.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_88_v1.flac",
+   "midi": 88,
+   "midiHigh": 90,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.502789,
+   "loopEnd": 8.10195,
+   "centsDeAfinacion": 17.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_91_v0.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 8.14,
+   "loopEnd": 8.539932,
+   "centsDeAfinacion": 15.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_91_v1.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 9.783016,
+   "loopEnd": 10.48263,
+   "centsDeAfinacion": 10.3,
+   "centsDeAtaque": 5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_93_v0.flac",
+   "midi": 93,
+   "midiHigh": 95,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.716893,
+   "loopEnd": 6.216871,
+   "centsDeAtaque": -11.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_93_v1.flac",
+   "midi": 93,
+   "midiHigh": 95,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 7.749093,
+   "loopEnd": 8.078798,
+   "centsDeAtaque": 5.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_96_v0.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 63,
+   "loopStart": 5.250952,
+   "loopEnd": 5.580272,
+   "centsDeAtaque": 5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/violin-lead-cc0-loop/violin-lead-cc0_96_v1.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 64,
+   "velHigh": 127,
+   "loopStart": 8.505238,
+   "loopEnd": 8.834535,
+   "centsDeAtaque": -35.9
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 30 con bucle, 0 sin sostenido suficiente (copiados tal cual)",
+ "__sustituye": "Violín solista (Philharmonia — tomas de 1 s, ataque de arco, 3 capas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04."
+}

@@ -1,0 +1,25 @@
+[package]
+name = "ravero-composer"
+version = "0.3.0"
+description = "Ravero Composer: compone por género y manda la canción a tu DAW por MIDI"
+authors = ["Josu Gailu"]
+license = "AGPL-3.0-or-later"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+midir = "0.10"
+
+[features]
+default = []
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

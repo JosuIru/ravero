@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · el pinball de la torre</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>
+  /* Este juego va en VERTICAL, como el salmón: el aviso común pide girar el móvil a horizontal; aquí es al revés. */
+  @media (orientation: portrait) and (pointer: coarse) { body.inmersivo::before { content: none; } }
+  @media (orientation: landscape) and (pointer: coarse) {
+    body.inmersivo::before { content: 'Pon el móvil en vertical: la torre sube'; position: fixed; top: max(14px, env(safe-area-inset-top)); left: 16px; right: 70px; color: var(--tenue); font-size: 14px; }
+  }
+  canvas { width: min(480px, 100%); touch-action: none; }
+  /* A pantalla completa la mesa va arriba: la banda que sobra queda abajo, para los pulgares y los botones. */
+  body.inmersivo { justify-content: flex-start; }
+  /* Las palas, una en cada pulgar. */
+  .controles-tactiles { justify-content: space-between; width: min(480px, 100%); }
+  /* LOS BOTONES DE LAS PALAS (2026-11-12, «no funcionan muy bien»): con `manipulation` el navegador se
+     reservaba el arrastre para desplazar la página, y un dedo que se movía un poco cancelaba el toque:
+     la pala bajaba sola. Sin gestos del navegador, y grandes, para que el pulgar no se salga del botón. */
+  .controles-tactiles button { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; min-height: 84px; flex: 1; max-width: 42%; font-size: 20px; }
+  .controles-tactiles button:nth-child(2) { flex: 0 0 auto; max-width: none; min-width: 64px; }
+</style>
+</head>
+<body>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>El pinball de la torre</h1>
+  <canvas id="lienzo" width="480" height="840" aria-label="Pinball de cuatro mesas apiladas: cada mesa es un instrumento de la canción y se pasa de una a otra por rampas, agujeros y el desagüe"></canvas>
+  <p class="ayuda">Palas: ← → (o Z y M, o toca cada mitad de la pantalla) · espacio o sacudir el móvil: empujón · enciende las tres dianas de cada mesa · la rampa del techo sube, el desagüe baja, el agujero salta dos plantas · P pausa · R de nuevo · F pantalla completa</p>
+  <small id="credito">Cargando música…</small>
+
+<script src="ravero-adaptativo.js"></script>
+<script src="jugadores.js"></script>
+<script src="juegos-comun.js"></script>
+<script src="instrumento.js"></script>
+<script src="escenarios.js"></script>
+<script src="sensores-movil.js"></script>
+<script src="pinball-mesas.js"></script>
+<script src="pinball-dibujo.js"></script>
+<script src="pinball.js"></script>
+<script src="tambores.js"></script>
+</body>
+</html>

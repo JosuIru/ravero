@@ -1,0 +1,387 @@
+<!-- Panel de tonos.html: lo inserta scripts/motor/build-motor.js al principio del <body> de la
+     página del motor (el cuerpo de la app queda oculto: el compositor lee sus ids).
+     Dos caminos:
+       INSTANTÁNEO: corta el tono de una BASE pregrabada con el motor en Node
+         (scripts/build/render-bases-tonos.js, índice incrustado como window.__BASES_TONOS__) con
+         tonos-forma.js, también en línea. Un segundo, sin cargar el motor.
+       COMPONER DESDE CERO: src/motor/tonos-ui.js graba uno nuevo en el aparato (1-3 min). El motor
+         (5,8 MB) solo se descarga si se abre esa sección (window.__TROZOS_DEL_MOTOR__).
+     Por qué (2026-09-25, el usuario): "no te deja personalizar mucho", "solo tonos de 20 s, ¿no
+     alarmas o de mensajes?", "se ha pegado más de 160 segundos para un solo tono". -->
+<style>
+  body > :not(#ravero-tonos):not(#rv-menu) { display: none !important; }
+  /* El <body> de la página del motor trae la rejilla y los márgenes de la app. */
+  html, body { display: block !important; margin: 0 !important; padding: 0 !important; min-width: 0 !important; width: 100% !important; background: #050a0d !important; overflow-x: hidden; }
+  #ravero-tonos {
+    --to-fondo: #050a0d; --to-panel: rgba(8, 24, 32, 0.9); --to-linea: rgba(42, 247, 178, 0.22);
+    --to-texto: #eafff8; --to-apagado: #7eb8aa; --to-acento: #2af7b2;
+    display: block !important; box-sizing: border-box; min-height: 100vh; margin: 0; padding: 32px 16px 48px;
+    background: radial-gradient(900px 500px at 50% -150px, #0e2a2a 0%, var(--to-fondo) 60%) fixed, var(--to-fondo);
+    color: var(--to-texto); font: 16px/1.5 'Space Grotesk', system-ui, sans-serif;
+  }
+  #ravero-tonos * { box-sizing: border-box; }
+  #ravero-tonos main { max-width: 580px; margin: 0 auto; }
+  #ravero-tonos h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 8vw, 2.8rem); line-height: 1.05; margin: 0 0 8px; }
+  #ravero-tonos h2 { font-family: 'Syne', sans-serif; font-size: 1.02rem; color: var(--to-apagado); margin: 22px 0 10px; }
+  #ravero-tonos .to-entradilla { color: var(--to-apagado); margin: 0; }
+  #ravero-tonos button { font: inherit; cursor: pointer; }
+  #ravero-tonos .to-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  #ravero-tonos .to-chip, #ravero-tonos .to-tipo {
+    color: var(--to-texto); background: var(--to-panel); border: 1px solid var(--to-linea); border-radius: 999px; padding: 8px 14px; font-weight: 500;
+  }
+  #ravero-tonos .to-chip small { color: var(--to-apagado); font-weight: 400; margin-left: 4px; }
+  #ravero-tonos .to-tipo { border-radius: 14px; padding: 10px 14px; text-align: left; flex: 1 1 140px; }
+  #ravero-tonos .to-tipo small { display: block; color: var(--to-apagado); font-size: 0.8rem; }
+  #ravero-tonos [aria-pressed="true"] { border-color: var(--to-acento); box-shadow: inset 0 0 0 1px var(--to-acento); }
+  #ravero-tonos .to-ajuste { background: var(--to-panel); border: 1px solid var(--to-linea); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+  #ravero-tonos .to-ajuste label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
+  #ravero-tonos .to-ajuste output { color: var(--to-acento); font-weight: 600; }
+  #ravero-tonos .to-etiqueta { font-weight: 500; margin-bottom: 6px; }
+  #ravero-tonos input[type="range"] { width: 100%; accent-color: #2af7b2; }
+  #ravero-tonos .to-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+  #ravero-tonos .to-fila .to-chip { padding: 6px 12px; font-size: 0.92rem; }
+  #ravero-tonos input[type="text"] { width: 100%; font: inherit; color: var(--to-texto); background: var(--to-panel); border: 1px solid var(--to-linea); border-radius: 14px; padding: 12px 14px; }
+  #ravero-tonos .to-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  #ravero-tonos .to-boton { font-weight: 600; border-radius: 999px; padding: 12px 20px; border: 1px solid var(--to-acento); background: transparent; color: var(--to-acento); }
+  #ravero-tonos .to-principal { background: var(--to-acento); color: #042018; }
+  #ravero-tonos button:disabled { opacity: 0.45; cursor: default; }
+  #ravero-tonos :focus-visible { outline: 2px solid var(--to-texto); outline-offset: 2px; }
+  #ravero-tonos .to-estado { color: var(--to-apagado); min-height: 1.5em; margin: 12px 0 0; }
+  #ravero-tonos .to-progreso { margin-top: 14px; height: 6px; border-radius: 999px; background: var(--to-linea); overflow: hidden; }
+  #ravero-tonos [hidden] { display: none !important; }
+  #ravero-tonos .to-progreso span { display: block; width: 35%; height: 100%; border-radius: 999px; background: var(--to-acento); animation: to-avance 1.4s ease-in-out infinite; }
+  @keyframes to-avance { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  @media (prefers-reduced-motion: reduce) { #ravero-tonos .to-progreso span { animation: none; width: 100%; opacity: 0.5; } }
+  #ravero-tonos .to-resultado { margin-top: 16px; background: var(--to-panel); border: 1px solid var(--to-acento); border-radius: 18px; padding: 16px; }
+  #ravero-tonos .to-ficha { margin: 0; color: var(--to-apagado); }
+  #ravero-tonos .to-ficha strong { color: var(--to-texto); }
+  #ravero-tonos details { margin-top: 22px; background: var(--to-panel); border: 1px solid var(--to-linea); border-radius: 16px; padding: 12px 14px; color: var(--to-apagado); }
+  #ravero-tonos summary { cursor: pointer; color: var(--to-texto); font-weight: 600; }
+  #ravero-tonos details p { margin: 8px 0; }
+  #ravero-tonos .to-volver { display: inline-block; margin-top: 22px; color: var(--to-apagado); }
+</style>
+<section id="ravero-tonos">
+  <main>
+    <h1>Tonos para tu móvil</h1>
+    <p class="to-entradilla">Elige y en un segundo lo tienes: Ravero compuso estas canciones y tú decides el trozo, cuánto dura y cómo empieza.</p>
+
+    <h2>1 · ¿Para qué?</h2>
+    <div class="to-chips" id="toTipos">
+      <button type="button" class="to-tipo" data-valor="llamada">📞 Llamada<small>8 a 40 s</small></button>
+      <button type="button" class="to-tipo" data-valor="mensaje">💬 Mensaje<small>1 a 6 s · notificaciones</small></button>
+      <button type="button" class="to-tipo" data-valor="alarma">⏰ Alarma<small>15 a 45 s, entra suave</small></button>
+    </div>
+
+    <h2>2 · Estilo</h2>
+    <div class="to-chips" id="toEstilos"></div>
+
+    <h2>3 · ¿Cómo quieres que suene?</h2>
+    <div class="to-chips" id="toEmociones"></div>
+
+    <h2>4 · Carácter</h2>
+    <div class="to-chips" id="toCaras"></div>
+
+    <h2>5 · Ajustes</h2>
+    <div class="to-ajuste">
+      <label>Duración: <output id="toDuracionTexto"></output>
+        <input type="range" id="toDuracion" step="1">
+      </label>
+      <div>
+        <div class="to-etiqueta">Cómo empieza</div>
+        <div class="to-fila" id="toEntrada">
+          <button type="button" class="to-chip" data-valor="golpe">Con todo</button>
+          <button type="button" class="to-chip" data-valor="crece">Crece poco a poco</button>
+        </div>
+      </div>
+      <div>
+        <div class="to-etiqueta">Qué parte de la canción</div>
+        <div class="to-fila" id="toZona">
+          <button type="button" class="to-chip" data-valor="fuerte">Cuando entra todo</button>
+          <button type="button" class="to-chip" data-valor="intensa">La más intensa</button>
+          <button type="button" class="to-chip" data-valor="tranquila">La más tranquila</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="to-acciones">
+      <button type="button" class="to-boton to-principal" id="toCrear">Crear tono</button>
+    </div>
+    <div class="to-progreso" id="toProgreso" hidden><span></span></div>
+    <p class="to-estado" id="toEstado" aria-live="polite"></p>
+
+    <div class="to-resultado" id="toResultado" hidden>
+      <p class="to-ficha" id="toFicha"></p>
+      <div class="to-acciones">
+        <button type="button" class="to-boton to-principal" id="toEscuchar">▶ Escuchar</button>
+        <button type="button" class="to-boton" id="toDescargar">Descargar</button>
+        <button type="button" class="to-boton" id="toCompartir" hidden>Compartir</button>
+      </div>
+    </div>
+
+    <details id="toDesdeCero">
+      <summary>✨ Compón uno que no exista</summary>
+      <p>Ravero compone una canción nueva solo para ti, con el estilo, el carácter y los ajustes de arriba, y la graba en tu aparato. Tarda: en un móvil, de uno a tres minutos.</p>
+      <input id="toPalabra" type="text" maxlength="60" autocomplete="off" placeholder="Tu nombre o una palabra (opcional)" aria-label="Palabra que elige la canción">
+      <div class="to-acciones">
+        <button type="button" class="to-boton" id="toComponer" disabled>Preparando el compositor…</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>Cómo ponerlo en el móvil</summary>
+      <p><strong>Android:</strong> abre el archivo descargado y elige «Usar como tono», o ve a Ajustes → Sonido → Tono de llamada (o de notificación, o Alarma) → «+» y busca el archivo en Descargas.</p>
+      <p><strong>iPhone:</strong> iOS solo acepta tonos en su propio formato. Abre el archivo con GarageBand, compártelo como «Tono de llamada» y aparecerá en Ajustes → Sonidos.</p>
+      <p>La música la compone Ravero para ti: no es de ningún artista.</p>
+    </details>
+
+    <a class="to-volver" href="apps.html">← Todas las apps</a>
+  </main>
+  <script>
+    /*
+     * LA PÁGINA DE TONOS (camino instantáneo + la selección que comparten los dos caminos). Corre al
+     * leer el HTML, sin esperar al motor. Namespace: window.TonosPagina = { seleccion, mostrarTono,
+     * pintarEstado, progreso, asegurarContexto }, que usa src/motor/tonos-ui.js al componer desde cero.
+     */
+    (function () {
+      'use strict';
+      // Esta página baja SOLO los bancos que suenan (tonos-ui.js): que fijar el género no descargue
+      // todos los que podría usar. Va aquí porque este script corre antes que el motor.
+      window.PRECARGA_BANCOS_AL_FIJAR_GENERO = false;
+      window.GENRE_TRANSITION_EAGER_PRELOAD = false;
+
+      const $ = (id) => document.getElementById(id);
+      const forma = window.TonosForma;
+      // «¿Cómo quieres que suene?» ofrece el ÁNIMO de cada cara (TonosForma.animoDeCara, en
+      // tonos-forma.js): sale solo de la cara —su emoción declarada, su intención, su escala y su
+      // energía—, nunca del sorteo de emoción por canción, y distingue rabioso, furioso y serio,
+      // que el perfil del director aplastaba en «con fuerza». El render de bases lo guarda en `animo`.
+      const emocionDe = (base) => base.animo || '';
+      const NOMBRES_DE_CARA = { romantico: 'romántico', melodica: 'melódica', melodico: 'melódico', hipnotico: 'hipnótico', intimo: 'íntimo', bunker: 'búnker', buleria: 'bulería', alegrias: 'alegrías', solea: 'soleá', 'dembow-crudo': 'dembow crudo', 'reggaeton-pop': 'reguetón pop', 'vhs-ballad': 'balada VHS', 'italo-disco': 'italo disco', 'classic-funk': 'funk clásico', 'disco-funk': 'disco funk', 'jazz-funk': 'jazz funk', 'disco-house': 'disco house', peaktime: 'hora punta', peak: 'pico', deep: 'profundo', dark: 'oscuro' };
+      const nombreDeCara = (cara) => NOMBRES_DE_CARA[cara] || String(cara || '').replace(/-/g, ' ');
+      const nombreDeEmocion = (emocion) => forma.ANIMOS[emocion] || 'Sin emoción marcada';
+      const crecidaDe = (tipo, entrada) => (entrada === 'crece' ? (tipo === 'mensaje' ? 0.6 : 8) : 0);
+
+      const seleccion = { tipo: 'llamada', estilo: null, emocion: '', cara: null, segundos: 20, segundosPorTipo: {}, entrada: 'golpe', zona: 'fuerte' };
+      let bases = [];
+      let tonoActual = null;
+      let reproduccion = null;
+      let contexto = null;
+      const buffersDeBase = new Map();
+
+      function marcar(contenedor, valor) {
+        contenedor.querySelectorAll('button[data-valor]').forEach((boton) => boton.setAttribute('aria-pressed', String(boton.dataset.valor === String(valor))));
+      }
+      function pintarEstado(texto) { $('toEstado').textContent = texto; }
+      function progreso(activo) { $('toProgreso').hidden = !activo; }
+
+      function basesDelEstilo() { return bases.filter((base) => base.estilo === seleccion.estilo); }
+      function baseElegida() { return basesDelEstilo().find((base) => base.cara === seleccion.cara) || basesDelEstilo()[0]; }
+
+      function pintarTipo() {
+        marcar($('toTipos'), seleccion.tipo);
+        const tipo = forma.TIPOS[seleccion.tipo];
+        const control = $('toDuracion');
+        control.min = String(tipo.minimo);
+        control.max = String(tipo.maximo);
+        seleccion.segundos = Math.max(tipo.minimo, Math.min(tipo.maximo, seleccion.segundosPorTipo[seleccion.tipo] || tipo.segundos));
+        control.value = String(seleccion.segundos);
+        $('toDuracionTexto').textContent = seleccion.segundos + ' s';
+        // Cada tipo propone su entrada y su parte; el usuario puede cambiarlas.
+        seleccion.entrada = tipo.crecida > 0 ? 'crece' : 'golpe';
+        seleccion.zona = tipo.zona;
+        marcar($('toEntrada'), seleccion.entrada);
+        marcar($('toZona'), seleccion.zona);
+      }
+
+      function pintarEstilos() {
+        const contenedor = $('toEstilos');
+        contenedor.innerHTML = '';
+        [...new Map(bases.map((base) => [base.estilo, base.nombre])).entries()].forEach(([clave, nombre]) => {
+          const boton = document.createElement('button');
+          boton.type = 'button'; boton.className = 'to-chip'; boton.dataset.valor = clave; boton.textContent = nombre;
+          contenedor.appendChild(boton);
+        });
+        marcar(contenedor, seleccion.estilo);
+      }
+
+      function pintarEmocionesYCaras() {
+        const delEstilo = basesDelEstilo();
+        const emociones = [...new Set(delEstilo.map(emocionDe).filter(Boolean))];
+        const contenedorEmociones = $('toEmociones');
+        contenedorEmociones.innerHTML = '';
+        [['', 'Cualquiera'], ...emociones.map((emocion) => [emocion, nombreDeEmocion(emocion)])].forEach(([clave, nombre]) => {
+          const boton = document.createElement('button');
+          boton.type = 'button'; boton.className = 'to-chip'; boton.dataset.valor = clave; boton.textContent = nombre;
+          contenedorEmociones.appendChild(boton);
+        });
+        if (seleccion.emocion && !emociones.includes(seleccion.emocion)) seleccion.emocion = '';
+        marcar(contenedorEmociones, seleccion.emocion);
+        const visibles = delEstilo.filter((base) => !seleccion.emocion || emocionDe(base) === seleccion.emocion);
+        if (!visibles.some((base) => base.cara === seleccion.cara)) seleccion.cara = visibles[0] && visibles[0].cara;
+        const contenedorCaras = $('toCaras');
+        contenedorCaras.innerHTML = '';
+        visibles.forEach((base) => {
+          const boton = document.createElement('button');
+          boton.type = 'button'; boton.className = 'to-chip'; boton.dataset.valor = base.cara;
+          boton.append(nombreDeCara(base.cara));
+          const detalle = document.createElement('small');
+          detalle.textContent = `${base.bpm} BPM${emocionDe(base) ? ' · ' + nombreDeEmocion(emocionDe(base)).toLowerCase() : ''}`;
+          boton.appendChild(detalle);
+          contenedorCaras.appendChild(boton);
+        });
+        marcar(contenedorCaras, seleccion.cara);
+      }
+
+      // ── Escuchar / descargar / compartir: los dos caminos entregan aquí su tono ──
+      function asegurarContexto() {
+        if (!contexto) contexto = new (window.AudioContext || window.webkitAudioContext)();
+        contexto.resume();
+        return contexto;
+      }
+      function pararEscucha() {
+        if (reproduccion) { try { reproduccion.stop(); } catch (_e) { /* ya parada */ } }
+        reproduccion = null;
+        $('toEscuchar').textContent = '▶ Escuchar';
+      }
+      function escuchar() {
+        if (!tonoActual) return;
+        if (reproduccion) { pararEscucha(); return; }
+        const contextoDeAudio = asegurarContexto();
+        const buffer = contextoDeAudio.createBuffer(tonoActual.canales.length, tonoActual.canales[0].length, tonoActual.frecuencia);
+        tonoActual.canales.forEach((datos, canal) => buffer.copyToChannel(datos, canal));
+        const fuente = contextoDeAudio.createBufferSource();
+        fuente.buffer = buffer;
+        fuente.connect(contextoDeAudio.destination);
+        fuente.onended = () => { if (reproduccion === fuente) pararEscucha(); };
+        fuente.start();
+        reproduccion = fuente;
+        $('toEscuchar').textContent = '■ Parar';
+      }
+      function nombreDeArchivo() {
+        return ['tono', tonoActual.estilo, tonoActual.cara, tonoActual.tipo].filter(Boolean).join('-').replace(/[^a-z0-9-]+/gi, '') + '.wav';
+      }
+      function descargar() {
+        if (!tonoActual) return;
+        const enlace = document.createElement('a');
+        enlace.href = URL.createObjectURL(tonoActual.wav);
+        enlace.download = nombreDeArchivo();
+        document.body.appendChild(enlace);
+        enlace.click();
+        setTimeout(() => { URL.revokeObjectURL(enlace.href); enlace.remove(); }, 1500);
+      }
+      async function compartir() {
+        if (!tonoActual) return;
+        try { await navigator.share({ files: [new File([tonoActual.wav], nombreDeArchivo(), { type: 'audio/wav' })], title: 'Mi tono de Ravero' }); }
+        catch (error) { if (error && error.name !== 'AbortError') pintarEstado('No se pudo compartir; usa Descargar.'); }
+      }
+      function sePuedeCompartirArchivo() {
+        try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(['x'])], 'prueba.wav', { type: 'audio/wav' })] })); } catch (_e) { return false; }
+      }
+
+      function mostrarTono(tono) {
+        pararEscucha();
+        tonoActual = { tipo: seleccion.tipo, ...tono, wav: tono.wav || forma.codificarWav(tono.canales, tono.frecuencia) };
+        const tipo = forma.TIPOS[tonoActual.tipo] || forma.TIPOS.llamada;
+        const ficha = $('toFicha');
+        ficha.innerHTML = '';
+        const titulo = document.createElement('strong');
+        titulo.textContent = `${tipo.nombre} de ${tono.segundos.toFixed(1)} s`;
+        ficha.append(titulo, ` · ${[tono.nombreDeEstilo, nombreDeCara(tono.cara)].filter(Boolean).join(' · ')}${tono.emocion ? ' · ' + nombreDeEmocion(tono.emocion).toLowerCase() : ''}${tono.bpm ? ' · ' + Math.round(tono.bpm) + ' BPM' : ''}`);
+        $('toResultado').hidden = false;
+        $('toResultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // ── Camino instantáneo ──
+      function bufferDeLaBase(base) {
+        if (!buffersDeBase.has(base.archivo)) {
+          const contextoDeAudio = asegurarContexto();   // dentro del toque: el iPhone lo exige
+          const promesa = fetch('assets/tonos/bases/' + base.archivo)
+            .then((respuesta) => { if (!respuesta.ok) throw new Error('la canción base no está (' + respuesta.status + ')'); return respuesta.arrayBuffer(); })
+            .then((datos) => contextoDeAudio.decodeAudioData(datos));
+          promesa.catch(() => buffersDeBase.delete(base.archivo));
+          buffersDeBase.set(base.archivo, promesa);
+        }
+        return buffersDeBase.get(base.archivo);
+      }
+      async function crearAlInstante() {
+        const base = baseElegida();
+        if (!base) return;
+        $('toCrear').disabled = true;
+        progreso(true);
+        pintarEstado(buffersDeBase.has(base.archivo) ? 'Cortando tu tono…' : 'Bajando la canción (1 MB) y cortando tu tono…');
+        try {
+          const buffer = await bufferDeLaBase(base);
+          const resultado = forma.darForma(buffer, base.bpm, { tipo: seleccion.tipo, segundos: seleccion.segundos, crecida: crecidaDe(seleccion.tipo, seleccion.entrada), zona: seleccion.zona });
+          mostrarTono({ ...resultado, tipo: seleccion.tipo, estilo: base.estilo, nombreDeEstilo: base.nombre, cara: base.cara, emocion: emocionDe(base), bpm: base.bpm });
+          pintarEstado('¡Listo! Escúchalo, cámbiale algo o descárgalo.');
+        } catch (error) {
+          pintarEstado('No se pudo crear: ' + error.message);
+        } finally {
+          progreso(false);
+          $('toCrear').disabled = false;
+        }
+      }
+
+      // ── Componer desde cero: el motor se baja SOLO si se abre esa sección ──
+      let motorPedido = false;
+      function cargarMotor() {
+        if (motorPedido) return;
+        motorPedido = true;
+        const trozos = window.__TROZOS_DEL_MOTOR__;
+        if (!Array.isArray(trozos) || window.TonosUI) return;   // en local los scripts ya van en la página
+        trozos.forEach((ruta) => {
+          const script = document.createElement('script');
+          script.src = ruta;
+          script.async = false;   // en orden: cada trozo usa lo que define el anterior
+          document.body.appendChild(script);
+        });
+      }
+      $('toDesdeCero').addEventListener('toggle', () => { if ($('toDesdeCero').open) cargarMotor(); });
+
+      // ── Eventos ──
+      const alPulsar = (contenedor, accion) => contenedor.addEventListener('click', (evento) => {
+        const boton = evento.target.closest('button[data-valor]');
+        if (boton) accion(boton.dataset.valor);
+      });
+      alPulsar($('toTipos'), (valor) => { seleccion.tipo = valor; pintarTipo(); });
+      alPulsar($('toEstilos'), (valor) => { seleccion.estilo = valor; marcar($('toEstilos'), valor); pintarEmocionesYCaras(); });
+      alPulsar($('toEmociones'), (valor) => { seleccion.emocion = valor; pintarEmocionesYCaras(); });
+      alPulsar($('toCaras'), (valor) => { seleccion.cara = valor; marcar($('toCaras'), valor); });
+      alPulsar($('toEntrada'), (valor) => { seleccion.entrada = valor; marcar($('toEntrada'), valor); });
+      alPulsar($('toZona'), (valor) => { seleccion.zona = valor; marcar($('toZona'), valor); });
+      $('toDuracion').addEventListener('input', () => {
+        seleccion.segundos = Number($('toDuracion').value);
+        seleccion.segundosPorTipo[seleccion.tipo] = seleccion.segundos;
+        $('toDuracionTexto').textContent = seleccion.segundos + ' s';
+      });
+      $('toCrear').addEventListener('click', crearAlInstante);
+      $('toEscuchar').addEventListener('click', escuchar);
+      $('toDescargar').addEventListener('click', descargar);
+      $('toCompartir').addEventListener('click', compartir);
+      $('toCompartir').hidden = !sePuedeCompartirArchivo();
+
+      window.TonosPagina = {
+        seleccion: () => ({ tipo: seleccion.tipo, estilo: seleccion.estilo, cara: seleccion.cara, segundos: seleccion.segundos,
+          crecida: crecidaDe(seleccion.tipo, seleccion.entrada), zona: seleccion.zona, palabra: $('toPalabra').value,
+          nombreDeEstilo: (baseElegida() || {}).nombre || seleccion.estilo }),
+        mostrarTono, pintarEstado, progreso, asegurarContexto,
+      };
+
+      // ── Arranque: las bases van incrustadas por build-motor.js; si no, se piden ──
+      function arrancar(lista) {
+        bases = lista;
+        if (!bases.length) { pintarEstado('Todavía no hay canciones base publicadas: usa «Compón uno que no exista».'); return; }
+        seleccion.estilo = bases[0].estilo;
+        seleccion.cara = bases[0].cara;
+        pintarTipo(); pintarEstilos(); pintarEmocionesYCaras();
+        pintarEstado('Elige y pulsa Crear: es al momento.');
+      }
+      const incrustadas = window.__BASES_TONOS__;
+      if (incrustadas && Array.isArray(incrustadas.bases)) arrancar(incrustadas.bases);
+      else fetch('assets/tonos/bases/index.json', { cache: 'no-cache' })
+        .then((respuesta) => (respuesta.ok ? respuesta.json() : { bases: [] }))
+        .then((indice) => arrancar(indice.bases || []))
+        .catch(() => arrancar([]));
+    })();
+  </script>
+</section>

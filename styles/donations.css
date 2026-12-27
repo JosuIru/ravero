@@ -1,0 +1,37 @@
+/* donations.css — el corazón de «Apoyar» en la barra del Estudio. Lleva a apoyar.html, donde viven las donaciones. */
+button.btn-donate,
+.btn-donate {
+  background: transparent !important;
+  color: #ff4d6d !important;
+  border: 1px solid rgba(255, 77, 109, 0.4) !important;
+  padding: 0.35rem 0.45rem !important;
+  min-width: auto !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-donate svg {
+  stroke: #ff4d6d;
+  fill: none;
+  filter: drop-shadow(0 0 4px rgba(255, 77, 109, 0.7));
+  animation: heart-beat 1.2s ease-in-out infinite;
+}
+
+.btn-donate:hover {
+  background: rgba(255, 77, 109, 0.15) !important;
+  border-color: #ff4d6d !important;
+  transform: scale(1.1);
+}
+
+.btn-donate:hover svg {
+  filter: drop-shadow(0 0 8px rgba(255, 77, 109, 1));
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}

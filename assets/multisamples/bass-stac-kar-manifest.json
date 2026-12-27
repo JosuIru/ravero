@@ -1,0 +1,107 @@
+{
+ "name": "Bajo staccato (Karoryfer darkblack)",
+ "rootMidi": 44,
+ "velocityLayers": false,
+ "license": "CC0 1.0",
+ "source": "Karoryfer Black and Blue Basses v1.002 (CC0-1.0) — github.com/sfzinstruments/karoryfer.black-and-blue-basses",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_23_v0_rr1.flac",
+   "midi": 23,
+   "midiHigh": 23,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_26_v0_rr1.flac",
+   "midi": 26,
+   "midiHigh": 26,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_29_v0_rr1.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_32_v0_rr1.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_35_v0_rr1.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_38_v0_rr1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_41_v0_rr1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_44_v0_rr1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_47_v0_rr1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_50_v0_rr1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_53_v0_rr1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_56_v0_rr1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_59_v0_rr1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 0,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-stac-kar/bass-stac-kar_62_v0_rr1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 0,
+   "velHigh": 127
+  }
+ ]
+}

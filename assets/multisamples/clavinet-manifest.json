@@ -1,0 +1,283 @@
+{
+  "name": "Clavinet (FluidR3, MIT)",
+  "license": "MIT — FluidR3 GM SoundFont (Frank Wen)",
+  "source": "extraído de FluidR3 GM (LICENSE.txt en assets/multisamples/ready-lite/clavinet-gm/), horneado por scripts/audit/bake-gm-loops.py",
+  "__licencia": "FluidR3 GM por Frank Wen, licencia MIT (ver LICENSE.txt del banco). Alturas tomadas de los GENERADORES del soundfont, no de los nombres.",
+  "rootMidi": 60,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_31.flac",
+      "midi": 31,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 32
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_33d.flac",
+      "midi": 33,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 33
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_34d.flac",
+      "midi": 34,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 35,
+      "centsDeAfinacion": 8.4
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_36.flac",
+      "midi": 36,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 37,
+      "centsDeAfinacion": 8.5
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_38d.flac",
+      "midi": 38,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 39,
+      "centsDeAfinacion": 8.6
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_40d.flac",
+      "midi": 40,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 40
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_41d.flac",
+      "midi": 41,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 42
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_43.flac",
+      "midi": 43,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 44
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_45d.flac",
+      "midi": 45,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_46d.flac",
+      "midi": 46,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_48.flac",
+      "midi": 48,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_50d.flac",
+      "midi": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_52d.flac",
+      "midi": 52,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 52,
+      "centsDeAfinacion": 7.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_53d.flac",
+      "midi": 53,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 54,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_55.flac",
+      "midi": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56,
+      "centsDeAfinacion": 7.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_57d.flac",
+      "midi": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 57,
+      "centsDeAfinacion": 7.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_58d.flac",
+      "midi": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59,
+      "centsDeAfinacion": 5.8
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_60.flac",
+      "midi": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 61,
+      "centsDeAfinacion": 5.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 63,
+      "centsDeAfinacion": 5.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_64d.flac",
+      "midi": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 64
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_65d.flac",
+      "midi": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 66
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_67.flac",
+      "midi": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 68
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_69d.flac",
+      "midi": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_70d.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71,
+      "centsDeAfinacion": 6.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_72.flac",
+      "midi": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 73,
+      "centsDeAfinacion": 6.3
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_74d.flac",
+      "midi": 74,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 75,
+      "centsDeAfinacion": 5.7
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_76d.flac",
+      "midi": 76,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 76
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_77d.flac",
+      "midi": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_79.flac",
+      "midi": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_81d.flac",
+      "midi": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 81
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_82d.flac",
+      "midi": 82,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83,
+      "centsDeAfinacion": 9.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_84.flac",
+      "midi": 84,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 85,
+      "centsDeAfinacion": 11.1
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 87,
+      "centsDeAfinacion": 9.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_88d.flac",
+      "midi": 88,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 88,
+      "centsDeAfinacion": 8.2
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet/clavinet_89d.flac",
+      "midi": 89,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 90,
+      "centsDeAfinacion": 9.9
+    },
+    {
+      "file": "assets/multisamples/ready-lite/clavinet-baked/clavinet_91.flac",
+      "midi": 91,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 96,
+      "centsDeAfinacion": 10.9
+    }
+  ],
+  "__nota": "Densificado 15 zonas via rubberband (densify-bank.py, hueco-max 3). Densificado 25 zonas via rubberband (densify-bank.py, hueco-max 2).",
+  "__horneado": "2026-08-13: loop points del SF2 + decaimiento τ=0.35s (bake-gm-loops.py)"
+}

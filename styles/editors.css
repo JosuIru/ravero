@@ -1,0 +1,254 @@
+/* editors.css — modales de edición de patrón e instrumento. Pieza 22 de la
+   modularización de styles.css: carga tras arrangement.css, antes de styles.css. */
+/* ==========================================
+   PATTERN EDITOR MODAL
+   ========================================== */
+
+.pattern-editor-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 90%;
+  max-width: 800px;
+  max-height: 80vh;
+  background: rgba(20, 25, 30, 0.98);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(42, 247, 178, 0.15);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pattern-editor-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pattern-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(42, 247, 178, 0.1);
+  border-bottom: 1px solid var(--line);
+}
+
+.pattern-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pattern-editor-track-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pattern-editor-pattern-name {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pattern-editor-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pattern-editor-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 16px;
+  background: var(--bg);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.pattern-editor-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: rgba(60, 70, 80, 0.4);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.pattern-editor-step:hover {
+  background: rgba(42, 247, 178, 0.2);
+  border-color: var(--accent);
+}
+
+.pattern-editor-step.active {
+  background: rgba(42, 247, 178, 0.6);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(42, 247, 178, 0.4);
+}
+
+.pattern-editor-step.beat {
+  border-left: 2px solid var(--accent);
+}
+
+.pattern-editor-step .step-number {
+  font-size: 0.6rem;
+  color: var(--muted);
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+}
+
+.pattern-editor-step.active .step-number {
+  color: var(--bg);
+}
+
+.pattern-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(30, 35, 40, 0.8);
+  border-top: 1px solid var(--line);
+}
+
+.pattern-editor-info {
+  display: flex;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pattern-editor-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ==========================================
+   INSTRUMENT EDITOR MODAL
+   ========================================== */
+
+.instrument-editor-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 90%;
+  max-width: 450px;
+  background: rgba(20, 25, 30, 0.98);
+  border: 1px solid var(--accent-2, #00d3ff);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 211, 255, 0.15);
+  z-index: 1001;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.instrument-editor-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.instrument-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(0, 211, 255, 0.1);
+  border-bottom: 1px solid var(--line);
+}
+
+.instrument-editor-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.instrument-editor-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.instrument-editor-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.instrument-editor-section label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.instrument-select {
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.instrument-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.instrument-slider {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-soft);
+  border-radius: 3px;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.instrument-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.instrument-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.instrument-editor-section > span {
+  font-size: 0.8rem;
+  color: var(--text);
+  text-align: right;
+}
+
+.instrument-editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(30, 35, 40, 0.8);
+  border-top: 1px solid var(--line);
+}
+

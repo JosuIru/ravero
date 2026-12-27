@@ -1,0 +1,35 @@
+{
+  "name": "Frame Drum (bendir/def)",
+  "rootMidi": 36,
+  "license": "CC0 1.0 — Versilian VCSL Frame Drum",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/framedrum/framedrum_36.wav",
+      "midi": 36,
+      "midiHigh": 36,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/framedrum/framedrum_38.wav",
+      "midi": 38,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/framedrum/framedrum_41.wav",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/framedrum/framedrum_43.wav",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+FreePats — Tubular Bells (small) 2024-11-30, a partir de VCSL
+freepats.zenvoid.org/ChromaticPercussion/tubular-bells.html
+Licencia: CC0 1.0 (la página del pack y su LICENSE/cc0.txt lo declaran).
+Identificado el 2026-09-07: 10/10 ficheros idénticos (correlación 1,0) a samples/small/*.flac del pack TubularBells-small-SFZ+FLAC-20241130 (F#4 → Fs4.wav).

@@ -1,0 +1,119 @@
+{
+  "name": "Raspado de cuerda (púa arrastrada por cuerdas entorchadas: 4 raspados × 4 tomas)",
+  "rootMidi": 36,
+  "license": "CC0 1.0 — Karoryfer Growlybass (Squier Jazz Bass, cuerdas roundwound), carpeta «scrape» (pick scrapes, 4 round robins): raspado-N-T.wav ← scrape_N_rrT.wav. Copyright 2014 Karoryfer Lecolds, publicado con CC0 (assets/multisamples/raw/growlybass/LICENSE). Recortado el silencio, a 16 bits mono y picos a −3 dBFS (2026-11-15). Notas 36-51: raspado 1 (36-39, largos, 0,8-1,1 s), 2 (40-43), 3 (44-47) y 4 (48-51, cortos, ~0,25 s).",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-1-1.wav",
+      "midi": 36,
+      "midiHigh": 36,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-1-2.wav",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-1-3.wav",
+      "midi": 38,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-1-4.wav",
+      "midi": 39,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-2-1.wav",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-2-2.wav",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-2-3.wav",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-2-4.wav",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-3-1.wav",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-3-2.wav",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-3-3.wav",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-3-4.wav",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-4-1.wav",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-4-2.wav",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-4-3.wav",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/raspado-de-cuerda/raspado-4-4.wav",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

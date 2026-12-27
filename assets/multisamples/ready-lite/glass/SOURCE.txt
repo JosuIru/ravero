@@ -1,0 +1,4 @@
+FreePats — Glass (glasses of water) 2019-12-27
+freepats.zenvoid.org/ChromaticPercussion/glass.html
+Licencia: CC0 1.0 (la página del pack y su LICENSE/cc0.txt lo declaran).
+Identificado el 2026-09-07: 20/20 ficheros idénticos (correlación de audio 1,0) a samples/*.flac del pack Glass-SFZ+FLAC-20191227, transcodificados a WAV.

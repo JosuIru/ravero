@@ -1,0 +1,18 @@
+Kit 909 para house y deephouse (generado por scripts/build/generar-kit-909.py).
+Origen: «TR-909 Drum Hits», GRD-music- en Freesound (pack 23395), golpes de la 909 de un Roland JD-Xi.
+Licencia: CC0 1.0 (verificada sonido a sonido en la API de Freesound, 2026-10-13).
+Nota: los charles y platos de cualquier 909 son muestras de Roland en ROM; el CC0 lo declara quien graba.
+Formato de entrada: previews hq-ogg de Freesound. Nivel igualado al kit de club (primeros 50 ms).
+
+414945  Classic_TR_909_Clap_JdXi_2  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414945/)
+414946  Classic_TR_909_Clap_JdXi_1  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414946/)
+414949  Classic_TR_909_Cym_JdXi_2  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414949/)
+414951  Classic_TR_909_Clap_JdXi_5  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414951/)
+414953  Classic_TR_909_Cym_JdXi_4  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414953/)
+414954  Classic_TR_909_Snare_JdXi_1  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414954/)
+414955  Classic_TR_909_Snare_JdXi_2  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414955/)
+414964  Classic_TR_909_HatOpen_JdXi_4  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414964/)
+414965  Classic_TR_909_HatClosed_JdXi_3  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414965/)
+414966  Classic_TR_909_HatClosed_JdXi_2  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414966/)
+414967  Classic_TR_909_HatClosed_JdXi_1  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414967/)
+414971  Classic_TR_909_HatOpen_JdXi_5  (GRD-music-, https://freesound.org/people/GRD-music-/sounds/414971/)

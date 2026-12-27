@@ -1,0 +1,733 @@
+{
+ "_que": "Ganchos reconocibles como secuencia de alturas relativas a la tónica, sin ritmo ni silencios. check:ganchos compara cada riff del motor contra ellos. Añade aquí lo que un oído reconozca; no se borra nada. De las 49 retiradas el 10-16 solo están las que conservaban el gancho; las demás eran aproximaciones genéricas y daban falsos positivos.",
+ "ganchos": [
+  {
+   "titulo": "Smoke on the Water",
+   "alturas": [
+    0,
+    3,
+    5,
+    0,
+    3,
+    6,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Seven Nation Army",
+   "alturas": [
+    0,
+    0,
+    3,
+    0,
+    -2,
+    -4,
+    -5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Smells Like Teen Spirit",
+   "alturas": [
+    0,
+    0,
+    3,
+    3,
+    1,
+    1
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Sunshine of Your Love",
+   "alturas": [
+    0,
+    0,
+    10,
+    0,
+    7,
+    6,
+    5,
+    3
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Iron Man",
+   "alturas": [
+    0,
+    3,
+    5,
+    5,
+    8,
+    7,
+    8,
+    7,
+    8,
+    3,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Day Tripper",
+   "alturas": [
+    0,
+    3,
+    4,
+    7,
+    10,
+    12,
+    14,
+    10
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Satisfaction",
+   "alturas": [
+    0,
+    0,
+    2,
+    4,
+    4,
+    4,
+    2,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Enter Sandman",
+   "alturas": [
+    0,
+    0,
+    12,
+    0,
+    11,
+    0,
+    10
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Whole Lotta Love",
+   "alturas": [
+    0,
+    3,
+    0,
+    0,
+    3,
+    0,
+    5,
+    3,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Back in Black",
+   "alturas": [
+    0,
+    0,
+    3,
+    5,
+    3,
+    0,
+    0,
+    3,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Come As You Are",
+   "alturas": [
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    3,
+    2
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Master of Puppets",
+   "alturas": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    10,
+    0,
+    0,
+    9
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Beat It",
+   "alturas": [
+    0,
+    3,
+    5,
+    0,
+    3,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Another One Bites the Dust",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Billie Jean",
+   "alturas": [
+    0,
+    7,
+    10,
+    12,
+    10,
+    7,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Sweet Child",
+   "alturas": [
+    0,
+    7,
+    5,
+    7,
+    0,
+    7,
+    5,
+    7,
+    3,
+    7,
+    5,
+    7
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Crazy Train",
+   "alturas": [
+    0,
+    0,
+    12,
+    7,
+    8,
+    7,
+    5,
+    3
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Walk This Way",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    5,
+    3
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Money for Nothing",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Killing in the Name",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    3
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "La Grange",
+   "alturas": [
+    0,
+    0,
+    0,
+    3,
+    5,
+    0,
+    3,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Paranoid",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Highway to Hell",
+   "alturas": [
+    0,
+    0,
+    0,
+    5,
+    5,
+    7,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Layla",
+   "alturas": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    -2,
+    -5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Owner of a Lonely Heart",
+   "alturas": [
+    0,
+    2,
+    4,
+    2,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Jump",
+   "alturas": [
+    0,
+    2,
+    4,
+    0,
+    2,
+    4
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Thunderstruck",
+   "alturas": [
+    0,
+    2,
+    4,
+    2,
+    0,
+    2,
+    4,
+    2
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Superstition",
+   "alturas": [
+    0,
+    3,
+    5,
+    6,
+    5,
+    3,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Chameleon",
+   "alturas": [
+    0,
+    3,
+    5,
+    6,
+    5,
+    3,
+    0,
+    10
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Pink Panther",
+   "alturas": [
+    0,
+    1,
+    3,
+    4,
+    8,
+    7,
+    0,
+    1,
+    3,
+    4,
+    8,
+    7
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Peter Gunn",
+   "alturas": [
+    0,
+    0,
+    2,
+    0,
+    3,
+    0,
+    1,
+    0
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Blue Monday",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Sweet Home Alabama",
+   "alturas": [
+    2,
+    0,
+    -5,
+    2,
+    0,
+    -5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Stairway intro",
+   "alturas": [
+    0,
+    3,
+    7,
+    12,
+    11,
+    9,
+    8,
+    7
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Bulls on Parade",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    0,
+    7,
+    5
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Boulevard of Broken Dreams",
+   "alturas": [
+    0,
+    -2,
+    -4,
+    -5,
+    -7
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "Pump It/Misirlou",
+   "alturas": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    11
+   ],
+   "fuente": "referencia"
+  },
+  {
+   "titulo": "rock/smoke (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    3,
+    5,
+    0,
+    3,
+    6,
+    5
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "rock/sweetChild (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    7,
+    5,
+    7,
+    0,
+    7,
+    5,
+    7,
+    3,
+    7,
+    5,
+    7,
+    3,
+    7,
+    5,
+    7
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "rock/backInBlack (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    0,
+    3,
+    5,
+    3,
+    0,
+    0,
+    3,
+    5
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "rock/wholeLotta (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    3,
+    0,
+    0,
+    3,
+    0,
+    5,
+    3,
+    0
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "rock/sunshine (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    0,
+    3,
+    5,
+    3,
+    0,
+    0,
+    3,
+    5,
+    6,
+    5
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "rock/teenSpirit (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    1,
+    1
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "rock/sevenNation (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    0,
+    3,
+    5,
+    3,
+    0
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "metal/puppets (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    6,
+    5
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "funkrock/underBridge (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    4,
+    7,
+    5,
+    9,
+    12,
+    3,
+    7,
+    10,
+    5,
+    9,
+    7
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "grunge/teenSpirit (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    1,
+    1
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "grunge/comeAsYouAre (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    2,
+    0,
+    2,
+    0,
+    2,
+    3,
+    2
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "grunge/blackHoleSun (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    4,
+    7,
+    4,
+    0,
+    4,
+    7,
+    4,
+    3,
+    7,
+    10,
+    7,
+    3,
+    7,
+    10,
+    7
+   ],
+   "fuente": "retirada"
+  },
+  {
+   "titulo": "blues/layla (plantilla retirada 10-16)",
+   "alturas": [
+    0,
+    3,
+    5,
+    3,
+    0,
+    7,
+    5,
+    3,
+    0,
+    0,
+    3,
+    5
+   ],
+   "fuente": "retirada"
+  }
+ ]
+}

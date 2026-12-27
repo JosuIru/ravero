@@ -1,0 +1,194 @@
+{
+  "name": "Caja de Musica (FluidR3, MIT)",
+  "license": "MIT — FluidR3 GM SoundFont (Frank Wen)",
+  "source": "extraído de FluidR3 GM (LICENSE.txt en assets/multisamples/ready-lite/musicbox-gm/), horneado por scripts/audit/bake-gm-loops.py",
+  "__licencia": "FluidR3 GM por Frank Wen, licencia MIT (ver LICENSE.txt del banco). Alturas tomadas de los GENERADORES del soundfont, no de los nombres.",
+  "rootMidi": 70,
+  "velocityLayers": false,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_44.flac",
+      "midi": 44,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 45
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_46d.flac",
+      "midi": 46,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 47
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_48d.flac",
+      "midi": 48,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 49
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_50.flac",
+      "midi": 50,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 51
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_52d.flac",
+      "midi": 52,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 52
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_53d.flac",
+      "midi": 53,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 54
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_55.flac",
+      "midi": 55,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 56
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_57d.flac",
+      "midi": 57,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 57
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_58d.flac",
+      "midi": 58,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 59
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_60.flac",
+      "midi": 60,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 61
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_62d.flac",
+      "midi": 62,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 63
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_64.flac",
+      "midi": 64,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 65
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_66d.flac",
+      "midi": 66,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 67
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_68d.flac",
+      "midi": 68,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 69
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_70.flac",
+      "midi": 70,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 71
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_72d.flac",
+      "midi": 72,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 72
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_73.flac",
+      "midi": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 74
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_75d.flac",
+      "midi": 75,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 76
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_77.flac",
+      "midi": 77,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 78
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_79.flac",
+      "midi": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 80
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_81d.flac",
+      "midi": 81,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 82
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_83d.flac",
+      "midi": 83,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 83
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_84d.flac",
+      "midi": 84,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 85
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox/musicbox_86d.flac",
+      "midi": 86,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 87
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_88.flac",
+      "midi": 88,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 89
+    },
+    {
+      "file": "assets/multisamples/ready-lite/musicbox-baked/musicbox_90.flac",
+      "midi": 90,
+      "velLow": 1,
+      "velHigh": 127,
+      "midiHigh": 96
+    }
+  ],
+  "__nota": "Densificado 8 zonas via rubberband (densify-bank.py, hueco-max 3). Densificado 15 zonas via rubberband (densify-bank.py, hueco-max 2).",
+  "__horneado": "2026-08-13: loop points del SF2 + decaimiento τ=1.5s (bake-gm-loops.py)"
+}

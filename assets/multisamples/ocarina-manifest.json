@@ -1,0 +1,130 @@
+{
+ "name": "Ocarina (FreePats, CC0)",
+ "license": "CC0 1.0 — FreePats Ocarina 2024-10-02 (LICENSE.txt copiado)",
+ "source": "freepats.zenvoid.org/Wind/ocarina.html — zonas del sfz original; los loops del sfz no se aplican (el motor no los lee); 2026-09-07",
+ "rootMidi": 72,
+ "velocityLayers": false,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/Fs4.flac",
+   "midi": 66,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 60,
+   "loopStart": 0.098571,
+   "loopEnd": 0.898503
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/Cs5_01.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 71,
+   "loopStart": 0.706984,
+   "loopEnd": 1.706871
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/D5_01.flac",
+   "midi": 74,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 74,
+   "loopStart": 0.406939,
+   "loopEnd": 1.406621
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/E5_01.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 76,
+   "loopStart": 0.340136,
+   "loopEnd": 1.278844
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/F5_01.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 77,
+   "loopStart": 2.082857,
+   "loopEnd": 3.082177
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/Fs5_01.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 78,
+   "loopStart": 2.042313,
+   "loopEnd": 3.042608
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/G5_01.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 79,
+   "loopStart": 0.208889,
+   "loopEnd": 1.20839
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/Gs5_01.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 80,
+   "loopStart": 2.635488,
+   "loopEnd": 3.635692
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/A5_01.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 81,
+   "loopStart": 3.305102,
+   "loopEnd": 4.304739
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/As5_01.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 82,
+   "loopStart": 1.331769,
+   "loopEnd": 2.331451
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/B5_01.flac",
+   "midi": 83,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 83,
+   "loopStart": 0.622245,
+   "loopEnd": 1.622744
+  },
+  {
+   "file": "assets/multisamples/ready-lite/ocarina-loop/E6.flac",
+   "midi": 88,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 127,
+   "__lokey": 86,
+   "loopStart": 0.227483,
+   "loopEnd": 1.227483
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 12 con bucle, 0 sin sostenido suficiente (copiados tal cual)"
+}

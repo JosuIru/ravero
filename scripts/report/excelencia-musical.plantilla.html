@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excelencia musical por género · mesa-mezclas</title>
+<style>
+  :root {
+    --fondo: #0e1116; --fondo2: #161b22; --fondo3: #1c2430; --borde: #2b3440;
+    --texto: #e6edf3; --tenue: #8b98a5; --acento: #58a6ff;
+    --malo: #f85149; --regular: #f0883e; --medio: #d29922; --bueno: #3fb950; --top: #2ea043;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+         font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  code, .ruta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  a { color: var(--acento); }
+  header { padding: 22px 26px 14px; border-bottom: 1px solid var(--borde); background: var(--fondo2); }
+  h1 { margin: 0 0 4px; font-size: 21px; letter-spacing: .2px; }
+  h2 { font-size: 16px; margin: 26px 0 10px; }
+  h3 { font-size: 14px; margin: 18px 0 8px; }
+  .sub { color: var(--tenue); font-size: 12.5px; }
+  .contenedor { padding: 18px 26px 80px; max-width: 1500px; }
+  .barra { display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+           padding: 12px 26px; background: var(--fondo2); border-bottom: 1px solid var(--borde);
+           position: sticky; top: 0; z-index: 20; }
+  select, input[type=search], button, textarea {
+    background: var(--fondo3); color: var(--texto); border: 1px solid var(--borde);
+    border-radius: 6px; padding: 6px 9px; font-size: 13px; font-family: inherit; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--acento); }
+  button.activo { background: var(--acento); color: #04121f; border-color: var(--acento); font-weight: 600; }
+  /* wrap OBLIGATORIO: sin él los 8 botones suman ~700px, no caben en un móvil y las
+     últimas pestañas (Test en vivo, Método) quedan FUERA de pantalla sin scroll visible
+     — el usuario no las encuentra y parece que no existen. */
+  .pestanas { display: flex; gap: 6px; flex-wrap: wrap; }
+  .oculto { display: none !important; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  table.matriz { table-layout: fixed; }
+  table.matriz th:first-child { width: 200px; }
+  table.matriz th:nth-child(2) { width: 62px; }
+  th, td { border: 1px solid var(--borde); padding: 5px 7px; text-align: left; }
+  th { background: var(--fondo3); font-weight: 600; }
+  th.rot { height: 168px; padding: 0; vertical-align: bottom; width: 30px; }
+  th.rot > div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+                 padding: 8px 4px; font-weight: 600; }
+  tbody tr:hover { background: #1b2430; }
+  td.nota { text-align: center; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .celda-0 { background: rgba(248,81,73,.30); }
+  .celda-1 { background: rgba(240,136,62,.26); }
+  .celda-2 { background: rgba(210,153,34,.22); }
+  .celda-3 { background: rgba(63,185,80,.18); }
+  .celda-4 { background: rgba(46,160,67,.34); }
+  /* n/a = la dimensión no aplica a ese género (decisión de diseño, no hueco). */
+  td.exenta { background: repeating-linear-gradient(45deg, #1b2029, #1b2029 5px, #171b23 5px, #171b23 10px);
+              color: var(--tenue); font-size: 10px; }
+  .genero-celda { font-weight: 600; cursor: pointer; }
+  .familia { color: var(--tenue); font-size: 11px; }
+
+  .tarjeta { background: var(--fondo2); border: 1px solid var(--borde); border-radius: 10px;
+             padding: 16px 18px; margin-bottom: 14px; }
+  .cabecera-genero { display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .nota-grande { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chip { display: inline-block; background: var(--fondo3); border: 1px solid var(--borde);
+          border-radius: 20px; padding: 2px 9px; margin: 2px 3px 2px 0; font-size: 11.5px; }
+  .chip.veto { border-color: #6e2b28; color: #ff9d97; }
+  .chip.hueco { border-color: #7a5a1f; color: #f0c674; }
+  .barra-nota { display: inline-block; height: 8px; width: 90px; background: var(--fondo3);
+                border-radius: 4px; overflow: hidden; vertical-align: middle; }
+  .barra-nota > i { display: block; height: 100%; }
+  .rejilla-dim { display: grid; grid-template-columns: 190px 92px 1fr; gap: 6px 12px; align-items: center; }
+  .rejilla-dim > .titulo-dim { cursor: pointer; }
+  details { margin: 6px 0; }
+  summary { cursor: pointer; color: var(--tenue); }
+  textarea { width: 100%; min-height: 74px; resize: vertical; }
+  .aviso { border-left: 3px solid var(--medio); padding: 8px 12px; background: var(--fondo3);
+           border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 13px; }
+  .pill { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--fondo3); border: 1px solid var(--borde); }
+  ul.compacta { margin: 6px 0; padding-left: 18px; }
+  ul.compacta li { margin: 3px 0; }
+  .fila-accion { display: grid; grid-template-columns: 54px 1fr auto; gap: 10px; align-items: center;
+                 padding: 7px 0; border-bottom: 1px solid var(--borde); }
+  .impacto { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 10px; margin-left: 3px; vertical-align: super; font-weight: 600; }
+  #enlaces { margin-top: 4px; }
+  @media (max-width: 760px) {
+    .contenedor { padding: 14px; }
+    th.rot { height: 96px; }
+    /* En pantalla estrecha la barra sticky con las pestañas en varias filas se comía
+       media pantalla: aquí acompaña al scroll en vez de quedarse fija. */
+    .barra { position: static; padding: 10px 14px; }
+    .pestanas button { font-size: 12px; padding: 5px 8px; }
+    header { padding: 14px 14px 10px; }
+    h1 { font-size: 18px; }
+  }
+.ficha-cancion{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.6rem .8rem;margin:.5rem 0}.rejilla-ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin:.4rem 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Excelencia musical por género</h1>
+  <div class="sub" id="resumen"></div>
+  <div class="sub" id="enlaces"></div>
+</header>
+
+<div class="barra">
+  <div class="pestanas">
+    <button data-vista="matriz" class="activo">Matriz</button>
+    <button data-vista="fichas">Fichas por género</button>
+    <button data-vista="plan">Plan de acción</button>
+    <button data-vista="dimensiones">Dimensiones</button>
+    <button data-vista="salud">Salud musical</button>
+    <button data-vista="versiones">Versiones</button>
+    <button data-vista="test">Test en vivo</button>
+    <button data-vista="metodo">Método</button>
+  </div>
+  <input type="search" id="buscador" placeholder="buscar género…" style="width:170px">
+  <select id="filtroFamilia"><option value="">todas las familias</option></select>
+  <select id="orden">
+    <option value="nota">peor nota primero</option>
+    <option value="nota-desc">mejor nota primero</option>
+    <option value="alfabetico">alfabético</option>
+    <option value="familia">por familia</option>
+  </select>
+  <button id="exportar">Exportar notas (JSON)</button>
+  <button id="importar">Importar</button>
+  <input type="file" id="ficheroImportar" accept="application/json" class="oculto">
+</div>
+
+<div class="contenedor">
+  <div id="vista-matriz"></div>
+  <div id="vista-fichas" class="oculto"></div>
+  <div id="vista-plan" class="oculto"></div>
+  <div id="vista-dimensiones" class="oculto"></div>
+  <div id="vista-salud" class="oculto"></div>
+  <div id="vista-versiones" class="oculto"></div>
+  <div id="vista-test" class="oculto"></div>
+  <div id="vista-metodo" class="oculto"></div>
+</div>
+
+<script>
+/*__DATOS__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  const { analisis, notas, anterior, patologias, fichas } = window.DATOS_EXCELENCIA;
+
+  // Hallazgos MEDIDOS del catálogo de patologías (eval:patologias), por género. Este informe
+  // mide COBERTURA (¿el motor le habla a este género?); las patologías miden COMPORTAMIENTO
+  // (¿lo que la tabla dice se cumple al sonar?). Cuando discrepan, la discrepancia es el dato.
+  const PESO_SEVERIDAD_PAT = { alta: 3, media: 2, baja: 1 };
+  function patologiasDe(genero) {
+    const lista = (patologias && patologias.porGenero && patologias.porGenero[genero]) || [];
+    return lista.slice().sort((a, b) => (PESO_SEVERIDAD_PAT[b.severidad] || 0) - (PESO_SEVERIDAD_PAT[a.severidad] || 0));
+  }
+  function bloqueDePatologias(genero) {
+    const lista = patologiasDe(genero);
+    if (!patologias) {
+      return '<p class="sub">Sin medición de comportamiento. Genera una con '
+        + '<code>node scripts/eval/pathology-detectors.js --json reportes/patologias.json</code>.</p>';
+    }
+    if (!lista.length) return '<p class="sub">Sin patologías detectadas en el último snapshot medido.</p>';
+    return `<ul class="lista-patologias">${lista.map((h) => `<li>
+      <span class="pill" style="border-color:${h.severidad === 'alta' ? '#e05252' : h.severidad === 'media' ? '#d9a441' : '#7a7a7a'}">${escapar(h.severidad)}</span>
+      <b>${escapar(h.patologia)}</b>${h.pista ? ` · <code>${escapar(h.pista)}</code>` : ''}
+      <div class="sub">${escapar(h.detalle)}</div>
+    </li>`).join('')}</ul>`;
+  }
+  // FICHA DE CANCIÓN (eval:ficha) — lo compuesto de verdad, medido contra la franja de su
+  // género. Franja = corpus real (melodía) o percentil 10-90 del resto de canciones. Fuera de
+  // franja es un AVISO para el oído, no un defecto: la sorpresa y la improvisación viven ahí.
+  function bloqueDeFicha(genero) {
+    if (!fichas) {
+      return '<p class="sub">Sin ficha de canción. Genera una con <code>npm run eval:ficha</code> '
+        + '(y refresca los snapshots con <code>node scripts/eval/auditoria-artistica.js</code> si son viejos).</p>';
+    }
+    const lista = (fichas.porGenero || {})[genero] || [];
+    if (!lista.length) return '<p class="sub">Sin canción capturada de este género en el último lote de snapshots.</p>';
+    const resumen = (fichas.generos || {})[genero] || {};
+    const f = (x, d = 2) => (x == null ? '–' : typeof x === 'number' ? x.toFixed(d).replace(/\.?0+$/, '') : String(x));
+    return `<p class="sub">${lista.length} canción(es) medida(s)${lista[0].hechos && lista[0].hechos.capturadoEn ? ` · capturada ${escapar(lista[0].hechos.capturadoEn)}` : ''}${resumen.veredictoValido ? '' : ' · <b>con menos de 3 canciones esto es una pista, no un veredicto</b>'}${resumen.referenciaDeCorpus ? ' · franja melódica del corpus del género' : ' · franja del resto de canciones'}</p>`
+      + lista.map((c) => `
+      <div class="ficha-cancion">
+        <p class="sub"><b>Hechos:</b> ${escapar(f(c.hechos.escala))} · raíz ${f(c.hechos.raiz, 0)} · ${f(c.hechos.bpm, 0)} bpm · emoción <i>${escapar(f(c.hechos.emocion))}</i>${c.hechos.receta ? ` · receta <code>${escapar(c.hechos.receta)}</code>` : ''} · ${f(c.forma.compases, 0)} compases · generadores: ${Object.entries(c.hechos.generadores || {}).map(([g, n]) => `<code>${escapar(g)}</code>×${n}`).join(' ')}</p>
+        <div class="rejilla-ficha">
+          <div><b>Melodía</b><br><span class="sub">conjunto ${f(c.melodia.conjunto)} · entropía ${f(c.melodia.entropiaIntervalos)} · motivos que vuelven ${f(c.melodia.motivosRepetidos)} · ${f(c.melodia.frases, 0)} frases, cierran en reposo ${f(c.melodia.cierresEnReposo)} · ámbito ${f(c.melodia.ambito, 0)} st</span></div>
+          <div><b>Armonía</b><br><span class="sub">${f(c.armonia.cambiosDeRaizPor8, 1)} cambios de raíz / 8 compases · ${f(c.armonia.raicesDistintas, 0)} raíces · fuera de escala ${f(c.armonia.fueraDeEscalaMelodia)} · cadencia final: ${escapar(c.armonia.cadenciaFinal || '–')}</span></div>
+          <div><b>Ritmo</b><br><span class="sub">contraste de densidad ${f(c.ritmo.contrasteDeDensidad)} · fills ${f(c.ritmo.fills, 0)} · síncopa del bajo ${f(c.ritmo.sincopaBajo)}</span></div>
+          <div><b>Forma</b><br><span class="sub">${(c.forma.fases || []).map(escapar).join(' → ')}<br>pico en ${f(c.forma.primerPicoEn)} · energía por tercios ${(c.forma.energiaPorTercio || []).map((e) => f(e, 1)).join(' / ')} · vueltas del arco ${f(c.forma.vueltasDelArco, 0)}</span></div>
+        </div>
+        ${c.avisos && c.avisos.length ? `<ul class="compacta">${c.avisos.map((a) => `<li>⚑ <b>${escapar(a.dimension)}.${escapar(a.metrica)}</b> = ${escapar(f(a.valor))} <span class="sub">(${escapar(a.lado)}${a.franja ? `, franja ${a.franja.map((x) => f(x)).join('–')} según ${escapar(a.referencia)}` : `: ${escapar(a.referencia)}`})</span></li>`).join('')}</ul>` : '<p class="sub">Dentro de todas las franjas.</p>'}
+        ${c.paraOir && c.paraOir.length ? `<div class="aviso"><b>Para oír:</b><ul class="compacta">${c.paraOir.map((t) => `<li>${escapar(t)}</li>`).join('')}</ul></div>` : ''}
+      </div>`).join('');
+  }
+  const CLAVE_ALMACEN = 'excelencia-musical-notas-v1';
+
+  // Notas del usuario: las del JSON del repo son la base; lo editado aquí vive en
+  // localStorage hasta que se exporta y se vuelca al repo.
+  let notasUsuario = {};
+  try { notasUsuario = JSON.parse(localStorage.getItem(CLAVE_ALMACEN) || '{}'); } catch (e) { notasUsuario = {}; }
+  const guardarNotas = () => localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(notasUsuario));
+  const notaDe = (genero, campo) => {
+    if (notasUsuario[genero] && notasUsuario[genero][campo] != null) return notasUsuario[genero][campo];
+    const base = (notas.generos || {})[genero];
+    return base ? (base[campo] || '') : '';
+  };
+
+  const dimensiones = analisis.dimensiones;
+  const generos = Object.values(analisis.analisisGeneros);
+  const escapar = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nivel = (n) => (n < 30 ? 0 : n < 50 ? 1 : n < 70 ? 2 : n < 85 ? 3 : 4);
+  const colorNota = (n) => ['var(--malo)', 'var(--regular)', 'var(--medio)', 'var(--bueno)', 'var(--top)'][nivel(n)];
+
+  // Δ contra la generación anterior guardada en reportes/excelencia-historico/.
+  const deltaDe = (genero, dimension) => {
+    if (!anterior || !anterior.generos || !anterior.generos[genero]) return null;
+    const previo = dimension ? (anterior.generos[genero].dimensiones || {})[dimension] : anterior.generos[genero].global;
+    if (previo == null) return null;
+    const actual = dimension ? analisis.analisisGeneros[genero].dimensiones[dimension].nota : analisis.analisisGeneros[genero].notaGlobal;
+    return actual - previo;
+  };
+  const pintarDelta = (d) => (d == null || d === 0) ? '' :
+    `<span class="delta" style="color:${d > 0 ? 'var(--bueno)' : 'var(--malo)'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</span>`;
+
+  document.getElementById('enlaces').innerHTML =
+    `<a href="${location.pathname.includes('/reportes/') ? '../index.html' : 'index.html'}">▶ abrir la app</a> · ` +
+    `<a href="${location.pathname.includes('/reportes/') ? '../dashboard.html' : 'dashboard.html'}">dashboard técnico</a>` +
+    (anterior ? ` · comparando contra la instantánea de <b>${escapar(anterior.fichero.replace('.json', ''))}</b>` : ' · sin histórico previo todavía');
+
+  document.getElementById('resumen').innerHTML =
+    `${generos.length} géneros · ${analisis.tablas.length} capas por género detectadas en <code>src/</code> · ` +
+    `extractor: ${analisis.extractor.scriptsCargados}/${analisis.extractor.scriptsTotales} scripts cargados · ` +
+    `generado ${new Date(analisis.generadoEn).toLocaleString('es-ES')} · ` +
+    `regenerar con <code>npm run report:excelencia</code>`;
+
+  // ── filtros ──────────────────────────────────────────────────────────────
+  const familias = [...new Set(generos.map((g) => g.familia))].sort();
+  const selectorFamilia = document.getElementById('filtroFamilia');
+  familias.forEach((f) => { const o = document.createElement('option'); o.value = f; o.textContent = f; selectorFamilia.appendChild(o); });
+
+  function generosFiltrados() {
+    const texto = document.getElementById('buscador').value.trim().toLowerCase();
+    const familia = selectorFamilia.value;
+    const orden = document.getElementById('orden').value;
+    let lista = generos.filter((g) => (!texto || g.genero.includes(texto)) && (!familia || g.familia === familia));
+    if (orden === 'nota') lista.sort((a, b) => a.notaGlobal - b.notaGlobal);
+    else if (orden === 'nota-desc') lista.sort((a, b) => b.notaGlobal - a.notaGlobal);
+    else if (orden === 'alfabetico') lista.sort((a, b) => a.genero.localeCompare(b.genero));
+    else lista.sort((a, b) => a.familia.localeCompare(b.familia) || b.notaGlobal - a.notaGlobal);
+    return lista;
+  }
+
+  // ── vista MATRIZ ─────────────────────────────────────────────────────────
+  function pintarMatriz() {
+    const lista = generosFiltrados();
+    let html = '<p class="sub">Cada celda = cuánto le habla esa capa del motor a ese género (0-100), medido contra el género mejor atendido de la dimensión. Pulsa una fila para abrir su ficha.</p>';
+    html += '<table class="matriz"><thead><tr><th>género</th><th>nota</th>';
+    dimensiones.forEach((d) => { html += `<th class="rot" title="${escapar(d.descripcion)}"><div>${escapar(d.titulo)}</div></th>`; });
+    html += '</tr></thead><tbody>';
+    lista.forEach((g) => {
+      html += `<tr data-genero="${g.genero}"><td class="genero-celda">${g.genero}${g.virtual ? ' <span class="pill">virtual</span>' : ''}<div class="familia">${g.familia}</div></td>`;
+      html += `<td class="nota celda-${nivel(g.notaGlobal)}"><b>${g.notaGlobal}</b>${pintarDelta(deltaDe(g.genero, null))}</td>`;
+      dimensiones.forEach((d) => {
+        const dato = g.dimensiones[d.id];
+        if (dato.exenta) {
+          html += `<td class="nota exenta" title="${g.genero} · ${escapar(d.titulo)}: NO APLICA — ${escapar(dato.motivoExencion)}">n/a</td>`;
+        } else {
+          html += `<td class="nota celda-${nivel(dato.nota)}" title="${g.genero} · ${escapar(d.titulo)}: presente en ${dato.presentes.length} de ${dato.totalDimension} capas (techo ${dato.techo})">${dato.nota}${pintarDelta(deltaDe(g.genero, d.id))}</td>`;
+        }
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    document.getElementById('vista-matriz').innerHTML = html;
+    document.querySelectorAll('#vista-matriz tr[data-genero]').forEach((fila) => {
+      fila.addEventListener('click', () => { cambiarVista('fichas'); setTimeout(() => {
+        const destino = document.getElementById('ficha-' + fila.dataset.genero);
+        if (destino) { destino.open = true; destino.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }, 30); });
+    });
+  }
+
+  // ── vista FICHAS ─────────────────────────────────────────────────────────
+  // Perezoso a propósito: pintar las 63 fichas enteras genera megas de HTML y
+  // congela el renderer. Aquí solo va la cabecera; el cuerpo se construye al abrir.
+  function pintarFichas() {
+    const lista = generosFiltrados();
+    const contenedor = document.getElementById('vista-fichas');
+    contenedor.innerHTML = lista.map((g) => {
+      const huecosTotales = dimensiones.reduce((n, d) => n + g.dimensiones[d.id].huecos.length, 0);
+      return `<details class="tarjeta" id="ficha-${g.genero}" data-genero="${g.genero}">
+        <summary>
+          <span class="cabecera-genero">
+            <span class="nota-grande" style="color:${colorNota(g.notaGlobal)}">${g.notaGlobal}</span>
+            <b style="font-size:17px">${g.genero}</b>
+            <span class="pill">${g.familia}</span>
+            ${g.virtual ? '<span class="pill">género virtual</span>' : ''}
+            <span class="sub">${huecosTotales} huecos accionables</span>
+            ${(() => {
+              // Aviso de COMPORTAMIENTO en el encabezado: una nota alta con patologías altas
+              // medidas es justo la contradicción que este informe no podía ver solo.
+              const altas = patologiasDe(g.genero).filter((h) => h.severidad === 'alta').length;
+              return altas ? `<span class="pill" style="border-color:#e05252">${altas} patología${altas > 1 ? 's' : ''} medida${altas > 1 ? 's' : ''}</span>` : '';
+            })()}
+          </span>
+        </summary>
+        <div class="cuerpo-ficha"><span class="sub">cargando…</span></div>
+      </details>`;
+    }).join('');
+
+    contenedor.querySelectorAll('details[data-genero]').forEach((ficha) => {
+      ficha.addEventListener('toggle', () => {
+        if (!ficha.open || ficha.dataset.pintada) return;
+        ficha.dataset.pintada = '1';
+        const g = analisis.analisisGeneros[ficha.dataset.genero];
+        ficha.querySelector('.cuerpo-ficha').innerHTML = cuerpoDeFicha(g);
+        ficha.querySelectorAll('textarea[data-genero]').forEach((campo) => {
+          campo.addEventListener('input', () => {
+            const clave = campo.dataset.genero;
+            notasUsuario[clave] = notasUsuario[clave] || {};
+            notasUsuario[clave][campo.dataset.campo] = campo.value;
+            guardarNotas();
+          });
+        });
+      });
+    });
+  }
+
+  function cuerpoDeFicha(g) {
+    const curada = (notas.generos || {})[g.genero] || {};
+    const dimsOrdenadas = dimensiones.slice().sort((a, b) => {
+      const ea = g.dimensiones[a.id].exenta ? 1 : 0;
+      const eb = g.dimensiones[b.id].exenta ? 1 : 0;
+      return (ea - eb) || (g.dimensiones[a.id].nota - g.dimensiones[b.id].nota);
+    });
+    const huecosTotales = dimensiones.reduce((n, d) => n + g.dimensiones[d.id].huecos.length, 0);
+    return `
+      ${curada.veredicto ? `<div class="aviso"><b>Lectura musical:</b> ${escapar(curada.veredicto)}</div>` : ''}
+      ${g.contrato && g.contrato.identity ? `<p class="sub"><b>Contrato de identidad:</b> ${escapar(g.contrato.identity)}</p>` : ''}
+
+      <h3>Comportamiento medido <span class="sub">(eval:patologias — lo que pasa al sonar, no lo que declaran las tablas)</span></h3>
+      ${bloqueDePatologias(g.genero)}
+
+      <h3>Ficha de la canción compuesta <span class="sub">(eval:ficha — lo escrito, contra la franja de su género; fuera de franja = óyelo, no está roto)</span></h3>
+      ${bloqueDeFicha(g.genero)}
+
+      <h3>Dimensiones</h3>
+      <div class="rejilla-dim">
+        ${dimsOrdenadas.map((d) => {
+          const dato = g.dimensiones[d.id];
+          if (dato.exenta) {
+            return `<div class="titulo-dim">${escapar(d.titulo)} <span class="sub">·${d.peso}</span></div>
+            <div><span class="pill">no aplica</span></div>
+            <div class="sub">${escapar(dato.motivoExencion)}</div>`;
+          }
+          return `<div class="titulo-dim" title="${escapar(d.descripcion)}">${escapar(d.titulo)} <span class="sub">·${d.peso}</span></div>
+          <div><span class="barra-nota"><i style="width:${dato.nota}%;background:${colorNota(dato.nota)}"></i></span></div>
+          <div class="sub">${dato.nota}${pintarDelta(deltaDe(g.genero, d.id))} — presente en ${dato.presentes.length}/${dato.totalDimension} capas${dato.huecos.length ? ` · <b style="color:var(--medio)">${dato.huecos.length} huecos</b>` : ''}${dato.confianzaBaja ? ' · <span class="pill" title="pocas capas en esta dimensión: la nota es casi binaria">poca resolución</span>' : ''}</div>`;
+        }).join('')}
+      </div>
+
+      ${huecosTotales ? `<h3>Lo que le falta (lo tiene su familia y él no)</h3>
+      ${dimsOrdenadas.filter((d) => g.dimensiones[d.id].huecos.length).map((d) => `
+        <details><summary>${escapar(d.titulo)} — ${g.dimensiones[d.id].huecos.length}</summary>
+        <ul class="compacta">${g.dimensiones[d.id].huecos.map((h) => `
+          <li><code>${escapar(h.tabla)}</code> <span class="sub">(${h.hermanosConLaTabla}/${h.hermanos} hermanos de familia la tienen)</span><br>
+          <span class="ruta sub">${h.ubicaciones.map(escapar).join(' · ')}</span></li>`).join('')}</ul></details>`).join('')}` : ''}
+
+      ${g.vetos.length ? `<h3>Vetos activos</h3><div>${g.vetos.map((v) => `<span class="chip veto" title="${escapar(v.ubicaciones.join(' · '))}">${escapar(v.tabla)}</span>`).join('')}</div>` : ''}
+
+      <details><summary>Capas que sí le hablan (${dimensiones.reduce((n, d) => n + g.dimensiones[d.id].presentes.length, 0)})</summary>
+        ${dimensiones.map((d) => g.dimensiones[d.id].presentes.length
+          ? `<p><b class="sub">${escapar(d.titulo)}:</b> ${g.dimensiones[d.id].presentes.map((t) => `<span class="chip">${escapar(t)}</span>`).join('')}</p>` : '').join('')}
+      </details>
+
+      ${(() => {
+        const patologias = patologiasDe(g.genero);
+        const afinacion = afinacionDe(g.genero);
+        if (!patologias.length && !afinacion) return '';
+        return `<h3>Salud musical medida <span class="sub">(de componer de verdad, no de leer tablas)</span></h3>
+          ${afinacion ? `<p class="sub">escala medida: <code>${escapar(afinacion.escala)}</code></p>` : ''}
+          ${patologias.length ? `<ul class="compacta">${patologias.map((h) => `<li><b style="color:${COLOR_SEVERIDAD[h.severidad]}">${h.severidad}</b> · ${escapar(h.patologia)}: ${escapar(h.detalle)}</li>`).join('')}</ul>` : '<p class="sub">Sin patologías detectadas en los snapshots disponibles.</p>'}`;
+      })()}
+      ${curada.falta && curada.falta.length ? `<h3>Falta (curado)</h3><ul class="compacta">${curada.falta.map((f) => `<li>${escapar(f)}</li>`).join('')}</ul>` : ''}
+      ${curada.optimizar && curada.optimizar.length ? `<h3>Optimizable (curado)</h3><ul class="compacta">${curada.optimizar.map((f) => `<li>${escapar(f)}</li>`).join('')}</ul>` : ''}
+
+      <h3>Mis notas <span class="sub">(se guardan en este navegador; usa «Exportar» para volcarlas al repo)</span></h3>
+      <textarea data-genero="${g.genero}" data-campo="notaLibre" placeholder="qué he oído, qué quiero cambiar, qué probé…">${escapar(notaDe(g.genero, 'notaLibre'))}</textarea>`;
+  }
+
+  // ── vista PLAN ───────────────────────────────────────────────────────────
+  // Impacto = peso de la dimensión × déficit del género × cuánta familia ya lo tiene.
+  function pintarPlan() {
+    const acciones = [];
+    generosFiltrados().forEach((g) => {
+      if (g.virtual) return;
+      dimensiones.forEach((d) => {
+        const dato = g.dimensiones[d.id];
+        dato.huecos.forEach((h) => {
+          acciones.push({
+            genero: g.genero, familia: g.familia, dimension: d.titulo, tabla: h.tabla,
+            ubicaciones: h.ubicaciones,
+            impacto: Math.round(d.peso * (100 - dato.nota) / 10 * h.proporcionFamilia),
+          });
+        });
+      });
+    });
+    acciones.sort((a, b) => b.impacto - a.impacto);
+    const porTabla = {};
+    acciones.forEach((a) => { (porTabla[a.tabla] = porTabla[a.tabla] || []).push(a.genero); });
+    const agrupadas = Object.entries(porTabla).sort((a, b) => b[1].length - a[1].length);
+
+    document.getElementById('vista-plan').innerHTML = `
+      <div class="aviso">Cada línea es una edición concreta: añadir el género a una tabla que su familia ya usa. No sustituye al oído — es la lista de lo que el motor <b>ni siquiera intenta</b> para ese género.</div>
+      <h2>Por impacto (${acciones.length} acciones)</h2>
+      ${acciones.slice(0, 120).map((a) => `
+        <div class="fila-accion">
+          <span class="impacto" style="color:${a.impacto > 20 ? 'var(--malo)' : a.impacto > 10 ? 'var(--medio)' : 'var(--tenue)'}">${a.impacto}</span>
+          <span>añadir <b>${a.genero}</b> a <code>${escapar(a.tabla)}</code> <span class="sub">· ${escapar(a.dimension)}</span><br>
+            <span class="ruta sub">${a.ubicaciones.map(escapar).join(' · ')}</span></span>
+        </div>`).join('')}
+      ${acciones.length > 120 ? `<p class="sub">…y ${acciones.length - 120} más (filtra por familia para verlas).</p>` : ''}
+      <h2>Agrupadas por tabla (una sola edición cubre varios géneros)</h2>
+      ${agrupadas.slice(0, 40).map(([tabla, gens]) => `
+        <div class="fila-accion"><span class="impacto">${gens.length}</span>
+        <span><code>${escapar(tabla)}</code> le falta a: ${gens.map((x) => `<span class="chip">${x}</span>`).join('')}</span><span></span></div>`).join('')}`;
+  }
+
+  // ── vista DIMENSIONES ────────────────────────────────────────────────────
+  function pintarDimensiones() {
+    document.getElementById('vista-dimensiones').innerHTML = dimensiones.map((d) => {
+      const ranking = generos.slice().sort((a, b) => a.dimensiones[d.id].nota - b.dimensiones[d.id].nota);
+      const capas = analisis.tablas.filter((t) => t.dimension === d.id).sort((a, b) => b.cobertura - a.cobertura);
+      const media = Math.round(generos.reduce((s, g) => s + g.dimensiones[d.id].nota, 0) / generos.length);
+      return `<div class="tarjeta">
+        <div class="cabecera-genero"><span class="nota-grande" style="color:${colorNota(media)}">${media}</span>
+          <b style="font-size:16px">${escapar(d.titulo)}</b><span class="pill">peso ${d.peso}</span>
+          <span class="sub">${capas.length} capas · techo ${analisis.techoPorDimension[d.id]}</span></div>
+        <p class="sub">${escapar(d.descripcion)}</p>
+        <p><b class="sub">Peor atendidos:</b> ${ranking.slice(0, 10).map((g) => `<span class="chip" style="border-color:${colorNota(g.dimensiones[d.id].nota)}">${g.genero} ${g.dimensiones[d.id].nota}</span>`).join('')}</p>
+        <details><summary>Capas que componen esta dimensión</summary><ul class="compacta">
+          ${capas.map((t) => `<li><code>${escapar(t.nombre)}</code> <span class="sub">— ${t.cobertura} géneros · <span class="ruta">${t.ubicaciones.map(escapar).join(' · ')}</span></span></li>`).join('')}
+        </ul></details></div>`;
+    }).join('');
+  }
+
+  // ── vista VERSIONES ──────────────────────────────────────────────────────
+  function pintarVersiones() {
+    const v = analisis.versiones;
+    const chips = (lista) => (lista || []).map((x) => `<span class="chip">${escapar(x)}</span>`).join('') || '<span class="sub">—</span>';
+    const noExpuestos = analisis.generos.filter((g) => !(v.simple.expuestos || []).includes(g));
+    document.getElementById('vista-versiones').innerHTML = `
+      <div class="tarjeta"><h2 style="margin-top:0">Escritorio</h2><p class="sub">${escapar(v.escritorio.descripcion)}</p>
+        <p>Los ${analisis.generos.length} géneros, motor completo en tiempo real. Es la referencia contra la que se miden las otras dos.</p></div>
+
+      <div class="tarjeta"><h2 style="margin-top:0">Simple (Ravero)</h2><p class="sub">${escapar(v.simple.descripcion)} <span class="ruta">${escapar(v.simple.fuente)}</span></p>
+        <p><b>Expone ${(v.simple.expuestos || []).length} de ${analisis.generos.length}:</b> ${chips(v.simple.expuestos)}</p>
+        <details><summary>Los ${noExpuestos.length} que NO aparecen en modo simple</summary><p>${chips(noExpuestos)}</p></details>
+        <div class="aviso">Ojo con la mezcla: el catálogo simple incluye géneros de nota baja (celta, flamenco, balcánica, sueño, órbita). Son justo los que un oyente no-productor va a oír primero.</div></div>
+
+      <div class="tarjeta"><h2 style="margin-top:0">Radio / móvil (render-ahead)</h2><p class="sub">${escapar(v.radio.descripcion)} <span class="ruta">${escapar(v.radio.fuente)}</span></p>
+        <p><b>Géneros medidos como caros (arrancan recortados):</b> ${chips(v.radio.pesados)}</p></div>
+
+      <div class="tarjeta"><h2 style="margin-top:0">Móvil honesto</h2><p class="sub">${escapar(v.honesto.descripcion)} <span class="ruta">${escapar(v.honesto.fuente)}</span></p>
+        <p><b>Fuera de la rotación automática:</b> ${chips(v.honesto.fuera)}</p></div>`;
+  }
+
+  // ── vista SALUD MUSICAL ──────────────────────────────────────────────────
+  // La cobertura (todo lo anterior) dice cuánto MOTOR tiene un género. Esto dice si
+  // lo que toca está AFINADO y ENCAJA — que es otra pregunta y se mide componiendo
+  // de verdad, no leyendo tablas.
+  const salud = analisis.saludMusical || {};
+
+  function patologiasDe(genero) {
+    const informe = salud.patologias && salud.patologias.datos;
+    if (!informe || !Array.isArray(informe.snapshots)) return [];
+    return informe.snapshots
+      .filter((s) => s.genero === genero)
+      .flatMap((s) => (s.hallazgos || []).map((h) => ({ ...h, archivo: s.archivo })));
+  }
+
+  function afinacionDe(genero) {
+    const informe = salud.afinacion && salud.afinacion.datos;
+    if (!informe || !Array.isArray(informe.results)) return null;
+    return informe.results.find((r) => r.genre === genero) || null;
+  }
+
+  const COLOR_SEVERIDAD = { alta: 'var(--malo)', media: 'var(--medio)', baja: 'var(--tenue)' };
+
+  function pintarSalud() {
+    const contenedor = document.getElementById('vista-salud');
+    const hayPatologias = salud.patologias && salud.patologias.datos;
+    const hayAfinacion = salud.afinacion && salud.afinacion.datos;
+
+    const generosConDatos = generos
+      .map((g) => ({ g, patologias: patologiasDe(g.genero), afinacion: afinacionDe(g.genero) }))
+      .filter((x) => x.patologias.length || x.afinacion);
+    const orden = { alta: 0, media: 1, baja: 2 };
+    generosConDatos.sort((a, b) => {
+      const peorA = Math.min(...a.patologias.map((h) => orden[h.severidad] ?? 3), 3);
+      const peorB = Math.min(...b.patologias.map((h) => orden[h.severidad] ?? 3), 3);
+      return peorA - peorB || b.patologias.length - a.patologias.length;
+    });
+
+    contenedor.innerHTML = `
+      <div class="aviso">Esta pestaña NO se calcula leyendo código: viene de componer de verdad y mirar las notas.
+      Se alimenta de dos evals que escriben JSON —
+      <code>npm run eval:patologias -- --json reportes/patologias.json</code> (headless, barato) y
+      <code>npm run eval:tuning</code> (levanta Chrome y compone: no lo lances mientras escuchas).
+      El informe los lee si están; si no, lo dice.</div>
+
+      <p class="sub">
+        Patologías: ${hayPatologias ? `<b>${salud.patologias.datos.snapshots.length}</b> canciones analizadas · medido ${new Date(salud.patologias.medidoEn).toLocaleString('es-ES')}` : '<b style="color:var(--medio)">sin datos</b>'} ·
+        Afinación: ${hayAfinacion ? `<b>${salud.afinacion.datos.results.length}</b> géneros · medido ${new Date(salud.afinacion.medidoEn).toLocaleString('es-ES')}` : '<b style="color:var(--medio)">sin datos</b>'}
+      </p>
+
+      ${generosConDatos.length ? generosConDatos.map(({ g, patologias, afinacion }) => `
+        <div class="tarjeta">
+          <div class="cabecera-genero">
+            <span class="nota-grande" style="color:${colorNota(g.notaGlobal)}">${g.notaGlobal}</span>
+            <b style="font-size:16px">${g.genero}</b><span class="pill">${g.familia}</span>
+            <span class="sub">cobertura de motor ${g.notaGlobal}/100 · ${patologias.length} patología(s) detectada(s)</span>
+          </div>
+          ${afinacion ? (() => {
+            const pistas = Object.entries(afinacion.porPista || {});
+            const totalNotas = pistas.reduce((n, [, p]) => n + (p.notas || 0), 0);
+            const totalChoques = pistas.reduce((n, [, p]) => n + (p.choques || 0), 0);
+            const totalFuera = pistas.reduce((n, [, p]) => n + (p.fueraEscala || 0), 0);
+            const pctChoques = totalNotas ? (100 * totalChoques / totalNotas) : 0;
+            const pctFuera = totalNotas ? (100 * totalFuera / totalNotas) : 0;
+            const veredicto = pctChoques > 8 ? 'DESAFINADO' : pctChoques > 3.5 ? 'ROZA' : 'ok';
+            return `<p class="sub">Afinación (escala ${escapar(afinacion.escala)}): <b style="color:${veredicto === 'ok' ? 'var(--bueno)' : veredicto === 'ROZA' ? 'var(--medio)' : 'var(--malo)'}">${veredicto}</b>
+              — ${pctChoques.toFixed(1)}% de notas a semitono del acorde · ${pctFuera.toFixed(1)}% fuera de escala · ${totalNotas} notas medidas</p>`;
+          })() : '<p class="sub">Sin medida de afinación para este género.</p>'}
+          ${patologias.map((h) => `
+            <div class="fila-accion">
+              <span class="impacto" style="color:${COLOR_SEVERIDAD[h.severidad]};font-size:11px">${h.severidad}</span>
+              <span><b>${escapar(h.patologia)}</b>${h.pista ? ` <span class="chip">${escapar(h.pista)}</span>` : ''}<br>
+                <span class="sub">${escapar(h.detalle)}</span></span><span></span>
+            </div>`).join('')}
+        </div>`).join('')
+        : '<div class="tarjeta"><p>Todavía no hay medidas. Genera los JSON con los comandos de arriba y vuelve a correr <code>npm run report:excelencia</code>.</p></div>'}`;
+  }
+
+  // ── vista TEST EN VIVO ───────────────────────────────────────────────────
+  // El informe se calcula leyendo src/. Pero lo que SUENA es el motor cargado
+  // (app.js incluido), y ahí una asignación tardía puede pisar lo de src/ sin
+  // que nadie se entere — pasó con AUTO_COMPOSER_HARMONY_PROFILES durante dos
+  // meses. Esto carga la app en un iframe del MISMO ORIGEN y compara tabla por
+  // tabla lo que dice el código con lo que existe en memoria.
+  function rutaAppPorDefecto() {
+    // En el deploy el informe está junto a index.html; en local vive en reportes/.
+    return location.pathname.includes('/reportes/') ? '../index.html' : 'index.html';
+  }
+
+  function huellaDeValor(valor) {
+    let texto;
+    try { texto = JSON.stringify(valor); } catch (e) { return null; }
+    if (texto === undefined) return null;
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < texto.length; i++) {
+      hash ^= texto.charCodeAt(i);
+      hash = Math.imul(hash, 0x01000193) >>> 0;
+    }
+    return hash.toString(36);
+  }
+
+  function pintarTest() {
+    const contenedor = document.getElementById('vista-test');
+    if (contenedor.dataset.montado) return;
+    contenedor.dataset.montado = '1';
+    contenedor.innerHTML = `
+      <div class="tarjeta">
+        <h2 style="margin-top:0">Contraste con el motor real</h2>
+        <p class="sub">Carga la app en un iframe del mismo origen y compara, capa por capa, lo que dice
+        <code>src/</code> con lo que de verdad queda en memoria tras cargar TODO (incluido <code>app.js</code>,
+        que es el último script y puede pisar). Es el test que habría cazado la colisión de
+        <code>AUTO_COMPOSER_HARMONY_PROFILES</code>.</p>
+        <div class="aviso">Carga el motor completo (~1050 scripts): tarda unos segundos y consume CPU.
+        <b>No reproduce audio</b> — solo lee configuración. Evítalo mientras estés escuchando.</div>
+        <p><input id="rutaApp" type="text" value="${rutaAppPorDefecto()}" style="width:280px;background:var(--fondo3);color:var(--texto);border:1px solid var(--borde);border-radius:6px;padding:6px 9px">
+        <button id="lanzarTest">Cargar motor y contrastar</button>
+        <span id="estadoTest" class="sub"></span></p>
+        <div id="resultadoTest"></div>
+      </div>`;
+
+    document.getElementById('lanzarTest').addEventListener('click', () => {
+      const estado = document.getElementById('estadoTest');
+      const salida = document.getElementById('resultadoTest');
+      const ruta = document.getElementById('rutaApp').value.trim();
+      estado.textContent = ' cargando el motor…';
+      salida.innerHTML = '';
+
+      const marco = document.createElement('iframe');
+      marco.src = ruta;
+      marco.style.cssText = 'width:1px;height:1px;opacity:0;position:absolute;left:-9999px';
+      document.body.appendChild(marco);
+
+      const inicio = Date.now();
+      const esperar = setInterval(() => {
+        let motor = null;
+        try { motor = marco.contentWindow; } catch (e) { motor = null; }
+        const listo = motor && motor.AUTO_COMPOSER_ALL_GENRES && motor.AUTO_COMPOSER_HARMONY_PROFILES;
+        if (!listo) {
+          if (Date.now() - inicio > 90000) {
+            clearInterval(esperar);
+            estado.textContent = ' no cargó (¿ruta incorrecta o distinto origen?)';
+            marco.remove();
+          }
+          return;
+        }
+        clearInterval(esperar);
+        estado.textContent = ` motor cargado en ${((Date.now() - inicio) / 1000).toFixed(1)}s`;
+        try { salida.innerHTML = contrastarConMotor(motor); }
+        catch (e) { salida.innerHTML = `<div class="aviso">Error contrastando: ${escapar(e.message)}</div>`; }
+        marco.remove();
+      }, 400);
+    });
+  }
+
+  function contrastarConMotor(motor) {
+    const ausentes = [];       // la tabla ni existe en memoria
+    const divergencias = [];   // existe pero su contenido por género NO coincide
+    const soloRuntime = [];    // el motor le habla a géneros que src/ no declara
+
+    analisis.tablas.forEach((tabla) => {
+      const enMotor = motor[tabla.nombre];
+      if (!enMotor || typeof enMotor !== 'object') {
+        // Normal en tablas locales a un IIFE: no se exportan. Solo se listan.
+        ausentes.push(tabla.nombre);
+        return;
+      }
+      // OJO: `instanceof Set` es FALSO entre realms (el Set del iframe no es el
+      // nuestro). Hay que reconocerlo por forma, o todo Set sale como "falta".
+      const esSet = typeof enMotor.has === 'function' && typeof enMotor.forEach === 'function' && typeof enMotor.size === 'number';
+      // En un Array los géneros son los VALORES; Object.keys daría "0","1","2"…
+      const esArray = Array.isArray(enMotor);
+      const clavesMotor = esSet ? Array.from(enMotor) : (esArray ? enMotor : Object.keys(enMotor));
+      const conjuntoMotor = new Set(clavesMotor.map((k) => String(k).toLowerCase()));
+      const extra = clavesMotor.map((k) => String(k).toLowerCase())
+        .filter((g) => analisis.generos.includes(g) && !tabla.generos.includes(g));
+      if (extra.length) soloRuntime.push({ tabla: tabla.nombre, generos: extra, ubicaciones: tabla.ubicaciones });
+
+      tabla.generos.forEach((genero) => {
+        if (!conjuntoMotor.has(genero)) {
+          divergencias.push({ tabla: tabla.nombre, genero, tipo: 'falta en runtime', ubicaciones: tabla.ubicaciones });
+          return;
+        }
+        const variantes = (tabla.variantes || []).filter((v) => v.huellas && v.huellas[genero]);
+        if (!variantes.length || esSet || Array.isArray(enMotor)) return;
+        const huellaMotor = huellaDeValor(enMotor[genero]);
+        if (!huellaMotor) return;
+        // Coincide con alguna declaración de src/ → no hay pisado que explicar.
+        if (variantes.some((v) => v.huellas[genero] === huellaMotor)) return;
+        divergencias.push({
+          tabla: tabla.nombre, genero,
+          tipo: variantes.length > 1 ? 'no coincide con NINGUNA de sus declaraciones' : 'contenido distinto al de src/',
+          ubicaciones: variantes.map((v) => v.ubicacion),
+        });
+      });
+    });
+
+    const porTabla = {};
+    divergencias.forEach((d) => { (porTabla[d.tabla] = porTabla[d.tabla] || []).push(d); });
+    const listaDivergencias = Object.entries(porTabla).sort((a, b) => b[1].length - a[1].length);
+
+    let validador = '';
+    if (typeof motor.auditGenreQuality === 'function') {
+      try {
+        const informe = motor.auditGenreQuality();
+        validador = `<h3>auditGenreQuality() del motor</h3><pre class="ruta" style="white-space:pre-wrap;max-height:320px;overflow:auto">${escapar(JSON.stringify(informe, null, 1).slice(0, 6000))}</pre>`;
+      } catch (e) { validador = `<p class="sub">auditGenreQuality() falló: ${escapar(e.message)}</p>`; }
+    }
+
+    return `
+      <h3>${listaDivergencias.length ? '⚠️ ' : '✅ '}Divergencias código ↔ runtime (${divergencias.length})</h3>
+      ${listaDivergencias.length ? listaDivergencias.map(([tabla, casos]) => `
+        <div class="fila-accion"><span class="impacto" style="color:var(--malo)">${casos.length}</span>
+        <span><code>${escapar(tabla)}</code> — ${casos.slice(0, 12).map((c) => `<span class="chip hueco">${c.genero}: ${c.tipo}</span>`).join('')}
+        ${casos.length > 12 ? `<span class="sub">y ${casos.length - 12} más</span>` : ''}<br>
+        <span class="ruta sub">${casos[0].ubicaciones.map(escapar).join(' · ')}</span></span><span></span></div>`).join('')
+        : '<p class="sub">Ninguna: lo que hay en <code>src/</code> es lo que queda en memoria. Sin pisados tardíos.</p>'}
+
+      ${soloRuntime.length ? `<h3>Géneros que solo existen en runtime (${soloRuntime.length} tablas)</h3>
+        <p class="sub">La tabla atiende en memoria a géneros que el escaneo estático no vio: casi siempre significa que alguien la amplía después (app.js o un módulo que la muta).</p>
+        ${soloRuntime.slice(0, 25).map((s) => `<div class="fila-accion"><span class="impacto">${s.generos.length}</span>
+          <span><code>${escapar(s.tabla)}</code> ${s.generos.map((g) => `<span class="chip">${escapar(g)}</span>`).join('')}</span><span></span></div>`).join('')}` : ''}
+
+      <details><summary>Tablas no visibles desde memoria (${ausentes.length}) — locales a su IIFE, normal</summary>
+        <p>${ausentes.map((t) => `<span class="chip">${escapar(t)}</span>`).join('')}</p></details>
+      ${validador}`;
+  }
+
+  // ── vista MÉTODO ─────────────────────────────────────────────────────────
+  function pintarMetodo() {
+    const sinClasificar = analisis.tablasSinClasificar;
+    document.getElementById('vista-metodo').innerHTML = `
+      <div class="tarjeta">
+        <h2 style="margin-top:0">Cómo se calcula esto</h2>
+        <ol class="compacta">
+          <li>Se escanea <code>src/</code> y se extrae toda tabla y lista cuyas claves sean géneros (≥3). Son las <b>capas por género</b> del motor: si un género no está, esa capa le da el trato genérico.</li>
+          <li>Cada capa se clasifica en una dimensión musical (reglas en <code>scripts/report/excelencia-musical.js</code>, editables).</li>
+          <li>Nota = cobertura del género en esa dimensión ÷ techo real (percentil 90 de todos los géneros) × 100.</li>
+          <li>Hueco accionable = capa que le falta y que tiene ≥60% de su familia.</li>
+          <li>Se cuentan también las ramas de código con idioma por género (<code>if (genre === …)</code>,
+              regex de pertenencia): media identidad no vive en tablas sino en generadores —el one-drop del
+              reggae, la ornamentación celta o del maqam, los diez idiomas de bajo—, y medir solo tablas
+              daba lecturas falsas.</li>
+          <li>Las dimensiones marcadas <b>n/a</b> NO puntúan: son decisiones tomadas (bordón sin armonía
+              occidental, atmósfera sin percusión, géneros con espacio propio sin reverb). Presentarlas como
+              hueco era el error más dañino de la métrica: invitaba a "arreglar" lo que ya estaba decidido.</li>
+        </ol>
+        <div class="aviso"><b>Lo que esto NO mide:</b> si suena bien. Un género puede estar en todas las tablas y sonar mal, o tener pocas capas pero estar bien afinado a mano. La nota mide <i>cuánto motor específico tiene detrás</i>, que es condición necesaria, no suficiente. El juicio de oído va en las notas curadas y en tus notas.</div>
+        <p class="sub">Extractor: ${analisis.extractor.scriptsCargados}/${analisis.extractor.scriptsTotales} scripts ejecutados en sandbox; ${analisis.extractor.scriptsFallidos} no cargaron (necesitan DOM/audio real) y sus tablas solo se ven si son literales.</p>
+        <details><summary>Scripts que no cargaron</summary><ul class="compacta">${(analisis.extractor.detalleFallidos || []).map((f) => `<li class="ruta">${escapar(f)}</li>`).join('')}</ul></details>
+        <details><summary>Tablas detectadas pero SIN clasificar (${sinClasificar.length}) — candidatas a revisar</summary><ul class="compacta">
+          ${sinClasificar.map((t) => `<li><code>${escapar(t.nombre)}</code> <span class="sub">${t.cobertura} géneros · <span class="ruta">${t.ubicaciones.map(escapar).join(' · ')}</span></span></li>`).join('')}</ul></details>
+      </div>`;
+  }
+
+  // ── navegación ───────────────────────────────────────────────────────────
+  const pintores = { matriz: pintarMatriz, fichas: pintarFichas, plan: pintarPlan, dimensiones: pintarDimensiones, salud: pintarSalud, versiones: pintarVersiones, test: pintarTest, metodo: pintarMetodo };
+  let vistaActual = 'matriz';
+  function cambiarVista(vista) {
+    vistaActual = vista;
+    document.querySelectorAll('.pestanas button').forEach((b) => b.classList.toggle('activo', b.dataset.vista === vista));
+    Object.keys(pintores).forEach((v) => document.getElementById('vista-' + v).classList.toggle('oculto', v !== vista));
+    pintores[vista]();
+  }
+  document.querySelectorAll('.pestanas button').forEach((b) => b.addEventListener('click', () => cambiarVista(b.dataset.vista)));
+  ['buscador', 'filtroFamilia', 'orden'].forEach((id) => document.getElementById(id).addEventListener('input', () => pintores[vistaActual]()));
+
+  document.getElementById('exportar').addEventListener('click', () => {
+    const fusionadas = JSON.parse(JSON.stringify(notas));
+    fusionadas.generos = fusionadas.generos || {};
+    Object.entries(notasUsuario).forEach(([g, campos]) => { fusionadas.generos[g] = Object.assign({}, fusionadas.generos[g], campos); });
+    const blob = new Blob([JSON.stringify(fusionadas, null, 2)], { type: 'application/json' });
+    const enlace = document.createElement('a');
+    enlace.href = URL.createObjectURL(blob);
+    enlace.download = 'excelencia-musical.notas.json';
+    enlace.click();
+  });
+  document.getElementById('importar').addEventListener('click', () => document.getElementById('ficheroImportar').click());
+  document.getElementById('ficheroImportar').addEventListener('change', (evento) => {
+    const fichero = evento.target.files[0];
+    if (!fichero) return;
+    const lector = new FileReader();
+    lector.onload = () => {
+      try {
+        const datos = JSON.parse(lector.result);
+        Object.entries(datos.generos || {}).forEach(([g, campos]) => { notasUsuario[g] = Object.assign({}, notasUsuario[g], campos); });
+        guardarNotas();
+        pintores[vistaActual]();
+      } catch (e) { alert('JSON no válido'); }
+    };
+    lector.readAsText(fichero);
+  });
+
+  cambiarVista('matriz');
+})();
+</script>
+</body>
+</html>

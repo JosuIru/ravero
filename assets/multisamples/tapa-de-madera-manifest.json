@@ -1,0 +1,23 @@
+{
+ "name": "Tapa de madera (slap del cajón, VCSL Slit Drum CC0)",
+ "rootMidi": 36,
+ "license": "CC0 1.0 — Versilian Community Sample Library (Slit Drum / Log Drum)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta/txalaparta_36.wav",
+   "midi": 24,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  },
+  {
+   "file": "assets/multisamples/ready-lite/txalaparta/txalaparta_43.wav",
+   "midi": 41,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 127,
+   "earOk": true
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "tubular-bells",
+  "license": "CC0 1.0 — FreePats Tubular Bells (material de VCSL / Versilian)",
+  "source": "FreePats Tubular Bells (small) 2024-11-30, a partir de VCSL — freepats.zenvoid.org/ChromaticPercussion/tubular-bells.html; 10/10 ficheros idénticos (correlación 1,0) a samples/small/*.flac del pack TubularBells-small-SFZ+FLAC-20241130 (F#4 → Fs4.wav)",
+  "rootMidi": 60,
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/C4.wav",
+      "midi": 60,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/D4.wav",
+      "midi": 62,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/E4.wav",
+      "midi": 64,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/Fs4.wav",
+      "midi": 66,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/Gs4.wav",
+      "midi": 68,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/As4.wav",
+      "midi": 70,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/C5.wav",
+      "midi": 72,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/D5.wav",
+      "midi": 74,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    },
+    {
+      "file": "assets/multisamples/ready-lite/tubular-bells/E5.wav",
+      "midi": 76,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 127,
+      "earOk": true
+    }
+  ]
+}

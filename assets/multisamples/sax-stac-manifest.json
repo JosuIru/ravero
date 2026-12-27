@@ -1,0 +1,292 @@
+{
+ "name": "Saxofón staccato (VCSL tenor, CC0 — 2 capas, 2 tomas)",
+ "rootMidi": 66,
+ "velocityLayers": true,
+ "license": "CC0 1.0 — VCSL (Versilian Community Sample Library), Tenor Saxophone staccato",
+ "source": "scripts/build/build-banco-por-nombre.py assets/multisamples/raw/vcsl-sax/Aerophones/Reed Aerophones/Tenor Saxophone/Staccato",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_44_v1.flac",
+   "midi": 44,
+   "midiHigh": 45,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_46_v1.flac",
+   "midi": 46,
+   "midiHigh": 47,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_48_v1.flac",
+   "midi": 48,
+   "midiHigh": 49,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_50_v0.flac",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_50_v1.flac",
+   "midi": 50,
+   "midiHigh": 51,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_52_v0.flac",
+   "midi": 52,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_52_v1.flac",
+   "midi": 52,
+   "midiHigh": 53,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_54_v0.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_54_v1.flac",
+   "midi": 54,
+   "midiHigh": 55,
+   "velLow": 64,
+   "velHigh": 127,
+   "centsDeAfinacion": 7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_56_v0.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_56_v1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_57_v0.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_57_v1.flac",
+   "midi": 57,
+   "midiHigh": 59,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_60_v0.flac",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_60_v1.flac",
+   "midi": 60,
+   "midiHigh": 61,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_62_v0.flac",
+   "midi": 62,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_62_v1.flac",
+   "midi": 62,
+   "midiHigh": 63,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_64_v0.flac",
+   "midi": 64,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_64_v1.flac",
+   "midi": 64,
+   "midiHigh": 65,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_66_v0.flac",
+   "midi": 66,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_66_v1.flac",
+   "midi": 66,
+   "midiHigh": 67,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_68_v0.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_68_v1.flac",
+   "midi": 68,
+   "midiHigh": 69,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_70_v0.flac",
+   "midi": 70,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_70_v1.flac",
+   "midi": 70,
+   "midiHigh": 71,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_72_v0.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_72_v1.flac",
+   "midi": 72,
+   "midiHigh": 73,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_74_v0.flac",
+   "midi": 74,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 63,
+   "centsDeAfinacion": 9.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_74_v1.flac",
+   "midi": 74,
+   "midiHigh": 75,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_76_v0.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_76_v1.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_77_v0.flac",
+   "midi": 77,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_77_v1.flac",
+   "midi": 77,
+   "midiHigh": 79,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_80_v1.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_81_v0.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_81_v1.flac",
+   "midi": 81,
+   "midiHigh": 83,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_84_v0.flac",
+   "midi": 84,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_84_v1.flac",
+   "midi": 84,
+   "midiHigh": 85,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_86_v1.flac",
+   "midi": 86,
+   "midiHigh": 87,
+   "velLow": 64,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/sax-stac-cc0/sax-stac-cc0_88_v1.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 64,
+   "velHigh": 127
+  }
+ ],
+ "__sustituye": "Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04."
+}

@@ -1,0 +1,657 @@
+{
+ "name": "Flauta travesera (U Iowa MIS vib — 3 capas pp/mf/ff)",
+ "rootMidi": 72,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_59_mf.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": 3.2,
+   "centsDeAtaque": 5.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_60_mf.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": -11.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_61_mf.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": -9.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_62_mf.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": 3.9,
+   "centsDeAtaque": -7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_63_mf.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": 1.1,
+   "centsDeAtaque": -6.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_64_mf.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": -1.3,
+   "centsDeAtaque": 4.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_65_mf.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 5.9,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_66_mf.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 11.2,
+   "brilloDb": 4.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_67_mf.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 7.0,
+   "brilloDb": -6.0,
+   "centsDeAtaque": 1.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_68_mf.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_69_mf.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 12.6,
+   "brilloDb": -5.5,
+   "centsDeAtaque": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_70_mf.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 16.6,
+   "brilloDb": -1.4,
+   "centsDeAtaque": 11.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_71_mf.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 14.2,
+   "brilloDb": -3.8,
+   "centsDeAtaque": 9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_72_mf.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 17.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_73_mf.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 13.8,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_74_mf.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_75_mf.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_76_mf.flac",
+   "midi": 76,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 5.6,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_77_mf.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 5.9,
+   "centsDeAtaque": -1.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_78_mf.flac",
+   "midi": 78,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 13.9,
+   "brilloDb": -6.0,
+   "centsDeAtaque": 4.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_79_mf.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": 1.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_80_mf.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 85,
+   "brilloDb": -2.3,
+   "centsDeAtaque": -8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_81_mf.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 7.8,
+   "brilloDb": 3.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_82_mf.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 19.5,
+   "brilloDb": 5.1,
+   "centsDeAtaque": 14.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_83_mf.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 19.3,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_84_mf.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 22.8,
+   "brilloDb": 3.8,
+   "centsDeAtaque": 14.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_85_mf.flac",
+   "midi": 85,
+   "midiHigh": 85,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 26.1,
+   "brilloDb": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_86_mf.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 16.4,
+   "brilloDb": -0.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_87_mf.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 20.1,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_88_mf.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 30.2,
+   "brilloDb": -6.0,
+   "centsDeAtaque": 37.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_89_mf.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 27.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_90_mf.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 22.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_91_mf.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 22.2,
+   "centsDeAtaque": 26.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_92_mf.flac",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 22.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_93_mf.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 20.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_94_mf.flac",
+   "midi": 94,
+   "midiHigh": 94,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 24.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_95_mf.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 43.9,
+   "centsDeAtaque": 48.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_96_mf.flac",
+   "midi": 96,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 46.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_97_mf.flac",
+   "midi": 97,
+   "midiHigh": 97,
+   "velLow": 1,
+   "velHigh": 85,
+   "centsDeAfinacion": 42.9,
+   "centsDeAtaque": 48.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_60_ff.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 86,
+   "velHigh": 127,
+   "brilloDb": -5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_61_ff.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAtaque": -4.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_62_ff.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": -6.7,
+   "brilloDb": -3.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_63_ff.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": -6.8,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_64_ff.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 86,
+   "velHigh": 127,
+   "brilloDb": -6.0,
+   "centsDeAtaque": 5.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_65_ff.flac",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 86,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_66_ff.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 11.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_67_ff.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.9,
+   "brilloDb": -5.5,
+   "centsDeAtaque": 12.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_68_ff.flac",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 86,
+   "velHigh": 127,
+   "brilloDb": 1.4,
+   "centsDeAtaque": -5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_69_ff.flac",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 13.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_70_ff.flac",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 19.6,
+   "brilloDb": -6.0,
+   "centsDeAtaque": 10.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_71_ff.flac",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 19.6,
+   "brilloDb": 6.0,
+   "centsDeAtaque": 26.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_72_ff.flac",
+   "midi": 72,
+   "midiHigh": 72,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 23.5,
+   "brilloDb": 3.3,
+   "centsDeAtaque": 30.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_73_ff.flac",
+   "midi": 73,
+   "midiHigh": 73,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 25.6,
+   "brilloDb": 5.4,
+   "centsDeAtaque": 29.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_74_ff.flac",
+   "midi": 74,
+   "midiHigh": 74,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 16.4,
+   "brilloDb": 4.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_75_ff.flac",
+   "midi": 75,
+   "midiHigh": 75,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 12.6,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_77_ff.flac",
+   "midi": 77,
+   "midiHigh": 77,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 17.5,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_79_ff.flac",
+   "midi": 79,
+   "midiHigh": 79,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 25.6,
+   "brilloDb": 1.7,
+   "centsDeAtaque": 17.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_80_ff.flac",
+   "midi": 80,
+   "midiHigh": 80,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 26.6,
+   "brilloDb": 2.4,
+   "centsDeAtaque": 11.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_81_ff.flac",
+   "midi": 81,
+   "midiHigh": 81,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 32.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_82_ff.flac",
+   "midi": 82,
+   "midiHigh": 82,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 39.8,
+   "brilloDb": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_83_ff.flac",
+   "midi": 83,
+   "midiHigh": 83,
+   "velLow": 86,
+   "velHigh": 127,
+   "brilloDb": -0.7,
+   "centsDeAtaque": 32.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_84_ff.flac",
+   "midi": 84,
+   "midiHigh": 84,
+   "velLow": 86,
+   "velHigh": 127,
+   "brilloDb": -2.6,
+   "centsDeAtaque": 37.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_86_ff.flac",
+   "midi": 86,
+   "midiHigh": 86,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 35.8,
+   "brilloDb": -3.9,
+   "centsDeAtaque": 30.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_87_ff.flac",
+   "midi": 87,
+   "midiHigh": 87,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 37.9,
+   "brilloDb": 2.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_88_ff.flac",
+   "midi": 88,
+   "midiHigh": 88,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 48.6,
+   "brilloDb": 3.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_89_ff.flac",
+   "midi": 89,
+   "midiHigh": 89,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 49.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_90_ff.flac",
+   "midi": 90,
+   "midiHigh": 90,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 41.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_91_ff.flac",
+   "midi": 91,
+   "midiHigh": 91,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 50.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_92_ff.flac",
+   "midi": 92,
+   "midiHigh": 92,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 47.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_93_ff.flac",
+   "midi": 93,
+   "midiHigh": 93,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 39.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_94_ff.flac",
+   "midi": 94,
+   "midiHigh": 94,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 32.1,
+   "centsDeAtaque": 37.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_95_ff.flac",
+   "midi": 95,
+   "midiHigh": 95,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 44.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/transverse-flute-loop/transverse-flute_97_ff.flac",
+   "midi": 97,
+   "midiHigh": 97,
+   "velLow": 86,
+   "velHigh": 127,
+   "centsDeAfinacion": 40.3,
+   "centsDeAtaque": 46.2
+  }
+ ],
+ "nota": "Travesera U Iowa MIS sin bucle (2026-10-22): los mismos ficheros que transverse-flute (ready-lite/transverse-flute-loop), sin loopStart/loopEnd; el banco lleva sinBucle:true y la nota muere sola. Apunta a la carpeta -loop para no duplicar 73 ficheros en el hosting.",
+ "__brillo": "brilloDb por archivo: scripts/build/igualar-brillo-por-muestra.py (2026-11-12)"
+}

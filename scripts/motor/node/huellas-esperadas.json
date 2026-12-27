@@ -1,0 +1,26 @@
+{
+ "house/20260709/16": {
+  "huella": "f77f4ddd",
+  "clips": 213,
+  "notas": 1499,
+  "tempo": 121,
+  "cara": "deep",
+  "version": "0.3.0"
+ },
+ "celtic/7/12": {
+  "huella": "9ed8be4a",
+  "clips": 186,
+  "notas": 1418,
+  "tempo": 130,
+  "cara": "gavotte",
+  "version": "0.3.0"
+ },
+ "hardtechno/3/12": {
+  "huella": "385ea321",
+  "clips": 169,
+  "notas": 1510,
+  "tempo": 158,
+  "cara": "hard-groove",
+  "version": "0.3.0"
+ }
+}

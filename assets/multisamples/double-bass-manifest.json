@@ -1,0 +1,998 @@
+{
+ "name": "Contrabajo con arco (U Iowa MIS, cromática por cuerda — 3 dinámicas)",
+ "rootMidi": 47,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público: \"may be downloaded and used for any projects, without restrictions\")",
+ "source": "scripts/build/trocear-escala-iowa.py sobre assets/multisamples/raw/iowa",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_28_v0.flac",
+   "midi": 28,
+   "midiHigh": 28,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.679093,
+   "loopEnd": 1.479025
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_28_v1.flac",
+   "midi": 28,
+   "midiHigh": 28,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.176463,
+   "loopEnd": 2.075669
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_28_v2.flac",
+   "midi": 28,
+   "midiHigh": 28,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.700499,
+   "loopEnd": 2.500431
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_29_v0.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.002018,
+   "loopEnd": 1.551519
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_29_v1.flac",
+   "midi": 29,
+   "midiHigh": 29,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.213469,
+   "loopEnd": 0.763469
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_30_v0.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.372313,
+   "loopEnd": 1.871927
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_30_v1.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.133492,
+   "loopEnd": 0.933424
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_30_v2.flac",
+   "midi": 30,
+   "midiHigh": 30,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.79424,
+   "loopEnd": 1.594172
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_31_v0.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.089002,
+   "loopEnd": 1.418594
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_31_v1.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.767415,
+   "loopEnd": 1.566893
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_31_v2.flac",
+   "midi": 31,
+   "midiHigh": 31,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.900839,
+   "loopEnd": 1.450816
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_32_v0.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.748073,
+   "loopEnd": 1.078073,
+   "gainMulCapa": 0.675
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_32_v1.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.068186,
+   "loopEnd": 1.398186
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_32_v2.flac",
+   "midi": 32,
+   "midiHigh": 32,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.1878,
+   "loopEnd": 1.517302
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_33_v0.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.998095,
+   "loopEnd": 2.397755,
+   "centsDeAfinacion": 6.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_33_v1.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.380068,
+   "loopEnd": 1.77966
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_33_v2.flac",
+   "midi": 33,
+   "midiHigh": 33,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 2.283605,
+   "loopEnd": 2.682993
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_34_v0.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.624354,
+   "loopEnd": 2.223741
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_34_v1.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.73,
+   "loopEnd": 1.279501
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_34_v2.flac",
+   "midi": 34,
+   "midiHigh": 34,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.916417,
+   "loopEnd": 1.515986,
+   "centsDeAfinacion": 8.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_35_v0.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.661088,
+   "loopEnd": 1.360612
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_35_v1.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.53746,
+   "loopEnd": 1.336893
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_35_v2.flac",
+   "midi": 35,
+   "midiHigh": 35,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.414966,
+   "loopEnd": 1.014853
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_36_v0.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.332018,
+   "loopEnd": 1.882018,
+   "centsDeAfinacion": 5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_36_v1.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.419478,
+   "loopEnd": 0.969478
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_36_v2.flac",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.40034,
+   "loopEnd": 1.800091,
+   "centsDeAfinacion": -5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_37_v0.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.86941,
+   "loopEnd": 2.318798
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_37_v1.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.148163,
+   "loopEnd": 1.698095
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_37_v2.flac",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.140113,
+   "loopEnd": 1.689751
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_38_v0.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.915238,
+   "loopEnd": 1.36458,
+   "centsDeAfinacion": 6.6,
+   "gainMulCapa": 0.673
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_38_v1.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.592063,
+   "loopEnd": 1.97415
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_38_v2.flac",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.000476,
+   "loopEnd": 1.799909,
+   "centsDeAfinacion": 11.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_39_v0.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.111519,
+   "loopEnd": 1.509206,
+   "centsDeAfinacion": 7.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_39_v1.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.128571,
+   "loopEnd": 1.565624
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_39_v2.flac",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.354626,
+   "loopEnd": 1.675238,
+   "centsDeAfinacion": 7.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_40_v0.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.621
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_40_v1.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.134082,
+   "loopEnd": 1.463129
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_40_v2.flac",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.611156,
+   "loopEnd": 1.94068,
+   "centsDeAfinacion": -6.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_41_v0.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.528639,
+   "loopEnd": 0.918526
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_41_v1.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.62127,
+   "loopEnd": 1.012268,
+   "centsDeAfinacion": -5.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_41_v2.flac",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.93,
+   "loopEnd": 2.160204,
+   "centsDeAfinacion": -6.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_42_v0.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.858776,
+   "loopEnd": 1.183379,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_42_v1.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.144603,
+   "loopEnd": 1.469524,
+   "gainMulCapa": 0.696
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_42_v2.flac",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.516349,
+   "loopEnd": 1.701723,
+   "centsDeAfinacion": -10.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_43_v0.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.086122,
+   "loopEnd": 1.412585
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_43_v1.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.362041,
+   "loopEnd": 1.688639
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_43_v2.flac",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.840522,
+   "loopEnd": 1.166576
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_44_v0.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.739184,
+   "loopEnd": 2.065714,
+   "centsDeAfinacion": 10.2,
+   "gainMulCapa": 0.596
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_44_v1.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.52,
+   "loopEnd": 0.845669,
+   "centsDeAfinacion": 14.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_44_v2.flac",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.282086,
+   "loopEnd": 1.674626,
+   "centsDeAfinacion": 17.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_45_v0.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_45_v1.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.795782,
+   "loopEnd": 1.188322
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_45_v2.flac",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.277143,
+   "loopEnd": 1.724014
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_46_v0.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.461111,
+   "loopEnd": 0.90839
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_46_v1.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.177143,
+   "loopEnd": 1.497007,
+   "centsDeAfinacion": -10.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_46_v2.flac",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.271701,
+   "loopEnd": 1.59161,
+   "centsDeAfinacion": -10.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_47_v0.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.35932,
+   "loopEnd": 1.682018,
+   "centsDeAfinacion": 9.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_47_v1.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_47_v2.flac",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.120975,
+   "loopEnd": 1.518526
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_48_v0.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.627
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_48_v1.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.005238,
+   "loopEnd": 1.327914,
+   "centsDeAfinacion": -5.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_48_v2.flac",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.211565,
+   "loopEnd": 1.458957,
+   "centsDeAfinacion": -17.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_49_v0.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_49_v1.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.667256,
+   "loopEnd": 1.16059
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_49_v2.flac",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.98746,
+   "loopEnd": 1.432494,
+   "centsDeAfinacion": -17.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_50_v0.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_50_v1.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.15263,
+   "loopEnd": 1.652381,
+   "centsDeAfinacion": -6.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_50_v2.flac",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.287506,
+   "loopEnd": 1.61068,
+   "centsDeAfinacion": -15.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_51_v1.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_51_v2.flac",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.873061,
+   "loopEnd": 1.870522
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_52_v0.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.863061,
+   "loopEnd": 2.046531,
+   "centsDeAfinacion": -9.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_52_v1.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.292857,
+   "loopEnd": 1.61712,
+   "centsDeAfinacion": -10.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_52_v2.flac",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.959365,
+   "loopEnd": 1.457415,
+   "centsDeAfinacion": -41.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_53_v0.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.712857,
+   "loopEnd": 1.113333,
+   "centsDeAfinacion": 5.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_53_v1.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.708844,
+   "loopEnd": 2.033333,
+   "centsDeAfinacion": -17.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_53_v2.flac",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.782109,
+   "loopEnd": 1.104898,
+   "centsDeAfinacion": -8.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_54_v0.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.97127,
+   "loopEnd": 1.419615,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_54_v1.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.453968,
+   "loopEnd": 0.998299,
+   "centsDeAfinacion": 9.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_54_v2.flac",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.436825,
+   "loopEnd": 0.76585,
+   "centsDeAfinacion": 7.9
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_55_v0.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.692857,
+   "loopEnd": 1.018776,
+   "centsDeAfinacion": 7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_55_v1.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.221837,
+   "loopEnd": 1.818957
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_55_v2.flac",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.105578,
+   "loopEnd": 1.308413,
+   "centsDeAfinacion": -28.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_56_v0.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 0.97381,
+   "loopEnd": 1.301361
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_56_v1.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.786213,
+   "loopEnd": 2.185011,
+   "centsDeAfinacion": 7.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_56_v2.flac",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.830204,
+   "loopEnd": 1.226327,
+   "centsDeAfinacion": -23.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_57_v0.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 1.405079,
+   "loopEnd": 2.004853,
+   "centsDeAfinacion": -22.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_57_v1.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.405079,
+   "loopEnd": 2.004853,
+   "centsDeAfinacion": -22.1
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_57_v2.flac",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.177302,
+   "loopEnd": 1.672404,
+   "centsDeAfinacion": -28.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_58_v0.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_58_v1.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_58_v2.flac",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.928571,
+   "loopEnd": 1.425465
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_59_v1.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.08059,
+   "loopEnd": 0.246712
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_59_v2.flac",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.460295,
+   "loopEnd": 0.789116
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_60_v0.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_60_v2.flac",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.683764,
+   "loopEnd": 1.23093,
+   "centsDeAfinacion": -14.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_61_v1.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 0.912608,
+   "loopEnd": 1.239478,
+   "centsDeAfinacion": -10.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_61_v2.flac",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.053129,
+   "loopEnd": 1.549093,
+   "centsDeAfinacion": -5.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_62_v0.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.335442,
+   "loopEnd": 2.665057,
+   "centsDeAfinacion": -13.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_62_v1.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 84,
+   "loopStart": 1.022132,
+   "loopEnd": 1.351111,
+   "centsDeAfinacion": -9.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_62_v2.flac",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.372154,
+   "loopEnd": 1.701746,
+   "centsDeAfinacion": -14.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_63_v2.flac",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.917914,
+   "loopEnd": 1.246327
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_64_v2.flac",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 0.603311,
+   "loopEnd": 1.30068
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_66_v0.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_66_v2.flac",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.251587,
+   "loopEnd": 1.699705
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_67_v0.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 42,
+   "loopStart": 2.098481,
+   "loopEnd": 2.426236,
+   "centsDeAfinacion": -5.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/double-bass-iowa-loop/double-bass-iowa_67_v2.flac",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 85,
+   "velHigh": 127,
+   "loopStart": 1.47,
+   "loopEnd": 1.647755,
+   "centsDeAfinacion": -16.7
+  }
+ ],
+ "__loops": "2026-09-09: loop points con costura fundida (hornear-loops.py, xf 40 ms): 103 con bucle, 3 sin sostenido suficiente (copiados tal cual) || 2026-10-22: 8 bucles caían en la cola de silencio digital (−140 dB): rehorneados con el hornear-loops.py arreglado el 10-21 (sostenido = donde muere la nota); recortados a donde muere la nota + 0,3 s para que la heurística del motor no bucle en silencio",
+ "__sustituye": "Contrabajo con arco (VSCO-2 CE, sostenido con vibrato — 2 capas) — Philharmonia Orchestra: su licencia permite USAR los samples pero prohíbe venderlos o distribuirlos \"as is\" como samples, y Ravero los sirve crudos por HTTP. Retirado el 2026-09-16, mismo criterio que retiró el Rickenbacker el 2026-09-04.",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 7 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -7 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

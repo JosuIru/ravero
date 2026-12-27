@@ -1,0 +1,37 @@
+Grabaciones submarinas de ballena jorobada — NPS (dominio público)
+===================================================================
+
+Los siguientes archivos proceden de grabaciones de hidrófono del National Park
+Service (Glacier Bay National Park & Preserve, Alaska, EE. UU.). Como obra de
+empleados del Gobierno de EE. UU., son de DOMINIO PÚBLICO (17 U.S.C. § 105).
+
+Fuente: https://www.nps.gov/glba/learn/nature/soundclips.htm
+
+  whale-moo.mp3     ← Humpback_whale_moo_etc_25Sep01-0840.mp3
+                      (llamada de contacto grave "moo")
+  whale-whup.mp3    ← Humpback_whale_whup_24Oct00-131753.mp3
+                      (llamada de contacto "whup")
+  whale-breath.mp3  ← Humpback_whale_wheezeblow_etc_20Sep01-1029.mp3
+                      (vocalizaciones + wheeze-blow: respiración de ballena)
+  whale-calf.mp3    ← 06_22_2020_1700-1725a_vocals_snip1-AMPLIFIED.mp3
+                      (madre y cría con foca de puerto, "in quiet")
+  whale-momcalf.mp3 ← 06_22_2020_1700-1725a_vocals_longer_MOMCALF_AMPLIFIED.mp3
+                      (el mismo encuentro madre-cría, toma larga — 2026-07-30,
+                      vía scripts/ingest/noaa-whales.sh)
+
+Procesado local (2026-07-12): recorte del mejor tramo (13-18 s), fundidos de
+entrada/salida, media igualada a −33 dB (la referencia de whale-song.mp3) y
+picos limitados a ~−15 dB para que ninguna aparición sobresalte al durmiente.
+
+RE-NIVELADO (2026-07-30, scripts/ingest/nivela-ballenas.sh): la referencia de julio
+estaba mal elegida. whale-song era la ballena que NADIE oía; la que sí se oía era
+whale-low, 14 dB por encima. Estos cinco archivos se han subido +9,6 a +11 dB hasta
+tocar el pico −8 dB de whale-low, manteniendo el recorte curado (se reencodearon a
+128 kbps, por encima de los 96k originales, para que la segunda generación de mp3 no
+se note). El tramo de audio es el mismo de julio.
+
+Aviso medido (2026-07-30): whale-whup tiene 60 Hz constantes dominando los 12 s
+—zumbido de red eléctrica del hidrófono, no la ballena— y whale-moo lleva
+energía hasta 8 kHz con un 36 % en banda vocal. Ninguno de los dos está hoy en
+el pool de sueño; si alguna vez se plantea meterlos, hace falta pasarles antes
+un notch de 60 Hz y un lowpass.

@@ -1,0 +1,29 @@
+Grabaciones de audio del espacio — NASA (dominio público)
+=========================================================
+
+Los siguientes archivos son material producido por la NASA y, conforme a las
+NASA Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media/),
+NO están protegidos por copyright: son de dominio público y pueden usarse libremente.
+
+Archivos y procedencia:
+
+- nasa-saturn-radio.mp3
+  "Eerie Sounds of Saturn's Radio Emissions" — nave Cassini, instrumento de radio
+  y ondas de plasma (RPWS). Emisiones de radio de Saturno convertidas a audio.
+  Fuente: https://www.nasa.gov/wp-content/uploads/2015/01/584791main_spookysaturn.mp3
+
+- nasa-enceladus.mp3
+  Sonido asociado a Encélado (luna de Saturno), Cassini.
+  Fuente: https://www.nasa.gov/wp-content/uploads/2015/01/584796main_enceladus.mp3
+
+- nasa-jupiter-lightning.mp3
+  "Lightning on Jupiter" — sonda Voyager.
+  Fuente: https://www.nasa.gov/wp-content/uploads/2015/01/603921main_voyager_jupiter_lightning.mp3
+
+- nasa-whistler.mp3
+  "Whistler waves" — instrumento EMFISIS a bordo de las Van Allen Probes de la NASA.
+  Chirridos ascendentes de ondas de plasma en la magnetosfera terrestre.
+  Fuente: https://science.nasa.gov/wp-content/uploads/2018/12/whistler.mp3
+
+Descargados el 2026-06-16 para uso como texturas/atmósfera del género "ingravidez".
+Crédito sugerido (no obligatorio): NASA.

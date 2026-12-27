@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escucha dirigida — afinación de bancos pendientes</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #14161a; color: #dde3ea; margin: 0; padding: 1.2rem; }
+  h1 { font-size: 1.1rem; } h2 { font-size: 1rem; margin: 1.2rem 0 .4rem; color: #8fd3ff; }
+  .hint { color: #9aa5b1; font-size: .85rem; max-width: 60rem; }
+  .banks button { margin: .15rem; padding: .35rem .6rem; background: #232830; color: #dde3ea; border: 1px solid #3a4250; border-radius: 6px; cursor: pointer; }
+  .banks button.active { background: #2d5f8a; border-color: #8fd3ff; }
+  table { border-collapse: collapse; margin-top: .6rem; width: 100%; max-width: 72rem; }
+  td, th { border-bottom: 1px solid #2a3038; padding: .35rem .5rem; font-size: .85rem; text-align: left; }
+  .play { background: #2a3f2d; color: #cfe9cf; border: 1px solid #4a6b4e; border-radius: 5px; cursor: pointer; padding: .2rem .5rem; margin-right: .2rem; }
+  .play.ref { background: #2d3a4f; color: #cfe0f5; border-color: #4a5f80; }
+  .verdict button { background: #232830; color: #b8c2cc; border: 1px solid #3a4250; border-radius: 5px; cursor: pointer; padding: .2rem .4rem; margin: .05rem; font-size: .75rem; }
+  .verdict button.chosen { background: #7a4f2d; color: #ffe4c4; border-color: #d9a05b; }
+  .meta { color: #9aa5b1; font-size: .75rem; }
+  #export { margin-top: 1rem; padding: .5rem .9rem; background: #2d5f8a; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  #out { width: 100%; max-width: 72rem; height: 8rem; background: #1b1f26; color: #cfe0f5; border: 1px solid #3a4250; margin-top: .5rem; }
+  .done { color: #7fd18a; }
+</style>
+</head>
+<body>
+<h1>Escucha dirigida — bancos pendientes de afinación</h1>
+<p class="hint">
+  Para cada muestra: <b>▶ Muestra</b> suena el WAV tal cual; <b>▶ Ref</b> suena un tono synth en la nota que el
+  manifest DECLARA; <b>▶ Juntas</b> las superpone (si baten/disuenan, algo está mal). El veredicto describe
+  cómo suena la MUESTRA respecto a la referencia. «8ª abajo» = la muestra suena una octava más grave que la ref.
+  Los veredictos se guardan en localStorage; al final pulsa «Exportar veredictos» y pega el JSON en el chat.
+</p>
+<div class="banks" id="banks"></div>
+<div id="list"></div>
+<button id="export">Exportar veredictos</button>
+<textarea id="out" readonly placeholder="Aquí saldrá el JSON de veredictos"></textarea>
+
+<script>
+(async function() {
+  'use strict';
+  // Sin filtro de bancos: se muestran TODOS los que el reporte marque (los aprobados
+  // con earOk en el manifest salen como OK y desaparecen solos del listado).
+  const VERDICTS = [
+    ['ok', 'OK afinada'], ['oct-abajo', '8ª abajo'], ['oct-arriba', '8ª arriba'],
+    ['st-abajo', '−1 semitono'], ['st-arriba', '+1 semitono'],
+    ['leve', 'desafinado leve'], ['rota', 'rota/ruido'],
+  ];
+  const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+  const noteName = (midi) => `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
+  const midiToHz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const bufferCache = new Map();
+  async function getBuffer(url) {
+    if (!bufferCache.has(url)) {
+      const raw = await (await fetch('/' + url)).arrayBuffer();
+      bufferCache.set(url, await audioCtx.decodeAudioData(raw));
+    }
+    return bufferCache.get(url);
+  }
+  function playSample(url) {
+    getBuffer(url).then((buffer) => {
+      const src = audioCtx.createBufferSource();
+      const gain = audioCtx.createGain();
+      // NORMALIZAR al pico: muchos samples (trumpet-stac pp, VCSL) vienen grabados
+      // muy bajos y no se oían en el A/B. Escalamos para que el pico llegue a ~0.6.
+      let peak = 0;
+      for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+        const data = buffer.getChannelData(ch);
+        for (let i = 0; i < data.length; i += 16) peak = Math.max(peak, Math.abs(data[i]));
+      }
+      src.buffer = buffer; gain.gain.value = peak > 0.001 ? Math.min(8, 0.6 / peak) : 0.9;
+      src.connect(gain); gain.connect(audioCtx.destination);
+      src.start(); src.stop(audioCtx.currentTime + Math.min(2.5, buffer.duration));
+    }).catch((e) => alert('No se pudo decodificar: ' + url + '\n' + e));
+  }
+  function playReference(midi, octaveShift = 0) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = midiToHz(midi + octaveShift);
+    const t = audioCtx.currentTime;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.16, t + 0.02);
+    gain.gain.setTargetAtTime(0.0001, t + 1.0, 0.12);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 1.6);
+  }
+
+  const stored = JSON.parse(localStorage.getItem('earCheckVerdicts') || '{}');
+  const report = await (await fetch('/reportes/sample-pitch.json')).json();
+  const flaggedByBank = new Map();
+  for (const bankReport of report) {
+    const flagged = bankReport.results.filter((r) => r.status && !['OK', 'MISSING', 'UNMEASURABLE'].includes(r.status));
+    if (flagged.length) flaggedByBank.set(bankReport.bank, flagged);
+  }
+
+  const banksDiv = document.getElementById('banks');
+  const listDiv = document.getElementById('list');
+  function verdictCount(bank) {
+    const flagged = flaggedByBank.get(bank) || [];
+    return flagged.filter((f) => stored[f.file]).length + '/' + flagged.length;
+  }
+  function renderBanks(activeBank) {
+    banksDiv.innerHTML = '';
+    for (const bank of [...flaggedByBank.keys()].sort()) {
+      const btn = document.createElement('button');
+      btn.textContent = `${bank} (${verdictCount(bank)})`;
+      if (bank === activeBank) btn.classList.add('active');
+      btn.onclick = () => { renderBanks(bank); renderList(bank); };
+      banksDiv.appendChild(btn);
+    }
+  }
+  function renderList(bank) {
+    const rows = flaggedByBank.get(bank) || [];
+    let html = `<h2>${bank} — ${rows.length} muestras marcadas por el detector</h2>
+      <table><tr><th>archivo</th><th>declara</th><th>detector dice</th><th>escuchar</th><th>tu veredicto</th></tr>`;
+    rows.forEach((row, i) => {
+      const name = row.file.split('/').pop();
+      html += `<tr>
+        <td>${name}</td>
+        <td>${noteName(row.midi)} (${row.midi})</td>
+        <td class="meta">${row.status} Δ${Math.round(row.cents)}c<br>${row.measuredHz}Hz vs ${row.expectedHz}Hz</td>
+        <td>
+          <button class="play" data-play="${row.file}">▶ Muestra</button>
+          <button class="play ref" data-ref="${row.midi}" data-oct="0">▶ Ref</button>
+          <button class="play ref" data-ref="${row.midi}" data-oct="-12">Ref −8ª</button>
+          <button class="play ref" data-ref="${row.midi}" data-oct="12">Ref +8ª</button>
+          <button class="play" data-both="${row.file}" data-midi="${row.midi}">▶ Juntas</button>
+        </td>
+        <td class="verdict" data-file="${row.file}">
+          ${VERDICTS.map(([id, label]) => `<button data-v="${id}" class="${stored[row.file] === id ? 'chosen' : ''}">${label}</button>`).join('')}
+        </td>
+      </tr>`;
+    });
+    listDiv.innerHTML = html + '</table>';
+    listDiv.querySelectorAll('[data-play]').forEach((b) => { b.onclick = () => playSample(b.dataset.play); });
+    listDiv.querySelectorAll('[data-ref]').forEach((b) => { b.onclick = () => playReference(Number(b.dataset.ref), Number(b.dataset.oct)); });
+    listDiv.querySelectorAll('[data-both]').forEach((b) => {
+      b.onclick = () => { playSample(b.dataset.both); playReference(Number(b.dataset.midi)); };
+    });
+    listDiv.querySelectorAll('.verdict').forEach((cell) => {
+      cell.querySelectorAll('button').forEach((btn) => {
+        btn.onclick = () => {
+          stored[cell.dataset.file] = btn.dataset.v;
+          localStorage.setItem('earCheckVerdicts', JSON.stringify(stored));
+          cell.querySelectorAll('button').forEach((x) => x.classList.remove('chosen'));
+          btn.classList.add('chosen');
+          renderBanks(bank);
+        };
+      });
+    });
+  }
+  document.getElementById('export').onclick = () => {
+    document.getElementById('out').value = JSON.stringify(stored, null, 1);
+    document.getElementById('out').select();
+    document.execCommand && document.execCommand('copy');
+  };
+  renderBanks(null);
+  const first = [...flaggedByBank.keys()].sort()[0];
+  if (first) { renderBanks(first); renderList(first); }
+})();
+</script>
+</body>
+</html>

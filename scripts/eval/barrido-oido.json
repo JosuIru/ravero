@@ -1,0 +1,6 @@
+{
+  "nota": "Lo que el balance del barrido acusa y el OÍDO del usuario ha juzgado que no es defecto. barrido-nocturno.js lo aparta de la gravedad (sigue en el informe como apartado). Cada fila: genero, pista y veredicto (ENTERRADA, MUDA o ATRONA) obligatorios, más la fecha y la razón: sin razón la fila no se acepta. Una vara de RMS no oye el enmascaramiento: un solista en otra zona de frecuencias se oye con menos energía media que el muro que tiene detrás.",
+  "oido": [
+    { "genero": "rock", "pista": "guitar_lead", "veredicto": "ENTERRADA", "fecha": "2026-11-15", "razon": "el usuario: «sí que se oye». Medido −20 dB bajo la mezcla mientras suena (render offline), pero va en otra banda (centroide ~2,1 kHz frente a ~1,2 de la rítmica) y con ataque de púa: el RMS no ve que se separa del muro. Ni la ganancia por nota, ni el canal, ni el fader la bajan (barrido-voz-enterrada, 11-15)." }
+  ]
+}

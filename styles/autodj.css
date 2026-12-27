@@ -1,0 +1,512 @@
+/* autodj.css — panel del AutoDJ: auto-dj-lab, tarjeta simple, panel unificado
+   (niveles/controles/grid compacto) y su responsive. SÉPTIMA pieza de la
+   modularización de styles.css: carga DESPUÉS de sequencer-master.css y ANTES
+   de styles.css (cascada intacta). */
+.auto-dj-lab {
+  margin-top: 12px;
+  border: 1px solid rgba(255, 184, 122, 0.35);
+  border-radius: 14px;
+  padding: 12px;
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(255, 152, 82, 0.16), transparent 45%),
+    radial-gradient(120% 130% at 0% 100%, rgba(255, 231, 131, 0.12), transparent 55%),
+    rgba(18, 24, 26, 0.52);
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 20px; /* Espacio extra para quick-dock */
+}
+
+.workspace-panel[data-panel="autodj"] .panel-head-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  position: sticky;
+  top: 42px;
+  z-index: 39;
+  padding: 6px 8px;
+  margin: 0 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(154, 255, 228, 0.18);
+  background: rgba(8, 26, 34, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.workspace-panel[data-panel="autodj"] .auto-dj-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#autoDjProControls[hidden] {
+  display: none !important;
+}
+
+/* El atributo `hidden` NO basta aquí: los labels de este panel llevan `display: flex`, que
+   gana al display:none del user-agent, y el control se veía igual con hidden puesto (medido
+   en el navegador: getComputedStyle daba "flex" estando oculto). Mismo remedio que arriba. */
+#autoDjMixedSongsLabel[hidden] {
+  display: none !important;
+}
+
+.auto-dj-simple-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 208, 128, 0.32);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 154, 62, 0.12), rgba(255, 239, 176, 0.08));
+}
+
+.auto-dj-simple-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.auto-dj-simple-prompt textarea {
+  width: 100%;
+  min-height: 74px;
+  resize: vertical;
+}
+
+.auto-dj-simple-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.8fr;
+  gap: 8px;
+}
+
+.auto-dj-simple-generate {
+  min-height: 42px;
+}
+
+.auto-dj-simple-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#autoComposerSongFormCycleBtn.form-flash {
+  border-color: rgba(255, 220, 148, 0.78);
+  box-shadow: 0 0 0 1px rgba(255, 220, 148, 0.34), 0 0 12px rgba(255, 190, 100, 0.34);
+}
+
+/* === PANEL UNIFICADO AUTO DJ === */
+.auto-dj-unified {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 100, 150, 0.12), rgba(0, 212, 255, 0.06));
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.auto-dj-level-selector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  justify-content: center;
+}
+
+.auto-dj-level-selector .level-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auto-dj-level-selector .level-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.auto-dj-level-selector .level-btn.active {
+  background: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
+  color: #000;
+  font-weight: 600;
+}
+
+.auto-dj-section { display: none; }
+.auto-dj-unified[data-level="basic"] .auto-dj-basic,
+.auto-dj-unified[data-level="normal"] .auto-dj-basic,
+.auto-dj-unified[data-level="normal"] .auto-dj-normal,
+.auto-dj-unified[data-level="pro"] .auto-dj-basic,
+.auto-dj-unified[data-level="pro"] .auto-dj-normal,
+.auto-dj-unified[data-level="pro"] .auto-dj-pro {
+  display: block;
+}
+
+.auto-dj-main-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.control-large {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.control-large .select-large,
+.control-large .slider-large {
+  height: 44px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+
+.control-large .slider-large {
+  width: 100%;
+  accent-color: #00d4ff;
+}
+
+.slider-value {
+  font-size: 12px;
+  color: #00d4ff;
+  text-align: right;
+  min-width: 40px;
+}
+
+.auto-dj-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* TOCAR ENCIMA (08-10, «los botones de acompaña se ven raros»): forms-tooltips.css da a todo select ancho completo;
+   este va a su tamaño, junto a su botón. La fila del estado y «el 1», alineada y en letra de nota. */
+.auto-dj-action-row #tocarEncimaModo {
+  width: auto;
+  flex: none;
+  align-self: stretch;
+  border-radius: 12px;
+  padding: 0 2rem 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* .auto-dj-action-row{display:flex} le gana al [hidden] del navegador: sin esto, la fila vacía ocupaba su hueco. */
+#tocarEncimaPanel[hidden] {
+  display: none;
+}
+
+#tocarEncimaPanel {
+  align-items: center;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.auto-dj-action-row .btn-large {
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.auto-dj-action-row .btn-primary {
+  flex: 1;
+  background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+  color: #000;
+}
+
+.auto-dj-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.auto-dj-grid-compact label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.auto-dj-grid-compact input,
+.auto-dj-grid-compact select {
+  height: 36px;
+  font-size: 13px;
+}
+
+.auto-dj-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.auto-dj-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.toggle-btn {
+  transition: all 0.2s ease;
+}
+
+.toggle-btn.active {
+  background: rgba(0, 212, 255, 0.3);
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .auto-dj-main-controls {
+    grid-template-columns: 1fr;
+  }
+  .auto-dj-grid-compact {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.workspace-panel[data-panel="autodj"] .panel-head-inline h2 {
+  margin: 0;
+  color: #b8e6db;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.auto-dj-maint-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 204, 132, 0.42);
+  background: rgba(36, 30, 20, 0.58);
+  color: #ffd6a2;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.auto-dj-maint-badge.mode-off {
+  border-color: rgba(170, 188, 204, 0.4);
+  color: #bdd0df;
+}
+
+.auto-dj-maint-badge.mode-hard {
+  border-color: rgba(255, 122, 122, 0.5);
+  color: #ffb1a9;
+}
+
+.auto-dj-maint-badge.pulse-soft {
+  animation: auto-dj-maint-pulse-soft 0.85s ease-out;
+}
+
+.auto-dj-maint-badge.pulse-hard {
+  animation: auto-dj-maint-pulse-hard 0.9s ease-out;
+}
+
+@keyframes auto-dj-maint-pulse-soft {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 196, 128, 0.34);
+    transform: scale(1);
+  }
+  40% {
+    box-shadow: 0 0 0 8px rgba(255, 196, 128, 0.05);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 196, 128, 0);
+    transform: scale(1);
+  }
+}
+
+/* ============================================================
+   LISTA DE REPRODUCCIÓN DE GÉNEROS (setlist del AutoDJ)
+   ============================================================ */
+.auto-dj-playlist {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 212, 255, 0.18);
+  background: rgba(10, 24, 30, 0.4);
+}
+
+.auto-dj-playlist[data-active="true"] {
+  border-color: rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.18) inset;
+}
+
+.auto-dj-playlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.auto-dj-playlist-modes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Botón y selects a la misma altura: la regla genérica de select mete padding 9px
+   y width 100%, que con una altura fija de 30px recortaba el texto a la mitad. */
+.auto-dj-playlist-modes .btn-small,
+.auto-dj-playlist-modes select {
+  box-sizing: border-box;
+  height: 32px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.auto-dj-playlist-modes .btn-small {
+  padding: 0 10px;
+}
+
+.auto-dj-playlist-modes select {
+  width: auto;
+  min-width: 7.5rem;
+  padding: 0 2rem 0 10px;
+}
+
+.auto-dj-playlist-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.playlist-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.playlist-item.playing {
+  border-color: #00d4ff;
+  background: rgba(0, 212, 255, 0.12);
+}
+
+.playlist-cue {
+  flex: 0 0 20px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #7d9aa6;
+}
+
+.playlist-item.playing .playlist-cue {
+  color: #00d4ff;
+}
+
+.playlist-name {
+  flex: 1 1 auto;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cara y mezcla de la entrada, en una segunda fila bajo el nombre. */
+.playlist-opciones {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-left: 30px;
+  font-size: 11px;
+  color: #7d9aa6;
+}
+
+.playlist-opcion select {
+  max-width: 11rem;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+.playlist-con {
+  color: #7d9aa6;
+  font-size: 12px;
+}
+
+.playlist-item-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.playlist-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cfe3ea;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.playlist-btn:hover {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.playlist-remove:hover {
+  border-color: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.auto-dj-playlist-empty {
+  margin: 8px 2px 0;
+  opacity: 0.72;
+}
+
+.auto-dj-playlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.auto-dj-playlist-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.auto-dj-playlist-add select {
+  height: 32px;
+  font-size: 12px;
+}
+

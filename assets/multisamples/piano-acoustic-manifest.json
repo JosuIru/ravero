@@ -1,0 +1,927 @@
+{
+ "name": "Piano acústico (U Iowa MIS, cromática cada 2 semitonos — 3 dinámicas)",
+ "rootMidi": 65,
+ "velocityLayers": true,
+ "license": "U Iowa MIS (dominio público: \"may be downloaded and used for any projects, without restrictions\")",
+ "source": "scripts/build/build-banco-por-nombre.py assets/multisamples/raw/piano-uiowa",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_21_v2.flac",
+   "midi": 21,
+   "midiHigh": 22,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_23_v0.flac",
+   "midi": 23,
+   "midiHigh": 24,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_23_v1.flac",
+   "midi": 23,
+   "midiHigh": 24,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_23_v2.flac",
+   "midi": 23,
+   "midiHigh": 24,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_25_v0.flac",
+   "midi": 25,
+   "midiHigh": 26,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_25_v1.flac",
+   "midi": 25,
+   "midiHigh": 26,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_25_v2.flac",
+   "midi": 25,
+   "midiHigh": 26,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_27_v0.flac",
+   "midi": 27,
+   "midiHigh": 28,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_27_v1.flac",
+   "midi": 27,
+   "midiHigh": 28,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_27_v2.flac",
+   "midi": 27,
+   "midiHigh": 28,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_29_v0.flac",
+   "midi": 29,
+   "midiHigh": 30,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_29_v1.flac",
+   "midi": 29,
+   "midiHigh": 30,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_29_v2.flac",
+   "midi": 29,
+   "midiHigh": 30,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_31_v0.flac",
+   "midi": 31,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_31_v1.flac",
+   "midi": 31,
+   "midiHigh": 32,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_31_v2.flac",
+   "midi": 31,
+   "midiHigh": 32,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_33_v0.flac",
+   "midi": 33,
+   "midiHigh": 34,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_33_v1.flac",
+   "midi": 33,
+   "midiHigh": 34,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_33_v2.flac",
+   "midi": 33,
+   "midiHigh": 34,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_35_v0.flac",
+   "midi": 35,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_35_v1.flac",
+   "midi": 35,
+   "midiHigh": 36,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_35_v2.flac",
+   "midi": 35,
+   "midiHigh": 36,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_37_v0.flac",
+   "midi": 37,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_37_v1.flac",
+   "midi": 37,
+   "midiHigh": 38,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_37_v2.flac",
+   "midi": 37,
+   "midiHigh": 38,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_39_v0.flac",
+   "midi": 39,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_39_v1.flac",
+   "midi": 39,
+   "midiHigh": 40,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_39_v2.flac",
+   "midi": 39,
+   "midiHigh": 40,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_41_v0.flac",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_41_v1.flac",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_41_v2.flac",
+   "midi": 41,
+   "midiHigh": 42,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_43_v0.flac",
+   "midi": 43,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_43_v1.flac",
+   "midi": 43,
+   "midiHigh": 44,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_43_v2.flac",
+   "midi": 43,
+   "midiHigh": 44,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_45_v0.flac",
+   "midi": 45,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_45_v1.flac",
+   "midi": 45,
+   "midiHigh": 46,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_45_v2.flac",
+   "midi": 45,
+   "midiHigh": 46,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_47_v0.flac",
+   "midi": 47,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_47_v1.flac",
+   "midi": 47,
+   "midiHigh": 48,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_47_v2.flac",
+   "midi": 47,
+   "midiHigh": 48,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_49_v0.flac",
+   "midi": 49,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_49_v1.flac",
+   "midi": 49,
+   "midiHigh": 50,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_49_v2.flac",
+   "midi": 49,
+   "midiHigh": 50,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_51_v0.flac",
+   "midi": 51,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_51_v1.flac",
+   "midi": 51,
+   "midiHigh": 52,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_51_v2.flac",
+   "midi": 51,
+   "midiHigh": 52,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_53_v0.flac",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_53_v1.flac",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_53_v2.flac",
+   "midi": 53,
+   "midiHigh": 54,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_55_v0.flac",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_55_v1.flac",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_55_v2.flac",
+   "midi": 55,
+   "midiHigh": 56,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_57_v0.flac",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_57_v1.flac",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_57_v2.flac",
+   "midi": 57,
+   "midiHigh": 58,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_59_v0.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_59_v1.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_59_v2.flac",
+   "midi": 59,
+   "midiHigh": 60,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_61_v0.flac",
+   "midi": 61,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_61_v1.flac",
+   "midi": 61,
+   "midiHigh": 62,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_61_v2.flac",
+   "midi": 61,
+   "midiHigh": 62,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_63_v0.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_63_v1.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_63_v2.flac",
+   "midi": 63,
+   "midiHigh": 64,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_65_v0.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_65_v1.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_65_v2.flac",
+   "midi": 65,
+   "midiHigh": 66,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_67_v0.flac",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.683
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_67_v1.flac",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_67_v2.flac",
+   "midi": 67,
+   "midiHigh": 68,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_69_v0.flac",
+   "midi": 69,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_69_v1.flac",
+   "midi": 69,
+   "midiHigh": 70,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_69_v2.flac",
+   "midi": 69,
+   "midiHigh": 70,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_71_v0.flac",
+   "midi": 71,
+   "midiHigh": 72,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_71_v1.flac",
+   "midi": 71,
+   "midiHigh": 72,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_71_v2.flac",
+   "midi": 71,
+   "midiHigh": 72,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_73_v0.flac",
+   "midi": 73,
+   "midiHigh": 74,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_73_v1.flac",
+   "midi": 73,
+   "midiHigh": 74,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_73_v2.flac",
+   "midi": 73,
+   "midiHigh": 74,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_75_v0.flac",
+   "midi": 75,
+   "midiHigh": 76,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_75_v1.flac",
+   "midi": 75,
+   "midiHigh": 76,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_75_v2.flac",
+   "midi": 75,
+   "midiHigh": 76,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_77_v0.flac",
+   "midi": 77,
+   "midiHigh": 78,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_77_v1.flac",
+   "midi": 77,
+   "midiHigh": 78,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_77_v2.flac",
+   "midi": 77,
+   "midiHigh": 78,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_79_v0.flac",
+   "midi": 79,
+   "midiHigh": 80,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_79_v1.flac",
+   "midi": 79,
+   "midiHigh": 80,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_79_v2.flac",
+   "midi": 79,
+   "midiHigh": 80,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_81_v0.flac",
+   "midi": 81,
+   "midiHigh": 82,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_81_v1.flac",
+   "midi": 81,
+   "midiHigh": 82,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_81_v2.flac",
+   "midi": 81,
+   "midiHigh": 82,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_83_v0.flac",
+   "midi": 83,
+   "midiHigh": 84,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_83_v1.flac",
+   "midi": 83,
+   "midiHigh": 84,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_83_v2.flac",
+   "midi": 83,
+   "midiHigh": 84,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_85_v0.flac",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_85_v1.flac",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_85_v2.flac",
+   "midi": 85,
+   "midiHigh": 86,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_87_v0.flac",
+   "midi": 87,
+   "midiHigh": 88,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_87_v1.flac",
+   "midi": 87,
+   "midiHigh": 88,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_87_v2.flac",
+   "midi": 87,
+   "midiHigh": 88,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_89_v0.flac",
+   "midi": 89,
+   "midiHigh": 90,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_89_v1.flac",
+   "midi": 89,
+   "midiHigh": 90,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_89_v2.flac",
+   "midi": 89,
+   "midiHigh": 90,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_91_v0.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_91_v1.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_91_v2.flac",
+   "midi": 91,
+   "midiHigh": 92,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_93_v0.flac",
+   "midi": 93,
+   "midiHigh": 94,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_93_v1.flac",
+   "midi": 93,
+   "midiHigh": 94,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_93_v2.flac",
+   "midi": 93,
+   "midiHigh": 94,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_95_v0.flac",
+   "midi": 95,
+   "midiHigh": 96,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_95_v1.flac",
+   "midi": 95,
+   "midiHigh": 96,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_95_v2.flac",
+   "midi": 95,
+   "midiHigh": 96,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_97_v0.flac",
+   "midi": 97,
+   "midiHigh": 98,
+   "velLow": 1,
+   "velHigh": 42
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_97_v1.flac",
+   "midi": 97,
+   "midiHigh": 98,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_97_v2.flac",
+   "midi": 97,
+   "midiHigh": 98,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_99_v0.flac",
+   "midi": 99,
+   "midiHigh": 100,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_99_v1.flac",
+   "midi": 99,
+   "midiHigh": 100,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_99_v2.flac",
+   "midi": 99,
+   "midiHigh": 100,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_101_v0.flac",
+   "midi": 101,
+   "midiHigh": 102,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.598
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_101_v1.flac",
+   "midi": 101,
+   "midiHigh": 102,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_101_v2.flac",
+   "midi": 101,
+   "midiHigh": 102,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_103_v0.flac",
+   "midi": 103,
+   "midiHigh": 104,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.649
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_103_v1.flac",
+   "midi": 103,
+   "midiHigh": 104,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_103_v2.flac",
+   "midi": 103,
+   "midiHigh": 104,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_105_v0.flac",
+   "midi": 105,
+   "midiHigh": 106,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.671
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_105_v1.flac",
+   "midi": 105,
+   "midiHigh": 106,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_105_v2.flac",
+   "midi": 105,
+   "midiHigh": 106,
+   "velLow": 85,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_107_v0.flac",
+   "midi": 107,
+   "midiHigh": 107,
+   "velLow": 1,
+   "velHigh": 42,
+   "gainMulCapa": 0.522
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_107_v1.flac",
+   "midi": 107,
+   "midiHigh": 107,
+   "velLow": 43,
+   "velHigh": 84
+  },
+  {
+   "file": "assets/multisamples/ready-lite/piano-iowa/piano-iowa_107_v2.flac",
+   "midi": 107,
+   "midiHigh": 107,
+   "velLow": 85,
+   "velHigh": 127
+  }
+ ],
+ "__sustituye": "Piano acústico (U Iowa MIS — 3 capas pp/mf/ff, cada 3 st) — mismo origen (U Iowa) pero 30 notas y con muestras recortadas; reconstruido el 2026-09-16 con techo de pico",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 6 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -6 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

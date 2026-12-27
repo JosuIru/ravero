@@ -1,0 +1,11 @@
+{
+  "AUTO_COMPOSER_GENRE_DEFAULTS": "src/core/transitions.js:249 — protegida con typeof; la tabla nunca existió. Efecto real: targetBpm cae al BPM original en vez de al del género nuevo. NO se arregla creándola: el BPM por género lo manda SOLO AUTO_COMPOSER_GENRE_TEMPOS y otra tabla sería un segundo árbitro. Deuda consciente.",
+  "DOMCache": "src/core/performance-diagnostics.js — protegida con typeof; caché de DOM nunca implementada. Solo alimenta una fila del panel de diagnóstico.",
+  "MixerSubsystem": "src/core/event-delegation.js — protegida con typeof; el mixer está deshabilitado (section.mixer va display:none y createStepGrid tiene return temprano), así que sus handlers de mute/solo no tienen a quién llamar.",
+  "TONE_PROFILES": "src/debug/console-tools-saturation.js — protegida con typeof; herramienta de consola de depuración, degrada sin el perfil.",
+  "initiateGenreTransition": "src/ui/autodj-controls.js:539 — protegida con typeof; la transición la conduce hoy otra ruta. Mal-poblada, no rompe.",
+  "lamejs": "src/subsystems/legacy-systems-subsystem.js — codificador MP3 de terceros que NO vive en el repo: exportMp3 comprueba typeof y lo carga de CDN antes de usarlo; sin conexión cae a WAV. Global externa legítima.",
+  "masterGain": "src/audio/trigger-clap.js:186 — protegida con typeof dentro de una cadena de fallbacks (channelGain || drumsBus || masterGain).",
+  "setBpm": "src/arrangement/arrangement-templates.js y src/midi/register-learnable.js — protegida con typeof; la función no existe con ese nombre, así que esas dos rutas no ajustan el BPM (mal-pobladas, sin excepción).",
+  "writeString": "src/core/audio-buffer-to-wav-stereo.js — bug LATENTE, no activo: la función audioBufferToWavStereo no tiene ningún consumidor (solo se la menciona en un comentario de app.js). Si se reactiva hay que exportar writeString/interleave/floatTo16BitPCM: las tres viven dentro de IIFEs de otros ficheros sin publicarse."
+}

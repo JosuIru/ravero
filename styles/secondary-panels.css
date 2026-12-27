@@ -1,0 +1,1456 @@
+/* secondary-panels.css — stem separator, session view, template manager, extras
+   de sample browser, ARRANGEMENT VIEW (2ª tanda: clips, playhead, loop region,
+   automation lanes, context menu) y pattern editor modal (2ª tanda). Pieza 28:
+   carga tras feature-phases.css, antes de styles.css (cascada intacta). */
+/* STEM SEPARATOR PANEL                         */
+/* ============================================ */
+
+.stem-upload-zone {
+  padding: 2rem;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.stem-upload-zone:hover,
+.stem-upload-zone.dragover {
+  border-color: var(--accent);
+  background: rgba(42, 247, 178, 0.05);
+}
+
+.stem-api-config {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.stem-api-config label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stem-api-key-wrap {
+  flex: 1;
+}
+
+.stem-api-key-wrap input {
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.stem-progress {
+  margin: 1rem 0;
+}
+
+.stem-results {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stem-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+.stem-item span {
+  flex: 1;
+  font-weight: 500;
+}
+
+.stem-preview-btn,
+.stem-import-btn {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.stem-preview-btn {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.stem-import-btn {
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+}
+
+/* ============================================================================
+   SESSION VIEW PANEL
+   ============================================================================ */
+
+.session-view-panel {
+  min-width: 600px;
+  min-height: 400px;
+}
+
+.session-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.session-toolbar select {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.session-toolbar .btn-stop {
+  padding: 6px 12px;
+  background: var(--danger, #ff4757);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.session-grid {
+  display: grid;
+  grid-template-columns: 100px repeat(var(--scene-count, 8), 80px);
+  gap: 2px;
+  padding: 12px;
+  overflow: auto;
+  max-height: 300px;
+}
+
+.session-track-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: var(--bg-soft);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.session-clip-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 50px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.session-clip-slot:hover {
+  border-color: var(--accent);
+  background: rgba(42, 247, 178, 0.05);
+}
+
+.session-clip-slot.has-clip {
+  background: rgba(42, 247, 178, 0.15);
+  border-color: var(--accent);
+}
+
+.session-clip-slot.playing {
+  background: var(--accent);
+  color: var(--bg);
+  animation: pulse-clip 0.5s ease infinite alternate;
+}
+
+.session-clip-slot.queued {
+  border-color: var(--warning, #ffa502);
+  animation: blink 0.3s ease infinite;
+}
+
+@keyframes pulse-clip {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+@keyframes blink {
+  50% { opacity: 0.5; }
+}
+
+.session-scenes {
+  display: flex;
+  gap: 2px;
+  padding: 0 12px 12px;
+  margin-left: 102px;
+}
+
+.session-scene-btn {
+  width: 80px;
+  padding: 6px 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.session-scene-btn:hover {
+  background: rgba(42, 247, 178, 0.1);
+  border-color: var(--accent);
+}
+
+/* ============================================================================
+   TEMPLATE MANAGER PANEL
+   ============================================================================ */
+
+.template-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.template-actions button {
+  padding: 6px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.template-actions button:hover {
+  border-color: var(--accent);
+  background: rgba(42, 247, 178, 0.1);
+}
+
+.template-categories {
+  display: flex;
+  gap: 4px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+
+.template-cat {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.template-cat:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.template-cat.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.template-card {
+  padding: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.template-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(42, 247, 178, 0.15);
+}
+
+.template-card.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42, 247, 178, 0.2);
+}
+
+.template-card h5 {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.template-card p {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.template-preview {
+  padding: 12px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.template-preview h4 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.template-preview p {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.template-preview button {
+  padding: 8px 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: 4px;
+  color: var(--bg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.template-preview button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   SAMPLE BROWSER PANEL - Estilos adicionales
+   ============================================================================ */
+
+.sample-browser-search {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.sample-browser-search input {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.sample-browser-search input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.sample-browser-search select {
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.sample-browser-folders {
+  width: 150px;
+  min-height: 200px;
+  padding: 8px;
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.sample-browser-list {
+  flex: 1;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.sample-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sample-item:hover {
+  background: rgba(42, 247, 178, 0.1);
+}
+
+.sample-item.selected {
+  background: rgba(42, 247, 178, 0.2);
+}
+
+.sample-browser-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--line);
+}
+
+.sample-browser-preview canvas {
+  width: 100%;
+  height: 60px;
+  background: var(--bg);
+  border-radius: 4px;
+}
+
+.sample-info {
+  display: flex;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sample-browser-preview button {
+  padding: 8px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sample-browser-preview button:hover {
+  border-color: var(--accent);
+  background: rgba(42, 247, 178, 0.1);
+}
+
+/* ============================================================================
+   STEM SEPARATOR PANEL - Estilos adicionales
+   ============================================================================ */
+
+.stem-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.stem-upload button {
+  padding: 8px 16px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.stem-upload button:hover {
+  border-color: var(--accent);
+}
+
+#stemFileName {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stem-options {
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.stem-options h4 {
+  width: 100%;
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.stem-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+#stemSeparateBtn {
+  margin: 0 12px 12px;
+  padding: 10px 20px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: var(--bg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#stemSeparateBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#stemSeparateBtn:not(:disabled):hover {
+  box-shadow: 0 4px 15px rgba(42, 247, 178, 0.4);
+  border-color: rgba(42, 247, 178, 0.6);
+}
+
+#stemProgressContainer {
+  padding: 12px;
+}
+
+#stemResults {
+  padding: 12px;
+}
+
+#stemResults h4 {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+#stemResultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ============================================================================
+   ARRANGEMENT VIEW STYLES
+   ============================================================================ */
+
+.arrangement-panel {
+  background: var(--bg-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.arrangement-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--line);
+}
+
+.arrangement-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.arrangement-transport-section {
+  display: flex;
+  gap: 4px;
+}
+
+.arrangement-transport-section .btn-transport {
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrangement-transport-section .btn-record {
+  color: #ff5d7d;
+}
+
+.arrangement-transport-section .btn-record.active {
+  background: #ff5d7d;
+  color: white;
+  animation: pulse-record 1s infinite;
+}
+
+@keyframes pulse-record {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.arrangement-loop-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrangement-loop-section .btn.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.arrangement-loop-range {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrangement-loop-range input {
+  width: 48px;
+  padding: 4px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.arrangement-position-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrangement-position-display {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9rem;
+  padding: 4px 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+.arrangement-bpm-display {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.arrangement-mode-section .btn.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.arrangement-add-section {
+  display: flex;
+  gap: 4px;
+}
+
+.arrangement-settings-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.arrangement-length-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.arrangement-length-wrap input {
+  width: 50px;
+  padding: 4px 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+.arrangement-snap select,
+.arrangement-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.arrangement-snap select {
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.7rem;
+}
+
+#arrangementZoomLevel {
+  font-size: 0.7rem;
+  min-width: 40px;
+  text-align: center;
+}
+
+.arrangement-timeline-container {
+  position: relative;
+  overflow: auto;
+  background: var(--bg);
+}
+
+.arrangement-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 24px;
+  padding-left: 180px; /* Alineado con arrangement-track-header */
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  cursor: pointer;
+}
+
+.arrangement-ruler-mark {
+  position: absolute;
+  height: 100%;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.65rem;
+  color: var(--muted);
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.arrangement-ruler-mark.major {
+  border-left-color: rgba(255, 255, 255, 0.3);
+  color: var(--text);
+}
+
+.arrangement-marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  padding: 2px 6px;
+  font-size: 0.6rem;
+  color: var(--bg);
+  font-weight: 500;
+  border-radius: 0 0 4px 0;
+  z-index: 5;
+}
+
+.arrangement-tracks {
+  position: relative;
+  min-height: 200px;
+}
+
+.arrangement-track {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s;
+}
+
+.arrangement-track:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.arrangement-track.drop-target {
+  background: rgba(154, 255, 228, 0.1);
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.arrangement-track-header {
+  width: 180px;
+  min-width: 180px;
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  border-right: 1px solid var(--line);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.track-color-bar {
+  width: 4px;
+  min-width: 4px;
+}
+
+.track-info {
+  flex: 1;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.arrangement-track-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+  min-height: 16px;
+  line-height: 1.2;
+}
+
+.track-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.track-btn {
+  width: 20px;
+  height: 18px;
+  font-size: 0.6rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 3px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.track-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+
+.track-btn.active {
+  color: var(--bg);
+}
+
+.track-mute.active {
+  background: #ffc857;
+}
+
+.track-solo.active {
+  background: #5dff8a;
+}
+
+.track-record.active {
+  background: #ff5d7d;
+  animation: pulse-record 1s infinite;
+}
+
+.track-sliders {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.track-slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.track-slider-wrap .slider-label {
+  font-size: 0.55rem;
+  color: var(--muted);
+  width: 18px;
+}
+
+.track-slider-wrap input[type="range"] {
+  width: 40px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.track-slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.track-actions {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.track-actions .track-btn {
+  font-size: 0.7rem;
+  width: 22px;
+}
+
+.arrangement-track-clips {
+  flex: 1;
+  position: relative;
+  min-height: 40px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(60px * var(--zoom, 1) - 1px),
+      rgba(255, 255, 255, 0.03) calc(60px * var(--zoom, 1) - 1px),
+      rgba(255, 255, 255, 0.03) calc(60px * var(--zoom, 1))
+    );
+}
+
+/* Compatibilidad con DOM legado del renderer experimental */
+.timeline-marker {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.65rem;
+  color: var(--muted);
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-marker.major {
+  border-left-color: rgba(255, 255, 255, 0.3);
+  color: var(--text);
+}
+
+.track-header {
+  width: 180px;
+  min-width: 180px;
+  display: flex;
+  background: rgba(0, 0, 0, 0.3);
+  border-right: 1px solid var(--line);
+  position: sticky;
+  left: 0;
+  z-index: 5;
+}
+
+.track-lanes {
+  flex: 1;
+  position: relative;
+  min-height: 40px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(60px * var(--zoom, 1) - 1px),
+      rgba(255, 255, 255, 0.03) calc(60px * var(--zoom, 1) - 1px),
+      rgba(255, 255, 255, 0.03) calc(60px * var(--zoom, 1))
+    );
+}
+
+/* ============================================================================
+   CLIP STYLES
+   ============================================================================ */
+
+.arrangement-clip {
+  position: absolute;
+  top: 2px;
+  height: calc(100% - 4px);
+  min-height: 36px;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arrangement-clip:hover {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.4);
+  z-index: 10;
+}
+
+.arrangement-clip.selected {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 12px rgba(42, 247, 178, 0.3);
+}
+
+.arrangement-clip.muted {
+  opacity: 0.4;
+}
+
+.arrangement-clip.frozen {
+  border-color: #00d3ff;
+}
+
+.arrangement-clip.midi-clip {
+  background: linear-gradient(135deg, rgba(154, 255, 228, 0.3) 0%, rgba(0, 211, 255, 0.2) 100%);
+}
+
+.arrangement-clip.audio-clip {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.4) 0%, rgba(147, 51, 234, 0.3) 100%);
+}
+
+/* Clip Header */
+.clip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px;
+  font-size: 0.65rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 3px 3px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.clip-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.clip-muted-badge {
+  padding: 0 3px;
+  background: rgba(255, 199, 87, 0.6);
+  border-radius: 2px;
+  font-size: 0.55rem;
+  color: var(--bg);
+  margin-left: 4px;
+}
+
+.clip-frozen-badge {
+  margin-left: 4px;
+  font-size: 0.6rem;
+}
+
+/* Clip Content */
+.clip-content {
+  position: relative;
+  overflow: hidden;
+}
+
+.clip-waveform {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clip-waveform.audio-placeholder rect {
+  animation: waveform-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes waveform-shimmer {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+.clip-midi-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.clip-midi-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  opacity: 0.5;
+  font-size: 0.8rem;
+}
+
+/* ============================================================================
+   PLAYHEAD & LOOP REGION
+   ============================================================================ */
+
+/* NOTA: .arrangement-playhead está definido arriba (~línea 7867) */
+
+.arrangement-loop-region {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(0, 211, 255, 0.12);
+  border-left: 2px solid var(--accent-2);
+  border-right: 2px solid var(--accent-2);
+  z-index: 5;
+  pointer-events: auto;
+}
+
+/* Loop Region Handles */
+.loop-handle {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--accent-2);
+  cursor: ew-resize;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 10;
+}
+
+.arrangement-loop-region:hover .loop-handle {
+  opacity: 0.8;
+}
+
+.loop-handle:hover {
+  opacity: 1 !important;
+  background: #00eeff;
+}
+
+.loop-handle-left {
+  left: -4px;
+  border-radius: 4px 0 0 4px;
+}
+
+.loop-handle-right {
+  right: -4px;
+  border-radius: 0 4px 4px 0;
+}
+
+/* Clip Resize Handles */
+.clip-resize-handle {
+  position: absolute;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 5;
+}
+
+.arrangement-clip:hover .clip-resize-handle {
+  opacity: 1;
+}
+
+.clip-resize-handle-left {
+  left: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+}
+
+.clip-resize-handle-right {
+  right: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 100%);
+}
+
+/* NOTA: .arrangement-playhead.playing está definido arriba (~línea 7896) */
+
+/* ============================================================================
+   AUTOMATION LANES IN ARRANGEMENT
+   ============================================================================ */
+
+.arrangement-track-automation {
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.arrangement-automation-lane {
+  display: flex;
+  min-height: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.automation-lane-header {
+  width: 180px;
+  min-width: 180px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.2);
+  border-right: 1px solid var(--line);
+  position: sticky;
+  left: 0;
+  z-index: 4;
+}
+
+.automation-lane-name {
+  font-size: 0.65rem;
+}
+
+.automation-lane-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  opacity: 0.6;
+  transition: opacity 0.1s;
+}
+
+.automation-lane-toggle:hover {
+  opacity: 1;
+}
+
+.automation-lane-canvas {
+  flex: 1;
+  position: relative;
+  height: 40px;
+  cursor: crosshair;
+}
+
+.automation-lane-canvas svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.automation-point {
+  cursor: pointer;
+  transition: r 0.1s;
+}
+
+.automation-point:hover {
+  r: 6;
+}
+
+/* ============================================================================
+   CONTEXT MENU
+   ============================================================================ */
+
+.context-menu {
+  position: fixed;
+  min-width: 180px;
+  padding: 4px 0;
+  background: rgba(12, 34, 43, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.context-menu-item {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.context-menu-item:hover {
+  background: rgba(154, 255, 228, 0.1);
+}
+
+.context-menu-item.highlight {
+  color: var(--accent);
+}
+
+.context-menu-item.danger {
+  color: var(--danger);
+}
+
+.context-menu-item.danger:hover {
+  background: rgba(255, 93, 125, 0.15);
+}
+
+.context-menu-divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--line);
+}
+
+/* ============================================================================
+   PATTERN EDITOR MODAL
+   ============================================================================ */
+
+.pattern-editor-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  min-width: 400px;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: rgba(12, 34, 43, 0.98);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s, opacity 0.2s;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+}
+
+.pattern-editor-modal.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.pattern-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--line);
+}
+
+.pattern-editor-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pattern-editor-track-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pattern-editor-pattern-name {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pattern-editor-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.pattern-editor-controls .btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+/* Drum Step Grid */
+.drum-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 4px;
+}
+
+.drum-step {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.drum-step:hover {
+  border-color: var(--accent);
+  background: rgba(154, 255, 228, 0.15);
+}
+
+.drum-step.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.drum-step.beat {
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.drum-step.beat:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Effects Modal Content */
+.effects-modal-content {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.effects-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.effects-tab {
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.effects-tab.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Instrument modal tabs */
+.instrument-modal-tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.instrument-modal-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.instrument-tab {
+  white-space: nowrap;
+  font-size: 0.75rem;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.instrument-tab:hover {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.instrument-tab.active {
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
+}
+
+/* Test/Preview buttons in modals */
+.btn-test-sound,
+.btn-preview-sound {
+  background: rgba(42, 247, 178, 0.15) !important;
+  border-color: rgba(42, 247, 178, 0.4) !important;
+  color: #2af7b2 !important;
+}
+
+.btn-test-sound:hover,
+.btn-preview-sound:hover {
+  background: rgba(42, 247, 178, 0.25) !important;
+  box-shadow: 0 0 10px rgba(42, 247, 178, 0.3);
+}
+
+.btn-stop-preview {
+  background: rgba(255, 93, 125, 0.15) !important;
+  border-color: rgba(255, 93, 125, 0.4) !important;
+  color: #ff5d7d !important;
+}
+
+.btn-stop-preview:hover {
+  background: rgba(255, 93, 125, 0.25) !important;
+  box-shadow: 0 0 10px rgba(255, 93, 125, 0.3);
+}
+

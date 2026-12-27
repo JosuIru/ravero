@@ -1,0 +1,36 @@
+Grabaciones de ballenas — NOAA / PMEL (dominio público)
+=======================================================
+
+Los siguientes archivos proceden del archivo acústico del Pacific Marine
+Environmental Laboratory (PMEL) de la NOAA y del National Marine Mammal
+Laboratory (NMML), captados con la red de hidrófonos SOSUS de la Marina de
+EE. UU. y con fondeos autónomos de aguas profundas. Como obra de empleados
+del Gobierno de EE. UU. son de DOMINIO PÚBLICO (17 U.S.C. § 105).
+
+Fuente: https://www.pmel.noaa.gov/acoustics/sounds_whales.html
+
+  whale-blue-pacific.mp3   ← nepblue24s10x.wav      (ballena azul, Pacífico NE)
+  whale-blue-west.mp3      ← wblue26s10x.wav        (ballena azul, Pacífico occidental)
+  whale-blue-south.mp3     ← etpb3_10xc-...-10x.wav (ballena azul, Pacífico sur)
+  whale-blue-atlantic.mp3  ← atlblue_512_64_0-50_10x.wav (ballena azul, Atlántico)
+  whale-fin-pulse.mp3      ← atlfin_128_64_0-50-...-10x.wav (rorcual común, Atlántico)
+  whale-minke.mp3          ← atlmin_512_64_0-50_10x.wav (rorcual aliblanco, Atlántico)
+  whale-52hz.mp3           ← ak52_10x.wav           (la llamada de 52 Hz del golfo de Alaska,
+                                                     "la ballena más solitaria del mundo")
+  whale-humpback-song.mp3  ← akhumphi1x.wav         (canto de jorobada, Alaska, tiempo real)
+
+Procesado local (2026-07-30) — ver scripts/ingest/noaa-whales.sh:
+NOAA publica las llamadas de misticeto aceleradas ×10 (los originales son
+infrasonidos de 10-60 Hz, inaudibles). A ×10 caen en 160-510 Hz, que es rango de
+VOZ humana: exactamente lo que despierta a un durmiente. Aquí se ralentizan de
+vuelta hasta dejar el centro espectral en 115-180 Hz — grave de pecho, medido con
+menos del 0,3 % de energía en la banda 300-3400 Hz. Además: recorte del mejor
+tramo, fades de 2,5/3 s y highpass 25 Hz. El canto de jorobada NO se transporta
+(es audible de origen).
+
+Nivel: la referencia es whale-low.mp3 (media −19 dB, pico −8 dB), que era la única
+ballena que de verdad se oía — estaba 14 dB por encima del resto del repo. Cada voz
+sube hasta tocar el primero de los dos topes, tolerando 3 dB de limitación de pico;
+igualar solo por media aplastaría el gesto de las de mucha cresta (los pulsos del
+rorcual, la respiración). Todas acaban con el pico en −8,4 dB y la media entre −19,7
+y −30,7 según su factor de cresta.

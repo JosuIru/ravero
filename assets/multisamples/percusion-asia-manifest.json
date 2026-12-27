@@ -1,0 +1,259 @@
+{
+ "name": "Percusión de Asia (gongs de Bali y de China, ceng-ceng, kempli, dagu, temple blocks, taiko; CC0)",
+ "rootMidi": 36,
+ "license": "CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada por sonido; previas HQ recortadas y niveladas (una pieza por tecla: 36=gong-ageng; 37=gong-ageng-2; 38=kempur; 39=kempli; 40=kempli-2; 41=kajar; 42=ceng-ceng-1; 43=ceng-ceng-2; 44=ceng-ceng-3; 45=ceng-ceng-4; 46=gong-calido; 47=gong-magiar; 48=gong-sabi; 49=gong-grave; 50=dagu-centro-f; 51=dagu-centro-p; 52=dagu-borde-f; 53=dagu-borde-p; 54=dagu-aro-f; 55=dagu-aro-izq; 56=bloque-maza-1; 57=bloque-maza-2; 58=bloque-maza-3; 59=bloque-maza-4; 60=bloque-maza-5; 61=bloque-palillo-1; 62=bloque-palillo-2; 63=bloque-palillo-3; 64=bloque-palillo-4; 65=bloque-palillo-5; 66=taiko-1; 67=taiko-2; 68=taiko-3; 69=taiko-4; 70=taiko-5; 71=taiko-6): Freesound 249377 (cpolcyn); Freesound 249379 (cpolcyn); Freesound 249385 (cpolcyn); Freesound 249384 (cpolcyn); Freesound 249383 (cpolcyn); Freesound 249381 (cpolcyn); Freesound 249326 (cpolcyn); Freesound 249330 (cpolcyn); Freesound 249332 (cpolcyn); Freesound 249336 (cpolcyn); Freesound 207168 (Logicogonist); Freesound 537206 (Logicogonist); Freesound 209918 (Logicogonist); Freesound 735846 (Logicogonist); Freesound 856549 (sazanami12); Freesound 856550 (sazanami12); Freesound 856551 (sazanami12); Freesound 856552 (sazanami12); Freesound 856559 (sazanami12); Freesound 856558 (sazanami12); Freesound 863784 (sazanami12); Freesound 863783 (sazanami12); Freesound 261468 (dirtydowntowner)",
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/gong-ageng.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/gong-ageng-2.wav",
+   "midi": 37,
+   "midiHigh": 37,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/kempur.wav",
+   "midi": 38,
+   "midiHigh": 38,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/kempli.wav",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/kempli-2.wav",
+   "midi": 40,
+   "midiHigh": 40,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/kajar.wav",
+   "midi": 41,
+   "midiHigh": 41,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/ceng-ceng-1.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/ceng-ceng-2.wav",
+   "midi": 43,
+   "midiHigh": 43,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/ceng-ceng-3.wav",
+   "midi": 44,
+   "midiHigh": 44,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/ceng-ceng-4.wav",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/gong-calido.wav",
+   "midi": 46,
+   "midiHigh": 46,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/gong-magiar.wav",
+   "midi": 47,
+   "midiHigh": 47,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/gong-sabi.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/gong-grave.wav",
+   "midi": 49,
+   "midiHigh": 49,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/dagu-centro-f.wav",
+   "midi": 50,
+   "midiHigh": 50,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/dagu-centro-p.wav",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/dagu-borde-f.wav",
+   "midi": 52,
+   "midiHigh": 52,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/dagu-borde-p.wav",
+   "midi": 53,
+   "midiHigh": 53,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/dagu-aro-f.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/dagu-aro-izq.wav",
+   "midi": 55,
+   "midiHigh": 55,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-maza-1.wav",
+   "midi": 56,
+   "midiHigh": 56,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-maza-2.wav",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-maza-3.wav",
+   "midi": 58,
+   "midiHigh": 58,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-maza-4.wav",
+   "midi": 59,
+   "midiHigh": 59,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-maza-5.wav",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-palillo-1.wav",
+   "midi": 61,
+   "midiHigh": 61,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-palillo-2.wav",
+   "midi": 62,
+   "midiHigh": 62,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-palillo-3.wav",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-palillo-4.wav",
+   "midi": 64,
+   "midiHigh": 64,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/bloque-palillo-5.wav",
+   "midi": 65,
+   "midiHigh": 65,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/taiko-1.wav",
+   "midi": 66,
+   "midiHigh": 66,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/taiko-2.wav",
+   "midi": 67,
+   "midiHigh": 67,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/taiko-3.wav",
+   "midi": 68,
+   "midiHigh": 68,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/taiko-4.wav",
+   "midi": 69,
+   "midiHigh": 69,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/taiko-5.wav",
+   "midi": 70,
+   "midiHigh": 70,
+   "velLow": 1,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/percusion-asia/taiko-6.wav",
+   "midi": 71,
+   "midiHigh": 71,
+   "velLow": 1,
+   "velHigh": 127
+  }
+ ]
+}

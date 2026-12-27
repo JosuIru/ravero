@@ -1,0 +1,13 @@
+Growlybass — Karoryfer Samples (Squier Jazz Bass, roundwound)
+=============================================================
+Fuente: Karoryfer Samples — https://shop.karoryfer.com/pages/free-growlybass
+Release empaquetado: v1.002 (github.com/sfzinstruments/karoryfer.growlybass)
+
+Licencia: Creative Commons Zero (CC0 1.0) — dominio público.
+Cita textual del grant (https://shop.karoryfer.com/pages/free-samples):
+  "All our free sample libraries are under a Creative Commons Zero license."
+
+Nota: algunos espejos antiguos (GitHub) incluyen un LICENSE CC-BY 4.0 previo;
+el grant CC0 vigente de la tienda oficial de Karoryfer es posterior y cubre
+esta librería. Subconjunto empaquetado: articulación sustain, 14 notas ×
+4 dinámicas (pp/p/f/ff), una toma round-robin por capa.

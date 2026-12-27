@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tus creaciones · juegos de Ravero</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>
+  /* LA ESTANTERÍA (2026-10-22): lo que cada niño ha grabado jugando, con su portada y su nombre. */
+  body { align-items: stretch; }
+  main { width: min(960px, 100%); margin: 0 auto; }
+  .entradilla { color: var(--tenue); margin: 0 0 18px; max-width: 680px; }
+  .quienes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .quienes button { font: 600 15px system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--borde-ficha, #333747); background: transparent; color: var(--texto); cursor: pointer; }
+  .quienes button.elegida { background: var(--color-ficha, var(--acento)); border-color: var(--color-ficha, var(--acento)); color: #0f1016; }
+  .tema { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px; background: var(--panel); margin: 0 0 18px; }
+  .tema button { font: 600 15px system-ui, sans-serif; padding: 9px 14px; border-radius: 10px; border: 0; background: var(--acento); color: #0f1016; cursor: pointer; }
+  .tema .notas { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+  .tema .notas span { width: 10px; border-radius: 3px; background: var(--color-tema, var(--acento)); }
+  .rejilla { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .creacion { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--panel); border: 2px solid transparent; }
+  .creacion img, .creacion .sin-portada { width: 100%; aspect-ratio: 820 / 520; object-fit: cover; display: block; background: #222533; }
+  .creacion .sin-portada { display: grid; place-items: center; font-size: 48px; }
+  .creacion .cuerpo { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .creacion h2 { font-size: 17px; margin: 0; display: flex; gap: 6px; align-items: baseline; }
+  .creacion h2 button { border: 0; background: none; color: var(--tenue); cursor: pointer; font-size: 15px; padding: 0 2px; }
+  .creacion .meta { color: var(--tenue); font-size: 13px; margin: 0; }
+  .creacion audio { width: 100%; margin-top: 4px; }
+  .creacion .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .creacion .acciones button { font: 600 14px system-ui, sans-serif; padding: 8px 12px; border-radius: 10px; border: 0; background: rgba(255, 255, 255, 0.1); color: var(--texto); cursor: pointer; }
+  .creacion .acciones .quitar { margin-left: auto; background: transparent; color: var(--fallo); }
+  .vacia { color: var(--tenue); padding: 30px 0; text-align: center; }
+  .aviso { color: var(--tenue); font-size: 13px; margin-top: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>📚 Tus creaciones</h1>
+  <p class="entradilla">Todo lo que has grabado jugando: la vuelta entera al viaje se guarda sola, y el botón ⏺ de cualquier juego también. Ponle nombre, escúchalo y compártelo.</p>
+  <div class="quienes" id="quienes"></div>
+  <div class="tema" id="tema" hidden></div>
+  <div class="rejilla" id="rejilla"></div>
+  <p class="aviso">Se guarda en este navegador. Si borras los datos del navegador, se borra también: lo que quieras conservar, compártelo o descárgalo.</p>
+</main>
+<script src="jugadores.js"></script>
+<script>
+(function () {
+  'use strict';
+  const jugadores = window.JugadoresRavero;
+  const rejilla = document.getElementById('rejilla'), quienes = document.getElementById('quienes'), cajaDelTema = document.getElementById('tema');
+  let filtro = jugadores.activo() ? jugadores.activo().id : 'todos';
+  let creaciones = [];
+  const urls = new Map();
+  const elemento = (etiqueta, clase, texto) => { const nuevo = document.createElement(etiqueta); if (clase) nuevo.className = clase; if (texto !== undefined) nuevo.textContent = texto; return nuevo; };
+  const fecha = (ms) => new Date(ms).toLocaleDateString(window.IdiomaRavero ? IdiomaRavero.region : 'es', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const duracion = (segundos) => (segundos ? `${Math.floor(segundos / 60)}:${String(Math.round(segundos) % 60).padStart(2, '0')}` : '');
+  const urlDe = (creacion) => { if (!urls.has(creacion.id)) urls.set(creacion.id, URL.createObjectURL(creacion.audio)); return urls.get(creacion.id); };
+
+  function pintarQuienes() {
+    quienes.replaceChildren();
+    const opciones = [{ id: 'todos', texto: 'Todos' }, ...jugadores.perfiles().map((perfil) => ({ id: perfil.id, texto: `${perfil.emoji} ${perfil.nombre}`, color: perfil.color }))];
+    if (creaciones.some((creacion) => !creacion.perfil)) opciones.push({ id: '', texto: '🎵 Sin ficha' });
+    for (const opcion of opciones) {
+      const boton = elemento('button', opcion.id === filtro ? 'elegida' : '', opcion.texto);
+      if (opcion.color) { boton.style.setProperty('--color-ficha', opcion.color); boton.style.setProperty('--borde-ficha', opcion.color); }
+      boton.addEventListener('click', () => { filtro = opcion.id; pintarTodo(); });
+      quienes.append(boton);
+    }
+  }
+
+  // EL TEMA: la frase de quien está elegido, para oírla aquí (con un sinte sencillo, en do mayor).
+  let contexto = null;
+  function tocarTema() {
+    const notas = jugadores.notasDelTema(0, [0, 2, 4, 5, 7, 9, 11]);
+    if (!notas.length) return;
+    contexto = contexto || new (window.AudioContext || window.webkitAudioContext)();
+    contexto.resume();
+    const segundosPorPaso = 60 / 110 / 4, inicio = contexto.currentTime + 0.05;
+    for (const nota of notas) {
+      const oscilador = contexto.createOscillator(), envolvente = contexto.createGain(), momento = inicio + nota.paso * segundosPorPaso, dura = Math.max(0.15, nota.largo * segundosPorPaso * 1.2);
+      oscilador.type = 'triangle'; oscilador.frequency.value = 440 * Math.pow(2, (nota.midi - 69) / 12);
+      envolvente.gain.setValueAtTime(0.0001, momento); envolvente.gain.exponentialRampToValueAtTime(0.25, momento + 0.01); envolvente.gain.exponentialRampToValueAtTime(0.0001, momento + dura);
+      oscilador.connect(envolvente); envolvente.connect(contexto.destination); oscilador.start(momento); oscilador.stop(momento + dura + 0.05);
+    }
+  }
+  function pintarTema() {
+    const activo = jugadores.activo();
+    const tema = activo && (filtro === activo.id) ? jugadores.tema() : null;
+    cajaDelTema.hidden = !tema;
+    if (!tema) return;
+    cajaDelTema.replaceChildren();
+    cajaDelTema.style.setProperty('--color-tema', activo.color);
+    cajaDelTema.append(elemento('strong', '', `🎵 El tema de ${activo.nombre}`));
+    const notas = elemento('div', 'notas');
+    const grados = tema.notas.map((nota) => nota.grado), minimo = Math.min(...grados), maximo = Math.max(...grados);
+    for (const grado of grados) { const barra = elemento('span'); barra.style.height = `${8 + 26 * (maximo > minimo ? (grado - minimo) / (maximo - minimo) : 0.5)}px`; notas.append(barra); }
+    const boton = elemento('button', '', '▶ escúchalo');
+    boton.addEventListener('click', tocarTema);
+    cajaDelTema.append(notas, boton, elemento('span', 'meta', `${tema.fuente ? `de una ${tema.fuente}` : ''} · suena al empezar cada canción de los juegos y en Ravero`));
+  }
+
+  function tarjeta(creacion) {
+    const caja = elemento('article', 'creacion');
+    caja.style.borderColor = creacion.color || 'transparent';
+    if (creacion.portada) { const imagen = elemento('img'); imagen.src = creacion.portada; imagen.alt = ''; caja.append(imagen); }
+    else caja.append(elemento('div', 'sin-portada', creacion.emoji || '🎵'));
+    const cuerpo = elemento('div', 'cuerpo');
+    const titulo = elemento('h2', '', creacion.titulo || 'Sin nombre'); if (creacion.titulo) titulo.translate = false;
+    const renombrar = elemento('button', '', '✏️'); renombrar.setAttribute('aria-label', 'Cambiar el nombre');
+    renombrar.addEventListener('click', () => jugadores.pedirTexto('¿Cómo se llama?', creacion.titulo, async (texto) => { if (!texto) return; await jugadores.estanteria.renombrar(creacion.id, texto); creacion.titulo = texto; titulo.firstChild.textContent = texto; }));
+    titulo.append(renombrar);
+    cuerpo.append(titulo, elemento('p', 'meta', [`${creacion.emoji || ''} ${creacion.de || ''}`.trim(), creacion.juego, creacion.cancion, duracion(creacion.segundos), fecha(creacion.fecha)].filter(Boolean).join(' · ')));
+    const reproductor = elemento('audio'); reproductor.controls = true; reproductor.preload = 'none';
+    reproductor.addEventListener('play', () => { if (!reproductor.src) { reproductor.src = urlDe(creacion); reproductor.play(); } }, { once: true });
+    reproductor.src = urlDe(creacion);
+    cuerpo.append(reproductor);
+    const acciones = elemento('div', 'acciones');
+    const extension = /mp4/.test(creacion.tipo || '') ? 'm4a' : /ogg/.test(creacion.tipo || '') ? 'ogg' : 'webm';
+    const nombreDeArchivo = `${(creacion.titulo || 'ravero').replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-')}.${extension}`;
+    const compartir = elemento('button', '', '📤 compartir');
+    compartir.addEventListener('click', async () => {
+      const archivo = new File([creacion.audio], nombreDeArchivo, { type: creacion.audio.type });
+      if (navigator.canShare && navigator.canShare({ files: [archivo] })) { try { await navigator.share({ files: [archivo], title: creacion.titulo }); return; } catch (error) { if (error && error.name === 'AbortError') return; } }
+      const enlace = elemento('a'); enlace.href = urlDe(creacion); enlace.download = nombreDeArchivo; document.body.append(enlace); enlace.click(); enlace.remove();
+    });
+    // Borrar pide un segundo toque (sin diálogos del navegador).
+    const quitar = elemento('button', 'quitar', 'borrar');
+    let armado = false;
+    quitar.addEventListener('click', async () => {
+      if (!armado) { armado = true; quitar.textContent = '¿seguro?'; setTimeout(() => { armado = false; quitar.textContent = 'borrar'; }, 3000); return; }
+      await jugadores.estanteria.borrar(creacion.id);
+      creaciones = creaciones.filter((otra) => otra.id !== creacion.id);
+      pintarTodo();
+    });
+    acciones.append(compartir, quitar);
+    cuerpo.append(acciones);
+    caja.append(cuerpo);
+    return caja;
+  }
+
+  function pintarTodo() {
+    pintarQuienes(); pintarTema();
+    rejilla.replaceChildren();
+    const vistas = filtro === 'todos' ? creaciones : creaciones.filter((creacion) => (creacion.perfil || '') === filtro);
+    if (!vistas.length) { rejilla.append(elemento('p', 'vacia', 'Aún no hay nada aquí. Da una vuelta entera al viaje, o toca ⏺ en cualquier juego y otra vez para parar: se guarda solo.')); return; }
+    for (const creacion of vistas) rejilla.append(tarjeta(creacion));
+  }
+
+  jugadores.estanteria.lista().then((lista) => { creaciones = lista; pintarTodo(); }).catch((error) => { rejilla.replaceChildren(elemento('p', 'vacia', `No se pudo abrir la estantería: ${error.message || error}`)); });
+})();
+</script>
+</body>
+</html>

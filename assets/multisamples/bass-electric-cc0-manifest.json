@@ -1,0 +1,399 @@
+{
+ "name": "Electric Bass (Growlybass, CC0)",
+ "rootMidi": 36,
+ "velocityLayers": true,
+ "files": [
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/e2_pp_rr2.wav",
+   "midi": 28,
+   "midiHigh": 29,
+   "velLow": 1,
+   "velHigh": 35
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/e2_p_rr3.wav",
+   "midi": 28,
+   "midiHigh": 29,
+   "velLow": 36,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/e2_f_rr4.wav",
+   "midi": 28,
+   "midiHigh": 29,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/e2_ff_rr1.wav",
+   "midi": 28,
+   "midiHigh": 29,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb2_pp_rr3.wav",
+   "midi": 30,
+   "midiHigh": 32,
+   "velLow": 1,
+   "velHigh": 35,
+   "gainMulCapa": 0.581
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb2_p_rr4.wav",
+   "midi": 30,
+   "midiHigh": 32,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb2_f_rr1.wav",
+   "midi": 30,
+   "midiHigh": 32,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb2_ff_rr2.wav",
+   "midi": 30,
+   "midiHigh": 32,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a2_pp_rr4.wav",
+   "midi": 33,
+   "midiHigh": 35,
+   "velLow": 1,
+   "velHigh": 35
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a2_p_rr1.wav",
+   "midi": 33,
+   "midiHigh": 35,
+   "velLow": 36,
+   "velHigh": 63
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a2_f_rr2.wav",
+   "midi": 33,
+   "midiHigh": 35,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a2_ff_rr3.wav",
+   "midi": 33,
+   "midiHigh": 35,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c3_pp_rr1.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 1,
+   "velHigh": 35,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c3_p_rr2.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.538
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c3_f_rr3.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c3_ff_rr4.wav",
+   "midi": 36,
+   "midiHigh": 36,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb3_pp_rr2.wav",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 1,
+   "velHigh": 35,
+   "centsDeAfinacion": 7.8,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb3_p_rr3.wav",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.675
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb3_f_rr4.wav",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 64,
+   "velHigh": 95,
+   "centsDeAfinacion": 6.3
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb3_ff_rr1.wav",
+   "midi": 39,
+   "midiHigh": 39,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb3_pp_rr3.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 1,
+   "velHigh": 35,
+   "centsDeAfinacion": -5.5,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb3_p_rr4.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 36,
+   "velHigh": 63,
+   "centsDeAfinacion": -5.0,
+   "gainMulCapa": 0.559
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb3_f_rr1.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb3_ff_rr2.wav",
+   "midi": 42,
+   "midiHigh": 42,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a3_pp_rr4.wav",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 1,
+   "velHigh": 35,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a3_p_rr1.wav",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.6
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a3_f_rr2.wav",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a3_ff_rr3.wav",
+   "midi": 45,
+   "midiHigh": 45,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c4_pp_rr1.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 1,
+   "velHigh": 35,
+   "centsDeAfinacion": 5.9,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c4_p_rr2.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 36,
+   "velHigh": 63,
+   "centsDeAfinacion": 6.4,
+   "gainMulCapa": 0.548
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c4_f_rr3.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 64,
+   "velHigh": 95,
+   "centsDeAfinacion": 6.5,
+   "gainMulCapa": 0.632
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c4_ff_rr4.wav",
+   "midi": 48,
+   "midiHigh": 48,
+   "velLow": 96,
+   "velHigh": 127,
+   "centsDeAfinacion": 5.8
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb4_pp_rr2.wav",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 1,
+   "velHigh": 35,
+   "centsDeAfinacion": 8.2,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb4_p_rr3.wav",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.608
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb4_f_rr4.wav",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 64,
+   "velHigh": 95,
+   "centsDeAfinacion": 6.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb4_ff_rr1.wav",
+   "midi": 51,
+   "midiHigh": 51,
+   "velLow": 96,
+   "velHigh": 127,
+   "centsDeAfinacion": 6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb4_pp_rr3.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 1,
+   "velHigh": 35,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb4_p_rr4.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.606
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb4_f_rr1.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 64,
+   "velHigh": 95,
+   "centsDeAfinacion": -6.0
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/gb4_ff_rr2.wav",
+   "midi": 54,
+   "midiHigh": 54,
+   "velLow": 96,
+   "velHigh": 127,
+   "centsDeAfinacion": -10.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a4_pp_rr4.wav",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 1,
+   "velHigh": 35,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a4_p_rr1.wav",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 36,
+   "velHigh": 63,
+   "gainMulCapa": 0.639
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a4_f_rr2.wav",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 64,
+   "velHigh": 95
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/a4_ff_rr3.wav",
+   "midi": 57,
+   "midiHigh": 57,
+   "velLow": 96,
+   "velHigh": 127
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c5_pp_rr1.wav",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 1,
+   "velHigh": 35,
+   "centsDeAfinacion": 8.8,
+   "gainMulCapa": 0.5
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c5_p_rr2.wav",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 36,
+   "velHigh": 63,
+   "centsDeAfinacion": 8.2,
+   "gainMulCapa": 0.592
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c5_f_rr3.wav",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 64,
+   "velHigh": 95,
+   "centsDeAfinacion": 8.4
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/c5_ff_rr4.wav",
+   "midi": 60,
+   "midiHigh": 60,
+   "velLow": 96,
+   "velHigh": 127,
+   "centsDeAfinacion": 8.2
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb5_f_rr4.wav",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 1,
+   "velHigh": 95,
+   "centsDeAfinacion": 9.7
+  },
+  {
+   "file": "assets/multisamples/ready-lite/bass-electric-cc0/sustain/eb5_ff_rr1.wav",
+   "midi": 63,
+   "midiHigh": 63,
+   "velLow": 96,
+   "velHigh": 127
+  }
+ ],
+ "license": "CC0 1.0 — Karoryfer Samples, Growlybass v1.002 (LICENSE.txt embebido)",
+ "_licencia_anotada": "2026-09-09: campo escrito desde PROVENANCE.md 2026-09-07; el banco ya estaba identificado, solo faltaba declararlo",
+ "__capas": "2026-10-22: gainMulCapa (knob CAPAS_EN_ORDEN) en 21 capas que sonaban MÁS fuerte que una capa superior (>3 dB, RMS del primer 0,5 s; peor -11 dB): las tomas se normalizaron por sonoridad al trocear y la dinámica pp<mf<ff se había invertido. Tope −6 dB (gainMulCapa ≥ 0,5): las tomas normalizadas por pico (Emily, órgano) tienen la ff con más transitorio y menos RMS, y bajar 13 dB la pp la dejaba muda"
+}

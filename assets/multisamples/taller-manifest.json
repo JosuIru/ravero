@@ -1,0 +1,448 @@
+{
+  "name": "Taller (maquinaria y trabajo real: prensas, astillero, forja, mina, martinete, remachado, cuadrillas, fundición, derrumbes, gas, cristales)",
+  "rootMidi": 36,
+  "license": "CC0 1.0 — grabaciones de Freesound con licencia Creative Commons 0 verificada en la página de cada sonido: prensa-1 ← Freesound 232597 (dnewtonjr); prensa-2 ← Freesound 232598 (dnewtonjr); prensa-3 ← Freesound 468094 (artinstitute); prensa-rapida ← Freesound 209217 (mark646); yunque-1 ← Freesound 270589 (michorvath); yunque-2 ← Freesound 270588 (michorvath); forja ← Freesound 667712 (EvilOldScratch); astillero-1 ← Freesound 179899 (timsc); astillero-2 ← Freesound 179900 (timsc); astillero-3 ← Freesound 179904 (timsc); plancha ← Freesound 784156 (loganzsound); clavadora ← Freesound 131304 (reg7783); llave-de-impacto ← Freesound 349398 (sevenbsb); llave-carraca ← Freesound 383887 (deleted_user_7146007); martillo-neumatico-1 ← Freesound 273697 (thomaspettigrew); martillo-neumatico-2 ← Freesound 271662 (HonorHunter); taladro-1 ← Freesound 147019 (xxqmanxx); taladro-2 ← Freesound 95562 (j1987); amoladora-1 ← Freesound 273722 (lextrack); amoladora-2 ← Freesound 461728 (domiscz); hormigonera-1 ← Freesound 464647 (Breviceps); hormigonera-2 ← Freesound 378673 (13FPanská_Tolar_David); locomotora-1 ← Freesound 387871 (vedas); locomotora-2 ← Freesound 125211 (keithpeter); silbato-de-vapor ← Freesound 71778 (Bidone); gas-1 ← Freesound 182359 (mrmccormack); gas-2 ← Freesound 131302 (reg7783); gas-3 ← Freesound 234782 (wubitog); cristales-1 ← Freesound 221528 (unfa); cristales-2 ← Freesound 244238 (chewiesmissus); cristales-3 ← Freesound 118198 (MegaPenguin13); chirrido-de-freno ← Freesound 147069 (metrostock99); manivela ← Freesound 395042 (AslakHostaker); mina-pico-1 ← Freesound 457585 (MiraclesHappen); mina-pico-2 ← Freesound 457585 (MiraclesHappen); mina-pico-3 ← Freesound 457585 (MiraclesHappen); mina-mazo-1 ← Freesound 876290 (TinaJackson); mina-mazo-2 ← Freesound 876290 (TinaJackson); mina-piedra ← Freesound 431019 (CamoMano); mina-perforadora ← Freesound 639019 (felix.blume); mina-vagoneta ← Freesound 351382 (wmquincy101); martinete-vapor-1 ← Freesound 609759 (Sempoo); martinete-vapor-2 ← Freesound 609759 (Sempoo); martinete-pilotes-1 ← Freesound 343693 (antfactor); martinete-pilotes-2 ← Freesound 131245 (Mark_Ian); martinete-marino ← Freesound 222037 (Sailor55); remachadora ← Freesound 675982 (craigsmith); remache-1 ← Freesound 378683 (13FPanská_Tolar_David); remache-2 ← Freesound 386332 (ldezem); cuadrilla-clavo-1 ← Freesound 351312 (petebuchwald); cuadrilla-clavo-2 ← Freesound 351312 (petebuchwald); cuadrilla-mazo ← Freesound 342888 (oscaraudiogeek); cuadrilla-obra ← Freesound 180937 (aerror); cuadrilla-nave ← Freesound 189817 (iankath); fundicion-dron ← Freesound 567148 (sarana); fundicion-fresadora ← Freesound 520956 (sirnox); chatarra-1 ← Freesound 587443 (SamsterBirdies); chatarra-2 ← Freesound 587443 (SamsterBirdies); derrumbe-rocas ← Freesound 567249 (iwanPlays); derrumbe-roca ← Freesound 202098 (spookymodem); explosion ← Freesound 132929 (deleted_user_1887925); cadena-gorda ← Freesound 199282 (qubodup); grua ← Freesound 524579 (bruno.auzet)",
+  "files": [
+    {
+      "file": "assets/multisamples/ready-lite/taller/prensa-1.wav",
+      "midi": 36,
+      "midiHigh": 36,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/prensa-2.wav",
+      "midi": 37,
+      "midiHigh": 37,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/prensa-3.wav",
+      "midi": 38,
+      "midiHigh": 38,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/prensa-rapida.wav",
+      "midi": 39,
+      "midiHigh": 39,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/yunque-1.wav",
+      "midi": 40,
+      "midiHigh": 40,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/yunque-2.wav",
+      "midi": 41,
+      "midiHigh": 41,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/forja.wav",
+      "midi": 42,
+      "midiHigh": 42,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/astillero-1.wav",
+      "midi": 43,
+      "midiHigh": 43,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/astillero-2.wav",
+      "midi": 44,
+      "midiHigh": 44,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/astillero-3.wav",
+      "midi": 45,
+      "midiHigh": 45,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/plancha.wav",
+      "midi": 46,
+      "midiHigh": 46,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/clavadora.wav",
+      "midi": 47,
+      "midiHigh": 47,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/llave-de-impacto.wav",
+      "midi": 48,
+      "midiHigh": 48,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/llave-carraca.wav",
+      "midi": 49,
+      "midiHigh": 49,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martillo-neumatico-1.wav",
+      "midi": 50,
+      "midiHigh": 50,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martillo-neumatico-2.wav",
+      "midi": 51,
+      "midiHigh": 51,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/taladro-1.wav",
+      "midi": 52,
+      "midiHigh": 52,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/taladro-2.wav",
+      "midi": 53,
+      "midiHigh": 53,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/amoladora-1.wav",
+      "midi": 54,
+      "midiHigh": 54,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/amoladora-2.wav",
+      "midi": 55,
+      "midiHigh": 55,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/hormigonera-1.wav",
+      "midi": 56,
+      "midiHigh": 56,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/hormigonera-2.wav",
+      "midi": 57,
+      "midiHigh": 57,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/locomotora-1.wav",
+      "midi": 58,
+      "midiHigh": 58,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/locomotora-2.wav",
+      "midi": 59,
+      "midiHigh": 59,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/silbato-de-vapor.wav",
+      "midi": 60,
+      "midiHigh": 60,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/gas-1.wav",
+      "midi": 61,
+      "midiHigh": 61,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/gas-2.wav",
+      "midi": 62,
+      "midiHigh": 62,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/gas-3.wav",
+      "midi": 63,
+      "midiHigh": 63,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cristales-1.wav",
+      "midi": 64,
+      "midiHigh": 64,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cristales-2.wav",
+      "midi": 65,
+      "midiHigh": 65,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cristales-3.wav",
+      "midi": 66,
+      "midiHigh": 66,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/chirrido-de-freno.wav",
+      "midi": 67,
+      "midiHigh": 67,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/manivela.wav",
+      "midi": 68,
+      "midiHigh": 68,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-pico-1.wav",
+      "midi": 69,
+      "midiHigh": 69,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-pico-2.wav",
+      "midi": 70,
+      "midiHigh": 70,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-pico-3.wav",
+      "midi": 71,
+      "midiHigh": 71,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-mazo-1.wav",
+      "midi": 72,
+      "midiHigh": 72,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-mazo-2.wav",
+      "midi": 73,
+      "midiHigh": 73,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-piedra.wav",
+      "midi": 74,
+      "midiHigh": 74,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-perforadora.wav",
+      "midi": 75,
+      "midiHigh": 75,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/mina-vagoneta.wav",
+      "midi": 76,
+      "midiHigh": 76,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martinete-vapor-1.wav",
+      "midi": 77,
+      "midiHigh": 77,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martinete-vapor-2.wav",
+      "midi": 78,
+      "midiHigh": 78,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martinete-pilotes-1.wav",
+      "midi": 79,
+      "midiHigh": 79,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martinete-pilotes-2.wav",
+      "midi": 80,
+      "midiHigh": 80,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/martinete-marino.wav",
+      "midi": 81,
+      "midiHigh": 81,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/remachadora.wav",
+      "midi": 82,
+      "midiHigh": 82,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/remache-1.wav",
+      "midi": 83,
+      "midiHigh": 83,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/remache-2.wav",
+      "midi": 84,
+      "midiHigh": 84,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cuadrilla-clavo-1.wav",
+      "midi": 85,
+      "midiHigh": 85,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cuadrilla-clavo-2.wav",
+      "midi": 86,
+      "midiHigh": 86,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cuadrilla-mazo.wav",
+      "midi": 87,
+      "midiHigh": 87,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cuadrilla-obra.wav",
+      "midi": 88,
+      "midiHigh": 88,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cuadrilla-nave.wav",
+      "midi": 89,
+      "midiHigh": 89,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/fundicion-dron.wav",
+      "midi": 90,
+      "midiHigh": 90,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/fundicion-fresadora.wav",
+      "midi": 91,
+      "midiHigh": 91,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/chatarra-1.wav",
+      "midi": 92,
+      "midiHigh": 92,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/chatarra-2.wav",
+      "midi": 93,
+      "midiHigh": 93,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/derrumbe-rocas.wav",
+      "midi": 94,
+      "midiHigh": 94,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/derrumbe-roca.wav",
+      "midi": 95,
+      "midiHigh": 95,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/explosion.wav",
+      "midi": 96,
+      "midiHigh": 96,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/cadena-gorda.wav",
+      "midi": 97,
+      "midiHigh": 97,
+      "velLow": 1,
+      "velHigh": 127
+    },
+    {
+      "file": "assets/multisamples/ready-lite/taller/grua.wav",
+      "midi": 98,
+      "midiHigh": 98,
+      "velLow": 1,
+      "velHigh": 127
+    }
+  ]
+}

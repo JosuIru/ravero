@@ -1,0 +1,314 @@
+/* estudio.css — refinado visual del ESTUDIO (la mesa completa tras «Estudio →»), 2026-10-08.
+   Carga la última: corrige maquetación que faltaba y quita repeticiones sin tocar el DOM
+   (decenas de inits cuelgan de esos ids; esconder es reversible, borrar no).
+
+   Medido antes (1440×900, nivel Esencial): la cabecera ocupaba 258 px y la franja de estado
+   202 px porque .topbar-controls, .topbar-group, .status-strip-pills… NO TENÍAN NINGUNA REGLA
+   desde el refactor de mayo (528defa9): bloques apilados en vertical. Y había TRES transportes
+   (barra superior, hub y arrangement), el del hub idéntico al de arriba. */
+
+/* ── 1. Cabecera en UNA fila: marca · sesión · sistema ─────────────────────────────────── */
+.topbar {
+  padding: 10px 18px;
+  gap: 18px;
+  /* La marca no se va a su propia fila: son los controles los que envuelven a su derecha. */
+  flex-wrap: nowrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-brand-logo {
+  width: auto;
+  height: 34px;
+}
+
+/* El lema ya está en la portada; aquí la cabecera es una barra de herramientas. */
+.topbar-brand-slogan {
+  display: none;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* «Sesión» y «Sistema» rotulaban grupos que ya se entienden por lo que llevan. */
+.topbar-group-label {
+  display: none;
+}
+
+.topbar .transport {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* BPM y volumen apilaban rótulo, deslizador y valor en tres líneas. */
+.topbar .tempo-wrap,
+.topbar .volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.topbar .tempo-wrap input[type="range"],
+.topbar .volume-wrap input[type="range"] {
+  width: 110px;
+}
+
+/* ── 2. Franja de estado: una línea fina, no un bloque de 200 px ───────────────────────── */
+.status-strip {
+  align-items: center;
+  padding: 6px 12px;
+}
+
+/* «Workspace / Resumen de sesión»: rótulo de maqueta, no información. */
+.status-strip-heading {
+  display: none;
+}
+
+.status-strip-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-strip-pills .status-pill {
+  margin: 0;
+}
+
+/* Estado, estilo, clip, modo y foco repiten lo que ya dicen el transporte y los paneles:
+   quedan para el nivel Pro. El semáforo de escucha (solo en casa) se ve siempre. */
+body:not(.ui-tier-pro) .status-strip-pills .status-pill:not(#statusEscucha) {
+  display: none;
+}
+
+.status-strip-actions {
+  margin-left: auto;
+}
+
+/* toolbar.css le daba 1,1 rem: letra de titular para un botón. */
+#workspaceToolsToggleBtn {
+  font-size: 0.8rem;
+  padding: 5px 12px;
+}
+
+/* ── 3. Hub de sesión: sin portada ni segundo transporte ────────────────────────────────── */
+/* «Hub de sesión · Arrangement y control rápido · Organiza clips…» más cuatro píldoras
+   (estado, BPM, clips, Auto DJ) que repetían la cabecera y la barra del arrangement. */
+.arrangement-dock-hero {
+  display: none;
+}
+
+/* Play/stop/grabar + BPM del hub hacían lo mismo que la cabecera (start/stop/toggleRecording).
+   Quedan dos transportes con papel propio: el global arriba y el del arrangement, que
+   vuelve al compás 1, lleva el loop y la posición. */
+.arrangement-hub-toolbar .hub-transport {
+  display: none;
+}
+
+/* Pegar acciones JSON es una herramienta de desarrollo. */
+body:not(.ui-tier-pro) #hubJsonInputToggle {
+  display: none;
+}
+
+/* ── 4. Herramientas avanzadas: en minúsculas, como el resto de botones ──────────────── */
+.arrangement-advanced-tools .btn-feature {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ── 5. Cabecera de pista: todo dentro de sus 87 px ─────────────────────────────────────── */
+/* Nombre, cuatro botones, dos deslizadores y otros tres botones en columna sumaban 108 px
+   en una pista de 87: la fila de FX · instrumento · automatización quedaba cortada por
+   abajo (un borde asomando). Los siete botones van en UNA fila, los deslizadores debajo. */
+.arrangement-track-header .track-info {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px 2px;
+}
+
+.arrangement-track-header .arrangement-track-name {
+  flex-basis: 100%;
+}
+
+.arrangement-track-header .track-controls,
+.arrangement-track-header .track-actions {
+  display: contents;
+}
+
+/* Hay tres reglas .track-btn (18, 24 y 20 px) y otra que pone width:auto a FX e
+   instrumento: el emoji los ensanchaba y el séptimo saltaba de línea. Iguales, a 20 px. */
+.arrangement-track-header .track-btn,
+.arrangement-track-header .track-btn.track-fx,
+.arrangement-track-header .track-btn.track-instrument {
+  order: 1;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 0.62rem;
+}
+
+.arrangement-track-header .track-sliders {
+  order: 2;
+  flex-basis: 100%;
+}
+
+/* ── 6. Un solo control de zoom ─────────────────────────────────────────────────────────── */
+/* «− 100% +» junto a «Ajuste» y la fila de TimelineZoom (horizontal + vertical) mueven ya el
+   MISMO zoom (setArrangementZoom); se queda la fila completa, que trae también el vertical. */
+.arrangement-settings-section .arrangement-zoom {
+  display: none;
+}
+
+/* ── 7. Auto DJ con el acento de la marca ───────────────────────────────────────────────── */
+/* Era el único degradado morado-fucsia de la app, al lado del PLAY verde: dos botones
+   protagonistas peleando. Apagado, contorno de acento; encendido, relleno y su pulso. */
+.btn-autodj {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(42, 247, 178, 0.55);
+}
+
+.btn-autodj:hover {
+  background: rgba(42, 247, 178, 0.1);
+  box-shadow: 0 0 12px rgba(42, 247, 178, 0.25);
+}
+
+.btn-autodj.active {
+  background: var(--accent);
+  color: #042018;
+  box-shadow: 0 0 18px rgba(42, 247, 178, 0.45);
+}
+
+/* ── 8. Barra de cada panel: tres botones legibles, el resto en Pro ────────────────────── */
+/* «- ? ↑ ↓ P ▶ ⏸ B [ ] RS» en cada panel: abreviaturas que solo explica el title, y un
+   play/pausa más por panel (el cuarto transporte). Plegar, ayuda y pantalla completa quedan. */
+body:not(.ui-tier-pro) .panel-toolbar .panel-action:is(
+  [data-action="up"], [data-action="down"], [data-action="pin"], [data-action="panel-play"],
+  [data-action="panel-pause"], [data-action="panel-basic"], [data-action="reset-size"]) {
+  display: none;
+}
+
+/* ── 9. Portada y subgrupos de panel: clases que NUNCA tuvieron estilos ─────────────────── */
+/* workspace-panel-hero*, panel-hero-pill y panel-subgroup-* están en 12 paneles y 26
+   subgrupos desde el primer commit (dd845fbc) sin una sola regla: el rótulo de sección y su
+   descripción salían con la misma letra y el mismo peso, en tres líneas sueltas. */
+.workspace-panel-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 2px 0 14px;
+}
+
+.workspace-panel-hero-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  flex: 1 1 auto;
+}
+
+.workspace-panel-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.workspace-panel-intro {
+  margin: 0;
+  flex: 1 1 280px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.panel-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Parecían pestañas y no hacían nada al pulsarlas (ningún script las escucha). */
+.workspace-panel-hero-pills {
+  display: none;
+}
+
+.panel-subgroup {
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.panel-subgroup-head {
+  margin-bottom: 10px;
+}
+
+.panel-subgroup-kicker {
+  margin: 0 0 3px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.panel-subgroup-copy {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* ── 10. Presets de EQ en tira, no en rejilla de dos ───────────────────────────────────── */
+/* Tres y cinco presets en .bus-inline (rejilla de 2 columnas a lo ancho) dejaban botones
+   descolgados y huecos. Píldoras que fluyen, a su ancho. */
+.bus-inline:has(> #masterEqFlatBtn),
+.bus-inline:has(> #masterEqWarmBtn) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bus-inline > [id^="masterEq"],
+.bus-inline > #masterEqAutoBtn {
+  width: auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+}
+
+/* ── 11. Gestor de pistas vacío ─────────────────────────────────────────────────────────── */
+.track-manager-empty .btn-primary {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #042018;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}

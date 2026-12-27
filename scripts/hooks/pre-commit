@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Hook pre-commit del proyecto. Activado con: git config core.hooksPath scripts/hooks
+# Bloquea dos clases de regresión SIN exigir limpiar todo el legacy primero:
+#   1) Colisiones globales NUEVAS app.js↔src/ (guardián cross-file con baseline).
+#   2) Errores de ESLint en los archivos .js que SE ESTÁN commiteando (lint incremental).
+# Saltarlo puntualmente (cambio intencional): git commit --no-verify
+set -e
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+echo "[pre-commit] Guardián de colisiones globales…"
+node scripts/audit/check-global-collisions.js || {
+  echo "[pre-commit] ✗ Colisión global nueva. Define la función solo en src/, no en app.js."
+  exit 1
+}
+
+echo "[pre-commit] Guardián de multi-escritores de estado crítico…"
+echo "[pre-commit] Guardián de llamadas a funciones inexistentes…"
+node scripts/audit/check-undefined-calls.js || {
+  echo "[pre-commit] ✗ Hay una llamada a una función que NO EXISTE."
+  echo "             Eso lanza ReferenceError en ejecución y la pista se queda MUDA sin"
+  echo "             error visible (el scheduler lo captura). Define la función o, si es"
+  echo "             intencional, añádela al baseline con --update-baseline."
+  exit 1
+}
+
+# LECTURAS DE VARIABLES QUE NO EXISTEN (en el hook desde 2026-11-18). El guardián ya estaba en `npm run check`, pero no aquí,
+# y ESLint lleva `no-undef` apagado: una variable que se quedó en OTRA función al trocear ritmicas-de-genero.js dejó mudos el
+# stab y el bajo de trance en la subida y el pico (la red de fallos captura el ReferenceError y la pista calla). Lo cazó una
+# sonda de canción entera, no el commit. ~15 s; solo si el commit lleva .js de src/ o app.js.
+if git diff --cached --name-only --diff-filter=ACMR | grep -qE '^(src/.*|app)\.js$'; then
+  echo "[pre-commit] Guardián de lecturas de variables inexistentes (~15 s)…"
+  node scripts/audit/check-undefined-reads.js || {
+    echo "[pre-commit] ✗ Se lee una variable que NO EXISTE en ese ámbito (ReferenceError al ejecutarse: la pista calla sin error visible)."
+    exit 1
+  }
+fi
+
+node scripts/audit/check-state-writers.js || {
+  echo "[pre-commit] ✗ Escritor nuevo de estado crítico (volume/genre/pregain). Usa el setter/árbitro canónico."
+  exit 1
+}
+
+# ACMR (2026-11-03): sin la R, un archivo movido con `git mv` y editado en el mismo commit se saltaba ESLint.
+staged="$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.js$' || true)"
+if [ -n "$staged" ] && [ -x node_modules/.bin/eslint ]; then
+  echo "[pre-commit] ESLint sobre archivos staged…"
+  # Una ruta por línea (xargs -d): con espacios en el nombre, `$staged` sin comillas partía la ruta.
+  printf '%s\n' "$staged" | xargs -d '\n' node_modules/.bin/eslint --quiet || {
+    echo "[pre-commit] ✗ ESLint encontró errores en lo que vas a commitear."
+    echo "             Corrígelos (npm run lint:fix ayuda con algunos) o usa --no-verify si es intencional."
+    exit 1
+  }
+fi
+echo "[pre-commit] ✓ OK"
+
+# INFORMATIVO (no bloquea): informe de excelencia UNA VEZ AL DÍA — deja escrita la
+# instantánea del histórico (sin ella los ▲▼ del HTML no tienen contra qué comparar) y
+# avisa de los géneros que movieron nota ≥2 puntos. Coste ~10 s solo en el primer
+# commit del día que toque .js. Saltar: EXCELENCIA_HOOK=0 git commit …
+if [ "${EXCELENCIA_HOOK:-1}" != "0" ] && [ -n "$staged" ]; then
+  instantanea_hoy="reportes/excelencia-historico/$(date +%F).json"
+  if [ ! -f "$instantanea_hoy" ]; then
+    echo "[pre-commit] Informe de excelencia (informativo, primera vez hoy, ~10 s)…"
+    # SIN --json A PROPÓSITO (2026-08-17): con --json el informe escribe el JSON por
+    # stdout y SALE — nunca llega a guardarHistorico(), que es justo la instantánea que
+    # este bloque dice dejar escrita. Efecto medido: el histórico llevaba 3 días
+    # congelado (último 2026-08-14 con commits diarios), los deltas ▲▼ comparaban contra
+    # un estado obsoleto y, como `instantanea_hoy` nunca existía, los ~10 s se pagaban en
+    # CADA commit en vez de una vez al día. El 2>/dev/null lo hacía invisible.
+    node scripts/report/excelencia-musical.js > /dev/null 2>&1 || true
+    node scripts/report/excelencia-delta.js || true
+  fi
+fi

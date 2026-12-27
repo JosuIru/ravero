@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ravero · el DJ</title>
+<!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+<script src="../idioma-ravero.js" data-textos="web juegos" data-lienzo></script>
+<link rel="stylesheet" href="juegos.css">
+<style>:root { --calma: #5fb3a8; --tension: #e0b050; --combate: #e0566a; }</style>
+</head>
+<body>
+  <a class="volver" href="index.html">← Juegos</a>
+  <h1>El DJ</h1>
+  <canvas id="lienzo" width="820" height="520" aria-label="Juego: mezcla las capas de la canción compás a compás y llena la pista"></canvas>
+  <p class="ayuda">Toca un fader (o 1-4) para encender o apagar esa capa · pads Q W E · Intro cruza el portal · P pausa · R de nuevo · F pantalla completa</p>
+  <small id="credito">Cargando música…</small>
+
+<script src="ravero-adaptativo.js"></script>
+<script src="jugadores.js"></script>
+<script src="juegos-comun.js"></script>
+<script src="escenarios.js"></script>
+<script src="sensores-movil.js"></script>
+<script src="instrumento.js"></script>
+<script src="dj.js"></script>
+<script src="tambores.js"></script>
+<script src="eco.js"></script>
+</body>
+</html>

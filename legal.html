@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Legal - Ravero</title>
+  <!-- Inglés y euskera: en castellano no hace nada (idiomas/). -->
+  <script src="idioma-ravero.js" data-textos="web legal"></script>
+  <link rel="stylesheet" href="assets/fonts/tipografias.css">
+  <style>
+    :root {
+      --bg: #07131a;
+      --bg-soft: #0d2029;
+      --panel: rgba(12, 34, 43, 0.66);
+      --line: rgba(154, 255, 228, 0.24);
+      --text: #eafff8;
+      --muted: #9bc7be;
+      --accent: #2af7b2;
+      --accent-2: #00d3ff;
+      --danger: #ff5d7d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% -20%, #124454 0%, transparent 70%),
+        radial-gradient(1000px 550px at 110% 120%, #0f4f68 0%, transparent 68%),
+        linear-gradient(145deg, #061017 0%, #0b1f27 50%, #07131a 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Header */
+    .page-header {
+      text-align: center;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    /* Navigation */
+    .page-nav {
+      position: sticky;
+      top: 0;
+      background: rgba(7, 19, 26, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--line);
+      z-index: 100;
+    }
+
+    .page-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      justify-content: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-nav a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .page-nav a:hover,
+    .page-nav a.active {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.75rem;
+      margin: 0 0 1.5rem;
+      color: var(--accent);
+    }
+
+    section h3 {
+      font-size: 1.25rem;
+      margin: 2rem 0 1rem;
+      color: var(--text);
+    }
+
+    section h4 {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--muted);
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin: 0 0 1rem;
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-accent {
+      border-color: var(--accent);
+      background: rgba(42, 247, 178, 0.05);
+    }
+
+    .card-warning {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    /* License badges */
+    .license-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.375rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .badge-green {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .badge-yellow {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    /* Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .data-table th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(42, 247, 178, 0.05);
+    }
+
+    .data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Credits */
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .credit-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      padding: 1rem;
+    }
+
+    .credit-card h4 {
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .credit-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      background: rgba(42, 247, 178, 0.1);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .page-footer p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .container {
+        padding: 1rem 1rem 3rem;
+      }
+
+      .page-header h1 {
+        font-size: 1.75rem;
+      }
+
+      section h2 {
+        font-size: 1.4rem;
+      }
+
+      .page-nav ul {
+        gap: 0.25rem 1rem;
+      }
+
+      .data-table {
+        font-size: 0.8rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+  <!-- GoatCounter Analytics (sin cookies, respeta privacidad) -->
+  <script data-goatcounter="https://neongrid.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+      Volver a la aplicacion
+    </a>
+
+    <header class="page-header">
+      <h1>Ravero</h1>
+      <p>Informacion Legal y del Proyecto</p>
+    </header>
+
+    <nav class="page-nav">
+      <ul>
+        <li><a href="#about">Acerca de</a></li>
+        <li><a href="#license">Licencia</a></li>
+        <li><a href="#terms">Terminos de Uso</a></li>
+        <li><a href="#privacy">Privacidad</a></li>
+        <li><a href="#credits">Creditos</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Acerca del Proyecto
+      </h2>
+
+      <p><strong>Ravero</strong> es un generador de música en vivo, de código abierto (AGPL-3.0). Combina sintesis de audio en tiempo real, secuenciacion de patrones, efectos avanzados e inteligencia artificial para crear una experiencia de produccion musical accesible desde el navegador.</p>
+
+      <div class="card card-accent">
+        <h4>Caracteristicas Principales</h4>
+        <ul>
+          <li><strong>Secuenciador de 16 pasos</strong> con 5 pistas de percusion sintetizada</li>
+          <li><strong>Sintetizador polifonico</strong> con multiples presets y modulacion</li>
+          <li><strong>Instrumentos reales</strong> via multisamples (guitarra, violin, cello, trompeta, etc.)</li>
+          <li><strong>Efectos master</strong>: delay, reverb, fuzz, drive, sidechain, EQ</li>
+          <li><strong>Auto DJ</strong> con composicion automatica por generos</li>
+          <li><strong>AI Music Creator</strong> con soporte para Mistral, Claude, OpenAI, Ollama</li>
+          <li><strong>Visualizador</strong> de audio en tiempo real</li>
+          <li><strong>Sistema de armonias</strong> y progresiones de acordes</li>
+          <li><strong>Soporte MIDI</strong> para controladores externos</li>
+          <li><strong>Exportacion</strong> a WAV y MP3</li>
+        </ul>
+      </div>
+
+      <h3>Requisitos del Sistema</h3>
+      <ul>
+        <li>Navegador moderno con soporte para Web Audio API (Chrome, Firefox, Edge, Safari)</li>
+        <li>JavaScript habilitado</li>
+        <li>Conexion a internet para funciones de IA (opcional)</li>
+        <li>Dispositivo de audio para reproduccion</li>
+      </ul>
+    </section>
+
+    <!-- License Section -->
+    <section id="license">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+        Licencia
+      </h2>
+
+      <div class="card card-accent">
+        <p><strong>Software libre: GNU AGPL v3 (o posterior) para el programa</strong></p>
+        <p style="font-size: 1.25rem; margin: 0.5rem 0;">AGPL-3.0 — libre para siempre</p>
+        <p>Basado en Ravero, creado por Josu Gailu (Código Despierto).</p>
+        <p>El código fuente se envía a quien lo pida: <a href="mailto:kaixo@raverostudio.app?subject=C%C3%B3digo%20fuente%20de%20Ravero">kaixo@raverostudio.app</a>. El repositorio público está en preparación.</p>
+      </div>
+
+      <div class="license-badges">
+        <span class="badge badge-green">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          Compartir
+        </span>
+        <span class="badge badge-green">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          Adaptar
+        </span>
+        <span class="badge badge-green">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+          Uso comercial
+        </span>
+        <span class="badge badge-yellow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Assets con licencia propia
+        </span>
+      </div>
+
+      <h3>El programa (codigo)</h3>
+      <ul>
+        <li>El código de la aplicación es <strong>software libre bajo la GNU Affero General Public License v3 o posterior</strong>: puede usarlo, estudiarlo, modificarlo y compartirlo, también con fines comerciales.</li>
+        <li>Si distribuye una versión modificada <strong>o la ofrece como servicio web</strong>, debe publicar su código fuente bajo la misma licencia.</li>
+        <li><strong>Atribución obligatoria</strong> (AGPL, sección 7): toda versión debe conservar el aviso <em>"Basado en Ravero, creado por Josu Gailu (Código Despierto)"</em> y no puede presentarse como la versión oficial.</li>
+        <li>La licencia no cubre el <strong>nombre</strong>: "Ravero" y "Código Despierto" son marcas del autor. Un fork debe usar otro nombre (ver TRADEMARKS.md).</li>
+        <li>Las versiones publicadas antes del 11-09-2026 se distribuyeron bajo licencia ISC.</li>
+        <li>¿Necesita usar el código en un producto cerrado? Existen licencias comerciales: <a href="https://ko-fi.com/codigodespierto" target="_blank" rel="noopener">contacte con el autor</a>.</li>
+      </ul>
+
+      <h3>Los sonidos y datos de terceros (assets)</h3>
+      <ul>
+        <li>Los bancos de samples, respuestas de impulso, grabaciones de ambiente y datasets incluidos <strong>conservan cada uno su propia licencia</strong> (en su mayoria CC0 / dominio publico; ver THIRD_PARTY_NOTICES.md y PROVENANCE.md en el repositorio).</li>
+        <li><strong>La musica generada</strong> puede usarse comercialmente solo cuando todos los recursos usados para crearla tambien lo permiten. Con samples CC0/dominio publico, el resultado es integramente suyo.</li>
+        <li>El banco de bajo electrico por defecto es <strong>Growlybass (Karoryfer, CC0)</strong>. El banco antiguo (Rickenbacker, CC BY-NC-SA 3.0, no comercial) permanece en el repositorio pero ya no se usa por defecto; una build comercial no debe redistribuirlo.</li>
+        <li>Los pianos electricos del motor (<strong>Wurlitzer EP200, Yamaha CP80 y Hohner Pianet T</strong>) son de <strong>Greg Sullivan</strong> (<a href="https://github.com/sfzinstruments/GregSullivan.E-Pianos" target="_blank" rel="noopener">sfzinstruments/GregSullivan.E-Pianos</a>, sullivang.net), licencia <strong>CC BY 3.0</strong>.</li>
+        <li>El compositor elige acordes, melodias, bajos y ritmos con <strong>estadisticas de grados y ritmos</strong> (no graba ni copia canciones) aprendidas de estos datos: <a href="https://magenta.tensorflow.org/datasets/groove" target="_blank" rel="noopener">Groove MIDI Dataset</a> (Google Magenta, CC BY 4.0), <a href="https://zenodo.org/records/3371780" target="_blank" rel="noopener">GuitarSet</a> (CC BY 4.0), <a href="https://github.com/MarkGotham/When-in-Rome" target="_blank" rel="noopener">When in Rome</a> (CC BY 4.0), <a href="https://huggingface.co/datasets/ailsntua/Chordonomicon" target="_blank" rel="noopener">Chordonomicon</a> (Apache-2.0), <a href="https://github.com/smashub/choco" target="_blank" rel="noopener">ChoCo</a>, y tonadas y corales de dominio publico (Nottingham, The Session, J.S. Bach, repertorio medieval).</li>
+        <li><strong>Marcas de terceros.</strong> Los nombres de instrumentos, cajas de ritmos, sintetizadores, amplificadores y efectos que aparecen en la ayuda, los créditos o el código (por ejemplo los números de modelo de cajas de ritmos clásicas, o los de pianos eléctricos y órganos) son marcas de sus respectivos dueños y se citan solo para describir un estilo de sonido o para acreditar de qué instrumento se grabó una muestra. Ravero no tiene relación con esos fabricantes ni cuenta con su respaldo. Las cajas de ritmos que se eligen por canción y en el mando, los coros, los ecos y los sintetizadores de Ravero se generan desde cero con código propio, sin material de esos fabricantes; las muestras grabadas por terceros se listan con su autor y su licencia en los créditos.</li>
+        <li>El <strong>piano FM</strong> procede de <a href="https://freewavesamples.com" target="_blank" rel="noopener">freewavesamples.com</a> (Jason Champion), samples royalty-free hospedados aqui para la aplicacion web, no ofrecidos para descarga.</li>
+      </ul>
+
+      <div class="card">
+        <h4>Avisos:</h4>
+        <ul>
+          <li>El software se proporciona "tal cual", sin garantias de ningun tipo (ver texto completo de la licencia AGPL-3.0).</li>
+          <li>Antes de redistribuir una build con fines comerciales, revise THIRD_PARTY_NOTICES.md para cumplir la licencia de cada asset incluido.</li>
+        </ul>
+      </div>
+
+      <p><a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">Ver texto legal completo de la licencia AGPL-3.0 →</a></p>
+    </section>
+
+    <!-- Terms Section -->
+    <section id="terms">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Terminos de Uso
+      </h2>
+
+      <p>Al utilizar Ravero, usted acepta los siguientes terminos:</p>
+
+      <h3>1. Uso Permitido</h3>
+      <ul>
+        <li>Uso personal, educativo y comercial</li>
+        <li>Creación de música para cualquier proyecto</li>
+        <li>Modificación del código fuente bajo los términos de la AGPL-3.0</li>
+        <li>Distribución de versiones modificadas bajo la misma licencia, con otro nombre y conservando la atribución</li>
+      </ul>
+
+      <h3>2. Uso No Permitido</h3>
+      <ul>
+        <li>Distribuir u ofrecer como servicio una versión modificada sin publicar su código fuente</li>
+        <li>Eliminar los avisos de copyright o la atribución a Josu Gailu (Código Despierto)</li>
+        <li>Usar el nombre "Ravero" o su identidad visual en versiones modificadas, o presentarlas como oficiales</li>
+        <li>Uso para actividades ilegales o dañinas</li>
+      </ul>
+
+      <h3>3. Contenido Generado</h3>
+      <p>La musica y contenido que usted cree utilizando Ravero es de su propiedad. Puede utilizarlo libremente, incluyendo fines comerciales, siempre que:</p>
+      <ul>
+        <li>Respete la licencia de los samples que suenen en ella (la AGPL cubre el código, no su música)</li>
+        <li>Los samples de instrumentos reales incluidos se usen solo dentro de la aplicacion</li>
+      </ul>
+
+      <h3>4. Servicios de Terceros</h3>
+      <p>La aplicacion puede conectarse a servicios de IA externos (Mistral, OpenAI, Anthropic, Ollama). El uso de estos servicios esta sujeto a sus propios terminos:</p>
+      <ul>
+        <li>Las API keys son responsabilidad del usuario</li>
+        <li>Los costos de uso de APIs de pago son responsabilidad del usuario</li>
+        <li>Cada API key se guarda en su navegador y solo se envia al servicio de IA al que pertenece</li>
+      </ul>
+
+      <h3>5. Exencion de Garantias</h3>
+      <div class="card card-warning">
+        <p>EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTIA DE NINGUN TIPO, EXPRESA O IMPLICITA. EN NINGUN CASO LOS AUTORES SERAN RESPONSABLES POR DANOS O PERJUICIOS DERIVADOS DEL USO DEL SOFTWARE.</p>
+      </div>
+
+      <h3>6. Modificaciones</h3>
+      <p>Nos reservamos el derecho de modificar estos terminos en cualquier momento. Los cambios seran efectivos inmediatamente tras su publicacion.</p>
+    </section>
+
+    <!-- Privacy Section -->
+    <section id="privacy">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Politica de Privacidad
+      </h2>
+
+      <p>Ravero respeta su privacidad. Esta politica explica como manejamos la informacion.</p>
+
+      <h3>Datos que se Almacenan Localmente</h3>
+      <p>Toda la informacion se guarda en el <strong>localStorage de su navegador</strong> y nunca sale de su dispositivo:</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Dato</th>
+            <th>Proposito</th>
+            <th>Retencion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Presets de usuario</td>
+            <td>Guardar sus configuraciones</td>
+            <td>Hasta que los elimine</td>
+          </tr>
+          <tr>
+            <td>Configuracion de UI</td>
+            <td>Recordar preferencias de interfaz</td>
+            <td>Hasta que los elimine</td>
+          </tr>
+          <tr>
+            <td>API Keys (sin cifrar, solo en su navegador)</td>
+            <td>Conexion con servicios de IA</td>
+            <td>Hasta que las elimine</td>
+          </tr>
+          <tr>
+            <td>Proyectos autoguardados</td>
+            <td>Recuperacion de trabajo</td>
+            <td>Ultimas 8 versiones</td>
+          </tr>
+          <tr>
+            <td>Mapeos MIDI</td>
+            <td>Configuracion de controladores</td>
+            <td>Hasta que los elimine</td>
+          </tr>
+          <tr>
+            <td>Progreso del tutorial</td>
+            <td>Recordar avance educativo</td>
+            <td>Hasta que lo elimine</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Datos que NO Recopilamos</h3>
+      <ul>
+        <li>Informacion personal identificable</li>
+        <li>Cookies de seguimiento</li>
+        <li>Direcciones IP completas</li>
+        <li>Contenido musical que usted crea</li>
+        <li>Datos de formularios o inputs</li>
+      </ul>
+
+      <h3>Contador de Personas Conectadas</h3>
+      <p>El pie de la aplicacion muestra cuantas personas hay conectadas en ese momento. Para contarlas, cada pestana abierta envia una vez por minuto un numero al azar que solo existe mientras la pestana esta abierta: no se guarda en su dispositivo (ni cookie ni localStorage), no sirve para reconocerle en otra visita y se borra del servidor a los pocos minutos. No se guarda su direccion IP ni ningun otro dato.</p>
+
+      <h3>Analiticas Anonimas</h3>
+      <p>Utilizamos <strong>GoatCounter</strong> para estadisticas basicas de visitas. Este servicio:</p>
+      <ul>
+        <li>NO usa cookies</li>
+        <li>NO rastrea usuarios entre sitios</li>
+        <li>NO recopila informacion personal</li>
+        <li>Solo registra: paginas visitadas, referrer, pais (aproximado), navegador y tamano de pantalla</li>
+        <li>Y contadores anonimos de uso de la aplicacion: que genero se elige, cual se salta y cuantos tramos de 5 minutos se escucha cada uno. Sin identificador de usuario ni de sesion: son sumas, no historiales</li>
+        <li>Cumple con GDPR sin necesidad de banner de consentimiento</li>
+      </ul>
+      <p>Puede ver las estadisticas publicas en: <a href="https://neongrid.goatcounter.com" target="_blank" rel="noopener">goatcounter.com</a></p>
+
+      <h3>Conexiones Externas</h3>
+      <p>La aplicacion puede realizar conexiones a:</p>
+      <ul>
+        <li><strong>GoatCounter</strong>: Analiticas anonimas (gc.zgo.at)</li>
+        <li><strong>APIs de IA</strong> (solo si usted las configura): Mistral AI, OpenAI, Anthropic, servidores locales Ollama/LM Studio</li>
+        <li><strong>CDNs</strong>: Para librerias como lamejs (exportacion MP3)</li>
+        <li><strong>Mando del móvil</strong> (solo si usted lo enciende): lo que se toca pasa por un relé en Cloudflare o, por la «vía directa», va de un aparato a otro o por el alojamiento de esta web, donde se guarda como mucho unas horas. Para la vía directa cada aparato pregunta su dirección de internet a un servidor de Google (STUN), y los dos aparatos conocen la dirección del otro</li>
+      </ul>
+
+      <h3>Como Eliminar sus Datos</h3>
+      <div class="card">
+        <p>Para eliminar todos los datos almacenados:</p>
+        <ol>
+          <li>Abra las herramientas de desarrollador (F12)</li>
+          <li>Vaya a Application → Local Storage</li>
+          <li>Seleccione el dominio de la aplicacion</li>
+          <li>Haga clic en "Clear All" o elimine entradas especificas</li>
+        </ol>
+        <p>Alternativamente, puede limpiar los datos del sitio desde la configuracion de su navegador.</p>
+      </div>
+
+      <h3>Seguridad</h3>
+      <ul>
+        <li>Las API keys se almacenan solo en su navegador, sin cifrar: no las guarde en un ordenador compartido</li>
+        <li>Sus credenciales nunca se envían al servidor de esta web: van directamente de su navegador al servicio que usted configure</li>
+        <li>Las conexiones a APIs externas usan HTTPS</li>
+        <li>El codigo es software libre (AGPL v3) y esta publicado en <a href="https://github.com/JosuIru/ravero" target="_blank" rel="noopener">github.com/JosuIru/ravero</a></li>
+      </ul>
+    </section>
+
+    <!-- Credits Section -->
+    <section id="credits">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Creditos
+      </h2>
+
+      <h3>Desarrollo</h3>
+      <div class="credits-grid">
+        <div class="credit-card">
+          <h4>Codigo Despierto</h4>
+          <p>Desarrollo principal, diseno de interfaz, arquitectura de audio</p>
+        </div>
+      </div>
+
+      <h3>Tecnologias Utilizadas</h3>
+      <div class="credits-grid">
+        <div class="credit-card">
+          <h4>Web Audio API</h4>
+          <p>Motor de audio del navegador</p>
+        </div>
+        <div class="credit-card">
+          <h4>lamejs</h4>
+          <p>Codificacion MP3 en JavaScript</p>
+        </div>
+        <div class="credit-card">
+          <h4>Space Grotesk</h4>
+          <p>Tipografia principal (SIL Open Font License, servida desde esta web)</p>
+        </div>
+      </div>
+
+      <h3>Servicios de IA Compatibles</h3>
+      <div class="credits-grid">
+        <div class="credit-card">
+          <h4>Mistral AI</h4>
+          <p>Modelos de lenguaje (tier gratuito disponible)</p>
+        </div>
+        <div class="credit-card">
+          <h4>OpenAI</h4>
+          <p>GPT-4 y modelos de la familia GPT</p>
+        </div>
+        <div class="credit-card">
+          <h4>Anthropic</h4>
+          <p>Claude y familia de modelos</p>
+        </div>
+        <div class="credit-card">
+          <h4>Ollama / LM Studio</h4>
+          <p>Modelos locales sin conexion</p>
+        </div>
+      </div>
+
+      <h3>Samples de Instrumentos</h3>
+      <p>Los multisamples de instrumentos reales (guitarra, violin, cello, trompeta, acordeon, bajo) fueron creados especificamente para este proyecto o provienen de fuentes de dominio publico/CC0.</p>
+
+      <h3>Agradecimientos</h3>
+      <ul>
+        <li>A la comunidad de desarrollo de audio web</li>
+        <li>A los colaboradores y testers</li>
+        <li>A todos los que apoyan el proyecto con donaciones y feedback</li>
+      </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contacto
+      </h2>
+
+      <p>Para consultas, sugerencias, reportes de bugs o colaboraciones:</p>
+
+      <div class="contact-links">
+        <a href="mailto:kaixo@raverostudio.app" class="contact-link">
+          <span style="font-size: 1.25rem;">✉️</span>
+          kaixo@raverostudio.app
+        </a>
+        <a href="https://github.com/JosuIru" target="_blank" rel="noopener" class="contact-link">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://ko-fi.com/codigodespierto" target="_blank" rel="noopener" class="contact-link">
+          <span style="font-size: 1.25rem;">☕</span>
+          Ko-fi
+        </a>
+        <a href="https://x.com/RaveroStudio" target="_blank" rel="me noopener" class="contact-link">
+          X
+        </a>
+        <a href="https://www.instagram.com/raverostudioapp/" target="_blank" rel="me noopener" class="contact-link">
+          Instagram
+        </a>
+        <a href="https://bsky.app/profile/ravero-studio.bsky.social" target="_blank" rel="me noopener" class="contact-link">
+          Bluesky
+        </a>
+        <a href="https://www.youtube.com/@RaveroStudio" target="_blank" rel="me noopener" class="contact-link">
+          YouTube
+        </a>
+        <a href="https://www.paypal.com/paypalme/codigodespierto" target="_blank" rel="noopener" class="contact-link">
+          <span style="font-size: 1.25rem;">💳</span>
+          PayPal
+        </a>
+      </div>
+
+      <h3>Apoyar el Proyecto</h3>
+      <p>Si Ravero te ha sido util, considera apoyar su desarrollo:</p>
+      <ul>
+        <li><a href="apoyar.html">Haz una aportación</a></li>
+        <li>Comparte el proyecto con otros musicos</li>
+        <li>Reporta bugs o sugiere mejoras</li>
+        <li>Contribuye con codigo o documentacion</li>
+      </ul>
+
+      <div class="card">
+        <h4>Bitcoin (Native SegWit)</h4>
+        <p style="font-family: monospace; word-break: break-all; font-size: 0.85rem;">bc1qjnva46wy92ldhsv4w0j26jmu8c5wm5cxvgdfd7</p>
+        <h4>Bitcoin (Taproot)</h4>
+        <p style="font-family: monospace; word-break: break-all; font-size: 0.85rem;">bc1p29l9vjelerljlwhg6dhr0uldldus4zgn8vjaecer0spj7273d7rss4gnyk</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>Ravero&trade; &copy; 2024-2026 Josu Gailu (Código Despierto)</p>
+      <p>Software libre bajo licencia <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0-or-later</a>; los assets de terceros conservan su propia licencia</p>
+      <p style="margin-top: 1rem;"><a href="index.html">← Volver a la aplicacion</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll for navigation
+    document.querySelectorAll('.page-nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            history.pushState(null, null, href);
+          }
+        }
+      });
+    });
+
+    // Highlight active section in nav
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.page-nav a');
+
+    function updateActiveNav() {
+      const scrollPos = window.scrollY + 150;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+
+        if (scrollPos >= top && scrollPos < top + height) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav);
+    updateActiveNav();
+  </script>
+<script src="menu-ravero.js" defer></script>
+</body>
+</html>
