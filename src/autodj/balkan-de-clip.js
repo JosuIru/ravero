@@ -148,8 +148,18 @@
     return true;
   }
 
+  // LA CARA QUE LOS QUIERE CALLADOS (2026-12-27, juez: racenica PLANA). Los metales se escriben antes de la puerta del plan de
+  // capas, así que un `planDeCapas` que los apagaba en la copla no los callaba nunca. Solo caras con su propio reparto.
+  function laCaraCallaLosMetales(clip) {
+    const receta = typeof window.getActiveSongRecipe === "function" ? window.getActiveSongRecipe() : null;
+    if (!receta || !receta.planDeCapas || typeof window.sectionLayerPlanSaysRest !== "function") return false;
+    const fase = String(window.getAutoComposerPhaseAtBar?.(Math.max(0, Math.round(Number(clip && clip.startBar) || 0)))?.key || "");
+    return Boolean(fase) && window.sectionLayerPlanSaysRest(state.autoComposerGenre, fase, "brass");
+  }
+
   function generarRespuestaBrassBalkan(midiClip, contexto) {
     const { clip, chordRootForClip, chordRootPerBarForClip, traceComposition } = contexto;
+    if (laCaraCallaLosMetales(clip)) return false;   // la puerta del plan, más abajo, deja el clip vacío
     const SPB = window.STEPS || 16;
     const clipBars = Math.max(1, Math.round(
       Number(clip && clip.durationBars)

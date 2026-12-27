@@ -319,6 +319,10 @@
     } else {
       durations = pickRandom(rhythmPool).slice();
     }
+    // CADA CANCIÓN, SUS RITMOS (2026-12-27): nueve para todas era el molde que se reconocía. Ver ritmos-de-la-cancion.js.
+    const ritmoDeLaCancion = barDuration === PASOS_DEL_COMPAS_DE_BOSSA
+      ? window.RitmosDeLaCancion?.duracionesDelCompas({ genero: jmGenre, compas: config.absBar, sitio: jazzPhrase.barInPhrase, cierra: isLastBarOfPhrase }) : null;
+    if (ritmoDeLaCancion) durations = ritmoDeLaCancion;
     // FLOREO bebop: más frecuente en bebop, casi nulo en ballad (× densidadJazz).
     if (development > 0.6 && azarDelCompas() < development * 0.5 * densidadJazz) {
       const longIdx = durations.findIndex((d) => d >= 4);
@@ -385,6 +389,8 @@
       durations = [];
       let remainingSteps = barDuration;
       while (remainingSteps > 0) { const d = Math.min(stepBase, remainingSteps); durations.push(d); remainingSteps -= d; }
+      // La carrera de corcheas era el mismo compás en todas las canciones: donde la canción tiene ritmo propio, corre sobre él.
+      if (ritmoDeLaCancion) durations = ritmoDeLaCancion;
       // Paleta: arpegio del acorde (1-3-5-7 + una tensión) o la escala bebop completa.
       const gesturePalette = useArpeggio
         ? chordTones.concat(tensions.slice(0, 1))

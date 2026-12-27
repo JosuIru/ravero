@@ -317,6 +317,48 @@
         verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
         chorus: { kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
       },
+      // LA BATERÍA DE CADA CARA (2026-12-27, juez de caras y rejillas). Solo shuffle nombraba la suya: a las demás se la daba el
+      // sorteo del género, y el blues lento sonaba con el bombo a corcheas del boogie o con la caja del tren, ocho golpes por
+      // compás. El lento: bombo en 1 y 3, caja en 2 y 4 y las corcheas del plato, que el tresillo de la cara vuelve doce por
+      // ocho. El puente se queda en el uno y la caja del 4: el valle que no tenía. Tres maneras, una por canción.
+      'lento-doce-por-ocho': { soloPorCara: true,
+        verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        bridge: { kick: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0] },
+      },
+      'lento-que-recoge': { soloPorCara: true, hermanaDe: 'lento-doce-por-ocho',
+        verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        bridge: { kick: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0] },
+      },
+      'lento-con-aire': { soloPorCara: true, hermanaDe: 'lento-doce-por-ocho',
+        verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        bridge: { kick: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], snare: [0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0] },
+      },
+      // Soul-blues: el backbeat firme del soul con el bombo que contesta antes del 3.
+      'soul-blues-de-la-cara': { soloPorCara: true,
+        verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 0,0,1,0, 1,0,1,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+      },
+      'soul-blues-que-empuja': { soloPorCara: true, hermanaDe: 'soul-blues-de-la-cara',
+        verse:  { kick: [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+      },
+      // Chicago: el shuffle del eléctrico con el bombo a negras debajo, o suelto en 1 y 3 con su recogida.
+      'chicago-a-negras': { soloPorCara: true,
+        verse:  { kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,1,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+      },
+      'chicago-suelto': { soloPorCara: true, hermanaDe: 'chicago-a-negras',
+        verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 0,0,1,0, 1,0,1,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0] },
+      },
+      // Jump blues: el plato de la big band (spang-a-lang) y la caja fuerte en 2 y 4.
+      'jump-de-big-band': { soloPorCara: true,
+        verse:  { kick: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0] },
+        chorus: { kick: [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0], snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], hihat: [1,0,0,0, 1,0,1,0, 1,0,0,0, 1,0,1,0] },
+      },
       // AMPLIACIÓN 2026-07-27: blues salía BASE-REPETIDA (3 de 8) con pool 3.
       // Shuffle de Texas: EL ritmo del blues. Las corcheas desiguales y el bombo
       // acompañando al primer golpe de cada tresillo.

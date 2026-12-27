@@ -160,6 +160,8 @@
   function presupuestoDeVocesDeLaPremisa(escena) {
     const premisa = premisaDeLaCancion();
     if (!premisa) return null;
+    // La cara cuyo pico ES la banda entera (las racenicas) no lo negocia: con `sinPremisa` la canción no le quita voces.
+    if (typeof window.getActiveSongRecipe === 'function' && window.getActiveSongRecipe()?.sinPremisa === true) return null;
     const valor = premisa.plan[String(escena || '').toLowerCase()];
     return Number.isFinite(valor) ? valor : null;
   }

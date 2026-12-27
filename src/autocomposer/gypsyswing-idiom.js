@@ -127,12 +127,35 @@
     return salida;
   }
 
+  // LA NOTA DE PASO DEL BEBOP (2026-12-27, juez de caras: gypsy-bebop, 13-17 % de semitonos en tres canciones y su carta pide
+  // 20). Los encierros de arriba necesitan notas largas y el bebop corre a corcheas: casi ninguna se adornaba. Lo que hace un
+  // bebopero entre dos notas de la línea es llegar a la segunda por el semitono de al lado, desde donde viene. La nota de
+  // antes cede su último paso; si no hay hueco o ya está a un semitono, la línea se queda como estaba.
+  // Solo la cara que lo pide en su receta (`solistaCromatico: true`).
+  const ACERCAMIENTOS_DE_CADA_CIEN = 70;
+  function acercarPorSemitono(notas, seed) {
+    const receta = typeof window.getActiveSongRecipe === 'function' ? window.getActiveSongRecipe() : null;
+    if (!receta || receta.solistaCromatico !== true) return notas;
+    const linea = notas.slice().sort((a, b) => a.startStep - b.startStep);
+    const pasosNuevos = [];
+    for (let i = 0; i + 1 < linea.length; i += 1) {
+      const actual = linea[i];
+      const siguiente = linea[i + 1];
+      const salto = siguiente.pitch - actual.pitch;
+      const hueco = siguiente.startStep - actual.startStep;
+      if (Math.abs(salto) < 2 || hueco < 2 || hueco > 6 || hash100(seed ^ 0x5bd1, i) >= ACERCAMIENTOS_DE_CADA_CIEN) continue;
+      actual.durationSteps = Math.min(actual.durationSteps, hueco - 1);
+      pasosNuevos.push(mkNota(siguiente.pitch - Math.sign(salto), siguiente.startStep - 1, 1, (Number(siguiente.velocity) || 70) * 0.72));
+    }
+    return linea.concat(pasosNuevos);
+  }
+
   function applyGypsySwingIdiom(midiClip, opts) {
     const genre = String((opts && opts.genre) || (window.state && window.state.autoComposerGenre) || '').toLowerCase();
     if (!GENEROS.test(genre)) return;
     if (!midiClip || !Array.isArray(midiClip.notes) || !midiClip.notes.length) return;
     const seed = Number(opts && opts.seed) || 0;
-    const notas = ornamentarManouche(midiClip.notes, seed);
+    const notas = ornamentarManouche(acercarPorSemitono(midiClip.notes, seed), seed);
     if (!notas || !notas.length) return;
 
     // ── LO QUE EL MANOUCHE MAMA DE LA GUITARRA FLAMENCA (07-26) ────────────────────────

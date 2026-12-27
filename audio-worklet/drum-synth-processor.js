@@ -156,6 +156,14 @@ class DrumSynthProcessor extends AudioWorkletProcessor {
         voice.decay = 0.04 + openness * 0.35; // closed=0.04s, open=0.39s
         voice.filterFreq = 8000 + openness * 3000; // Más brillo si está abierto
         voice.resonance = 1.5 + openness * 2; // Más resonancia si está abierto
+        // El kit de la canción (src/autodj/base-compuesta.js, 2026-12-27): sin él, el charles de siempre, igual muestra a muestra.
+        if (params.kit) {
+          voice.kitAfinacion = Math.max(0.65, Math.min(1.5, Math.pow(2, params.kit.pitch / 12)));
+          voice.kitMetal = params.kit.metal;
+          voice.decay *= params.kit.escalaDeCola;
+          // La cola larga no sube el charles en la mezcla; el agudo, que se oye más, entra algo más bajo.
+          voice.kitNivel = 0.95 / Math.sqrt(params.kit.escalaDeCola * voice.kitAfinacion);
+        }
         break;
       case "snare":
         // Soportar pitch del preset (en semitonos)
@@ -230,6 +238,10 @@ class DrumSynthProcessor extends AudioWorkletProcessor {
       case "clap":
         voice.decay = 0.1;
         voice.burstPhase = 0;
+        if (params.kit) {
+          voice.kitAfinacion = Math.max(0.6, Math.min(1.7, Math.pow(2, params.kit.pitch / 12)));
+          voice.decay *= params.kit.escalaDeCola;
+        }
         break;
       case "industrialkick":
         // Kick industrial distorsionado y agresivo
@@ -569,14 +581,23 @@ class DrumSynthProcessor extends AudioWorkletProcessor {
     // Para open: menos filtrado (más cuerpo)
     const filterAmount = 0.2 + openness * 0.15;
     let filtered = noise * filterAmount;
+    const afinacion = voice.kitAfinacion || 1;
+    if (voice.kitAfinacion) {
+      // Un pasobanda de dos polos que sube y baja con la afinación: lo que separa un plato grueso de uno fino.
+      const f = 2 * Math.sin(Math.PI * Math.min(0.16, (6200 * afinacion) / sampleRate));
+      voice.svfBajo = (voice.svfBajo || 0) + f * (voice.svfBanda || 0);
+      const alto = noise - voice.svfBajo - 0.9 * (voice.svfBanda || 0);
+      voice.svfBanda = (voice.svfBanda || 0) + f * alto;
+      filtered = (voice.svfBanda * 0.95 + alto * 0.06) * filterAmount * voice.kitNivel;
+    }
 
     // Añadir componente metálico (ondas cuadradas inarmónicas)
     if (!voice.metalPhase1) voice.metalPhase1 = 0;
     if (!voice.metalPhase2) voice.metalPhase2 = 0;
 
     // Frecuencias metálicas inarmónicas
-    const metalFreq1 = 6500 + openness * 1500;
-    const metalFreq2 = 8200 + openness * 2000;
+    const metalFreq1 = (6500 + openness * 1500) * afinacion;
+    const metalFreq2 = (8200 + openness * 2000) * afinacion;
 
     voice.metalPhase1 += metalFreq1 / sampleRate;
     voice.metalPhase2 += metalFreq2 / sampleRate;
@@ -586,7 +607,7 @@ class DrumSynthProcessor extends AudioWorkletProcessor {
     const metal2 = (voice.metalPhase2 % 1 > 0.5 ? 1 : -1) * 0.06;
 
     // Mezclar ruido con componente metálico
-    filtered += (metal1 + metal2) * (0.3 + openness * 0.2);
+    filtered += (metal1 + metal2) * (0.3 + openness * 0.2 + (voice.kitMetal || 0) * 0.7);
 
     // Envelope con dos etapas para hi-hat open
     let env;
@@ -825,6 +846,16 @@ class DrumSynthProcessor extends AudioWorkletProcessor {
 
     // Overall envelope
     const env = Math.exp(-t / voice.decay) * voice.velocity;
+    if (voice.kitAfinacion) {
+      // La palmada de la canción: cuerpo afinado y su cola de sala (los tres chasquidos solos duran 54 ms y son siempre iguales).
+      const cola = (Math.random() * 2 - 1) * 0.12 * Math.exp(-Math.max(0, t - 0.02) / (voice.decay * 0.45));
+      const f = 2 * Math.sin(Math.PI * Math.min(0.16, (1500 * voice.kitAfinacion) / sampleRate));
+      const entrada = sample + (t > 0.02 ? cola : 0);
+      voice.svfBajo = (voice.svfBajo || 0) + f * (voice.svfBanda || 0);
+      const alto = entrada - voice.svfBajo - 0.8 * (voice.svfBanda || 0);
+      voice.svfBanda = (voice.svfBanda || 0) + f * alto;
+      sample = voice.svfBanda * 1.5 + alto * 0.14;
+    }
 
     return this.softClip(sample * env);
   }

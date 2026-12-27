@@ -1918,7 +1918,7 @@
         const recetaDelEsqueleto = (typeof window.getActiveSongRecipe === "function" && window.getActiveSongRecipe()) || {};
         const esqueletoFijo = drumGenreForBar === "trance" || String(recetaDelEsqueleto.name || "") === "progressive";
         if (esqueletoFijo && pattern) {
-          applyBandDrumPattern(pattern, drumGenreForBar);
+          applyBandDrumPattern(window.BaseCompuesta?.charlesDeTrance?.(pattern, drumGenreForBar) || pattern, drumGenreForBar);
           pattern = null;
         }
         // Intercept con variante aprendida via SymbolicComposer (gated, duplicate-safe).
@@ -1990,8 +1990,8 @@
             const laEligioLaCara = Boolean(recetaDelGroove && varianteDeLaCancion
               && (recetaDelGroove.drumVariant === varianteDeLaCancion
                 || (Array.isArray(recetaDelGroove.variantesDeBateria) && recetaDelGroove.variantesDeBateria.includes(varianteDeLaCancion))));
-            // …y el charles de la que eligió la cara también (el hipnótico pide su charles abierto en contratiempo).
-            for (const pista of (caraConGroove || (laEligioLaCara && (pattern.hihat || []).some((golpe) => Number(golpe) > 0 || golpe === true))) ? ["kick", "snare", "clap", "hihat"] : ["kick", "snare", "clap"]) {
+            // …y el charles de la que eligió la cara también, salvo que la cara tenga el del mapa (charles-de-grids.js): desde el 12-17 las plantillas lo tapaban en seis de las siete caras de techno y quedaban tres dibujos (12-27).
+            for (const pista of (caraConGroove || (laEligioLaCara && !window.CharlesDeGrids?.llevaElCharles?.(drumGenreForBar) && (pattern.hihat || []).some((golpe) => Number(golpe) > 0 || golpe === true))) ? ["kick", "snare", "clap", "hihat"] : ["kick", "snare", "clap"]) {
               const propia = deLaCancion[pista];
               const base = baseDelGenero[pista];
               if (Array.isArray(propia) && (laEligioLaCara || !(Array.isArray(base) && propia.every((paso, indice) => Number(paso) === Number(base[indice]))))) {

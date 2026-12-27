@@ -378,6 +378,9 @@
     const lista = PHRASES[key];
     if (!Array.isArray(lista) || !lista.length) return null;
     const contador = Math.abs(Math.round(Number(songCounter) || 0));
+    // Los géneros que ya componen su frase como un período, con pregunta y respuesta (12-27): frases-de-periodo.js.
+    const deEstaCancion = window.FrasesDePeriodo?.componer({ clave: key, frases: lista, cancion: contador, tema: opciones && opciones.temaB ? 'b' : 'a' });
+    if (deEstaCancion) return deEstaCancion;
     // Atribución, no A/B: `FRASES_NUEVAS_DEL_IDIOMA = false` (arnés --knobs) deja solo las escritas, para medir.
     if (window.FRASES_NUEVAS_DEL_IDIOMA !== false && GENEROS_CON_FRASES_NUEVAS.includes(key) && window.Semillas && typeof window.Semillas.azar === 'function'
       && window.Semillas.azar('cancion-con-frase-nueva', key, contador)() < PARTE_DE_CANCIONES_CON_FRASE_NUEVA) {

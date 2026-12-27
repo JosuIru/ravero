@@ -250,7 +250,8 @@
     const stateRef = (typeof state !== 'undefined' && state) ? state : (root.state || {});
     const idx = Number(stateRef.autoComposerSongVariant);
     if (!Number.isFinite(idx) || idx < 0) return character;
-    const v = KICK_VARIANTS[idx % KICK_VARIANTS.length];
+    // En la familia del techno el bombo es de la canción, no uno de cuatro (base-compuesta.js, 12-27).
+    const v = root.BaseCompuesta?.bombo?.(stateRef.autoComposerGenre) || KICK_VARIANTS[idx % KICK_VARIANTS.length];
     if (!v) return character;
     if (character.distortion != null) character.distortion = clamp(character.distortion * v.dist, 0, 1);
     if (character.drive != null) character.drive = clamp(character.drive * v.drive, 0, 1.2);

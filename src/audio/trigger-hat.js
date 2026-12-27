@@ -87,7 +87,7 @@
         && triggerRealDrumSample(safeOpenness > 0.5 ? 'hihat-open' : 'hihat', finalVelocity, time)) return;
     // MODO MÓVIL HONESTO / móvil real: síntesis NATIVA, no worklet (el worklet corre en el
     // hilo de audio = ax; petardea en géneros densos). Robusto al disfraz de escritorio.
-    if (((!IS_MOBILE_DEVICE && window.HONEST_MOBILE_MODE !== true && window.__NGM_REAL_MOBILE !== true) || window.FORCE_DRUM_WORKLET === true) && drumSynthWorkletReady && triggerDrumViaWorklet("hihat", time, finalVelocity, { openness: safeOpenness })) {
+    if (((!IS_MOBILE_DEVICE && window.HONEST_MOBILE_MODE !== true && window.__NGM_REAL_MOBILE !== true) || window.FORCE_DRUM_WORKLET === true) && drumSynthWorkletReady && triggerDrumViaWorklet("hihat", time, finalVelocity, { openness: safeOpenness, kit: window.BaseCompuesta?.kitDeSintesis?.('hihat', state.drumSounds?.hihat) || undefined })) {
       return; // Procesado por worklet (desktop only — en movil sintesis nativa)
     }
     // Render OFFLINE: ni cap del pool ni safety-timer — criterio por contexto
@@ -105,7 +105,8 @@
     // síntesis nativa además IGNORABA `openness` — el hi-hat abierto sonaba cerrado en
     // móvil. Ahora: pitch del kit → afinación (clamp ±12 st y techo 16 kHz — a 24 kHz de
     // SR el Nyquist anda en 12k), decay del kit × apertura → cola, volume → velocity.
-    const kitHat = (state.drumSounds && state.drumSounds.hihat) || {};
+    const presetHat = (state.drumSounds && state.drumSounds.hihat) || {};
+    const kitHat = window.BaseCompuesta?.kitDeSintesis?.('hihat', presetHat) || presetHat;
     const afinacionHat = 2 ** (clamp(Number(kitHat.pitch) || 0, -12, 12) / 12);
     const decayKitHat = Number.isFinite(Number(kitHat.decay)) ? (0.6 + clamp(Number(kitHat.decay), 0, 1) * 0.8) : 1;
     // CERO ES CERO (regla anti-resucitador, ver trigger-clap): kit a 0 = sin pieza.

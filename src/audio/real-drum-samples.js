@@ -1100,7 +1100,9 @@
     // propia en vez del sample fotocopiado que comparten los ~15 géneros de banda acústica.
     const genreSnareTune = (piece === "snare") ? snareTuneForGenre() : 0;
     const genreKickTune = (piece === "kick") ? kickTuneForGenre() : 0;
-    src.playbackRate.value = pitchHumanize * Math.pow(2, (userTune + genreSnareTune + genreKickTune) / 12);
+    // En la familia del techno, el tono y la cola de cada pieza son de la canción (base-compuesta.js, 12-27).
+    const piezaDeLaCancion = window.BaseCompuesta?.piezas?.(state.autoComposerGenre)?.[piece] || null;
+    src.playbackRate.value = pitchHumanize * Math.pow(2, (userTune + genreSnareTune + genreKickTune + (piezaDeLaCancion ? piezaDeLaCancion.tono : 0)) / 12);
     const gain = audioCtx.createGain();
     // Suelo solo para golpes positivos: velocity 0 explícita = golpe apagado a propósito.
     const velCruda = Number(velocity);
@@ -1270,6 +1272,7 @@
       const arranque = Math.max(audioCtx.currentTime, Number(t) || audioCtx.currentTime);
       gain.gain.setValueAtTime(0, arranque);
       gain.gain.linearRampToValueAtTime(nivelDelGolpe, arranque + fadeMs / 1000);
+      if (piezaDeLaCancion) window.BaseCompuesta.apagarElGolpe(gain.gain, nivelDelGolpe, arranque, piezaDeLaCancion.cola, fadeMs / 1000);
     }
     // EL GE QUE NO SE AMONTONA (2026-09-30, el usuario: "en asian se oye como denso, sucio, los medios
     // graves"). El bombo de asiandub es el ge del bayan del kit de tabla: cae solo 10 dB en 0,4 s y no

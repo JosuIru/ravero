@@ -65,7 +65,14 @@ const RAIZ = path.resolve(__dirname, '..', '..');
 const RUTA_BASELINE = path.join(__dirname, 'llega-al-altavoz-baseline.json');
 const ACTUALIZAR = process.argv.includes('--update-baseline');
 const VERBOSE = process.argv.includes('--verbose');
-const ARBOL_PRINCIPAL = require('os').homedir() + '/Projects/mesa-mezclas';
+// El árbol principal (donde viven las muestras completas) es el primero que lista git; en un clon suelto, este mismo.
+const ARBOL_PRINCIPAL = (() => {
+  try {
+    const listado = require('child_process').execFileSync('git', ['worktree', 'list', '--porcelain'], { cwd: RAIZ, encoding: 'utf8' });
+    const primero = listado.split('\n').find((linea) => linea.startsWith('worktree '));
+    return primero ? primero.slice('worktree '.length) : RAIZ;
+  } catch (error) { return RAIZ; }
+})();
 
 function argumento(nombre) {
   const encontrado = process.argv.find((arg) => arg.startsWith(`--${nombre}=`));

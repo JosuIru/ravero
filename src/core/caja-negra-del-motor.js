@@ -56,7 +56,7 @@
   // solo empujaría fuera de la caja lo que pasó antes. Lo que no cabe se cuenta en `omitidos`.
   const TOPE_POR_MINUTO = 12;
   // Uno por sesión, por pausa o por minuto: nunca son la riada, y si un atasco los dejara fuera la caja no diría lo que se le pregunta.
-  const TIPOS_SIN_TOPE = ['arranque', 'pulso', 'pausa', 'tras-la-pausa', 'suena-bajo'];
+  const TIPOS_SIN_TOPE = ['arranque', 'pulso', 'pausa', 'tras-la-pausa', 'suena-bajo', 'salida-atascada', 'vigia-nivel'];   // 12-27: con el tope por minuto se perdían las curas y los peldaños, y 6 min de silencio parecían «10 cortes por minuto»
   const SEGUNDOS_ENTRE_GUARDADOS = 10;
   // Dos minutos: una sesión de dos horas son 60 pulsos, y una caché que crece se ve de sobra a esa escala.
   const SEGUNDOS_ENTRE_PULSOS = 120;
@@ -320,7 +320,11 @@
   function paquete(sucesos) {
     let alGuardar = null;
     try { alGuardar = Object.assign({ nivelDb: nivelMedioDb(), palancas: palancasDelVolumen() }, loQueSonaba()); } catch (fallo) { window.RedDeFallos?.anotar(fallo, 'caja negra: foto del volumen al guardar'); }
-    return { tipo: 'caja-negra', build: window.__BUILD__ || '?', enviado: new Date().toISOString(), alGuardar, resumen: resumen(), hallazgos: sucesos };
+    // El equipo y su salida: sin esto, una caja negra de cortes no dice si era un búfer corto o falta de fuerza.
+    const contextoDeAudio = window.audioCtx;
+    const equipo = { nucleos: Number(navigator.hardwareConcurrency) || null, margenDeSalidaS: contextoDeAudio ? contextoDeAudio.baseLatency : null, retrasoDeSalidaS: contextoDeAudio ? contextoDeAudio.outputLatency : null,
+      muestrasPorSegundo: contextoDeAudio ? contextoDeAudio.sampleRate : null, vigia: window.VigiaDeFluidez?.estado?.() || null, atasco: window.SalidasDeAudio?.atasco?.estado?.() || null };
+    return { tipo: 'caja-negra', build: window.__BUILD__ || '?', enviado: new Date().toISOString(), equipo, alGuardar, resumen: resumen(), hallazgos: sucesos };
   }
 
   function esElPcDeDesarrollo() {

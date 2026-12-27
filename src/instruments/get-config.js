@@ -102,9 +102,10 @@
         const baseDeLaCancion = (window.TechnoPorCara && window.TechnoPorCara.baseDeLaCancion(subgeneroDeLaCara))
           || (window.BasesPorCancion && window.BasesPorCancion.deLaCancion());
         const ajusteDeLaCara = (baseDeLaCancion && baseDeLaCancion.bajoMedio) || AJUSTES_DEL_BAJO_MEDIO_POR_CARA[subgeneroDeLaCara];
-        if (ajusteDeLaCara) return Object.assign(capaMedia, ajusteDeLaCara);
+        if (ajusteDeLaCara) Object.assign(capaMedia, ajusteDeLaCara);
       }
-      return capaMedia;
+      // …y la mano de la canción encima (base-compuesta.js, 12-27): tres ajustes por cara también se aprenden.
+      return window.BaseCompuesta ? window.BaseCompuesta.timbreDelBajo(capaMedia) : capaMedia;
     }
     if (preset === "dark-chord") {
       // EL ACORDE DE TECHNO (2026-08-15, oído: "el arpa electrónica suena muy cutre, en

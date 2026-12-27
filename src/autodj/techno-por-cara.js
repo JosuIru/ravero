@@ -110,7 +110,9 @@
     },
     figuraDelBajo(subgenero) {
       const base = this.baseDeLaCancion(subgenero);
-      const figura = (base && base.bajo) || FIGURA_DEL_BAJO[clave(subgenero)] || null;
+      // Tres de cada cuatro canciones componen la suya (base-compuesta.js, 12-27); el resto, la escrita a mano.
+      const compuesta = window.BaseCompuesta?.bajo?.(subgenero) || null;
+      const figura = compuesta || (base && base.bajo) || FIGURA_DEL_BAJO[clave(subgenero)] || null;
       if (base && !base.b2) return figura;
       // LA b2 VUELVE AL BÚNKER (2026-10-08, techno oscuro). Se quitó porque rozaba con «acordes que
       // cambian»; con el pedal oscuro de la gramática el búnker pasa siete de cada ocho compases en la

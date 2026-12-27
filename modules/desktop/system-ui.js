@@ -20,8 +20,8 @@ function notifyDesktop(title, body) {
 function attachTransportNotifications() {
   const playBtn = document.getElementById("playBtn");
   const stopBtn = document.getElementById("stopBtn");
-  if (playBtn) playBtn.addEventListener("click", () => notifyDesktop("Neon Grid Mixer", "Reproducción iniciada."));
-  if (stopBtn) stopBtn.addEventListener("click", () => notifyDesktop("Neon Grid Mixer", "Reproducción detenida."));
+  if (playBtn) playBtn.addEventListener("click", () => notifyDesktop("Ravero", "Reproducción iniciada."));
+  if (stopBtn) stopBtn.addEventListener("click", () => notifyDesktop("Ravero", "Reproducción detenida."));
 }
 
 function paintDesktopBadge() {

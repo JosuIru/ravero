@@ -200,6 +200,71 @@
     osc.start(cuando); osc.stop(cuando + 0.06);
   }
 
+  /**
+   * Las voces de la percusión compuesta (base-compuesta.js, 12-27): todas son un golpe que cae de `alta` a `baja` o un
+   * soplo de ruido con color. Uno o dos generadores por golpe, como las de siempre: el equipo modesto no lo nota.
+   */
+  // Al doble que las voces de siempre (12-27, medido en el máster): con aquellos niveles el bucle quedaba 25-40 dB bajo el
+  // bombo y dos canciones con percusiones distintas sonaban a la misma.
+  const NIVEL_DE_VOZ = { aro: 0.24, timbal: 0.34, conga: 0.29, madera: 0.24, metal: 0.11, chapa: 0.28, clic: 0.3 };
+  const VOCES_DE_RUIDO = { chapa: { tipo: 'bandpass', q: 2.2 }, clic: { tipo: 'highpass', q: 0.7 } };
+  function golpeCompuesto(ctx, destino, cuando, timbre, fuerza, enBaja) {
+    const cola = timbre.cola;
+    const altura = enBaja ? timbre.baja : timbre.alta;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime((NIVEL_DE_VOZ[timbre.voz] || 0.1) * fuerza * ganancia(), cuando);
+    gain.gain.exponentialRampToValueAtTime(0.0001, cuando + cola);
+    gain.connect(destino);
+    const deRuido = VOCES_DE_RUIDO[timbre.voz];
+    if (deRuido) {
+      const source = ctx.createBufferSource();
+      source.buffer = ruido(ctx);
+      const color = ctx.createBiquadFilter();
+      color.type = deRuido.tipo; color.frequency.value = altura; color.Q.value = deRuido.q;
+      source.connect(color); color.connect(gain);
+      liberarAlTerminar(source, color, gain);
+      source.start(cuando); source.stop(cuando + cola + 0.02);
+      return;
+    }
+    // El metal son dos cuadradas que no afinan entre sí (1 : 1,48, la campana de la 808); el resto, un parche o una tabla.
+    const esMetal = timbre.voz === 'metal';
+    const proporciones = esMetal ? [1, 1.48] : [1];
+    proporciones.forEach((proporcion, orden) => {
+      const osc = ctx.createOscillator();
+      osc.type = esMetal ? 'square' : (timbre.voz === 'timbal' || timbre.voz === 'conga' ? 'sine' : 'triangle');
+      osc.frequency.setValueAtTime(altura * proporcion, cuando);
+      if (!esMetal) osc.frequency.exponentialRampToValueAtTime(altura * 0.62, cuando + Math.min(cola, 0.09));
+      osc.connect(gain);
+      if (orden === proporciones.length - 1) liberarAlTerminar(osc, gain); else liberarAlTerminar(osc);
+      osc.start(cuando); osc.stop(cuando + cola + 0.02);
+    });
+  }
+
+  /** Un paso de la percusión que ha compuesto la canción. `pared` solo donde el género empuja, como antes. */
+  function pasoCompuesto(ctx, destino, cuando, compuesta, patron, estado, paso, compas) {
+    const empuja = FASES_CON_PARED.has(String(estado.autoComposerMacroPhase || '').toLowerCase());
+    // Lo de casa: un golpe repetido nunca pega igual dos veces (±10 %).
+    const mano = 0.9 + (((compas * 7919 + paso * 104729) >>> 0) % 21) / 100;
+    const peso = patron ? compuesta.siseo.pesos[paso] : 0;   // el género sin capa de ruido propia no la estrena aquí
+    if (peso > 0) {
+      const pared = paredDeLaSeccion(patron, estado);
+      const { pasoAlto, cola, nivel } = compuesta.siseo;
+      shaker(ctx, destino, cuando, peso * mano, pared
+        ? { ...pared, pasoAlto, cola, nivel: pared.nivel * nivel }
+        : { pasoAlto: pasoAlto + 2400, cola: cola * 0.7, nivel });
+      if (pared && patron.abierto && patron.abierto.includes(paso)) charlesAbierto(ctx, destino, cuando);
+    }
+    if (patron && patron.tamb.includes(paso)) pandereta(ctx, destino, cuando, mano);   // la pandereta en el 2 y el 4 es seña del psy
+    const { bucle, respuesta, nivel } = compuesta;
+    if (bucle.compases[compas % 4].has(paso)) {
+      const enBaja = bucle.dibujoDeAlturas[(compas * 16 + paso) % bucle.dibujoDeAlturas.length];
+      golpeCompuesto(ctx, destino, cuando, bucle, nivel * mano * (empuja ? 1 : 0.75) * (paso % 4 === 2 ? 1 : 0.86), enBaja);
+    }
+    if (empuja && compas % respuesta.cada === respuesta.enCompas % respuesta.cada && respuesta.pasos.has(paso)) {
+      golpeCompuesto(ctx, destino, cuando, respuesta, nivel * mano * 0.9, false);
+    }
+  }
+
   /** Conga electrónica: tono medio con caída de pitch — empuja el groove. */
   function conga(ctx, destino, cuando, fuerza) {
     const osc = ctx.createOscillator();
@@ -245,8 +310,11 @@
         || estado.__stopTimeEnEsteCompas) return;
     const ctx = window.audioCtx;
     if (!ctx || !Number.isFinite(cuando)) return;
-    const patron = PATRONES[String(estado.autoComposerGenre || '').toLowerCase()];
-    if (!patron) return;
+    const generoVivo = String(estado.autoComposerGenre || '').toLowerCase();
+    const patron = PATRONES[generoVivo];
+    // En la familia del techno cada canción trae la suya (base-compuesta.js, 12-27): esta tabla era un dibujo por género.
+    const compuesta = window.BaseCompuesta?.percusion?.(generoVivo) || null;
+    if (!patron && !compuesta) return;
     // Un disparo por paso absoluto: si nos llaman dos veces para el mismo, no doblamos.
     const absoluto = Number(estado.playbackStepCounter) || 0;
     if (absoluto === ultimoPasoAbsoluto) return;
@@ -263,6 +331,7 @@
     const dado = ((compas * 2654435761 + p * 40503) >>> 0) % 100;
 
     try {
+      if (compuesta) { pasoCompuesto(ctx, destino, cuando, compuesta, patron, estado, p, compas); return; }
       // SHAKER CONTINUO QUE ESQUIVA EL BOMBO (2026-08-17). `shaker16` disparaba en
       // `p % 2 === 0`, es decir 0,4,8,12 —los pulsos del bombo— además de los
       // contratiempos: el shaker caía ENCIMA del transitorio del kick y lo emborronaba,

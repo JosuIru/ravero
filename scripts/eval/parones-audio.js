@@ -20,7 +20,7 @@
  *    Por eso esto muestrea EN VIVO y anota el compás en el instante de cada medida.
  */
 // Rutas RELATIVAS al propio fichero (2026-08-17): estaban cableadas a
-// ~/Projects/mesa-mezclas, así que en cualquier otro equipo o checkout
+// la carpeta de un equipo concreto, así que en cualquier otro equipo o checkout
 // reventaban con MODULE_NOT_FOUND antes de medir nada.
 const http=require('http'); const fs=require('fs'); const path=require('path');
 const puppeteer=require('puppeteer-core');

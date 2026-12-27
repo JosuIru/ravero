@@ -223,23 +223,25 @@
     // pleno se calibró para géneros sin banda; aquí tiene que rodar debajo, no delante.
     const wet = active ? ((wetByGenre[genre] || 0.3) * (generoReal === "fusion" ? 0.5 : 1)) : 0;
     const now = window.RejillaDelCompas?.instante(audioCtx) ?? audioCtx.currentTime;
-    rumbleWetObjetivo = wet;
-    rumbleWet.gain.setTargetAtTime(wet, now, 0.25);
-    rumbleFeedback.gain.setTargetAtTime(genre === "dark" || genre === "industrial" || genre === "orbita" ? 0.68 : 0.6, now, 0.25);
+    // La cola de esta canción (base-compuesta.js, 12-27): distancia del eco, cuánto rueda, cómo raspa. Era la misma siempre.
+    const cola = window.BaseCompuesta?.rumble?.(genre) || null;
+    rumbleWetObjetivo = wet * (cola ? cola.nivel : 1);
+    rumbleWet.gain.setTargetAtTime(rumbleWetObjetivo, now, 0.25);
+    rumbleFeedback.gain.setTargetAtTime(cola ? cola.realimentacion : (genre === "dark" || genre === "industrial" || genre === "orbita" ? 0.68 : 0.6), now, 0.25);
     // Delay = corchea del tempo (rueda con el groove). Solo se ajusta aquí (no por golpe).
     const bpm = Number(state.bpm) || 140;
-    const eighthNote = clampLocal((60 / bpm) * 0.5, 0.08, 0.6);
+    const eighthNote = clampLocal((60 / bpm) * (cola ? cola.semicorcheas / 4 : 0.5), 0.08, 0.6);
     rumbleDelay.delayTime.setTargetAtTime(eighthNote, now, 0.15);
     // FASE 1: DRIVE (distorsión de la cola) por género — más sucio en los duros. Override
     // global window.RUMBLE_DRIVE. Y TONO (lowpass post-distorsión) en caliente.
     const driveByGenre = { dark: 0.55, industrial: 0.68, hardtechno: 0.6, hardcore: 0.7, gabber: 0.64, techno: 0.35, minimal: 0.3, orbita: faseOrbita === "anomalia" ? 0.66 : 0.58, "palimpsesto-hard": 0.6 }; // gabber 0.72→0.64: la cola grave saturaba ("graves distorsionan" r245), sigue pesada pero limpia; industrial 0.6→0.68: cola grave más pesada ("salvaje")
     const drive = Number.isFinite(Number(window.RUMBLE_DRIVE))
       ? clampLocal(Number(window.RUMBLE_DRIVE), 0, 1)
-      : (driveByGenre[genre] ?? 0.5);
+      : clampLocal((driveByGenre[genre] ?? 0.5) + (cola ? cola.suciedad : 0), 0, 1);
     if (rumbleShaper) rumbleShaper.curve = rumbleDistortionCurve(drive);
     if (rumbleTone && Number.isFinite(Number(window.RUMBLE_TONE_HZ))) {
       rumbleTone.frequency.setTargetAtTime(clampLocal(Number(window.RUMBLE_TONE_HZ), 80, 600), now, 0.15);
-    }
+    } else if (rumbleTone) rumbleTone.frequency.setTargetAtTime(cola ? cola.tonoHz : 200, now, 0.15);
   }
 
   // Dispara un burst grave en el rumble por cada kick (la cola del delay+feedback = rumble).

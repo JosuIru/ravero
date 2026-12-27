@@ -28,7 +28,9 @@
     // lee sus legacy kickTune/kickBoom, que setDrumPreset sincroniza). Ahora la síntesis
     // nativa lee su drumSounds: pitch en semitonos → afinación, decay 0-1 → escala de la
     // envolvente (0.5 = neutro), volume → velocity.
-    const kitSnare = (state.drumSounds && state.drumSounds.snare) || {};
+    const presetSnare = (state.drumSounds && state.drumSounds.snare) || {};
+    const cajaDeLaCancion = window.BaseCompuesta?.kitDeSintesis?.('snare', presetSnare) || null;
+    const kitSnare = cajaDeLaCancion || presetSnare;
     const afinacionKit = 2 ** (clamp(Number(kitSnare.pitch) || 0, -24, 24) / 12);
     const decayKit = Number.isFinite(Number(kitSnare.decay)) ? (0.6 + clamp(Number(kitSnare.decay), 0, 1) * 0.8) : 1;
     // CERO ES CERO (regla anti-resucitador, ver trigger-clap): kit a 0 = sin pieza.
@@ -99,7 +101,7 @@
     // desactivado a propósito—, pero el directo de escritorio sí.
     const paramsWorkletCaja = esRiddimDigital
       ? { rimshot: true, pitch: 8.8, decay: 0 }
-      : { rimshot: isRimshot };
+      : { rimshot: isRimshot, ...(cajaDeLaCancion ? { pitch: cajaDeLaCancion.pitch, decay: cajaDeLaCancion.decay } : null) };
     // MODO MÓVIL HONESTO / móvil real: síntesis NATIVA, no worklet (el worklet corre en el
     // hilo de audio = ax; petardea en géneros densos). Robusto al disfraz de escritorio.
     if (((!IS_MOBILE_DEVICE && window.HONEST_MOBILE_MODE !== true && window.__NGM_REAL_MOBILE !== true) || window.FORCE_DRUM_WORKLET === true) && drumSynthWorkletReady && triggerDrumViaWorklet("snare", time, finalVelocity, paramsWorkletCaja)) {

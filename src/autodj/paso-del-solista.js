@@ -315,6 +315,25 @@
     return caminar(midiClip, window.AcabadoSaneoYRegistro?.golpesMaximosDelClip?.(clip) ?? 99);
   }
 
+  // EL FINAL DE LA FRASE SE POSA (2026-12-27, juez: nocturno orquestal, 13-27 % de frases acabadas en nota larga). Todo son
+  // blancas, así que ninguna suena a llegada: en el cuarto compás de cada frase la segunda, si la repite o
+  // solo borda, se calla y la primera —la que se posa en el acorde— dura hasta el final.
+  function posarElFinalDeLaFrase(clip, midiClip) {
+    const pasos = Number(window.STEPS);
+    const primerCompas = Math.max(0, Math.round(Number(clip.startBar) || 0));
+    const compasDe = (nota) => Math.floor(Number(nota.startStep) / pasos);
+    const orden = midiClip.notes.slice().sort((a, b) => Number(a.startStep) - Number(b.startStep));
+    const atadas = new Set();
+    for (let i = 1; i < orden.length; i += 1) {
+      const anterior = orden[i - 1];
+      if ((primerCompas + compasDe(orden[i])) % 4 !== 3 || compasDe(anterior) !== compasDe(orden[i])) continue;
+      if (Math.abs(Number(anterior.pitch) - Number(orden[i].pitch)) > 2 || atadas.has(anterior)) continue;
+      anterior.durationSteps = Number(orden[i].startStep) + Number(orden[i].durationSteps) - Number(anterior.startStep);
+      atadas.add(orden[i]);
+    }
+    if (atadas.size) midiClip.notes = midiClip.notes.filter((nota) => !atadas.has(nota));
+  }
+
   // LA BLANCA REPETIDA ES LA NOTA DE PASO (2026-12-25, juez: clásica «oscuro» SALTARINA, 38 % de paso en la canción 3). La cara que
   // sostiene no admite corcheas talladas, pero su línea era «Mi Mi | La La | Mi Mi»: cada compás se posa en su acorde, la
   // segunda blanca repite la primera y el camino hasta el compás siguiente es un salto. Esa segunda blanca pasa al grado que
@@ -327,6 +346,7 @@
     const raices = midiClip && Array.isArray(midiClip.__chordRootPerBar) ? midiClip.__chordRootPerBar : [];
     const escala = window.FuerteEsAcorde?.escalaViva?.();
     if (!midiClip || !Array.isArray(midiClip.notes) || !raices.length || !escala) return 0;
+    posarElFinalDeLaFrase(clip, midiClip);
     // El salto más frecuente es entre dos clips: el final del anterior también se mira, con su propio acorde.
     const previo = (window.getClipsForTrack?.(clip.trackId) || []).find((otro) => otro && Number(otro.startBar) + Number(otro.durationBars) === Number(clip.startBar));
     const midiPrevio = previo && window.midiClips[previo.midiClipId];
@@ -339,13 +359,21 @@
     let movidas = 0;
     for (let i = 1; i < linea.length - 1; i += 1) {
       const salto = altura(i + 1) - altura(i);
-      if (altura(i) !== altura(i - 1) || Math.abs(salto) < 3 || Number(linea[i].nota.startStep) % pasos === 0) continue;
+      if (altura(i) !== altura(i - 1) || Number(linea[i].nota.startStep) % pasos === 0) continue;
+      // LA NOTA CLAVADA (2026-12-27, nocturno orquestal 12: ocho compases seguidos en La). El tema iba y venía entre dos
+      // grados vecinos y el ancla del acorde los posaba todos en el mismo. Con tres iguales seguidas, la de en medio borda:
+      // el grado de al lado, por debajo en un compás y por arriba en el siguiente, y vuelve.
+      const clavada = Math.abs(salto) < 3 && (salto === 0 || (i > 1 && altura(i - 2) === altura(i)));
+      if (Math.abs(salto) < 3 && !clavada) continue;
       const compas = Math.floor(Number(linea[i].nota.startStep) / pasos);
       const acorde = window.FuerteEsAcorde.acordeReal(Number(linea[i].raices[Math.min(compas, linea[i].raices.length - 1)]), escala);
       const vale = (candidata) => escala.pcs.has(clase(candidata)) && (acorde.has(clase(candidata)) || !(acorde.has(clase(candidata - 1)) || acorde.has(clase(candidata + 1))));
       // De camino, por grado desde la que se repetía; si esa roza, por grado hasta la que viene.
-      const sentido = Math.sign(salto);
-      const destino = [altura(i) + 2 * sentido, altura(i) + sentido, altura(i + 1) - 2 * sentido, altura(i + 1) - sentido]
+      const sentido = clavada ? (compas % 2 ? 1 : -1) : Math.sign(salto);
+      const deCamino = clavada
+        ? [altura(i) + 2 * sentido, altura(i) + sentido, altura(i) - 2 * sentido, altura(i) - sentido]
+        : [altura(i) + 2 * sentido, altura(i) + sentido, altura(i + 1) - 2 * sentido, altura(i + 1) - sentido];
+      const destino = deCamino
         .find((candidata) => candidata !== altura(i) && candidata !== altura(i + 1) && vale(candidata));
       if (destino === undefined) continue;
       linea[i].nota.pitch = destino;

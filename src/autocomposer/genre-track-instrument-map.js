@@ -1831,7 +1831,10 @@
     const GUEST_SOLOIST_BY_GENRE = { flamenco: 'oud', balkan: 'saz', asiandub: 'dantranh', arabic: 'qanun' };
     const guestBankGenero = GUEST_SOLOIST_BY_GENRE[genre];
     const guestActivo = !(genre === 'flamenco' && window.FLAMENCO_GUEST_OUD === false);
-    if (guestActivo && guestBankGenero && track === 'lead') {
+    // La banda de metales romaní es la trompeta (2026-12-27, juez: racenica-roma sin su solista una canción de cada cuatro): la
+    // cara cuyo solista la define no cede el sitio (`sinSolistaInvitado` en su receta).
+    const caraSinInvitado = typeof window.getActiveSongRecipe === 'function' && (window.getActiveSongRecipe() || {}).sinSolistaInvitado === true;
+    if (guestActivo && !caraSinInvitado && guestBankGenero && track === 'lead') {
       const cancionGuest = Math.abs(Number(window.state?.autoComposerSongCounter) || 0);
       if ((cancionGuest % 4) === 2 && typeof window.isBankCached === 'function' && window.isBankCached(guestBankGenero)) {
         return guestBankGenero;

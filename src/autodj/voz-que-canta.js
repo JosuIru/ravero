@@ -676,7 +676,10 @@
       // En el blues la guitarra contesta en sus propios compases (los vacíos del coro), no a mitad de la frase.
       const contesta = !esBlues && COMPASES_DE_RESPUESTA.has(posicion);
       const adorna = !standard && !esBlues && esElUltimoEstribillo(genero, compasInicial + compasDelClip, seccion);
-      const respuesta = contesta ? delCompas.filter((nota) => Number(nota.startStep) - desde >= PASO_DE_LA_RESPUESTA) : [];
+      const trasLaVoz = contesta ? delCompas.filter((nota) => Number(nota.startStep) - desde >= PASO_DE_LA_RESPUESTA) : [];
+      // UNA NOTA SUELTA NO ES UNA RESPUESTA (2026-12-27, synthwave: 4 de 12 canciones con FRASE-SIN-REPOSO): era la última
+      // nota de la frase de debajo, y por ella la voz recortaba su llegada de ocho pasos a dos. Medido solo en synthwave.
+      const respuesta = genero === 'synthwave' && trasLaVoz.length < 2 ? [] : trasLaVoz;
       const escritaContraElAcorde = escribirElCompasContraElAcorde({ genero, frase, tema, posicion, esBlues, raices, compasDelClip, pistaDeLaVoz, escala, intervalos, octava });
       for (const [indice, nota] of frase.entries()) {
         const paso = Math.max(0, Math.round(Number(nota.paso) || 0));

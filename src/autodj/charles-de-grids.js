@@ -85,6 +85,20 @@
     dark: { nodos: [21, 20, 4], densidad: { break: 0.24, intro: 0.34, groove: 0.42, build: 0.50, pico: 0.58 } },
   };
 
+  // HARD TECHNO (2026-12-27, «la base es siempre la misma»). Su charles tenía dos dibujos para ocho caras: cuatro golpes a
+  // contratiempo o los dieciséis. Densidades según su carta: schranz y hard-groove, 12 golpes o más; hipnotico, el
+  // contratiempo y poco más, con la curva plana (variación por microcambios); el resto, del contratiempo hacia arriba.
+  const CARAS_DE_HARDTECHNO = {
+    schranz:           { nodos: [1, 11, 9, 0], densidad: { break: 0.55, intro: 0.72, groove: 0.84, build: 0.86, pico: 0.88 } },
+    'hard-groove':     { nodos: [9, 1, 0, 11], densidad: { break: 0.55, intro: 0.72, groove: 0.84, build: 0.86, pico: 0.88 } },
+    hipnotico:         { nodos: [21, 20, 5], densidad: { break: 0.32, intro: 0.36, groove: 0.42, build: 0.44, pico: 0.46 } },
+    'acid-hard':       { nodos: [21, 5, 4, 9], densidad: { break: 0.28, intro: 0.38, groove: 0.50, build: 0.60, pico: 0.72 } },
+    'industrial-hard': { nodos: [4, 9, 1, 0], densidad: { break: 0.28, intro: 0.40, groove: 0.54, build: 0.62, pico: 0.74 } },
+    mainstage:         { nodos: [21, 20, 5, 4], densidad: { break: 0.24, intro: 0.34, groove: 0.44, build: 0.54, pico: 0.66 } },
+    'neo-rave':        { nodos: [5, 4, 11, 9], densidad: { break: 0.28, intro: 0.38, groove: 0.48, build: 0.60, pico: 0.70 } },
+    descontrol:        { nodos: [9, 1, 21, 4], densidad: { break: 0.26, intro: 0.38, groove: 0.52, build: 0.64, pico: 0.76 } },
+  };
+
   // La ficha de la cara que suena: techno la nombra por subgénero; house, por nombre.
   function fichaDeLaCara(genero) {
     const receta = (window.state && window.state.autoComposerSongRecipe) || {};
@@ -96,6 +110,7 @@
     if (baseDeLaCancion && baseDeLaCancion.charles) return baseDeLaCancion.charles;
     if (nombreDelGenero === 'techno') return CARAS_DE_TECHNO[receta.subgenre] || null;
     if (nombreDelGenero === 'house') return CARAS_DE_HOUSE[receta.name] || null;
+    if (nombreDelGenero === 'hardtechno') return CARAS_DE_HARDTECHNO[receta.name] || null;
     return null;
   }
 
@@ -143,5 +158,8 @@
     return resultado;
   }
 
-  window.CharlesDeGrids = { aplicar, densidadDeLaSeccion };
+  /** ¿El charles de este compás es el del mapa? run-bar lo pregunta para que la plantilla de la variante no lo pise. */
+  function llevaElCharles(genero) { return Boolean(fichaDeLaCara(genero)); }
+
+  window.CharlesDeGrids = { aplicar, densidadDeLaSeccion, llevaElCharles };
 })();

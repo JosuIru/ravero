@@ -85,7 +85,10 @@
   // blues, que ya estaba fuera de aquella lista.
   // Acústico se VOLVIÓ A MEDIR el 12-03, ya con el contorno real (8 canciones, con y sin): sigue fuera. Canciones con
   // defecto 2 → 4 (FRASE-ENCERRADA nueva en las dos coplas, SALTARINA en copla y confesión) y sorpresa de ritmo 3,57 → 3,91.
-  const GENEROS_CON_RITMO_REAL_DE_MOTIVO = /^(soul|pop|rnb|rock|gospel|country|disco|funkrock|hiphop|grunge|funk|punk)$/;
+  // + LOFI, SYNTHWAVE Y REGGAETÓN (2026-12-27; el usuario: «cuando llevas un rato oyendo siempre al final las melodías las
+  // reconoces, es como que siempre son las mismas canciones»). Medido en 60 temas seguidos: pop, rock o soul abrían con
+  // 58-60 ritmos distintos; lofi con 12 (uno de ellos 14 veces), synthwave con 16 y reggaetón con 13 (uno, 17 veces).
+  const GENEROS_CON_RITMO_REAL_DE_MOTIVO = /^(soul|pop|rnb|rock|gospel|country|disco|funkrock|hiphop|grunge|funk|punk|lofi|synthwave|reggaeton)$/;
   let ritmosRealesLeidos = null;
   function ritmosReales() {
     if (!ritmosRealesLeidos) {

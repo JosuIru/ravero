@@ -31,6 +31,8 @@
 // (curva de memoria, 09-16). Cada 30 s se vuelve a acotar; lo que suena sigue protegido.
 if (typeof window !== "undefined" && !window.__revisionDeCacheDeBancos) {
   window.__revisionDeCacheDeBancos = setInterval(() => {
+    // La caché la crea app.js, el último script: en una carga de más de 30 s la primera revisión llegaba antes que ella (2026-12-27).
+    if (typeof loadedRealInstrumentBanks === "undefined") return;
     try { acotarCachePorMegas(null, Date.now()); } catch (error) { window.RedDeFallos?.avisar(error, "acotarCachePorMegas"); }
   }, 30000);
 }

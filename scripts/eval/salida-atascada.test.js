@@ -14,13 +14,13 @@ const vm = require('vm');
 const leer = (archivo) => fs.readFileSync(path.join(__dirname, '../../src/core', archivo), 'utf8');
 
 function pcDePrueba() {
-  const pc = { real: 0, huecos: 0, curas: 0, atascada: false, pasoDelReloj: 1, seCura: true };
+  const pc = { real: 0, huecos: 0, curas: 0, pausas: [], reanudaciones: 0, atascada: false, pasoDelReloj: 1, seCura: true };
   const contexto = {
     state: 'running', currentTime: 0, playbackStats: { get underrunDuration() { return pc.huecos; } },
-    suspend: async () => { pc.curas += 1; if (pc.seCura) pc.atascada = false; }, resume: async () => {},
+    suspend: async () => { pc.curas += 1; if (pc.seCura) pc.atascada = false; }, resume: async () => { pc.reanudaciones += 1; },
   };
   const window = { state: { playing: true }, audioCtx: contexto };
-  const entorno = { window, setInterval: () => 0, performance: { now: () => pc.real * 1000 } };
+  const entorno = { window, setInterval: () => 0, setTimeout: (llamar, ms) => { pc.pausas.push(ms); setImmediate(llamar); }, performance: { now: () => pc.real * 1000 } };
   vm.createContext(entorno);
   vm.runInContext(leer('salida-atascada.js'), entorno);
   vm.runInContext(leer('vigia-de-fluidez.js'), entorno);
@@ -56,10 +56,24 @@ test('una sobrecarga de verdad (el reloj se queda atrás) no la toca: es del vig
   assert.equal(window.VigiaDeFluidez.estado().nivel, 6);
 });
 
-test('si no se deja curar, espacia los intentos', async () => {
+test('si recae, da un respiro que crece y no deja 40 s de silencio entre intentos', async () => {
   const { pc, correr } = pcDePrueba();
   await correr(10);
   pc.atascada = true; pc.seCura = false;
   await correr(120);
-  assert.ok(pc.curas >= 3 && pc.curas <= 6, `${pc.curas} curas en dos minutos`);
+  assert.ok(pc.curas >= 7 && pc.curas <= 12, `${pc.curas} curas en dos minutos`);
+  assert.deepEqual(pc.pausas.slice(0, 4), [400, 800, 1600, 1600]);
+  assert.equal(pc.reanudaciones, pc.curas);
+});
+
+test('si durante el respiro el usuario para la música, la cura no la reanuda', async () => {
+  const { pc, window, correr } = pcDePrueba();
+  await correr(10);
+  pc.atascada = true; pc.seCura = false;
+  await correr(4);
+  assert.equal(pc.curas, 1);
+  const reanudadas = pc.reanudaciones;
+  window.audioCtx.suspend = async () => { window.state.playing = false; };
+  await correr(20);
+  assert.equal(pc.reanudaciones, reanudadas);
 });

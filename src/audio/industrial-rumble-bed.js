@@ -199,7 +199,9 @@
       ? Math.max(0, Math.min(0.6, Number(window.ORBITA_RUMBLE_GAIN))) : 0.12)
       : (generoReal === "fusion" ? 0.10 : (GAIN_BY_GENRE[genre] || 0.26))   // fusión: cama discreta (oído 09-02 'muy sucio')
       // Escala para el A/B de los graves sucios (2026-10-04): window.RUMBLE_CAMA_ESCALA (número; sin él, 1).
-      * (Number.isFinite(Number(window.RUMBLE_CAMA_ESCALA)) ? Math.max(0, Number(window.RUMBLE_CAMA_ESCALA)) : 1);
+      * (Number.isFinite(Number(window.RUMBLE_CAMA_ESCALA)) ? Math.max(0, Number(window.RUMBLE_CAMA_ESCALA)) : 1)
+      // El tipo de suelo de la canción (base-compuesta.js, 12-27): en un suelo seco la cama llenaba el silencio tras el bombo.
+      * (generoReal === "fusion" || enOrbita ? 1 : (window.BaseCompuesta?.suelo?.(genre)?.cama ?? 1));
     if (!currentSource) {
       // Rumble por "canción". SEMILLA CORREGIDA (2026-08-25): leía
       // `state.autoComposerSongSeed`, que NO EXISTE — nadie la escribe en todo el repo

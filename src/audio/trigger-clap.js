@@ -15,6 +15,8 @@
     // pitch/decay del clap no se tocan sin A/B (el bandpass por micro-hit es timbre,
     // advertencia documentada).
     const kitClap = (state.drumSounds && state.drumSounds.clap) || {};
+    // En la familia del techno la canción afina su palmada (base-compuesta.js, 12-27); fuera, la de siempre.
+    const palmadaDeLaCancion = window.BaseCompuesta?.kitDeSintesis?.('clap', kitClap) || null;
     if (Number.isFinite(Number(kitClap.volume))) {
       // CERO ES CERO (regla anti-resucitador): el suelo 0.2 es "mínimo audible", no
       // "mínimo obligatorio" — un kit que pida clap 0 significa que este género no
@@ -63,7 +65,7 @@
     // Usar worklet de síntesis en móvil si está disponible
     // MODO MÓVIL HONESTO / móvil real: síntesis NATIVA, no worklet (el worklet corre en el
     // hilo de audio = ax; petardea en géneros densos). Robusto al disfraz de escritorio.
-    if (((!IS_MOBILE_DEVICE && window.HONEST_MOBILE_MODE !== true && window.__NGM_REAL_MOBILE !== true) || window.FORCE_DRUM_WORKLET === true) && drumSynthWorkletReady && triggerDrumViaWorklet("clap", time, velocity, {})) {
+    if (((!IS_MOBILE_DEVICE && window.HONEST_MOBILE_MODE !== true && window.__NGM_REAL_MOBILE !== true) || window.FORCE_DRUM_WORKLET === true) && drumSynthWorkletReady && triggerDrumViaWorklet("clap", time, velocity, { kit: palmadaDeLaCancion || undefined })) {
       return;
     }
     // Clap = 1 voz conceptual (aunque interno use 4 micro-hits). Antes reservaba
@@ -130,7 +132,7 @@
       // Crear filtros nuevos para cada hit (evita inestabilidad del pool)
       const bp = ctx.createBiquadFilter();
       bp.type = "bandpass";
-      bp.frequency.value = 1800 + n * 200;
+      bp.frequency.value = (1800 + n * 200) * (palmadaDeLaCancion ? 2 ** (palmadaDeLaCancion.pitch / 12) : 1);
       bp.Q.value = 0.5; // Q bajo para estabilidad
   
       const hp = ctx.createBiquadFilter();

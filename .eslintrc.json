@@ -11,6 +11,9 @@
     "sourceType": "script"
   },
   "extends": "eslint:recommended",
+  "overrides": [
+    { "files": ["modules/**/*.js"], "parserOptions": { "sourceType": "module" } }
+  ],
   "globals": {
     "AudioContext": "readonly",
     "webkitAudioContext": "readonly"

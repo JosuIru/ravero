@@ -213,7 +213,7 @@
   const DesdeLasSecciones = window.PartituraDesdeLasSecciones;
 
   // `fuente`: { arco } en el modo arco, { secciones } (la lista de hoy) en el modo secciones, nada en el piloto.
-  function componerCandidata(genero, receta, cancion, candidata, fuente) {
+  function componerCandidata(genero, receta, cancion, candidata, fuente, memoria) {
     const azar = azarDe(genero, (receta && receta.name) || '', cancion, candidata, 'partitura-unica');
     const { arco, secciones: seccionesDeHoy } = fuente || {};
     const permitidas = ARCO_SOLO_LARGOS.test(genero) ? ['largos'] : null;
@@ -221,10 +221,16 @@
     // En el modo secciones la candidata 0 no trae lista (manda la de siempre): se juzga y se recuerda la de hoy.
     const secciones = seccionesDeHoy ? (candidata === 0 ? null : DesdeLasSecciones.seccionesVariadas(genero, seccionesDeHoy, azar)) : null;
     const clavesDelPlan = seccionesDeHoy ? DesdeLasSecciones.clavesDelPlan(secciones || seccionesDeHoy) : [...new Set(forma.map((fase) => SECCION_DEL_PLAN[fase.key]))];
-    const armonia = esBanda(genero) ? {} : componerArmonia(genero, clavesDelPlan, candidata);
+    // Donde escribe el plan armónico (plan-armonico.js), las secciones se componen juntas; en los demás, cada una por su cuenta.
+    // Synthwave y reggaetón van en la lista de bandas por su realismo, pero band-composer no lleva su armonía (09-15): el
+    // plan los nombra él mismo. Se quedaban sin partitura armónica, sin candidatas ni memoria de lo que acaba de sonar.
+    const planArmonico = window.PlanArmonico
+      ? window.PlanArmonico.componer({ genero, cara: receta && receta.name, cancion, candidata, memoria }) : null;
+    const armonia = planArmonico ? window.PlanArmonico.armoniaDelPlan(planArmonico, clavesDelPlan)
+      : (esBanda(genero) ? {} : componerArmonia(genero, clavesDelPlan, candidata));
     const arreglo = (arco || seccionesDeHoy) ? DesdeElArco.arregloDesdeElPlan(genero, receta, azar, candidata) : componerArreglo(genero, receta, azar, candidata);
     const modo = seccionesDeHoy ? 'secciones' : (arco ? 'arco' : 'legado');
-    const partitura = { genero, cara: receta && receta.name, cancion, candidata, modo, forma, secciones, seccionesDeHoy, armonia, arreglo };
+    const partitura = { genero, cara: receta && receta.name, cancion, candidata, modo, forma, secciones, seccionesDeHoy, armonia, planArmonico, arreglo };
     partitura.huella = huellaDe(partitura);
     return partitura;
   }
@@ -344,7 +350,7 @@
     const candidatas = [];
     let escalonaHoy = true;
     for (let candidata = 0; candidata < cuantas; candidata += 1) {
-      const partitura = componerCandidata(genero, receta, cancion, candidata, fuente);
+      const partitura = componerCandidata(genero, receta, cancion, candidata, fuente, memoria);
       // La candidata 0 es la canción de hoy: si sus capas ya entran escalonadas, se exige a las demás.
       if (candidata === 0) escalonaHoy = partitura.modo === 'legado' || new Set(Object.values(partitura.arreglo.entradas)).size >= 2;
       candidatas.push({ partitura, juicio: juzgar(partitura, memoria, arco, escalonaHoy) });
@@ -382,7 +388,8 @@
     // La forma de la canción entra en la clave: el arco del género depende de ella (deep-house-journey).
     // Y EN TRANCE, LA ESCALA (2026-12-22, espiado en la canción 1): el primer lector preguntaba antes de que la canción fijara
     // la suya; el himno se elegía en menor natural, sonaba en menor armónica y su bVII salía como un acorde disminuido.
-    const escala = genero === 'trance' ? `|${estado.autoComposerSongScale || ''}/${estado.autoComposerScale || ''}` : '';
+    // El plan armónico elige sus células por el modo: mismo caso (12-27).
+    const escala = genero === 'trance' || window.PlanArmonico?.mandaEn(genero) ? `|${estado.autoComposerSongScale || ''}/${estado.autoComposerScale || ''}` : '';
     const clave = `${genero}|${cancion}|${(receta && receta.name) || ''}|${estado.autoComposerSongForm || ''}${escala}`;
     if (actualCache && actualCache.clave === clave) return actualCache.partitura;
     if (componiendo) return null;   // la armonía se compone preguntando al plan de frases, que pregunta aquí

@@ -30,6 +30,10 @@
   function gradosDelCompas({ genero, cancion, compas, gradosDeLaCancion, preparar }) {
     if (window.PROGRESION_POR_SECCION === false || !gradosDeLaCancion
         || typeof window.autoComposerPhrasePlan?.gradosDeSeccion !== 'function') return gradosDeLaCancion;
+    // Con plan armónico (12-27) cada VEZ que sale una sección tiene su versión: segunda estrofa con giro, último estribillo
+    // rearmonizado. Ya trae sus finales de frase: no pasa por `preparar`, que le pondría a todas el mismo V-I.
+    const delPlanArmonico = window.PlanArmonico?.gradosDelCompas({ genero, cancion, compas });
+    if (delPlanArmonico) return delPlanArmonico;
     const seccion = seccionDelCompas(compas);
     if (seccion === 'verse' || seccion === 'loop') return gradosDeLaCancion;
     const estado = window.state || {};
