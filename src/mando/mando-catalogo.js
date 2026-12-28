@@ -76,6 +76,9 @@
     return agrupados.length ? modos.concat(agrupados) : lista;
   }
 
+  // Con Ravero en inglés las tarjetas de la portada ya están traducidas: al móvil van en castellano, y él las pone en su idioma.
+  const enCastellano = (elemento) => (window.IdiomaRavero && window.IdiomaRavero.castellano ? window.IdiomaRavero.castellano(elemento) : elemento.textContent);
+
   function leerGeneros() {
     const lista = leerGenerosDelDirecto();
     return selectorDeLaRadio() ? lista : agruparComoLaRadio(lista);   // la radio ya viene con sus familias
@@ -95,8 +98,8 @@
       const titulo = caja ? caja.querySelector("h2") : null;
       lista.push({
         id: id,
-        nombre: (nombre ? nombre.textContent : id).trim(),
-        grupo: titulo ? titulo.textContent.trim() : null,
+        nombre: (nombre ? enCastellano(nombre) : id).trim(),
+        grupo: titulo ? enCastellano(titulo).trim() : null,
         caras: carasDe(id),
       });
     }

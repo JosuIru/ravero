@@ -345,6 +345,17 @@
     /** Para lo que se pinta en un lienzo, que no pasa por la página: t("SUBIDA") → "BUILD". */
     t: (texto) => (idioma === "es" ? texto : traducirA(texto, COLUMNA[idioma]) ?? texto),
     get actual() { return idioma; },
+    /** Lo que diría un elemento en castellano, para el código que se guía por su rótulo (las pestañas del mando). */
+    castellano: (elemento) => {
+      let texto = "";
+      const caminante = documento.createTreeWalker(elemento, 4 /* textos */);
+      while (caminante.nextNode()) {
+        const nodo = caminante.currentNode;
+        const memoria = memoriaDeTextos.get(nodo);
+        texto += memoria && memoria.puesto === nodo.nodeValue ? memoria.castellano : nodo.nodeValue;
+      }
+      return texto;
+    },
     /** Para fechas y horas: fecha.toLocaleDateString(IdiomaRavero.region). */
     get region() { return REGION[idioma]; },
     faltan: () => [...sinTraducir],
