@@ -285,11 +285,13 @@
   // percusión → outro resuelve). Antes sonaba siempre la misma textura ("se queda
   // sin variaciones, no sube/baja, no se nota el cambio de sección").
   // ney = volumen del canal; darbuka = multiplicador leído en arabic-percussion.
+  // El ney sigue el papel que le da el director (2026-12-28, al dejar la resiembra de fijarlo en 0,87): en el groove
+  // contesta y queda bajo el solista; en build, break y outro lleva la voz y conserva la presencia que tenía.
   const ARABIC_SECTION_TEXTURE = {
     intro:     { ney: 0.0,  darbuka: 0.45, bass: 0.55, oud: 0.78 },
-    build:     { ney: 0.6,  darbuka: 0.78, bass: 0.7,  oud: 0.82 },
+    build:     { ney: 0.77, darbuka: 0.78, bass: 0.7,  oud: 0.82 },
     prechorus: { ney: 0.5,  darbuka: 0.8,  bass: 0.72, oud: 0.82 },
-    groove:    { ney: 0.72, darbuka: 0.95, bass: 0.8,  oud: 0.85 },
+    groove:    { ney: 0.54, darbuka: 0.95, bass: 0.8,  oud: 0.85 },
     chorus:    { ney: 0.8,  darbuka: 1.0,  bass: 0.85, oud: 0.88 },
     peak:      { ney: 0.85, darbuka: 1.1,  bass: 0.9,  oud: 0.9 },
     drop:      { ney: 0.85, darbuka: 1.1,  bass: 0.9,  oud: 0.9 },
@@ -299,10 +301,10 @@
     // break que ha tenido el género (conBreakDeTaqsim), quedaban bajo, cuerda y bordón, con el ney
     // componiendo 17 notas por clip a fader 0. Manda el plan, que es el más reciente y el que
     // decide quién escribe: el ney suena, la darbuka sigue callada y el bajo abajo.
-    break:     { ney: 0.78, darbuka: 0.0,  bass: 0.3,  oud: 0.7 },
-    breakdown: { ney: 0.78, darbuka: 0.0,  bass: 0.3,  oud: 0.7 },
+    break:     { ney: 0.87, darbuka: 0.0,  bass: 0.3,  oud: 0.7 },
+    breakdown: { ney: 0.87, darbuka: 0.0,  bass: 0.3,  oud: 0.7 },
     bridge:    { ney: 0.55, darbuka: 0.5,  bass: 0.55, oud: 0.82 },
-    outro:     { ney: 0.4,  darbuka: 0.55, bass: 0.5,  oud: 0.6 },
+    outro:     { ney: 0.8,  darbuka: 0.55, bass: 0.5,  oud: 0.6 },
     final:     { ney: 0.6,  darbuka: 0.8,  bass: 0.65, oud: 0.72 },
     loop:      { ney: 0.7,  darbuka: 0.9,  bass: 0.78, oud: 0.85 },
   };

@@ -148,6 +148,9 @@
         // clásica y orquestal (×6 y ×4 en 30 s), las cuerdas de acústico (×5) y el reese de dnb (×2) seguían
         // re-impuestos. Son las mismas pistas que la orquestación por sección y el balance por rol ya gobiernan.
         "organ", "winds", "reese",
+        // El ney del árabe (2026-12-28, medido en shaabi: fader a 0,87 en todas las secciones, 2-3,4 dB sobre el solista
+        // cuando solo contesta). Su nivel por sección lo pone arabic-rhythms.js y la resiembra lo borraba.
+        "ney",
       ]);
       // SILENCIO DELIBERADO ≠ CANAL SIN ESTRENAR (2026-07-25). La condición
       // `volume > 0.01` protegía la mezcla viva pero confundía las dos cosas: un canal que
