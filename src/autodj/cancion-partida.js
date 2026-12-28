@@ -5,7 +5,7 @@
  * una estructura que ya se espera. Aquí la decisión rara es la canción ENTERA, llevada hasta el final:
  *   primera parte  techno de siempre, hasta su pico.
  *   el corte       la máquina se queda sin corriente: el bombo sigue a negras cada vez más flojo mientras el tempo cae a
- *                  tres cuartos; los dos últimos compases, sin batería.
+ *                  tres cuartos y el tema se va deshaciendo sobre el colchón; los dos últimos compases, sin batería.
  *   segunda parte  el MISMO tema a la mitad de velocidad sobre una batería rota y pesada, con el bajo en notas largas que
  *                  se mueve por debajo: la frase no cambia y suena a otra cosa.
  *   el arranque    a mitad del último pico la máquina vuelve a coger velocidad, un tiempo de hueco, y el final va entero a la
@@ -164,10 +164,40 @@
   // pico de techno llega a 1,19 con todo aplicado: esa es la referencia.
   const suena = (fuerza) => ({ fuerza, conNivelPropio: true });
 
+  // El charles a contratiempo sigue la primera mitad de la frenada y se apaga antes que el bombo: con el bombo solo desde el
+  // primer compás, la máquina no se oía perder fuelle, se oía ya parada (el usuario, 12-28: «muy parado y vacío»).
   function golpeDelCorte(pista, paso, { dentro, largo }) {
     const compasesFrenando = Math.max(1, largo - COMPASES_SIN_BATERIA_ANTES_DE_LA_SEGUNDA);
-    if (!/^kick/.test(pista) || paso % 4 !== 0 || dentro >= compasesFrenando) return false;
-    return suena(1.1 - 0.6 * (dentro / compasesFrenando));
+    if (dentro >= compasesFrenando) return false;
+    const avance = dentro / compasesFrenando;
+    if (/^kick/.test(pista)) return paso % 4 === 0 ? suena(1.1 - 0.6 * avance) : false;
+    if (/^(hihat|hat)/.test(pista)) return paso % 4 === 2 && avance < 0.5 ? suena(0.75 - 1.1 * avance) : false;
+    return false;
+  }
+
+  // EL CORTE NO SE QUEDA VACÍO (el usuario, 12-28: «le falta un poco de relleno, se queda como muy parado y vacío»). Medido:
+  // el corte sacaba la carta de break de la canción, y con «solo percusión» o «filtro al rumble» eran ocho compases sin una
+  // sola voz, los dos últimos mudos del todo. Aquí la carta es siempre la misma, porque el corte ya es la idea de la canción:
+  // el tema sigue sonando mientras la máquina pierde velocidad —es donde se OYE que frena— sobre el colchón y el sub largo.
+  const REGLA_DEL_CORTE = { suenan: ['instrument', 'synth_stab', 'pad', 'bass_synth'], callan: ['chords', 'texture', 'lead', 'arp', 'bass_mid'], bateria: 'toda' };
+  const reglaDelCorte = (genero) => (esPartida(genero) ? REGLA_DEL_CORTE : null);
+
+  /** El tema durante el corte (contrato de ProcesoDeTechno.perfilDeFase): se va deshaciendo, de la frase entera a su ancla. */
+  function perfilDelTema(compas, perfil) {
+    const sitio = situacion(compas);
+    if (!sitio || sitio.parte !== 'corte') return perfil;
+    const avance = sitio.dentro / Math.max(1, sitio.largo - 1);
+    return { ...perfil, golpes: Math.max(1, Math.round(9 - 8 * avance)), alturas: 4, fantasmas: false, octavaEnReencuentro: false, velocidad: Math.round(94 - 32 * avance) };
+  }
+
+  /**
+   * EL ECO DEL TEMA en la segunda parte: estirado al doble, entre nota y nota quedaba un hueco que nadie ocupaba. Cada nota
+   * vuelve tres semicorcheas después, más floja y por el otro lado. Empieza tímido y se asienta: la segunda parte se construye.
+   */
+  function ecoDelTema(compas) {
+    const sitio = situacion(compas);
+    if (!sitio || sitio.parte !== 2) return null;
+    return { retraso: 3, fuerza: sitio.fase === 'groove' && sitio.dentro < 4 ? 0.34 : 0.48 };
   }
 
   // La segunda parte también se construye: el charles entra desde el principio y se va doblando, y cada cuatro compases la
@@ -183,12 +213,18 @@
     if (/^kick/.test(pista)) return segundoMundo().bombo[compas % 2].includes(paso) ? suena(paso === 0 ? peso : peso * 0.9) : false;
     if (/^snare/.test(pista)) {
       if (paso === 8) return suena(peso);
-      return remata && (paso !== 13 || mitad) ? suena(0.45 + 0.15 * (paso - 12)) : false;
+      if (remata) return paso !== 13 || mitad ? suena(0.45 + 0.15 * (paso - 12)) : false;
+      // Cajas fantasma entre los golpes (12-28, «muy parado y vacío al principio»): a 92 BPM, entre el bombo y la caja del 3
+      // cabía un silencio entero. Rozadas, no golpes: el peso sigue siendo del bombo y de la caja.
+      if (paso === 5 && dentro >= 2) return suena(0.3);
+      return paso === 15 && compas % 2 === 1 ? suena(0.26) : false;
     }
     if (/^clap/.test(pista)) return paso === 8 ? suena(enElPico ? 0.95 : 0.7) : false;
     if (/^(hihat|hat)/.test(pista)) {
+      // A corcheas desde el primer compás (antes, solo el contratiempo hasta la mitad: cuatro charles por compás lento).
       if (paso % 4 === 2) return suena(0.8);
-      if (paso % 2 === 0) return mitad || enElPico ? suena(0.45) : false;
+      if (paso % 2 === 0) return suena(mitad || enElPico ? 0.45 : 0.36);
+      if (paso % 4 === 3) return mitad || enElPico ? suena(0.3) : false;
       return enElPico ? suena(0.3) : false;
     }
     // El resto de la percusión, a corcheas: sus semicorcheas eran las de la primera parte.
@@ -344,6 +380,6 @@
   }
 
   window.CancionPartida = {
-    SILUETA, esPartida, ajustarElCorte, enLaSegundaParte, enElDesenlace, factorDeTempo, golpe, mandaEnLaBateria, figuraDelBajo, raizDelBajo, bomboConCola, pegadaDeLaFase, atascoDelTema, capaCalla, efectosDelDesenlace, quitarGestos, informe,
+    SILUETA, esPartida, ajustarElCorte, enLaSegundaParte, enElDesenlace, factorDeTempo, golpe, mandaEnLaBateria, figuraDelBajo, raizDelBajo, bomboConCola, pegadaDeLaFase, atascoDelTema, reglaDelCorte, perfilDelTema, ecoDelTema, capaCalla, efectosDelDesenlace, quitarGestos, informe,
   };
 })();

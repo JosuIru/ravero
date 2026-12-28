@@ -222,6 +222,15 @@
     }
   }
 
+  // EN LA INTRO Y EN EL BREAK EL TEMA CRECE (2026-12-28, «a veces se quedan un poco pobres»): un golpe por talea, la misma altura
+  // y la misma fuerza de principio a fin. Ahora empieza igual y suma golpes, altura y fuerza hacia lo que viene. Solo techno:
+  // minimal, psytrance y goa pasan su género en el contexto y conservan su perfil.
+  function queCrece(claveDeFase, progresoEnFase, perfil) {
+    if (claveDeFase === 'intro') return { ...perfil, golpes: 1 + Math.round(3 * progresoEnFase), alturas: progresoEnFase > 0.6 ? 2 : 1, velocidad: 74 + Math.round(12 * progresoEnFase), anchura: 0.2 + 0.4 * progresoEnFase };
+    if (claveDeFase === 'break') return { ...perfil, golpes: 1 + Math.round(4 * progresoEnFase), velocidad: 64 + Math.round(18 * progresoEnFase) };
+    return perfil;
+  }
+
   // ESPACIO (2026-09-16, techno medido casi mono: correlación L/R 0,95, lado −16 dB bajo el
   // centro). Cada altura del color tiene su sitio fijo: como el color gira contra la talea,
   // la melodía emergente también gira en el ESPACIO. La raíz queda cerca del centro (ancla).
@@ -311,6 +320,29 @@
     return repetidas;
   }
 
+  // La octava del reencuentro sale del lado CONTRARIO: el clic se abre en abanico.
+  // Dentro de la ventana del instrumento (techo 66, con margen para el viaje tonal; panel 09-16: "se sale de su registro, máx 74"):
+  // si la octava de arriba se pasa, dobla la de abajo — el abanico se abre igual.
+  function octavaDelReencuentro(nota, velocidad, crearNota) {
+    const octava = crearNota(nota.pitch + 12 <= 66 ? nota.pitch + 12 : nota.pitch - 12, nota.startStep, 2, Math.round(velocidad * 0.8));
+    octava.panEspacial = -nota.panEspacial;
+    return octava;
+  }
+
+  // El eco del tema estirado (cancion-partida.js): la misma nota una octava arriba si cabe en la ventana del instrumento, por el otro lado.
+  function ecoDe(nota, { retraso, fuerza }, crearNota) {
+    const eco = crearNota(nota.pitch + 12 <= 66 ? nota.pitch + 12 : nota.pitch, nota.startStep + retraso, 2, Math.max(1, Math.round(nota.velocity * fuerza)));
+    eco.panEspacial = -nota.panEspacial || 0.4;
+    return eco;
+  }
+
+  // Lo que la canción pide en este compás: el perfil de su fase, con lo que crece en la intro y el break y lo que deshace el corte.
+  function perfilDelCompas(clave, progresoEnFase, compasAbsoluto, genero) {
+    const deLaFase = perfilDeFase(clave, progresoEnFase);
+    const perfil = genero ? deLaFase : queCrece(clave, progresoEnFase, deLaFase);
+    return window.CancionPartida?.perfilDelTema?.(compasAbsoluto, perfil) || perfil;
+  }
+
   // En compases de la CANCIÓN (2026-12-25): la talea gira contra toda la canción y con el compás local volvía a empezar en
   // cada ventana del arreglo, así que el clic ya no caía en el drop. `anclaCercaDe`, que acentúa el bajo, usa el mismo.
   function generarProceso(midiClip, contexto) {
@@ -333,7 +365,8 @@
     for (let compas = 0; compas < compases; compas += 1) {
       const compasAbsoluto = compasBase + compas;
       const { clave, progresoEnFase } = faseDelCompas(compasAbsoluto);
-      const perfil = perfilDeFase(clave, progresoEnFase);
+      const perfil = perfilDelCompas(clave, progresoEnFase, compasAbsoluto, contexto.genero);
+      const ecoTrasElCorte = window.CancionPartida?.ecoDelTema?.(compasAbsoluto);
       const raizDelCompas = (Array.isArray(chordRootPerBarForClip)
         && Number.isFinite(Number(chordRootPerBarForClip[compas])))
         ? Number(chordRootPerBarForClip[compas]) : chordRootForClip;
@@ -383,14 +416,8 @@
         const notaDelColor = crearNota(altura, inicio, (esAncla ? 2 : 1) * (estirado === 2 ? 3 : 1), velocidad);
         notaDelColor.panEspacial = panDelColor((golpesAnteriores + deriva) % color.length, perfil.anchura);
         notas.push(notaDelColor);
-        if (esReencuentro && perfil.octavaEnReencuentro) {
-          // La octava del reencuentro sale del lado CONTRARIO: el clic se abre en abanico.
-          // Dentro de la ventana del instrumento (techo 66, con margen para el viaje tonal; panel 09-16: "se sale de su registro, máx 74"):
-          // si la octava de arriba se pasa, dobla la de abajo — el abanico se abre igual.
-          const octava = crearNota(altura + 12 <= 66 ? altura + 12 : altura - 12, inicio, 2, Math.round(velocidad * 0.8));
-          octava.panEspacial = -notaDelColor.panEspacial;
-          notas.push(octava);
-        }
+        if (ecoTrasElCorte && inicio + ecoTrasElCorte.retraso < compases * pasosPorCompas) notas.push(ecoDe(notaDelColor, ecoTrasElCorte, crearNota));
+        if (esReencuentro && perfil.octavaEnReencuentro) notas.push(octavaDelReencuentro(notaDelColor, velocidad, crearNota));
       }
     }
     if (notas.length < 2) return false;

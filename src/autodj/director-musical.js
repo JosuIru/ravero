@@ -740,6 +740,7 @@
         contrato = { ...contrato, lead: ['protagonista', Math.max(Number(solistaDelDrop[1]) || 0, 0.8)] };
       }
     }
+    contrato = window.VocesQueAsoman?.conSuPapel?.(genero, escena, contrato) || contrato;   // la voz que asoma en la intro de techno
     if (contrato) {
       window.__directorTrace = { genero: String(genero || ''), fase: String(fase || ''), escena, contrato };
     }

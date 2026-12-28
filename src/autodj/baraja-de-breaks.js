@@ -33,7 +33,9 @@
     house: {
       'de-siempre': null,
       'acordes-solos': { suenan: ['chords', 'keys'], callan: ['pad', 'lead', 'arp', 'synth_stab', 'instrument'] },   // el piano o los acordes desnudos
-      'bajo-solo': { suenan: [], callan: ['pad', 'chords', 'keys', 'lead', 'arp', 'synth_stab', 'instrument'] },     // solo el bajo, con su filtro
+      // El bajo con su filtro, sobre el colchón (2026-12-28, «los breaks a veces se quedan pobres»; medido en house: 16
+      // compases de bajo y charles sin nada más). El colchón no le quita el sitio al bajo y sostiene el break largo.
+      'bajo-solo': { suenan: ['pad'], callan: ['chords', 'keys', 'lead', 'arp', 'synth_stab', 'instrument'] },
     },
     trance: {
       'de-siempre': null,
@@ -44,7 +46,10 @@
     // volviendo a mitad. `bateria` dice qué batería suena: 'toda' = la máscara de siempre, 'nada' = ninguna.
     techno: {
       'de-siempre': null,
-      'solo-percusion': { suenan: [], callan: ['bass_synth', 'bass_mid', 'texture', 'pad', 'chords', 'instrument', 'synth_stab', 'lead', 'arp'], bateria: 'toda' },
+      // La cama se queda debajo (2026-12-28, «los breaks a veces se quedan pobres»; medido: la máscara del break deja solo
+      // el charles y medio break después el bombo, así que «solo percusión» eran ocho compases de charles sin una voz).
+      // `sin-bombo`: caja, palmada y percusión tocan su patrón entero; el bombo sigue siendo de la máscara (fuera, y vuelve).
+      'solo-percusion': { suenan: ['texture'], callan: ['bass_synth', 'bass_mid', 'pad', 'chords', 'instrument', 'synth_stab', 'lead', 'arp'], bateria: 'sin-bombo' },
       'stab-desnudo': { suenan: ['chords', 'instrument', 'synth_stab'], callan: ['bass_synth', 'bass_mid', 'texture', 'pad', 'lead', 'arp'], bateria: 'nada' },
       'filtro-al-rumble': { suenan: ['bass_synth', 'bass_mid'], callan: ['texture', 'pad', 'chords', 'instrument', 'synth_stab', 'lead', 'arp'], bateria: 'nada' },
     },
@@ -104,10 +109,16 @@
   function reglaDelBreakDeClub(genero) {
     const delInvitado = turnoDelInvitadoEnElBreak(String(genero || '').toLowerCase());
     if (delInvitado) return delInvitado;
+    // El corte de la canción que se parte en dos no saca carta: lo que suena en él lo dice ella (cancion-partida.js).
+    const delCorte = window.CancionPartida?.reglaDelCorte?.(String(genero || '').toLowerCase());
+    if (delCorte) return delCorte;
     const tipo = tipoDeBreakDeClub(genero);
     const regla = tipo && BREAKS_DE_CLUB[familiaDelBreak(genero)][tipo];
     return regla && tipo === 'solista-a-capela' && QUIEN_SE_QUEDA_SOLO[genero] ? { ...regla, ...QUIEN_SE_QUEDA_SOLO[genero] } : regla;
   }
+
+  // ¿La carta de esta canción nombra a esta capa entre las que suenan en todo el break?
+  const laCartaLaPide = (genero, pista) => Boolean(reglaDelBreakDeClub(String(genero || '').toLowerCase())?.suenan.includes(String(pista || '').toLowerCase()));
 
   // true = suena en el break, false = calla, null = no es asunto de la baraja (decide el plan de capas).
   function capaSuenaEnElBreak(genero, pista) {
@@ -115,6 +126,7 @@
     const regla = reglaDelBreakDeClub(generoDelBreak);
     if (!regla) return capaSuenaEnElBreakDeLosDuros(generoDelBreak, pista);   // los duros llevan su baraja (abajo)
     const capa = String(pista || '').toLowerCase();
+    if (window.VocesQueAsoman?.asomaEn?.(generoDelBreak, 'break', capa)) return true;   // vuelve a mitad del parón; el compás lo dice ella
     if (regla.suenan.includes(capa)) return true;
     if (regla.callan.includes(capa)) return false;
     return null;
@@ -125,6 +137,7 @@
     if (String(window.state?.autoComposerMacroPhase || '').toLowerCase() !== 'break') return null;
     const genero = String(window.state?.autoComposerGenre || '').toLowerCase();
     const regla = reglaDelBreakDeClub(genero);
+    if (regla && regla.bateria === 'sin-bombo' && /^(snare|clap|hihat|hat|perc|ride|tom|shaker|rim)/.test(String(pista || '').toLowerCase())) return true;
     return regla && regla.bateria === 'nada' && /^(kick|snare|clap|hihat|hat|perc|ride|crash|tom|shaker|rim)/.test(String(pista || '').toLowerCase()) ? false : null;
   }
 
@@ -285,6 +298,7 @@
   }
 
   window.BarajaDeBreaks = {
+    laCartaLaPide,
     tipoDeBreakDeClub, capaSuenaEnElBreak, pasoDelBreakDeClub, aplicarBreakDeClub,
     tipoDeBreak, pasoDelBreak, breakDelCompas, breakDeLaBaraja,
   };

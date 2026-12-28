@@ -43,6 +43,8 @@
   const CARTAS_DE_CLUB = ['todos', 'sin-bajo', 'solo-ritmo', 'sin-sinte'];
   const INTRO_MINIMA = 4;
   const INTRO_MAXIMA = 32;
+  const ESPERA_MAXIMA = 8;
+  const ES_AMBIENTE = /^(texture|atmos|pad|synth_pad)/;
   const ES_BAJO = /^(bass|bass_synth|bass_mid|sub|reese|808)/;
   const ES_TECLAS = /^(keys|chords|organ)/;
   const ES_GUITARRA_RITMICA = /^guitar_rhythm/;
@@ -155,7 +157,10 @@
     if (!lugar) return false;
     const capa = String(pista || '').toLowerCase();
     if (ES_BATERIA.test(capa)) return false;   // la batería no se toca: su arranque tiene sus reglas
-    const mitad = Math.max(2, Math.floor(lugar.largo / 2));
+    // LA ESPERA TIENE TOPE (2026-12-28, el usuario: «las intros a veces se quedan un poco pobres»). Medido con el lector
+    // intros-y-breaks: con la intro de 32 compases, «mitad» eran 16 compases de bombo y charles solos (acid, techno), medio
+    // minuto sin una nota. Quien espera entra como tarde a los ocho compases, dure lo que dure la intro.
+    const mitad = Math.min(ESPERA_MAXIMA, Math.max(2, Math.floor(lugar.largo / 2)));
     const antesDeLaMitad = lugar.dentro < mitad;
     const esBajo = ES_BAJO.test(capa);
     const esTeclas = ES_TECLAS.test(capa);
@@ -163,7 +168,9 @@
     const esColchon = ES_COLCHON.test(capa);
     const esMetales = ES_METALES.test(capa);
     if (carta === 'sin-bajo') return esBajo && antesDeLaMitad;
-    if (carta === 'solo-ritmo') return antesDeLaMitad;   // aquí solo preguntan las capas que no son batería
+    // «Solo ritmo» deja pasar el ambiente a media espera: la textura o el colchón asoman bajo el bombo antes de que entren
+    // el bajo y el sinte. Con el ritmo desnudo hasta el final, la intro eran dos escalones y nada entre ellos.
+    if (carta === 'solo-ritmo') return ES_AMBIENTE.test(capa) ? lugar.dentro < Math.floor(mitad / 2) : antesDeLaMitad;
     if (carta === 'sin-sinte') return !esBajo && antesDeLaMitad;
     if (carta === 'sin-teclas') return esTeclas && antesDeLaMitad;
     if (carta === 'teclas-y-bajo') return (esGuitarra || esColchon || esMetales) && antesDeLaMitad;

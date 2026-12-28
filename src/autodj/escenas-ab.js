@@ -115,6 +115,8 @@
         window.ComboSoloTurns?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
         // Quién abre la canción: en la intro, las capas que todavía no han entrado (quien-abre.js).
         window.QuienAbre?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
+        // Las voces que asoman a mitad de la intro y del parón largo de techno (voces-que-asoman.js).
+        window.VocesQueAsoman?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
         if (clipDeLaSubida.notes.length !== notasAntesDeLaSubida) clipDeLaSubida.modifiedAt = Date.now();
       }
       const generoEscena = String(window.state?.autoComposerGenre || '').toLowerCase();

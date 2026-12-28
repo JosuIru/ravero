@@ -321,6 +321,8 @@
     // «solista del break» le metía cuatro compases de melodía justo donde tocaba el respiro.
     const filaDeLaCaraSinTema = filaDelPlanDeLaCara(String(genreKey || '').toLowerCase(), normalizeSectionLayerPlanSection(sectionName));
     if (filaDeLaCaraSinTema?.sinTema === true && filaDeLaCaraSinTema.off.includes(String(trackId || '').toLowerCase())) return true;
+    // La voz que asoma a mitad de la intro o del parón largo de techno: el veto es por compás, no por sección (voces-que-asoman.js).
+    if (window.VocesQueAsoman?.asomaEn?.(genreKey, normalizeSectionLayerPlanSection(sectionName), trackId)) return false;
     // En el break del club manda su baraja de breaks (escenas-ab.js) sobre lo que nombra; lo demás, el plan.
     const decisionDelBreak = normalizeSectionLayerPlanSection(sectionName) === 'break' && window.BarajaDeBreaks?.capaSuenaEnElBreak
       ? window.BarajaDeBreaks.capaSuenaEnElBreak(genreKey, trackId) : null;

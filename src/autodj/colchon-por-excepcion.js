@@ -256,6 +256,12 @@
     return estructuraNombra(genero, ROL_DEL_PAD[pista]);
   }
 
+  function camaPedida(genero, faseDeLaPolitica) {
+    if (String(genero || '').toLowerCase() !== 'techno') return false;
+    return Boolean(window.VocesQueAsoman?.asomaEn?.(genero, faseDeLaPolitica, 'texture')
+      || (faseDeLaPolitica === 'break' && window.BarajaDeBreaks?.laCartaLaPide?.(genero, 'texture')));
+  }
+
   function modoDe(genero, faseNombre, trackId) {
     const fam = familiaDe(genero);
     if (!fam) return null;   // exento
@@ -284,6 +290,9 @@
     if ((/^texture$/.test(pista)) && TEXTURA_POR_GENERO[String(genero || '').toLowerCase()]) regla = TEXTURA_POR_GENERO[String(genero || '').toLowerCase()];
     let modo = regla[fase(faseNombre)] || 'callada';
     if (modo === 'callada' && padDeLaEstructura(genero, pista)) modo = 'tenido';
+    // LA CAMA DE TECHNO, DONDE ALGUIEN LA PIDE (2026-12-28, «los breaks a veces se quedan pobres»): la fila de arriba la calla en
+    // la intro y en el break, y la carta del break o la voz que asoma la pedían para nada (notas escritas a fader 0).
+    if (modo === 'callada' && /^texture$/.test(pista) && camaPedida(genero, fase(faseNombre))) modo = 'tenido';
     // EL OYENTE LE HA DADO LA PALABRA (2026-11-18, dirigir-la-banda.js): el colchón que la política calla suena tenido
     // mientras la tenga (unos compases, y porque lo ha pedido él); con su tope de siempre, que eso no se le perdona.
     if (modo === 'callada' && window.DirigirLaBanda?.estaInvitado?.(pista)) modo = 'tenido';
