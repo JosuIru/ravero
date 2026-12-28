@@ -171,6 +171,29 @@
     return Array.isArray(intervalos) && intervalos.length ? new Set(intervalos.map((intervalo) => ((Math.round(tonica + intervalo) % 12) + 12) % 12)) : null;
   }
 
+  // LO QUE VUELVE TAMBIÉN ESQUIVA A QUIEN CANTA (2026-12-28, lector roce: deep house «soulful», chords+lead con semitono
+  // tenido en 9 de 50 compases). El escritor de los acordes tenidos ya cede a la melodía, pero su esquive se perdía AQUÍ:
+  // espiado con una trampa en las notas del clip, escribía Fa3-Si♭3-Re4-Sol4 sobre Si♭ (nada que roce) y esta pasada lo
+  // cambiaba por la figura de la sección —el Rem7 del primer clip, Fa3-La3-Re4-Do5— re-anclada a Si♭: su 7.ª (Do5) baja
+  // a La♭4, que no es del acorde ni de la escala, y cuadrarEnElAcorde la lleva a la nota del acorde más cercana, el Si♭4,
+  // doblado justo encima del La4 que el gancho deja cinco pasos (Do5-La4-Si♭4). Por eso callar la voz en el escritor no
+  // cambiaba una nota: la voz doblada nacía después. La figura y la vuelta copian notas de OTRO compás, escritas contra
+  // otra melodía o contra ninguna; si el clip es de un escritor que esquiva con esa regla (lleva su sello y sigue siendo
+  // suyo: los acordes y teclas de RitmicasDeGenero y el stab de house), lo que vuelve pasa por la misma regla con lo que
+  // se canta AHORA en sus compases (RitmicasDeGenero.esquivarAQuienCanta). Los demás escritores con sello (colchones,
+  // rítmica de banda) esquivan entrando flojos y aquí no se tocan: no está medido en sus géneros.
+  // Sin ancla: el período del solista envuelve el nombre («PeriodoDelSolista(AcordesSostenidos)», espiado en soulful: con
+  // el ancla volvían los 9 compases de roce).
+  const ESCRITORES_QUE_CALLAN_LA_VOZ_QUE_MUERDE = /(AcordesSostenidos|AcompAcoplado|FusionAcoplado|HouseStab)/;
+  function sinMorderAQuienCanta(notas, clip, midiClip) {
+    const esquivar = window.RitmicasDeGenero && window.RitmicasDeGenero.esquivarAQuienCanta;
+    const escritorDelClip = String((clip.__compositionTrace || {}).generator || '');
+    if (midiClip.__esquivaMelodia !== true || !ESCRITORES_QUE_CALLAN_LA_VOZ_QUE_MUERDE.test(escritorDelClip) || typeof esquivar !== 'function') return notas;
+    const esquive = esquivar(notas, { trackId: clip.trackId, compasInicial: Math.round(Number(clip.startBar) || 0), pasosPorCompas: pasosPorCompas() });
+    contadores.vocesQueMuerden = (contadores.vocesQueMuerden || 0) + esquive.calladas;
+    return esquive.notas;
+  }
+
   function aplicarFiguraDeLaSeccion(clip, midiClip, seccion, compases, posicion) {
     const pista = String(clip.trackId || '').toLowerCase();
     // EL LEAD DE LA ELECTRÓNICA ES UN RIFF, NO UN SOLO (2026-09-29, el usuario sobre dark: "en su día
@@ -254,8 +277,9 @@
     if (nuevas.length < 2) return false;
     dentroDelAmbitoOriginal(nuevas, figura.notas);
     enLaOctavaDelAtril(nuevas, pista);
-    const cola = compases > 1 ? colaEnLaOctavaDelCuerpo(midiClip.notes.filter((nota) => Number(nota.startStep) >= pasosDelUltimo), nuevas, pista) : [];
-    midiClip.notes = nuevas.concat(cola).sort((a, b) => (Number(a.startStep) || 0) - (Number(b.startStep) || 0));
+    const figuraEnElBanco = sobreElSueloDelBanco(nuevas, pista);   // la figura re-anclada tampoco baja del instrumento (12-28)
+    const cola = compases > 1 ? colaEnLaOctavaDelCuerpo(midiClip.notes.filter((nota) => Number(nota.startStep) >= pasosDelUltimo), figuraEnElBanco, pista) : [];
+    midiClip.notes = sinMorderAQuienCanta(figuraEnElBanco, clip, midiClip).concat(cola).sort((a, b) => (Number(a.startStep) || 0) - (Number(b.startStep) || 0));
     window.UtilesDeClipMidi?.marcarClipModificado(midiClip);
     contadores.figuraReanclada += 1;
     const traza = clip.__compositionTrace || {};
@@ -331,6 +355,49 @@
     }
     if (mejorOctava) for (const nota of notas) if (Number.isFinite(Number(nota.pitch))) nota.pitch = Number(nota.pitch) + mejorOctava;
     return mejorOctava;
+  }
+
+  // LO QUE VUELVE NO BAJA DEL INSTRUMENTO QUE LO TOCA (2026-12-28, censo de 6 canciones, lector registro-del-banco: en
+  // salsa chachachá 18/578 notas de `strings` a 49-52 bajo el violín de la charanga, que empieza en Sol3 (55); mambo 4/438;
+  // en jungle raggajungle 8 de sus 12/1072). CuerpoDelColchon ya escribe y guarda la primera vez dentro del banco
+  // (sueloDelCuerpoEn), pero la figura de la sección y la vuelta llevan ese bloque al acorde de AHORA por el camino más
+  // corto (hasta un tritono abajo) y solo miran el ámbito del bloque guardado, con una quinta de margen. Espiado en
+  // chachachá: el clip del compás 28 entraba aquí a 56-66 y salía a 52-66, con el Mi3 a solas en dos golpes, y el 37
+  // entero a 49-54; el sampler subía después cada nota suelta una octava y partía la frase. Mismo suelo que el cuerpo (el
+  // grave muestreado del banco): el compás en que la voz de arriba queda bajo el banco sube ENTERO una octava (la frase
+  // no se parte), y la voz de relleno que no cabe sube una octava si queda por debajo de la de arriba; si no, ese golpe
+  // suena con una voz menos. Se respetan los 2 st que el sampler estira sin plegar. Solo el acompañamiento (el solista
+  // tiene su atril). Medido después: chachachá 0/554, mambo 0/387, raggajungle 4/1056 (los 4, en el compás recién
+  // compuesto del clip, que no pasa por aquí).
+  const SEMITONOS_QUE_EL_BANCO_ESTIRA = 2;
+  function sobreElSueloDelBanco(vueltas, pista) {
+    if (!PISTAS_DE_ACOMPANAMIENTO.test(pista)) return vueltas;
+    const graveDelBanco = Number(window.CuerpoDelColchon?.graveDelBancoEn?.(pista));
+    if (!Number.isFinite(graveDelBanco)) return vueltas;
+    const suelo = graveDelBanco - SEMITONOS_QUE_EL_BANCO_ESTIRA;
+    const alturaDe = (nota) => Math.round(Number(nota.pitch));
+    if (!vueltas.some((nota) => alturaDe(nota) < suelo)) return vueltas;
+    const pasoDe = (nota) => Math.round(Number(nota.startStep) || 0);
+    const cimaDelGolpe = () => {
+      const cimas = new Map();
+      for (const nota of vueltas) if (Number.isFinite(alturaDe(nota))) cimas.set(pasoDe(nota), Math.max(cimas.get(pasoDe(nota)) ?? -Infinity, alturaDe(nota)));
+      return cimas;
+    };
+    const compasesBajoElBanco = new Set();
+    for (const [paso, cima] of cimaDelGolpe()) if (cima < suelo) compasesBajoElBanco.add(Math.floor(paso / pasosPorCompas()));
+    for (const nota of vueltas) if (compasesBajoElBanco.has(Math.floor(pasoDe(nota) / pasosPorCompas()))) nota.pitch = alturaDe(nota) + 12;
+    const cimas = cimaDelGolpe();
+    const ocupadas = new Set(vueltas.map((nota) => `${pasoDe(nota)}:${alturaDe(nota)}`));
+    const dentro = vueltas.filter((nota) => {
+      if (!(alturaDe(nota) < suelo)) return true;
+      const octavaArriba = alturaDe(nota) + 12;
+      if (octavaArriba >= cimas.get(pasoDe(nota)) || ocupadas.has(`${pasoDe(nota)}:${octavaArriba}`)) return false;
+      ocupadas.add(`${pasoDe(nota)}:${octavaArriba}`);
+      nota.pitch = octavaArriba;
+      return true;
+    });
+    contadores.sobreElSueloDelBanco = (contadores.sobreElSueloDelBanco || 0) + 1;
+    return dentro;
   }
 
   const PISTAS_DE_SOLISTA = /^(lead|melody|guitar_lead)$/;
@@ -503,14 +570,15 @@
     }
     const queVuelven = guardado.notas.filter((nota) => Number(nota.startStep) < pasosDelUltimo);
     traslado = trasladoBajoElTecho(queVuelven, traslado, clip.trackId);
-    const vueltas = vueltaEnLosAcordesDeAhora(queVuelven, traslado, midiClip, clip, pista, guardado.raices);
-    if (!vueltas.length) return false;
-    anticiparComoAhora(vueltas, midiClip);
-    dentroDelAmbitoOriginal(vueltas, guardado.notas);
-    traslado += enLaOctavaDelAtril(vueltas, pista);
+    const vueltasSinSuelo = vueltaEnLosAcordesDeAhora(queVuelven, traslado, midiClip, clip, pista, guardado.raices);
+    if (!vueltasSinSuelo.length) return false;
+    anticiparComoAhora(vueltasSinSuelo, midiClip);
+    dentroDelAmbitoOriginal(vueltasSinSuelo, guardado.notas);
+    traslado += enLaOctavaDelAtril(vueltasSinSuelo, pista);
+    const vueltas = sobreElSueloDelBanco(vueltasSinSuelo, pista);   // después de todo lo que traslada: es el banco quien tiene la última palabra
     const vueltaDeTuerca = window.SeccionQueVuelve.ultimaVuelta?.aplicar(vueltas, clip, pista) || null;   // ultima-vuelta-del-acompanamiento.js
     const cola = colaEnLaOctavaDelCuerpo(midiClip.notes.filter((nota) => Number(nota.startStep) >= pasosDelUltimo), vueltas, pista);
-    midiClip.notes = vueltas.concat(cola);
+    midiClip.notes = sinMorderAQuienCanta(vueltas, clip, midiClip).concat(cola);
     window.UtilesDeClipMidi?.marcarClipModificado(midiClip);
     contadores.devueltas += 1;
     const traza = clip.__compositionTrace || {};

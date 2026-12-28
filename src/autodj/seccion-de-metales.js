@@ -272,6 +272,27 @@
     return true;
   }
 
+  // DONDE LA ESTRUCTURA CALLA A LOS METALES, NO ESCRIBEN (2026-12-28, lector `silencio-pegado`, censo de 6 canciones:
+  // jazz.brass con 26-38 compases escritos a fader 0 en el solo). El reparto de hard bop de la estructura deja la
+  // trompeta fuera del solo A PROPÓSITO (el tema a dos vientos, el solo para el solista) y la orquestación pone su canal
+  // a cero, pero la sección seguía escribiendo ahí sus golpes: notas que nadie oye y que el lector no distingue de un
+  // cero pegado. Misma pregunta que el pad de banda, el Hammond y la segunda voz, a la autoridad que pone el fader
+  // (SectionOrchestration.quitarNotasCalladas, con una nota de sonda por compás): si calla el clip ENTERO se entrega
+  // vacío (devolver false dejaría que la ruta genérica le escribiera notas igual). Solo en géneros con estructura de banda.
+  function callaPorSeccion(midiClip, clip, genero, pista, traceComposition) {
+    const banda = window.BandComposer || window._autoDjBandComposer;
+    if (typeof window.SectionOrchestration?.quitarNotasCalladas !== 'function' || !banda?.isBandGenre?.(genero)) return false;
+    const pasosPorCompas = Number(window.STEPS) || 16;
+    const compases = Math.max(1, Math.min(8, Math.round(Number(clip.durationBars) || 1)));
+    const sondaPorCompas = Array.from({ length: compases }, (_, compas) => ({ startStep: compas * pasosPorCompas }));
+    if (window.SectionOrchestration.quitarNotasCalladas(sondaPorCompas, genero, pista, Math.max(0, Math.round(Number(clip.startBar) || 0)), compases, pasosPorCompas) !== 0) return false;
+    midiClip.notes = [];
+    midiClip.length = compases * pasosPorCompas;
+    midiClip.modifiedAt = Date.now();
+    if (typeof traceComposition === 'function') traceComposition({ generator: 'SeccionDeMetales', role: 'calla-por-seccion' });
+    return true;
+  }
+
   function generarSeccionDeMetales(midiClip, contexto) {
     const { clip, trackLower, chordRootPerBarForClip, traceComposition, acordeDiatonicoDesde } = contexto || {};
     if (!midiClip || !clip) return false;
@@ -285,6 +306,7 @@
     if (!GENEROS.test(genero)) return false;
     if (genero === 'fusion' && cedeAlInvitadoDeFusion(traceComposition)) return false;
     delete midiClip.__dobladoDeClip;   // si esta vez no dobla, que el mantenimiento no lo trate como doblado
+    if (callaPorSeccion(midiClip, clip, genero, String(contexto.trackId || trackLower || '').toLowerCase(), traceComposition)) return true;
     if (genero === 'jazz' && window.JAZZ_TEMA_A_DOS_VIENTOS !== false && !enElPico()) {
       const bpmDelTema = Math.max(40, Math.min(220, Number(st.bpm) || 110));
       const bancoDelTema = String((st.channels && st.channels[String(contexto.trackId || '')] || {}).instrument || '');

@@ -72,6 +72,21 @@
   // patrón propio y voicing conducido. Antes que el comping de jazz: el blues con piano va
   // al boogie, no al Charleston. Un clavinet u órgano no entran (no tienen dos manos así).
   // (pop no tiene pista `keys`: su piano es `chords` cuando el banco es un piano.)
+  // LO QUE NO VA A SONAR NO SE ESCRIBE, TAMPOCO EL PIANO A DOS MANOS (2026-12-28, lector `silencio-pegado`, censo de 6
+  // canciones: hardrock.keys 3/6 —himno-estadio y shuffle-duro—, 19-20 compases por canción escritos a fader 0: el primer
+  // verso, la intro y el outro). El silencio es del ARREGLO: la estructura de hardrock deja el teclado fuera del primer
+  // verso a propósito («entrada progresiva: primer verso sin keys, segundo con él») y la orquestación pone el canal a
+  // cero. El Hammond de esas mismas pistas ya se lo preguntaba a quien pone el fader (hammondDeRockSostieneElAcorde); el
+  // piano, que escribe cuando el banco de la cara es un piano (CP80, acústico), no. Misma pregunta y misma salida: si
+  // calla el clip entero se entrega en reposo (devolver false dejaría que la ruta genérica le escribiera notas igual).
+  function elPianoCallaPorSeccion(midiClip, notasDelPiano, { genero, trackLower, clip, compases, pasosPorCompas, traceComposition }) {
+    if (!notasDelPiano || !notasDelPiano.length || typeof window.SectionOrchestration?.quitarNotasCalladas !== 'function') return false;
+    if (window.SectionOrchestration.quitarNotasCalladas(notasDelPiano, genero, trackLower, clip.startBar, compases, pasosPorCompas) !== 0) return false;
+    escribirReposoIntencional(midiClip);
+    traceComposition({ generator: 'PianoDosManos', role: 'calla-por-seccion' });
+    return true;
+  }
+
   function pianoADosManosDeBanda(midiClip, { elPianoSoleaEsteCompas, trackLower, chordRootForClip, trackId, clip, chordRootPerBarForClip, _jzGenre, traceComposition }) {
     if (window.PIANO_DOS_MANOS !== false && !elPianoSoleaEsteCompas
         && (trackLower === 'keys' || trackLower === 'chords') && Number.isFinite(chordRootForClip)
@@ -121,6 +136,7 @@
         })
         : notasDosManos;
       if (sinRozarElRiff && sinRozarElRiff.length >= 4) notasDosManos.splice(0, notasDosManos.length, ...sinRozarElRiff);
+      if (elPianoCallaPorSeccion(midiClip, notasDosManos, { genero: _jzGenre, trackLower, clip, compases: compasesKeys, pasosPorCompas: pasosDelCompas, traceComposition })) return true;
       if (notasDosManos && notasDosManos.length >= 4) {
         midiClip.notes = notasDosManos;
         midiClip.length = compasesKeys * (window.STEPS || 16);

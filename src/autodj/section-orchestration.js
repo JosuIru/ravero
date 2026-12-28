@@ -273,6 +273,22 @@
     for (const [rol, pista] of Object.entries(ROLE_TO_TRACK_ID)) if (pista === pasaje.solista) roles.add(rol);
   }
 
+  // LA CARA QUE ES LA CUERDA TENIDA LA LLEVA TAMBIÉN EN EL VERSO (2026-12-28, lector `silencio-pegado`, censo de 6
+  // canciones: bossanova slow-bossa, 24 compases de `strings` escritos a fader 0 en el primer verso; en la grabación, 32
+  // compases de verso tras 8 de intro: 40 compases —minuto y medio a su tempo— sin la cuerda). Dos dueños se contradecían:
+  // la carta de la cara tiene por FIRMA «cuerdas tenidas: samba-canção/bossa balada» y mide «strings con notas ≥8 pasos en
+  // ≥50 % de compases» (la receta lo declara con `cuerdasTenidas` y por eso las escribe ColchonTenido en todos los
+  // compases), y la estructura del género solo nombra la cuerda en estribillo y puente (más el levantamiento del verso,
+  // VERSE_LIFT): sonaba en el 48 % de los compases. Callar las notas dejaba la cara sin su seña más de media canción, así
+  // que manda la carta: en la cara que declara `cuerdasTenidas` la cuerda está en el verso, tenida y con el tope del
+  // colchón (ColchonPorExcepcion la ve nombrada y la acota). Intro y outro siguen siendo de la estructura. Mismo caso
+  // en salsa-romantica («colchón sostenido», 16 compases de verso mudos) y philly («cuerdas sinfónicas»).
+  function laCuerdaTenidaDeLaCaraSuenaEnElVerso(sectionInfo) {
+    if (!VERSE_SECTION_NAMES.has(normalizeSectionName(sectionInfo))) return false;
+    const recetaDeLaCara = typeof window.UtilesDeClipMidi?.recetaVivaDeCancion === 'function' ? window.UtilesDeClipMidi.recetaVivaDeCancion() : null;
+    return Boolean(recetaDeLaCara && recetaDeLaCara.cuerdasTenidas === true) && rolesNombradosEnLaEstructura().has('strings');
+  }
+
   // Normaliza la lista de roles presentes en una sección a un Set en minúsculas.
   function rolesPresentInSection(sectionInfo) {
     const rawRoles = sectionInfo && Array.isArray(sectionInfo.instruments)
@@ -312,6 +328,7 @@
     // VERSE_LIFT (def ON): la capa lush (strings/pad) descansa en el verso → entra en chorus.
     const lifted = liftedVerseRole(sectionInfo);
     if (lifted) roles.delete(lifted);
+    if (laCuerdaTenidaDeLaCaraSuenaEnElVerso(sectionInfo)) roles.add('strings');
     cederLaSeccionDelPasaje(roles, sectionInfo);
     // EL OYENTE LE HA DADO LA PALABRA (2026-11-18, dirigir-la-banda.js): el músico invitado está en la sección aunque la
     // estructura lo tenga descansando. Al final, para que ni el verso adelgazado ni el lift lo vuelvan a quitar.
@@ -424,7 +441,7 @@
       if (window.ColchonPorExcepcion) {
         try {
           targetVolume = window.ColchonPorExcepcion.acotar(
-            String((window.state || {}).autoComposerGenre || ''), sectionInfo && sectionInfo.section, trackId, targetVolume);
+            String((window.state || {}).autoComposerGenre || ''), sectionInfo && sectionInfo.section, trackId, targetVolume, rolesPresent);
         } catch (e) { window.RedDeFallos?.avisar(e, 'ColchonPorExcepcion.acotar (banda)'); }
       }
       trackVolumes[trackId] = targetVolume;

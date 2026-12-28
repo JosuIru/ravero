@@ -2180,12 +2180,23 @@
     country: { strings: ["strings-ensemble"] },          // fiddle solista → la cuerda de fondo pasa a sección
     balkanbeats: { brass: ["trombone"] },                 // trompeta solista → los metales bajan al trombón
     indian: { flute: ["violin"] },                        // bansuri solista → la segunda voz es el sarangi
+    // arabic (2026-12-28, lector `timbre`, canción 2 de 4 medidas): el qanun invitado toma el lead una de cada cuatro
+    // canciones y la voz que lo dobla (`instrument`, heterofonía) ya era el qanun del mapa: 40 compases de 100 con dos
+    // qanun idénticos, la «copia desafinada» que el mapa quiso evitar con los dos ouds. Con el qanun de solista dobla el
+    // saz, la otra cuerda pulsada del takht (su banco es el del oud del género).
+    arabic: { instrument: ["saz", "cuerda-oud"] },
     cinematic: { brass: ["trombone"], winds: ["transverse-flute"] },
     chillout: { arp: ["pluck", "bell"] },
     mixed: { chords: ["fm-epiano", "piano-acoustic"] },
     // hardcore (2026-10-27, lector `timbre`, cara «rave»): el lead rota a `distorted` y el stab sorteado también era
     // `distorted` (40 compases como una sola voz); su pool solo tenía industrial-stab (ya del instrument) y distorted.
     hardcore: { synth_stab: ["hard-electro-stab", "wt-stab-digital"] },
+    // house (2026-12-28, lector `timbre`, censo de 6: «peak» y «dark» con instrument y synth_stab los dos en wt-pluck, 26, 10
+    // y 6 compases como una sola voz). El stab de las caras duras (supersaw, dark-chord) lo pisan sus propios acordes y se
+    // aparta a la paleta de sorteo, cuyo primer timbre es el mismo wt-pluck al que ya se ha apartado `instrument`; lo
+    // siguiente en esa paleta es fm-epiano, el piano eléctrico del que el oído se quejó («parece una banda», 10-11). Cuando
+    // el wt-pluck está cogido va a otro sinte de GOLPE que el género ya usa: el de los acordes de uk-garage y de jackin.
+    house: { synth_stab: ["wt-stab-digital", "acid-stab"] },
   };
   // Adónde se aparta un SINTE sin paleta propia cuando la cara ya ha dado su timbre a otra pista (ver el uso).
   const RESERVA_GENERICA_DE_SINTESIS = {
@@ -2319,6 +2330,7 @@
     let ocupados = ORDEN_DE_TIMBRE.slice(0, posicion)
       .filter((anterior) => !hayCanales || canales[anterior])
       .map((anterior) => timbreSinUnisono(genero, anterior));
+    const timbresDeDelante = ocupados;   // lo que YA suena delante, lo declare la cara o no (ver elegirAlternativaDeTimbre)
     // LA CARA MANDA EN EL CHOQUE (2026-10-11, house: «el piano muy presente… parece una banda»). El orden
     // fijo hacía ceder a la pista que va DETRÁS aunque su timbre lo pidiera la cara: house peak pide
     // chords=pluck, `instrument` (mapa del género) ya era pluck y los acordes acababan en Rhodes; el stab
@@ -2377,11 +2389,26 @@
     // Solo cuando el choque lo provoca la cara: si es el MAPA del género el que pone el mismo stab en varias pistas
     // (hardtechno, industrial, minimal), eso es el sonido del género y el guardián check:declared lo vigila.
     const reservaGenerica = (isElectronicGenre(genero) && chocaConLaCara) ? (RESERVA_GENERICA_DE_SINTESIS[pista] || []) : [];
+    const reservaDelGenero = (TIMBRE_DE_RESERVA[genero] || {})[pista] || [];
     const alternativas = (((window.GENRE_ACCOMP_PALETTE || {})[genero] || {})[pista] || [])
-      .concat((TIMBRE_DE_RESERVA[genero] || {})[pista] || [])
+      .concat(reservaDelGenero)
       .concat(reservaGenerica);
-    return alternativas.find((candidato) => typeof candidato === "string" && candidato && candidato !== "none"
-      && !ocupados.includes(candidato) && !ajenos.has(candidato)) || timbre;
+    const estaLibre = (candidato) => typeof candidato === "string" && candidato && candidato !== "none"
+      && !ocupados.includes(candidato) && !ajenos.has(candidato);
+    return elegirAlternativaDeTimbre(alternativas, reservaDelGenero, estaLibre, timbresDeDelante) || timbre;
+  }
+  // DOS QUE SE APARTAN NO CAEN EN EL MISMO SITIO (2026-12-28, lector `timbre`, house: instrument y synth_stab los dos en
+  // wt-pluck en 3 canciones de 6). La pista que la cara declara solo mira a las DECLARADAS de delante, así que el stab,
+  // al apartarse de los acordes, tomaba la primera alternativa libre sin ver que `instrument` (del mapa, no declarada) ya
+  // se había apartado a esa misma. Si la salida de siempre ya suena delante se busca otra que no suene en ninguna pista
+  // de delante: primero en la reserva del género —el sitio pensado para apartarse—, luego en el resto de la lista. Probado
+  // sin lo primero y retirado: el stab bajaba por la paleta de sorteo hasta fm-epiano (48-73 compases de piano eléctrico).
+  // Sin choque entre las dos que se apartan no cambia nada; si no queda otra, la de siempre.
+  function elegirAlternativaDeTimbre(alternativas, reservaDelGenero, estaLibre, timbresDeDelante) {
+    const laDeSiempre = alternativas.find(estaLibre);
+    if (!laDeSiempre || !timbresDeDelante.includes(laDeSiempre)) return laDeSiempre;
+    const noSuenaDelante = (candidato) => estaLibre(candidato) && !timbresDeDelante.includes(candidato);
+    return reservaDelGenero.find(noSuenaDelante) || alternativas.find(noSuenaDelante) || laDeSiempre;
   }
   window.getGenreTrackInstrument = timbreSinUnisono;
   // BUG RAÍZ: isElectronicGenre se definía aquí pero NUNCA se exportaba a window, aunque

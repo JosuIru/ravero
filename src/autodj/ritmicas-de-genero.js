@@ -294,6 +294,75 @@
   // GENRE_PATTERN_VARIATIONS.fusion) y escriben sobre sus pasos, con tríadas conducidas
   // (conducirVocesDelAcorde) y registro por rol.
   const INTENSIDAD_DE_LA_VOZ_QUE_ESQUIVA = 24;
+  // LO QUE SE CANTA, CON SU TIEMPO, PARA CUALQUIERA QUE ACOMPAÑE (2026-12-28, lector roce en deep house: el stab de la cara
+  // lounge y los acordes que la sección devuelve en soulful rozaban tenido con el gancho y ninguno de los dos pasaba por el
+  // esquive de abajo, que era privado de los acordes tenidos). El mapa de lo cantado y la pregunta salen aquí, con nombre,
+  // para que el stab (electronica-que-pulsa.js) y la sección que vuelve (seccion-que-vuelve.js) pregunten LO MISMO en vez
+  // de tener cada uno su detector. Devuelve { hayCanto, version, roza(altura, compasAbsoluto, desde, dura, mordidaReal) }.
+  //   · por clase de altura (como siempre: el escritor de acordes aún no sabe en qué octava acabará su voz), o
+  //   · `mordidaReal`: solo la 2.ª menor y la 9.ª menor entre las alturas que suenan —lo que mide el lector—, para quien
+  //     pregunta con el registro ya puesto: la 7.ª mayor (Si♭3 bajo el La4 del gancho) es color y no se le quita al acorde.
+  const PASOS_DE_UN_ROCE_TENIDO = 4;
+  function cantoTenidoALaVista(trackId, pasosPorCompas) {
+    const cantadoPorCompas = new Map();   // compás absoluto → [{ altura, clase, desde, hasta }]
+    let version = 0;
+    try {
+      for (const pistaQueCanta of ((window.UtilesDeClipMidi || {}).VOCES_CANTANTES || ['lead']).filter((pista) => pista !== String(trackId || '').toLowerCase())) {
+        for (const clipQueCanta of (window.getClipsForTrack(pistaQueCanta) || [])) {
+          const midiQueCanta = clipQueCanta && clipQueCanta.midiClipId ? getMidiClip(clipQueCanta.midiClipId) : null;
+          if (!midiQueCanta || !Array.isArray(midiQueCanta.notes)) continue;
+          version = Math.max(version, Number(midiQueCanta.modifiedAt) || 0);
+          const compasDelClipQueCanta = Math.round(Number(clipQueCanta.startBar) || 0);
+          for (const notaCantada of midiQueCanta.notes) {
+            if (!notaCantada || !Number.isFinite(Number(notaCantada.pitch))) continue;
+            const inicio = Number(notaCantada.startStep) || 0;
+            const compas = compasDelClipQueCanta + Math.floor(inicio / pasosPorCompas);
+            if (!cantadoPorCompas.has(compas)) cantadoPorCompas.set(compas, []);
+            const altura = Math.round(notaCantada.pitch);
+            cantadoPorCompas.get(compas).push({ altura, clase: ((altura % 12) + 12) % 12, desde: inicio % pasosPorCompas, hasta: (inicio % pasosPorCompas) + (Number(notaCantada.durationSteps) || 1) });
+          }
+        }
+      }
+    } catch (e) { window.RedDeFallos?.avisar(e, 'acordes tenidos: sin melodía a la vista, van como siempre'); }
+    const roza = (altura, compasAbsoluto, desde, dura, mordidaReal = false) => (cantadoPorCompas.get(compasAbsoluto) || []).some((cantada) => {
+      const distancia = (((cantada.clase - Math.round(altura)) % 12) + 12) % 12;
+      const muerde = mordidaReal ? [1, 13].includes(Math.abs(cantada.altura - Math.round(altura))) : (distancia === 1 || distancia === 11);
+      return muerde && Math.min(desde + dura, cantada.hasta) - Math.max(desde, cantada.desde) >= PASOS_DE_UN_ROCE_TENIDO;
+    });
+    return { hayCanto: cantadoPorCompas.size > 0, version, roza };
+  }
+
+  // EL ESQUIVE, SOBRE NOTAS YA ESCRITAS (2026-12-28; quién lo llama y por qué, en cantoTenidoALaVista). La regla es la del
+  // escritor de acordes: en cada golpe, la voz que muerde tenida a quien canta se CALLA si al golpe le quedan tres, y si
+  // no entra muy floja. Mira las alturas que suenan (mordidaReal) y la nota entera aunque cruce de compás (el acorde ligado
+  // de dos compases). Devuelve { notas, version, calladas }: `version` es el sello para el re-esquive del mantenimiento.
+  function esquivarAQuienCanta(notas, { trackId, compasInicial, pasosPorCompas }) {
+    const canto = cantoTenidoALaVista(trackId, pasosPorCompas);
+    if (!canto.hayCanto || !Array.isArray(notas)) return { notas, version: canto.version, calladas: 0 };
+    const rozaLaNota = (nota) => {
+      const inicio = Number(nota.startStep) || 0;
+      const dura = Number(nota.durationSteps) || 1;
+      for (let compas = Math.floor(inicio / pasosPorCompas); compas * pasosPorCompas < inicio + dura; compas += 1) {
+        if (canto.roza(nota.pitch, compasInicial + compas, inicio - compas * pasosPorCompas, dura, true)) return true;
+      }
+      return false;
+    };
+    const vocesPorGolpe = new Map();
+    for (const nota of notas) vocesPorGolpe.set(Number(nota.startStep) || 0, (vocesPorGolpe.get(Number(nota.startStep) || 0) || 0) + 1);
+    const rozanPorGolpe = new Map();
+    const queRozan = new Set(notas.filter(rozaLaNota));
+    for (const nota of queRozan) rozanPorGolpe.set(Number(nota.startStep) || 0, (rozanPorGolpe.get(Number(nota.startStep) || 0) || 0) + 1);
+    const seCalla = (nota) => vocesPorGolpe.get(Number(nota.startStep) || 0) - rozanPorGolpe.get(Number(nota.startStep) || 0) >= 3;
+    const esquivadas = [];
+    let calladas = 0;
+    for (const nota of notas) {
+      if (!queRozan.has(nota)) esquivadas.push(nota);
+      else if (seCalla(nota)) calladas += 1;
+      else esquivadas.push({ ...nota, velocity: Math.min(Number(nota.velocity) || INTENSIDAD_DE_LA_VOZ_QUE_ESQUIVA, INTENSIDAD_DE_LA_VOZ_QUE_ESQUIVA) });
+    }
+    return { notas: esquivadas, version: canto.version, calladas };
+  }
+
   // LOS ACORDES TENIDOS ESQUIVAN A QUIEN CANTA (2026-12-16, lector roce: deep house «sótano», chords+lead con semitono
   // tenido en el 31 % de los compases —la sexta añadida Re bajo el Mi♭ del gancho, el Sol del acorde bajo su La♭—). El
   // colchón, las cuerdas y la rítmica ya lo hacían (PAD_ESQUIVA_MELODIA, 08-09); estos acordes no. Aquí con el TIEMPO
@@ -306,39 +375,16 @@
   function esquiveDeQuienCanta({ rol, trackId, midiClip, pasos, SPB_F }) {
     const esquivaAQuienCanta = (rol === 'chords' || rol === 'keys') && !/^(jazz|blues)$/.test(String(state.autoComposerGenre || '').toLowerCase())
       && typeof window.getClipsForTrack === 'function' && typeof getMidiClip === 'function';
-    const cantadoPorCompas = new Map();   // compás absoluto → [{ clase, desde, hasta }]
-    if (esquivaAQuienCanta) {
-      let versionDeLasMelodias = 0;
-      try {
-        for (const pistaQueCanta of ((window.UtilesDeClipMidi || {}).VOCES_CANTANTES || ['lead']).filter((pista) => pista !== String(trackId || '').toLowerCase())) {
-          for (const clipQueCanta of (window.getClipsForTrack(pistaQueCanta) || [])) {
-            const midiQueCanta = clipQueCanta && clipQueCanta.midiClipId ? getMidiClip(clipQueCanta.midiClipId) : null;
-            if (!midiQueCanta || !Array.isArray(midiQueCanta.notes)) continue;
-            versionDeLasMelodias = Math.max(versionDeLasMelodias, Number(midiQueCanta.modifiedAt) || 0);
-            const compasDelClipQueCanta = Math.round(Number(clipQueCanta.startBar) || 0);
-            for (const notaCantada of midiQueCanta.notes) {
-              if (!notaCantada || !Number.isFinite(Number(notaCantada.pitch))) continue;
-              const inicio = Number(notaCantada.startStep) || 0;
-              const compas = compasDelClipQueCanta + Math.floor(inicio / SPB_F);
-              if (!cantadoPorCompas.has(compas)) cantadoPorCompas.set(compas, []);
-              cantadoPorCompas.get(compas).push({ clase: ((Math.round(notaCantada.pitch) % 12) + 12) % 12, desde: inicio % SPB_F, hasta: (inicio % SPB_F) + (Number(notaCantada.durationSteps) || 1) });
-            }
-          }
-        }
-      } catch (e) { window.RedDeFallos?.avisar(e, 'acordes tenidos: sin melodía a la vista, van como siempre'); }
+    const canto = esquivaAQuienCanta ? cantoTenidoALaVista(trackId, SPB_F) : null;
+    if (canto) {
       midiClip.__esquivaMelodia = true;
-      midiClip.__esquiveDeLeadVersion = versionDeLasMelodias;
+      midiClip.__esquiveDeLeadVersion = canto.version;
     }
-    const PASOS_DE_UN_ROCE_TENIDO = 4;
-    const rozaTenidoConQuienCanta = (altura, compasAbsoluto, desde, dura) => (cantadoPorCompas.get(compasAbsoluto) || []).some((cantada) => {
-      const distancia = (((cantada.clase - Math.round(altura)) % 12) + 12) % 12;
-      return (distancia === 1 || distancia === 11) && Math.min(desde + dura, cantada.hasta) - Math.max(desde, cantada.desde) >= PASOS_DE_UN_ROCE_TENIDO;
-    });
     // Lo que el golpe SUENA, no lo que dura escrito: el acorde tenido se escribe algo más corto que su hueco y el acabado
     // lo liga hasta el golpe siguiente (espiado: escrito 0-7, sonando 0-16; con la nota cantada en 4-8 el solape escrito
     // era de 3 pasos y el real de 4).
     const suenaHasta = (paso) => Math.min(SPB_F, ...pasos.map((otro) => otro.st).filter((inicio) => inicio > paso.st));
-    return (altura, compasAbsoluto, paso) => rozaTenidoConQuienCanta(altura, compasAbsoluto, paso.st, suenaHasta(paso) - paso.st);
+    return (altura, compasAbsoluto, paso) => Boolean(canto) && canto.roza(altura, compasAbsoluto, paso.st, suenaHasta(paso) - paso.st);
   }
 
   function generarAcompanamientoFusion(midiClip, contexto) {
@@ -480,5 +526,6 @@
     generarRitmicaCountry,
     generarRitmicaPop,
     generarAcompanamientoFusion,
+    esquivarAQuienCanta,
   };
 })();

@@ -588,6 +588,18 @@
       if (sigueIgual) compas += 1;
     }
     if (!notas.length) return false;
+    // LO QUE NO VA A SONAR NO SE ESCRIBE, TAMPOCO EL COLCHÓN TENIDO (2026-12-28, lector `silencio-pegado`, slow-bossa y
+    // salsa-romantica: la cuerda se escribía en todos los compases y la estructura la calla en la intro y el outro,
+    // 6-8 compases a fader 0 por canción). Misma pregunta que el pad de banda y la segunda voz
+    // (SectionOrchestration.quitarNotasCalladas); en el verso ya no calla (laCuerdaTenidaDeLaCaraSuenaEnElVerso).
+    if (window.SectionOrchestration?.quitarNotasCalladas && window.SectionOrchestration.quitarNotasCalladas(notas, String(state.autoComposerGenre || '').toLowerCase(),
+      String(clip.trackId || '').toLowerCase(), Math.max(0, Math.round(Number(clip.startBar) || 0)), compasesAEscribir, pasosPorCompas) === 0) {
+      midiClip.notes = [];
+      midiClip.length = compasesAEscribir * pasosPorCompas;
+      midiClip.modifiedAt = Date.now();
+      traceComposition({ generator: 'ColchonTenido', role: 'calla-por-seccion' });
+      return true;
+    }
     midiClip.notes = notas;
     midiClip.length = compasesAEscribir * pasosPorCompas;
     if (typeof normalizeMidiClipNotePositionsInClip === 'function') normalizeMidiClipNotePositionsInClip(midiClip);

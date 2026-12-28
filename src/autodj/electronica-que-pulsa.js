@@ -858,6 +858,29 @@
     return caracter.duracion === 1 ? base : Math.max(1, Math.min(pasosPorCompas, Math.round((base || 1) * caracter.duracion)));
   }
 
+  // EL STAB TAMBIÉN ESQUIVA A QUIEN CANTA (2026-12-28, lector roce: deep house «lounge», lead+synth_stab con roce tenido en
+  // 8 de 38 compases). Los acordes tenidos, el colchón y la rítmica ceden a la melodía desde agosto; el stab de la cara no
+  // miraba a nadie. Espiado: el vibráfono sostiene la 9.ª (Mi4, ocho pasos) y el golpe del 10 —acorde de cuatro pasos—
+  // pone la 3.ª menor una novena menor encima (Fa5); sobre el iv prestado el gancho tiene el Sol4 pegado al La♭4 del
+  // stab. Es acompañamiento picado contra una nota larga: cede el stab, con la regla de los acordes (la voz que muerde
+  // tenida se calla en ese golpe si le quedan tres; si no, entra muy floja) y con las alturas que suenan, no la clase:
+  // el m9 de la cara vive de la 9.ª y la 7.ª contra la melodía, y solo se quita la mordida de semitono o novena menor.
+  // El sello es el de todos: si el gancho llega después que el stab, el mantenimiento lo reescribe (run-bar-maintenance).
+  // Medido: lounge 8 → 0 de 38 compases; solo cambian esos ocho. LÍMITE, espiado en la cara «deep»: allí el stab se escribe
+  // en Do3-Fa4 y una pasada posterior lo sube una octava; la novena menor contra el Mi♭5 del gancho nace después de este
+  // esquive, que no la ve (6 de 61 compases, igual que antes: por debajo del umbral del lector). Queda sin resolver.
+  function stabEnSuCapaQueEsquivaAQuienCanta(notas, { midiClip, clip, trackId, pasosPorCompas }) {
+    // En la octava de su capa al escribir (2026-11-05, F2): la misma regla que el pliegue, que ya solo comprueba. Antes
+    // del esquive: la mordida se mira con el registro ya puesto.
+    if (window.AcabadoSaneoYRegistro?.colocarEnSuCapa) window.AcabadoSaneoYRegistro.colocarEnSuCapa(notas, trackId);
+    const esquivar = window.RitmicasDeGenero && window.RitmicasDeGenero.esquivarAQuienCanta;
+    if (typeof esquivar !== 'function') return notas;
+    const esquive = esquivar(notas, { trackId, compasInicial: Math.max(0, Math.round(Number(clip.startBar) || 0)), pasosPorCompas });
+    midiClip.__esquivaMelodia = true;
+    midiClip.__esquiveDeLeadVersion = esquive.version;
+    return esquive.notas;
+  }
+
   function generarStabHouse(midiClip, contexto) {
     const { clip, trackId, chordRootForClip, chordRootPerBarForClip, traceComposition } = contexto;
     const SPB = window.STEPS || 16;
@@ -961,13 +984,12 @@
     }
     notas.push(...golpesDelStab({ acordesDelClip, patron: patronDentroDelTope(patron, window.AcabadoSaneoYRegistro?.golpesMaximosDelClip?.(clip) ?? 99), durDeLaCara, seed, pasosPorCompas: SPB, mkStab }));
     if (notas.length < 4) return false;
-    // En la octava de su capa al escribir (2026-11-05, F2): la misma regla que el pliegue, que ya solo comprueba.
-    if (window.AcabadoSaneoYRegistro?.colocarEnSuCapa) window.AcabadoSaneoYRegistro.colocarEnSuCapa(notas, trackId);
+    const notasQueNoMuerden = stabEnSuCapaQueEsquivaAQuienCanta(notas, { midiClip, clip, trackId, pasosPorCompas: SPB });
     midiClip.notes = (typeof window.applySharedPhraseArcToClipNotes === 'function')
-      ? window.applySharedPhraseArcToClipNotes(notas, {
+      ? window.applySharedPhraseArcToClipNotes(notasQueNoMuerden, {
         startBar: Math.max(0, Math.round(Number(clip.startBar) || 0)),
         stepsPerBar: SPB, role: 'stab' })
-      : notas;
+      : notasQueNoMuerden;
     midiClip.length = genBars * SPB;
     if (typeof normalizeMidiClipNotePositionsInClip === 'function') normalizeMidiClipNotePositionsInClip(midiClip);
     midiClip.modifiedAt = Date.now();

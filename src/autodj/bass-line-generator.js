@@ -2151,7 +2151,7 @@
     const conFiguraDeSeccion = figuraPorSeccion(window.SeccionQueVuelve?.ultimaVuelta?.aplicarAlBajo?.(todas, barOffset) || todas, o.section || seccionDelCompas(barOffset), familia, pasosPorCompas, compases, o.genre);
     const resultado = marcarLigadosDeBajo(insertarDeadNotes(
       expandirDinamicaPropia(
-        empujarElUno(variarPorFrase(conFiguraDeSeccion, barOffset, pasosPorCompas, compases, familia),
+        empujarElUno(variarPorFrase(conFiguraDeSeccion, barOffset, pasosPorCompas, compases, familia, raizTrasElClip ?? raicesPorCompas?.[0] ?? raiz),
           o.genre, familia, pasosPorCompas, compases, barOffset)),
       o.genre, pasosPorCompas, compases, barOffset), o.genre, pasosPorCompas, barOffset);
     for (const n of resultado) if (n && !n.__origen) n.__origen = 'post';
@@ -2563,7 +2563,17 @@
   // identidad del género— sino que retoca el FINAL de la frase. Y la fase se toma del
   // índice de FRASE (barOffset/4) con periodos 2 y 3, que no son múltiplos del espaciado
   // de clips: por construcción no puede volver a aliasarse.
-  function variarPorFrase(notas, barOffset, pasosPorCompas, compases, familia) {
+  // El peldaño que ya llega al acorde siguiente no es un empujón (2026-12-28, reggae rockers: Fa♯-Sol-Sol y una octava arriba
+  // antes de caer al La; el walking de jazz, igual). Medido: en reggae, jazz y acústico uno de cada seis finales de compás
+  // llegaba por grado… en otra octava. El club se queda como está: su bajo es riff y la octava es parte del rebote.
+  const FAMILIAS_DE_CLUB = /^(trance|tranceOffbeat|techno|house|techhouse|deephouse|electronica|reese|sub808)$/;
+  function llegaPorGrado(nota, raizDeLlegada, familia) {
+    let distancia = Math.abs(Number(nota.pitch) - Number(raizDeLlegada));
+    if (familia === 'reggae' && distancia > 6) distancia = Math.abs(distancia - 12);   // toca abajo las raíces altas: La2 suena La1
+    return distancia >= 1 && distancia <= 2 && !FAMILIAS_DE_CLUB.test(familia);
+  }
+
+  function variarPorFrase(notas, barOffset, pasosPorCompas, compases, familia, raizDeLlegada) {
     if (!Array.isArray(notas) || notas.length < 3) return notas;   // una línea de 2 notas ya es escasa: no tocarla
     const frase = Math.floor(Math.max(0, barOffset) / 4);
     const inicioUltimoCompas = (compases - 1) * pasosPorCompas;
@@ -2578,7 +2588,7 @@
       const ultima = delUltimoCompas[delUltimoCompas.length - 1];
       const i = salida.indexOf(ultima);
       const techoDelCierre = familia === 'balkan' ? TECHO_DE_TUBA : 55;   // el empujón no saca a la tuba de su registro
-      if (i >= 0 && Number(ultima.pitch) + 12 <= techoDelCierre) {
+      if (i >= 0 && !llegaPorGrado(ultima, raizDeLlegada, familia) && Number(ultima.pitch) + 12 <= techoDelCierre) {
         salida[i] = { ...ultima, pitch: Number(ultima.pitch) + 12 };
       }
     }

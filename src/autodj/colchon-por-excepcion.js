@@ -50,8 +50,13 @@
     trance: { pad: { intro: 'swell', break: 'tenido', build: 'gate16', peak: 'gate16', final: 'gate16', outro: 'swell' }, strings: { peak: 'tenido', final: 'tenido' }, tope: 0.55, topeRitmico: 0.62 },
     // ROCK: el colchón es la rítmica con let-ring. Nada de synth_pad ni cuerdas.
     rock:   { pad: {}, strings: {}, tope: 0, topeRitmico: 0 },
-    // POP: cuerdas en el estribillo; pad solo en el puente, y en el estribillo como stab.
-    pop:    { pad: { break: 'tenido', peak: 'stab', final: 'stab' }, strings: { peak: 'tenido', final: 'tenido' }, tope: 0.45, topeRitmico: 0.5 },
+    // POP: cuerdas en el estribillo; pad como stab en el estribillo y tenido, por debajo, en el resto.
+    // EL PAD DE POP SONABA DONDE ESTO DECÍA QUE CALLABA (2026-12-28, censo de 6 canciones, lector `silencio-pegado`). La
+    // estructura de pop no nombra el pad, así que nadie escribía su fader hasta el primer estribillo: medido en las seis,
+    // 0,8 de la siembra en intro y verso —más fuerte que en el estribillo, 0,5: el arco al revés—, después 0,5 y, cuando a
+    // alguien le tocaba escribir en un verso, cero hasta el estribillo (balada, 20 compases). Se queda lo que se oye —el pad
+    // acompaña el verso— y se quita lo que nadie decidió: entra ya con su tope (`topeDesdeLaEntrada`) y no cae a cero.
+    pop:    { pad: { intro: 'tenido', groove: 'tenido', build: 'tenido', break: 'tenido', outro: 'tenido', peak: 'stab', final: 'stab' }, strings: { peak: 'tenido', final: 'tenido' }, tope: 0.45, topeRitmico: 0.5, topeDesdeLaEntrada: true },
     // GROOVE (funk, soul, ska, reggae, gospel, rnb, country, blues, afrobeats): sin pad;
     // cuerdas Motown solo en el estribillo.
     //
@@ -105,7 +110,13 @@
   // con la cama tenida, como techno; gabber golpea (stab, el 1 y el 3+), empuje sin bombeo. Las demás fases, como antes.
   const TEXTURA_POR_GENERO = {
     hardtechno: { groove: 'tenido', build: 'tenido', peak: 'tenido', final: 'tenido' },
-    minimal: { intro: 'swell', break: 'tenido', outro: 'swell', peak: 'tenido', final: 'tenido' },
+    // LA CAMA DE MINIMAL SUENA EN EL GROOVE Y EN EL BUILD (2026-12-28, lector `silencio-pegado`: minimal groove-loop, 23
+    // compases de `texture` a fader 0 en el segundo groove —40 a 62— con la cama escrita en todos; en el primero sonaba).
+    // Mismo choque que en gabber: su plan de capas, que es `fiel`, solo apaga la cama en la intro y la nombra PROTAGONISTA
+    // del build, y esta fila —copiada del pad de club al darle el pico tenido— la callaba en groove y build. Como a la cama
+    // solo la escribe el balance lento, el cero caía cuando tocaba su tic (aquí, al volver del break). Manda el plan del
+    // género: la cama tenida de techno y hardtechno, que es lo que el comentario de arriba ya decía de minimal.
+    minimal: { intro: 'swell', groove: 'tenido', build: 'tenido', break: 'tenido', outro: 'swell', peak: 'tenido', final: 'tenido' },
     // EL BUILD DE GABBER LLEVA LA CAMA (2026-12-28, lector `silencio-pegado`: gabber.texture 9-12 compases mudos al final
     // de un build, 5 de 6 canciones). Su plan de capas la nombra PROTAGONISTA del build (section-layer-plans-data-2), pero
     // aquí heredaba el «callada» del pad de club, y como a la cama de gabber solo la escribe el balance lento, el cero
@@ -240,14 +251,19 @@
   // estructura no las pone. La tabla por familia es la regla por defecto; la estructura de un género que
   // nombra `strings` en una sección es una decisión más concreta y manda. Mismo caso en gospel, pop, rnb,
   // salsa y bossanova (puente/verso/solo con cuerda escrita). Knob: window.CUERDAS_DE_LA_ESTRUCTURA = false.
-  function estructuraNombra(genero, rol) {
+  // …DE LA SECCIÓN POR LA QUE SE PREGUNTA (2026-12-28, slow-bossa): quien pregunta por un compás que aún no suena (el
+  // compositor, vía SectionOrchestration.compasesCalladosDePista) pasa los roles de ESA sección; los publicados son los
+  // de la que suena ahora. Con ellos, el clip del primer verso —compuesto durante la intro— se daba por callado y la
+  // cuerda entraba dos compases tarde (y los dos primeros del puente se escribían a fader 0).
+  function estructuraNombra(genero, rol, rolesDeLaSeccion) {
+    if (rolesDeLaSeccion && typeof rolesDeLaSeccion.has === 'function') return rolesDeLaSeccion.has(rol);
     const publicados = (window.state || {}).autoComposerBandSectionRoles;
     if (!publicados || publicados.genero.toLowerCase() !== String(genero || '').toLowerCase()) return false;
     return publicados.roles.includes(rol);
   }
-  function cuerdasDeLaEstructura(genero) {
+  function cuerdasDeLaEstructura(genero, rolesDeLaSeccion) {
     if (window.CUERDAS_DE_LA_ESTRUCTURA === false) return false;
-    return estructuraNombra(genero, 'strings');
+    return estructuraNombra(genero, 'strings', rolesDeLaSeccion);
   }
   // …Y EL PAD QUE ESCRIBE LA ESTRUCTURA TAMBIÉN (2026-10-18, F6: rnb.pad mudo en el puente, 18 compases
   // seguidos). La estructura de rnb nombra el órgano-pad en el puente y el outro; la política groove lo
@@ -256,9 +272,9 @@
   // el rol `organ-pad` y la pista `synth_pad` es el rol `pad` (ROLE_TO_TRACK de section-orchestration).
   // Knob: window.PAD_DE_LA_ESTRUCTURA = false.
   const ROL_DEL_PAD = { pad: 'organ-pad', synth_pad: 'pad' };
-  function padDeLaEstructura(genero, pista) {
+  function padDeLaEstructura(genero, pista, rolesDeLaSeccion) {
     if (window.PAD_DE_LA_ESTRUCTURA === false || !ROL_DEL_PAD[pista]) return false;
-    return estructuraNombra(genero, ROL_DEL_PAD[pista]);
+    return estructuraNombra(genero, ROL_DEL_PAD[pista], rolesDeLaSeccion);
   }
 
   function camaPedida(genero, faseDeLaPolitica) {
@@ -267,7 +283,7 @@
       || (faseDeLaPolitica === 'break' && window.BarajaDeBreaks?.laCartaLaPide?.(genero, 'texture')));
   }
 
-  function modoDe(genero, faseNombre, trackId) {
+  function modoDe(genero, faseNombre, trackId, rolesDeLaSeccion) {
     const fam = familiaDe(genero);
     if (!fam) return null;   // exento
     const pista = String(trackId || '').toLowerCase();
@@ -286,7 +302,7 @@
     const recetaDelColchon = (window.state || {}).autoComposerSongRecipe || {};
     if (/^pad$/.test(pista) && recetaDelColchon.colchonSiempre
         && String(recetaDelColchon.genre || '').toLowerCase() === String(genero || '').toLowerCase()) return 'tenido';
-    if (/^strings$/.test(pista) && cuerdasDeLaEstructura(genero)) return 'tenido';
+    if (/^strings$/.test(pista) && cuerdasDeLaEstructura(genero, rolesDeLaSeccion)) return 'tenido';
     let regla = /^strings$/.test(pista) ? POLITICA[fam].strings
       : (/^texture$/.test(pista) && POLITICA[fam].texture) ? POLITICA[fam].texture : POLITICA[fam].pad;
     const padDelGenero = (/^pad$/.test(pista))
@@ -294,7 +310,7 @@
     if (padDelGenero) regla = padDelGenero;
     if ((/^texture$/.test(pista)) && TEXTURA_POR_GENERO[String(genero || '').toLowerCase()]) regla = TEXTURA_POR_GENERO[String(genero || '').toLowerCase()];
     let modo = regla[fase(faseNombre)] || 'callada';
-    if (modo === 'callada' && padDeLaEstructura(genero, pista)) modo = 'tenido';
+    if (modo === 'callada' && padDeLaEstructura(genero, pista, rolesDeLaSeccion)) modo = 'tenido';
     // LA CAMA DE TECHNO, DONDE ALGUIEN LA PIDE (2026-12-28, «los breaks a veces se quedan pobres»): la fila de arriba la calla en
     // la intro y en el break, y la carta del break o la voz que asoma la pedían para nada (notas escritas a fader 0).
     if (modo === 'callada' && /^texture$/.test(pista) && camaPedida(genero, fase(faseNombre))) modo = 'tenido';
@@ -315,7 +331,7 @@
     return String(genero || '').toLowerCase() === 'fusion' && !!window.MaterialDeLaBase?.escribeLaBase(pista);
   }
 
-  function acotar(genero, faseNombre, trackId, volumen) {
+  function acotar(genero, faseNombre, trackId, volumen, rolesDeLaSeccion) {
     if (window.COLCHON_POR_EXCEPCION === false) return volumen;
     if (esPistaDeLaBaseExenta(genero, String(trackId || '').toLowerCase())) return volumen;
     // El fader que el usuario acaba de mover manda sobre la política (guardián check:faderusuario).
@@ -338,7 +354,7 @@
     }
     if (!PISTAS_DE_COLCHON.test(pista)) return volumen;
     contadores.consultas += 1;
-    const modo = modoDe(genero, faseNombre, pista);
+    const modo = modoDe(genero, faseNombre, pista, rolesDeLaSeccion);
     if (modo === 'callada') {
       contadores.calladas += 1;
       // Lo que se pidió y aquí se calló, para devolverlo cuando llegue su sección (ver devolverEnSuSeccion).
@@ -512,6 +528,18 @@
     return Boolean(porFase) && Object.keys(porFase).length === 0;
   }
 
+  // El tope de la política se aplica cuando alguien escribe el fader; donde nadie lo escribe (el pad de pop, que su
+  // estructura no nombra) mandaba el nivel de la siembra. En la familia que lo pide (`topeDesdeLaEntrada`, el porqué en
+  // POLITICA.pop) se repasa una vez por compás. Solo baja al tope: ni abre ni calla, ni toca lo que lleva el usuario.
+  function ponerElTopeSinEsperar(genero, seccion) {
+    if (!(POLITICA[familiaDe(genero)] || {}).topeDesdeLaEntrada || typeof window.setChannelVolume !== 'function') return;
+    const canal = ((window.state || {}).channels || {}).pad;
+    const nivel = Number(canal && canal.volume);
+    if (!(nivel > 0.011) || canal.muted || window.isChannelVolumeUserHeld?.('pad')) return;
+    const permitido = Number(acotar(genero, seccion, 'pad', nivel));
+    if (permitido > 0 && permitido < nivel - 0.01) window.setChannelVolume('pad', permitido, { smoothSec: 0.3 });
+  }
+
   // EL COLCHÓN VUELVE EN SU SECCIÓN (2026-10-17, PLAN-DIEZ F6: «el pad de pop compone y no suena»). La política
   // calla en el sumidero, cuando alguien escribe el fader, pero nadie reabre: en pop el pad no lo gobierna la
   // estructura (no lo nombra), así que su nivel era el de la ÚLTIMA escritura. Medido en directo (balada): el
@@ -525,6 +553,7 @@
     const st = window.state || {};
     const seccion = String(st.autoComposerBandSection || st.autoComposerMacroPhase || 'groove');
     const genero = String(st.autoComposerGenre || '');
+    ponerElTopeSinEsperar(genero, seccion);
     if (seccion === seccionVista) return 0;
     seccionVista = seccion;
     let devueltos = 0;

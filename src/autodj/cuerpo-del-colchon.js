@@ -73,12 +73,18 @@
   // o la cuerda de conjunto (muestras desde Do2) caben, y con un violín —que empieza en Sol3— quedaban hasta una octava
   // por debajo de su primera muestra; el sampler las subía una a una y acababan ENCIMA de la voz que canta. El suelo es
   // el del banco que suena en la pista (su rango muestreado, FichasDeInstrumento), nunca por debajo del Mi2 de siempre.
-  function sueloDelCuerpoEn(pista) {
+  // La nota más grave MUESTREADA del banco que suena en la pista, o NaN si el banco no tiene ficha (un sinte no tiene
+  // bordes). La pregunta también SeccionQueVuelve al devolver una sección recordada (sobreElSueloDelBanco).
+  function graveDelBancoEn(pista) {
     const utiles = window.UtilesDeClipMidi;
     let banco = utiles && typeof utiles.bancoEfectivoDePista === 'function' ? String(utiles.bancoEfectivoDePista(pista) || '').toLowerCase() : '';
     if (banco && typeof window.normalizeRealSamplerBankKey === 'function') banco = String(window.normalizeRealSamplerBankKey(banco) || banco);
     const ficha = banco && window.FichasDeInstrumento ? window.FichasDeInstrumento.fichaDe(banco) : null;
     const graveMuestreado = Number(ficha && ficha.material && ficha.material.grave);
+    return Number.isFinite(graveMuestreado) ? graveMuestreado : NaN;
+  }
+  function sueloDelCuerpoEn(pista) {
+    const graveMuestreado = graveDelBancoEn(pista);
     return Number.isFinite(graveMuestreado) ? Math.max(SUELO_DEL_CUERPO, graveMuestreado) : SUELO_DEL_CUERPO;
   }
 
@@ -214,6 +220,6 @@
 
   function stats() { return Object.assign({ activo: window.CUERPO_DEL_COLCHON !== false }, contadores); }
 
-  window.CuerpoDelColchon = { aplicar, stats };
+  window.CuerpoDelColchon = { aplicar, stats, graveDelBancoEn };
   if (typeof DEBUG_LOGGING !== 'undefined' && DEBUG_LOGGING) console.log('[AutoMig] CuerpoDelColchon cargado');
 })();
