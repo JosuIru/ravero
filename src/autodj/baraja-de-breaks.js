@@ -75,7 +75,9 @@
     if (!familia || window.CLUB_BARAJA_DE_BREAKS === false) return null;
     // EL METAL NO PARA PARA UN SOLO DE BATERÍA (2026-11-12, el usuario: «hay veces que hay como solos de batería en los
     // break»): su break es el breakdown (mazo de metal) o el riff que arranca solo; la batería sola cortaba el tema.
-    const tipos = Object.keys(familia).filter((tipo) => !(tipo === 'solo-de-bateria' && String(genero || '').toLowerCase() === 'metal'));
+    // NI EL REGGAE (2026-12-28, medido: 7-11 golpes por compás sin crecer, un ritmo al que le falta la banda y no un solo): su
+    // respiro es el del dub, bajo y batería, que es lo que toca en «solista a capela» (QUIEN_SE_QUEDA_SOLO).
+    const tipos = Object.keys(familia).filter((tipo) => !(tipo === 'solo-de-bateria' && /^(metal|reggae)$/.test(String(genero || '').toLowerCase())));
     const forzado = String(window.CLUB_BREAK_FORZAR || '');
     if (tipos.includes(forzado)) return forzado;
     return tipos[Math.abs(Math.round(Number(window.state?.autoComposerSongCounter) || 0)) % tipos.length];
@@ -89,6 +91,64 @@
     hardrock: { suenan: ['guitar_rhythm'], bateria: 'nada' }, punk: { suenan: ['guitar_rhythm'], bateria: 'nada' },
     reggae: { suenan: ['bass'], bateria: 'toda' }, ska: { suenan: ['bass'], bateria: 'toda' },
   };
+  // EL SOLISTA A CAPELA NO SE QUEDA EN EL VACÍO (2026-12-28, el usuario: «los breaks a veces se quedan un poco pobres»).
+  // Medido: en soul, funk y country el solista tocaba solo la frase que tenía escrita para ir acompañado, 1-6 notas por
+  // compás con sus huecos al aire. Debajo se queda UNA capa del género, un acorde por compás dejado sonar: las cuerdas en
+  // soul, el órgano en funk (su pista pad) y la guitarra al aire en country. Bossanova y los demás llenan solos.
+  const CAPA_TENIDA_A_CAPELA = { soul: 'strings', funk: 'pad', country: 'chords' };
+  const FUERZA_DE_LA_CAPA_TENIDA = 58;
+  const MAXIMO_DE_VOCES_TENIDAS = 4;
+  const PASO_DEL_REMATE = 8;
+  const pasosDelCompas = () => window.STEPS || 16;
+  /** La pista que se queda tenida bajo el solista en el break de esta canción, o null. */
+  function capaTenidaDelBreak(genero) {
+    const clave = String(genero || '').toLowerCase();
+    return CAPA_TENIDA_A_CAPELA[clave] && tipoDeBreakDeClub(clave) === 'solista-a-capela' ? CAPA_TENIDA_A_CAPELA[clave] : null;
+  }
+  const faseEn = (compas) => String(window.getAutoComposerPhaseAtBar?.(compas)?.key || '').toLowerCase();
+  /** De lo que la capa tuviera escrito en cada compás del break, un solo acorde que dura el compás. */
+  function tenderLaCapa(clip, clipMidi) {
+    const pasosPorCompas = pasosDelCompas();
+    const compasDeInicio = Math.max(0, Math.round(Number(clip.startBar) || 0));
+    const acordes = new Map();
+    const deFuera = clipMidi.notes.filter((nota) => {
+      const compas = Math.floor((Number(nota.startStep) || 0) / pasosPorCompas);
+      if (faseEn(compasDeInicio + compas) !== 'break') return true;
+      if (!acordes.has(compas)) acordes.set(compas, new Map());
+      const altura = Math.round(Number(nota.pitch));
+      if (!acordes.get(compas).has(altura)) acordes.get(compas).set(altura, nota);
+      return false;
+    });
+    if (!acordes.size) return;
+    const tenidas = [];
+    for (const [compas, porAltura] of acordes) {
+      const alturas = [...porAltura.keys()].sort((grave, aguda) => grave - aguda).slice(0, MAXIMO_DE_VOCES_TENIDAS);
+      for (const altura of alturas) {
+        tenidas.push({ ...porAltura.get(altura), startStep: compas * pasosPorCompas, durationSteps: pasosPorCompas - 1, velocity: FUERZA_DE_LA_CAPA_TENIDA });
+      }
+    }
+    clipMidi.notes = [...deFuera, ...tenidas].sort((una, otra) => una.startStep - otra.startStep);
+    clipMidi.modifiedAt = (Number(clipMidi.modifiedAt) || 0) + 1;   // cambia aunque salgan las mismas notas; sin mirar el reloj
+  }
+  /**
+   * EL REMATE QUE DEVUELVE A LA BANDA (12-28): el último compás a capela se quedaba casi vacío justo antes de la vuelta. En su
+   * segunda mitad entra el batería con el remate de SoloDeBateria. ¿Es este compás el que lo lleva?
+   */
+  function compasDelRemate(genero, compas) {
+    const clave = String(genero || '').toLowerCase();
+    if (familiaDelBreak(clave) !== 'banda' || tipoDeBreakDeClub(clave) !== 'solista-a-capela') return false;
+    if (window.state?.autoComposerSongDrumVariant === 'sin-bateria' || reglaDelBreakDeClub(clave)?.bateria !== 'nada') return false;
+    return faseEn(compas) === 'break' && faseEn(compas + 1) !== 'break';
+  }
+  /** El patrón de batería de ese compás: callado la primera mitad, el remate en la segunda. */
+  function patronDelRemate(genero, compas) {
+    if (!window.SoloDeBateria || !compasDelRemate(genero, compas)) return null;
+    const patron = window.SoloDeBateria.compas({ genero, cancion: Math.abs(Math.round(Number(window.state?.autoComposerSongCounter) || 0)), compasEnElSolo: 3, largo: 4 });
+    for (const pieza of ['kick', 'snare', 'hihat']) patron[pieza] = patron[pieza].map((golpe, paso) => (paso < PASO_DEL_REMATE ? 0 : golpe));
+    patron.tom = patron.tom.map((tipo, paso) => (paso < PASO_DEL_REMATE ? null : tipo));
+    return patron;
+  }
+
   // EL PARÓN ES DEL INVITADO (2026-12-25, el usuario con techno + clásica al 50 %: «se queda como que es un género con un
   // poco del otro… tendría que ser los dos por igual»). Medido con el arnés: la base tenía bombo, sub y medio en 120 de 132
   // compases y la orquesta no sonaba sola ni uno; el parón sacaba la carta de la canción (solo percusión: ni una nota de
@@ -114,6 +174,8 @@
     if (delCorte) return delCorte;
     const tipo = tipoDeBreakDeClub(genero);
     const regla = tipo && BREAKS_DE_CLUB[familiaDelBreak(genero)][tipo];
+    const capaTenida = capaTenidaDelBreak(genero);
+    if (regla && capaTenida) return { ...regla, suenan: [...regla.suenan, capaTenida] };
     return regla && tipo === 'solista-a-capela' && QUIEN_SE_QUEDA_SOLO[genero] ? { ...regla, ...QUIEN_SE_QUEDA_SOLO[genero] } : regla;
   }
 
@@ -133,17 +195,22 @@
   }
 
   // La batería del break, para drumPhaseGate: false = calla, null = la máscara de siempre.
-  function pasoDelBreakDeClub(pista) {
+  function pasoDelBreakDeClub(pista, paso, pasoAbsoluto) {
     if (String(window.state?.autoComposerMacroPhase || '').toLowerCase() !== 'break') return null;
     const genero = String(window.state?.autoComposerGenre || '').toLowerCase();
     const regla = reglaDelBreakDeClub(genero);
+    if (regla && regla.bateria === 'nada' && Number(paso) >= PASO_DEL_REMATE && /^(kick|snare|hihat|hat|tom)/.test(String(pista || '').toLowerCase())) {
+      const pasoDeLaCancion = Number.isFinite(Number(pasoAbsoluto ?? NaN)) ? Number(pasoAbsoluto) : Number(window.state?.playbackStepCounter) || 0;
+      if (compasDelRemate(genero, Math.floor(pasoDeLaCancion / pasosDelCompas()))) return true;
+    }
     if (regla && regla.bateria === 'sin-bombo' && /^(snare|clap|hihat|hat|perc|ride|tom|shaker|rim)/.test(String(pista || '').toLowerCase())) return true;
     return regla && regla.bateria === 'nada' && /^(kick|snare|clap|hihat|hat|perc|ride|crash|tom|shaker|rim)/.test(String(pista || '').toLowerCase()) ? false : null;
   }
 
   function aplicarBreakDeClub(clip, clipMidi, genero, pista) {
+    if (capaTenidaDelBreak(genero) === pista) { tenderLaCapa(clip, clipMidi); return; }
     if (capaSuenaEnElBreak(genero, pista) !== false || typeof window.getAutoComposerPhaseAtBar !== 'function') return;
-    const pasosPorCompas = window.STEPS || 16;
+    const pasosPorCompas = pasosDelCompas();
     const compasDeInicio = Math.max(0, Math.round(Number(clip.startBar) || 0));
     clipMidi.notes = clipMidi.notes.filter((nota) => String(window.getAutoComposerPhaseAtBar(
       compasDeInicio + Math.floor((Number(nota.startStep) || 0) / pasosPorCompas))?.key || '').toLowerCase() !== 'break');
@@ -300,6 +367,7 @@
   window.BarajaDeBreaks = {
     laCartaLaPide,
     tipoDeBreakDeClub, capaSuenaEnElBreak, pasoDelBreakDeClub, aplicarBreakDeClub,
+    capaTenidaDelBreak, patronDelRemate,
     tipoDeBreak, pasoDelBreak, breakDelCompas, breakDeLaBaraja,
   };
 })();

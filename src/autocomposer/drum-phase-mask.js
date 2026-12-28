@@ -367,7 +367,7 @@
     const decisionDeAngustia = angustiaDeDark(String(trackId || '').toLowerCase(), step, faseAsentada());
     if (decisionDeAngustia !== null) return decisionDeAngustia;
     // El break del hard techno lo decide su baraja (duros-que-respiran.js): qué batería suena según el tipo que tocó.
-    const decisionDelBreak = window.BarajaDeBreaks?.pasoDelBreak?.(trackId, step) ?? window.BarajaDeBreaks?.pasoDelBreakDeClub?.(trackId);
+    const decisionDelBreak = window.BarajaDeBreaks?.pasoDelBreak?.(trackId, step) ?? window.BarajaDeBreaks?.pasoDelBreakDeClub?.(trackId, step, pasoAbsoluto);
     if (decisionDelBreak !== null && decisionDelBreak !== undefined) return decisionDelBreak;
     if (breakDesnudoDelPalimpsesto(trackId)) return false;
     // EL HUECO DE GOA (pieza-del-drop): sus dos primeros compases, sin batería; en los dos últimos vuelve el charles.

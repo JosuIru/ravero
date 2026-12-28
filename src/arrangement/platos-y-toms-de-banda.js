@@ -39,6 +39,10 @@
       // crossover toca sola o tras su golpe final.
       const callanEnElBreak = window.BarajaDeBreaks?.pasoDelBreakDeClub?.('crash') === false;
       const callanPorLaForma = Boolean(forma?.bandaCalla(pasoAbsoluto));
+      // …salvo los toms del remate que devuelve a la banda (el último medio compás del solista a capela, 12-28).
+      const tomDelRemate = callanEnElBreak && !callanPorLaForma && estado.tomSteps?.[paso]
+        && window.BarajaDeBreaks.pasoDelBreakDeClub('tom', paso, pasoAbsoluto) === true;
+      if (tomDelRemate) golpes.push({ pieza: 'tom', tipo: estado.tomSteps[paso], fuerza: estado.tomVelocities?.[paso] ?? 0.9 });
       if (!callanEnElBreak && !callanPorLaForma) {
         if (estado.crashSteps?.[paso] && (!window.PlatilloDeEntrada || window.PlatilloDeEntrada.entraElPlatillo(pasoAbsoluto))) {
           golpes.push({ pieza: 'crash' });

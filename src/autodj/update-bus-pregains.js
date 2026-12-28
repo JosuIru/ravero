@@ -40,7 +40,7 @@
     // seguía por debajo de aquella mediana. No se busca loudness comercial (son géneros
     // de dinámica), solo acortar el foso de 18-21 dB en la radio a algo transitable.
     // Pre-limiter (conserva crest); el lazo del medidor puede recortar si satura.
-    medieval: 1.5, newage: 1.4, indian: 1.4, ambient: 1.3, lofi: 0.95,
+    medieval: 1.5, newage: 1.4, indian: 1.4, ambient: 1.3, lofi: 0.5,   // 0,95 → 0,5 (12-28): lluvia salía a −8 LUFS; ahora las tres canciones medidas, de −11 a −11,5
     acustico: 1.8,
     // nativeamerican (2026-10-26, usuario: «house mucho más alto que … native»): sin fila sonaba a −26,5 LUFS con el
     // pico a −12,4 dBTP — 11 dB bajo los duros y nadie lo empujaba. Mismo makeup que acustico: +5 dB, sigue dinámico.
@@ -64,6 +64,8 @@
   const BALANCE_POST_LIMITADOR_DB = {
     techno: -6,
     'fusion:crossover-rage': -3, 'fusion:big-beat': -3.9, 'fusion:industrial-rock': -4.2, 'fusion:indus-jungle': -7.5,
+    // La música iba 14 dB sobre la batería (big-beat y raíz tribal, 5-6) y el máster salía a −4 LUFS con el pico sobre 0 (12-28).
+    'fusion:riff-saturado': -9,
   };
   // Presencia (peaking 3 kHz) del bus de batería, en dB, por género; los demás, 5 si son electrónicos/urbanos y 2 si no.
   // house y deephouse a 7 como techno (2026-10-13, «rústicos… apagados»): aire 6-16 kHz −15/−16 dB sobre los medios

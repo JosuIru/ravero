@@ -317,6 +317,8 @@
     // EL OYENTE LE HA DADO LA PALABRA (2026-11-18, dirigir-la-banda.js): el colchón que la política calla suena tenido
     // mientras la tenga (unos compases, y porque lo ha pedido él); con su tope de siempre, que eso no se le perdona.
     if (modo === 'callada' && window.DirigirLaBanda?.estaInvitado?.(pista)) modo = 'tenido';
+    // La capa que se queda tenida bajo el solista a capela (2026-12-28, baraja-de-breaks.js), también en el break.
+    if (modo === 'callada' && fase(faseNombre) === 'break' && window.BarajaDeBreaks?.capaTenidaDelBreak?.(genero) === pista) modo = 'tenido';
     if (caraDeclaraColchon && modo !== 'callada') modo = colchonDeLaCara;
     return modo;
   }

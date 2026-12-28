@@ -2281,6 +2281,18 @@
     return true;
   }
 
+  /** El compás del solo de batería que toca: el del oyente, el de los cuatros de jazz o el del break de la banda. */
+  function compasDelSoloConArco(genre, sectionInfo, turnoDeLaBateria, soloDelOyente) {
+    const compasDelTrozo = Math.max(0, Number(sectionInfo.barInSection) || 0);
+    return window.SoloDeBateria.compas({
+      genero: genre,
+      cancion: Math.abs(Math.round(Number(window.state?.autoComposerSongCounter) || 0)),
+      turno: turnoDeLaBateria ? Math.floor(compasDelTrozo / 8) : 0,
+      compasEnElSolo: soloDelOyente ? soloDelOyente.compasEnElSolo : (turnoDeLaBateria ? compasDelTrozo % 4 : compasDelTrozo),
+      largo: soloDelOyente ? soloDelOyente.largo : (turnoDeLaBateria ? 4 : Math.max(2, Number(sectionInfo.bars) || 4)),
+    });
+  }
+
   /**
    * Aplica la composición de banda al estado actual
    * Esta es la función principal que se llama desde el ciclo del AutoDJ
@@ -2393,17 +2405,10 @@
     const breakDeSolo = seccionDeLaBateria === 'bridge' && window.BarajaDeBreaks?.tipoDeBreakDeClub?.(genre) === 'solo-de-bateria';
     const soloDelOyente = window.DirigirLaBanda?.soloDeBateria?.() || null;   // …y cuando el oyente le da la palabra (dirigir-la-banda.js, 11-18)
     const soloConArco = Boolean(window.SoloDeBateria) && (turnoDeLaBateria || breakDeSolo || Boolean(soloDelOyente));
-    if (soloConArco) {
-      const compasDelTrozo = Math.max(0, Number(sectionInfo.barInSection) || 0);
-      drumPattern = window.SoloDeBateria.compas({
-        genero: genre,
-        cancion: Math.abs(Math.round(Number(window.state?.autoComposerSongCounter) || 0)),
-        turno: turnoDeLaBateria ? Math.floor(compasDelTrozo / 8) : 0,
-        compasEnElSolo: soloDelOyente ? soloDelOyente.compasEnElSolo : (turnoDeLaBateria ? compasDelTrozo % 4 : compasDelTrozo),
-        largo: soloDelOyente ? soloDelOyente.largo : (turnoDeLaBateria ? 4 : Math.max(2, Number(sectionInfo.bars) || 4)),
-      });
-    }
+    if (soloConArco) drumPattern = compasDelSoloConArco(genre, sectionInfo, turnoDeLaBateria, soloDelOyente);
 
+    const remateDelPuente = soloDelOyente ? null : window.BarajaDeBreaks?.patronDelRemate?.(genre, elapsedBars);   // devuelve a la banda tras el solista a capela (12-28)
+    drumPattern = remateDelPuente || drumPattern;
     // Fill explicito de transicion de seccion: tiene prioridad sobre el bar-4 de
     // la frase (fill de transicion real > fill periodico).
     // CRASH DE ENTRADA (2026-08-22): en el 1 del compás SIGUIENTE a un fill y en el primer
@@ -2451,7 +2456,7 @@
     } else {
       bandState.enRide = false;
     }
-    const needsFill = !soloConArco && shouldPlayFill(sectionInfo, compasMusical);
+    const needsFill = !soloConArco && !remateDelPuente && shouldPlayFill(sectionInfo, compasMusical);
     if (needsFill) {
       // `_fill`: el redoble lo escribe la banda; el groove aprendido no lo convierte en backbeat (11-05).
       drumPattern = { ...generateDrumFill(genre), _fill: true };
