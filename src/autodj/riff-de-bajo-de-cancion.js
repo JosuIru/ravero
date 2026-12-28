@@ -486,7 +486,16 @@
       const parada = paradaAlFinal && cada > 0 && (((enLaCancion % cada) + cada) % cada) === cada - 1;
       // Conversación (solista-de-metal.js): mientras la solista habla, el bajo se queda en la raíz y le deja sitio; cuando calla, se suelta.
       const solistaHabla = riff.bajistaSinSolista !== undefined && !ayudantes.esLaGuitarra ? window.RiffDeBajoDeCancion.solistaHabla?.(compasIndex) : undefined;
-      const bajistaDelCompas = solistaHabla ? 'raiz' : (solistaHabla === false && riff.bajista === 'raiz' && riff.bajistaSinSolista) || riff.bajista;
+      // EN EL COMPÁS DE PEDAL EL BAJO SE QUEDA EN SU NOTA (2026-12-28, censo de metal). El pedal armónico (pedal-armonico.js)
+      // le cambia la raíz al bajo —tónica o dominante— y la guitarra sigue en la del acorde. Con el bajista de raíz eso es un
+      // pedal; con el que dobla o contesta, el riff entero salía transportado a la nota del pedal y sonaba en paralelo al
+      // de la guitarra, a un semitono, un tono o una tercera (power: 13 de 142 compases; groove: 5 de 88; `afinacion` no lo
+      // ve, porque el riff transportado cae en la escala). Un pedal es UNA nota que aguanta: en ese compás, el ritmo del
+      // riff sobre la nota del pedal, que es lo que ya hacía el bajista de raíz. Los bajistas que ya tocan una sola nota
+      // (raíz, corcheas de raíz, octavas) siguen con su figura: medido en rock «hard-rock», cuyo bajista va a corcheas.
+      const bajistaDeLaCancion = solistaHabla ? 'raiz' : (solistaHabla === false && riff.bajista === 'raiz' && riff.bajistaSinSolista) || riff.bajista;
+      const bajistaQueMueveElRiff = Boolean(bajistaDeLaCancion) && !['raiz', 'corcheas', 'octavas'].includes(bajistaDeLaCancion);
+      const bajistaDelCompas = ayudantes.enPedal && bajistaQueMueveElRiff ? 'raiz' : bajistaDeLaCancion;
       // El gesto de guitarra (riffs-de-rock.js: muteada, bend, doble cuerda) no es del bajo: la muteada ni la toca.
       const figuraDeLaPista = ayudantes.esLaGuitarra ? figura : figura.filter((golpe) => !(golpe[4] && golpe[4].muteada));
       const delBajo = bajistaDelCompas && !ayudantes.esLaGuitarra

@@ -358,6 +358,14 @@
             : { pitch: altura, startStep: compas * SPB_SUB + paso, durationSteps: duracionSub, velocity: velocidad, selected: false });
         }
       }
+      // El motivo de la canción (motivo-de-bajo.js) lo canta el bajo medio y el sub se queda en la raíz: así se mueve lo que
+      // se oye sin embarrar el grave. Donde no hay bajo medio, se mueve el sub.
+      if (window.MotivoDeBajo && notasSub.length) {
+        const cantaEstaCapa = esCapaDeMedios || window.MotivoDeBajo.elSubSeMueve(_arpGenre);
+        window.MotivoDeBajo[cantaEstaCapa ? 'aplicar' : 'aquietarElSub'](notasSub, {
+          genero: _arpGenre, compasBase: compasBaseSub, raices: chordRootPerBarForClip, raiz: chordRootForClip, pasosPorCompas: SPB_SUB,
+        });
+      }
       if (notasSub.length) {
         midiClip.notes = notasSub;
         midiClip.length = compasesSub * SPB_SUB;

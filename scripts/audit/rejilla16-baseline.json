@@ -80,7 +80,7 @@
   "src/autocomposer/palimpsesto-corpus.js": 2,
   "src/autocomposer/partitura-de-cancion.js": 1,
   "src/autocomposer/pedal-armonico.js": 1,
-  "src/autocomposer/pentatonic-melody.js": 2,
+  "src/autocomposer/pentatonic-melody.js": 3,
   "src/autocomposer/perfiles-de-rasgueo.js": 12,
   "src/autocomposer/phrase-composer.js": 1,
   "src/autocomposer/phrase-plan.js": 2,

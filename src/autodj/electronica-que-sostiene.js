@@ -515,6 +515,19 @@
         midiClip.__esquivaMelodia = true;
         midiClip.__esquiveDeLeadVersion = Number(rozaConLaMelodiaLiquid.versionMelodias) || 0;
       }
+      // …NI AL REESE (2026-12-28, lector `roce`: drumandbass liquid, ROCE-TENIDO pad+reese en 13 de 81 compases, 12 de ellos
+      // en el IV grado). El reese de liquid canta la raíz en la tercera octava (Re3) y el atril baja el colchón a esa misma
+      // franja: la 7.ª mayor del acorde (Do♯3) quedaba un semitono justo debajo de la raíz del reese, de 4 a 16 pasos, a
+      // 140 Hz, donde eso es batido y no color. El esquive de arriba solo miraba a quien canta. Mismo remedio y misma
+      // fuerza: la voz del acorde que roza con lo que toca el reese en su compás entra muy floja. Detector aparte, sin
+      // sello: el re-esquive de run-bar-maintenance compara el sello solo con las melodías, y con la versión del reese
+      // dentro daría el colchón por caducado en cada pase.
+      // Y LA 7.ª MAYOR, SIN ESPERAR AL CLIP DEL REESE: el colchón suele escribirse antes que él y sin sello no hay segunda
+      // pasada (medido con solo el detector: 13 → 10 compases, los tres que cambiaron eran los que ya tenían el reese
+      // escrito). El reese canta la raíz del compás, así que la voz a un semitono de ella —la 7.ª mayor— se sabe de
+      // antemano: si la canción lleva reese, entra floja se haya escrito ya su clip o no.
+      const rozaConElReeseLiquid = window.UtilesDeClipMidi.construirDetectorDeRoceConMelodia(['reese']);
+      const cancionConReeseLiquid = typeof window.getClipsForTrack === 'function' && (window.getClipsForTrack('reese') || []).length > 0;
       const compasBaseLiquid = Math.round(Number(clip.startBar) || 0);
       // EL BLOQUE DE DOS SOLO SI LOS DOS COMPASES COMPARTEN ACORDE (2026-10-27, el mismo aliasing que el loop
       // boom-bap): con una progresión que cambia cada compás, el acorde del par se tenía también sobre el impar.
@@ -529,7 +542,8 @@
         if (((seedLiquid + bar) % 3) !== 0) acorde.push(raizLiquid + 14); // la 9ª, casi siempre
         for (let v = 0; v < acorde.length; v += 1) {
           const velBase = 46 + v * 2;
-          const roza = rozaConLaMelodiaLiquid(acorde[v], compasBaseLiquid + bar);
+          const septimaMayorBajoElReese = cancionConReeseLiquid && (((acorde[v] - raizLiquid) % 12) + 12) % 12 === 11;
+          const roza = rozaConLaMelodiaLiquid(acorde[v], compasBaseLiquid + bar) || rozaConElReeseLiquid(acorde[v], compasBaseLiquid + bar) || septimaMayorBajoElReese;
           notasLiquid.push(mkLiquid(acorde[v], off, durAcorde,
             roza ? Math.max(8, Math.round(velBase * 0.28)) : velBase));
         }

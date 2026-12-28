@@ -60,7 +60,10 @@
       { section: "bridge", bars: 8, energy: 0.7, instruments: ["drums", "bass", "keys", "guitar-lead", "guitar-rhythm", "horns"] },
       { section: "verse", bars: 8, energy: 0.6, instruments: ["drums", "bass", "keys", "guitar-lead", "guitar-rhythm"] },
       { section: "solo", bars: 16, energy: 0.82, instruments: ["drums", "bass", "keys", "guitar-lead", "guitar-rhythm"] },
-      { section: "verse", bars: 8, energy: 0.62, instruments: ["drums", "bass", "keys", "guitar-lead", "guitar-rhythm", "horns"] },
+      // `vueltaAlTema` (2026-12-28, censo de 6 canciones: jazz.brass mudo 19-27 compases en el último verso, 6 de 6): el
+      // plan de arreglo trae DOS versos (tema · solo · tema) y el segundo cogía la plantilla del SEGUNDO verso de aquí
+      // (la segunda A, sin trompeta): la vuelta al tema que esta nota describe a dos vientos no llegaba a sonar nunca.
+      { section: "verse", bars: 8, energy: 0.62, vueltaAlTema: true, instruments: ["drums", "bass", "keys", "guitar-lead", "guitar-rhythm", "horns"] },
       { section: "outro", bars: 4, energy: 0.4, instruments: ["drums", "bass", "keys"] },
     ],
     punk: [

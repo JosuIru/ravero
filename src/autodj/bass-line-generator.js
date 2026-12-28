@@ -2079,7 +2079,8 @@
       // EL RIFF ES DE LA CANCIÓN (riff-de-bajo-de-cancion.js): en acid, dnb, goa, psy y trance el
       // bajo lo elige la canción, no `compasIndex % 4` (medido: el mismo en todas, 82-100 %).
       let delCompas = window.RiffDeBajoDeCancion
-        ? window.RiffDeBajoDeCancion.compas(o.genre, { nota, saltoOctava, aproxAlCambio, QUINTA, escaleraDiatonicaHacia, escaleraDiatonicaDesde },
+        ? window.RiffDeBajoDeCancion.compas(o.genre, { nota, saltoOctava, aproxAlCambio, QUINTA, escaleraDiatonicaHacia, escaleraDiatonicaDesde,
+          enPedal: (((raizCompas - raizDelAcorde) % 12) + 12) % 12 !== 0 /* 12-28: en el pedal el riff de banda aguanta UNA nota; el porqué, en compasDeBanda */ },
           raizCompas, base, velBase, energia, compas + barOffset, raizSiguiente)
         : null;
       // El riff de la canción es composición (2026-11-05, F2): bajo y guitarra lo tocan al unísono por construcción, y

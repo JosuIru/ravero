@@ -833,7 +833,15 @@
     const estribilloFinal = structure.filter((s) => s.section === "chorus").pop();
     const temaQueVuelve = window.TEMA_QUE_VUELVE_ORQUESTADO !== false && canonicalName === "verse"
       && faseDeLaSeccion && faseDeLaSeccion.key === "final" && estribilloFinal;
+    // LA VUELTA AL TEMA ES LA ÚLTIMA APARICIÓN DEL PLAN, NO LA ENÉSIMA (2026-12-28, lector `silencio-pegado`: jazz.brass
+    // mudo 19-27 compases en el último verso, 6 de 6 canciones). Contar apariciones acierta mientras el plan tenga tantas
+    // como la estructura; con menos (jazz: tema · solo · tema contra los cuatro versos de AABA + vuelta) la última del
+    // plan caía en una plantilla intermedia y la que la estructura escribió para cerrar no se alcanzaba. La plantilla que
+    // se declara `vueltaAlTema` es la de la última aparición cuando el plan no llega hasta ella contando.
+    const plantillaDeLaVuelta = (ordinal > 1 && ordinal === apariciones && ordinal < defsDeSeccion.length)
+      ? defsDeSeccion.filter((plantilla) => plantilla.vueltaAlTema === true).pop() : null;
     const template = (temaQueVuelve ? { ...estribilloFinal, section: "verse", __temaQueVuelve: true } : null)
+      || plantillaDeLaVuelta
       || defsDeSeccion[Math.min(Math.max(1, ordinal) - 1, defsDeSeccion.length - 1)]
       || (masLlena)
       || structure[0]
@@ -1045,6 +1053,10 @@
       indice = Math.floor(tiradaDeLaBanda() * pool.length);
     }
     let progresion = pool[indice] || pool[0];
+    // CADA CANCIÓN, SUS ACORDES (2026-12-27): donde hay idioma escrito (idiomas-de-banda.js) la sección se compone.
+    const compuesta = window.ProgresionesDeBanda?.componer({ genero: genre, cara: recetaDeLaBanda(genre)?.name, cancion: contadorCancion, seccion: sectionName });
+    if (compuesta && compuesta.conGramatica) progresion = compuesta;   // y sigue: sus adornos los pone la gramática
+    else if (compuesta) return (bandState.progresionesPorSeccion[clave] = { progresion: compuesta, mutaciones: {} });
     // LA GRAMÁTICA DEL IDIOMA (2026-10-04): la elegida, transformada con las reglas del género por
     // (género, canción, sección). Ver gramatica-armonica.js (variarSemitonos).
     // Una forma completa no pasa por la gramática: el sustituto de tónica le quitaría cada I —las cadencias de la
@@ -1053,7 +1065,7 @@
       const variada = window.GramaticaArmonica.variarSemitonos(progresion, { genero: genre, cancion: contadorCancion, seccion: sectionName });
       if (variada && variada.length) progresion = variada;
     }
-    const entrada = { progresion, mutaciones: buildChordMutations(progresion, sectionProgressions, azarDeMutaciones(genre, contadorCancion, sectionName)) };
+    const entrada = { progresion, mutaciones: compuesta ? {} : buildChordMutations(progresion, sectionProgressions, azarDeMutaciones(genre, contadorCancion, sectionName)) };
     bandState.progresionesPorSeccion[clave] = entrada;
     return entrada;
   }
@@ -1090,16 +1102,17 @@
             window.StrudelPatterns.hashSeed(genre, contadorCancion, "band-progression"));
           indiceCancion = Math.floor(rngCancion() * poolCancion.length) % poolCancion.length;
         }
-        bandState.songProgression = poolCancion[indiceCancion] || poolCancion[0];
+        const compuesta = window.ProgresionesDeBanda?.componer({ genero: genre, cara: recetaDeLaBanda(genre)?.name, cancion: contadorCancion, seccion: 'cancion' });   // ska (12-27)
+        bandState.songProgression = compuesta || poolCancion[indiceCancion] || poolCancion[0];
         // La gramática también aquí (2026-10-07): esta rama no pasa por progresionDeSeccion, así que
         // las reglas de reggae y ska no llegaban a sonar (`npm run variedad`: 23 % con y sin ellas).
         // Sigue siendo UN vamp por canción; lo que cambia de una canción a otra es cuál.
-        if (window.GramaticaArmonica) {
+        if (window.GramaticaArmonica && !compuesta) {
           const variada = window.GramaticaArmonica.variarSemitonos(bandState.songProgression, { genero: genre, cancion: contadorCancion, seccion: 'cancion' });
           if (variada && variada.length) bandState.songProgression = variada;
         }
         bandState.songProgressionKey = claveCancion;
-        bandState.currentChordMutations = buildChordMutations(bandState.songProgression, poolCancion, azarDeMutaciones(genre, contadorCancion, 'cancion'));
+        bandState.currentChordMutations = compuesta ? {} : buildChordMutations(bandState.songProgression, poolCancion, azarDeMutaciones(genre, contadorCancion, 'cancion'));
       }
       bandState.currentProgression = bandState.songProgression;
       bandState.currentSection = sectionName;

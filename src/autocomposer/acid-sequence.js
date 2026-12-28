@@ -68,6 +68,7 @@
     const lineaCorrida = esGoa && /^(oldschool|full-on)$/.test(String(receta.name || '').toLowerCase());
     return {
       // Goa: notas que se estiran de verdad (ver buildSequence y generateRhythmicPhrase).
+      lineaCorrida,
       notasLargas: esGoa && !lineaCorrida,
       slideChance: Math.max(0, Math.min(0.6, Number(cfg.slide) || 0.2)),
       octChance: Math.max(0, Math.min(0.6, Number(cfg.oct) || 0.26)),
@@ -85,8 +86,22 @@
     return /^(goa|psytrance|acid|trance)$/.test(generoVivo);
   }
 
+  // LOS APOYOS DE LA CANCIÓN (2026-12-27, el usuario: «cuando llevas un rato oyendo siempre al final las melodías las reconoces»).
+  // Las cuatro negras estaban obligadas en todas las canciones: la línea cambiaba de notas y de ataques sueltos, pero el
+  // esqueleto era siempre el mismo. Una 303 programada a mano apoya donde quiere: cada canción trae sus apoyos y los
+  // conserva hasta el final. El 1 está siempre. Las líneas corridas del goa siguen a negras: ahí todo lleva nota.
+  const APOYOS = [[0, 4, 8, 12], [0, 3, 8, 11], [0, 6, 12], [0, 4, 10, 14], [0, 3, 6, 10, 13], [0, 6, 8, 14], [0, 5, 8, 13], [0, 3, 6, 12],
+    [0, 7, 8, 12], [0, 4, 7, 11, 14], [0, 2, 8, 10], [0, 5, 10, 12], [0, 3, 7, 12], [0, 8, 11, 14]];
+  function apoyosDeLaCancion() {
+    const estado = window.state || {};
+    if (!window.Semillas) return APOYOS[0];
+    const tirada = window.Semillas.azar('apoyos-303', String(estado.autoComposerGenre || ''), Number(estado.autoComposerSongCounter) || 0)();
+    return APOYOS[Math.floor(tirada * APOYOS.length)];
+  }
+
   function buildSequence(scale) {
     const caracter = acidCharacter();
+    const apoyos = caracter.lineaCorrida || caracter.notasLargas ? APOYOS[0] : apoyosDeLaCancion();
     // CAMINAR POR LA ESCALA (fix "psy = 1 sola nota"): antes los pulsos eran SIEMPRE root
     // y los offbeats ~44% root → colapsaba a 1-2 pitches. Un acid 303 real (el alemán y
     // el de Filadelfia) SÍ tiene línea melódica: camina la escala con paso conjunto y saltos,
@@ -97,7 +112,7 @@
     const steps = [];
     let idx = 0;                                    // índice en la escala (0 = root)
     for (let i = 0; i < STEPS; i += 1) {
-      const isDown = (i % 4) === 0;                 // pulso de negra
+      const isDown = apoyos.includes(i);            // apoyo de la canción (el pulso de negra, en la línea corrida)
       // NOTAS LARGAS DEL GOA (2026-10-25): con cada negra obligada, ninguna nota del 303 pasaba de 4 pasos — el goa
       // estira la nota sobre la media parte y la deja resbalar. Solo la 1 y la 3 anclan; la 2 y la 4 suenan a medias.
       const anclaFija = caracter.notasLargas ? (i % 8) === 0 : isDown;

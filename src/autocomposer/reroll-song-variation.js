@@ -1463,6 +1463,7 @@
     if (receta && Array.isArray(receta.progresiones)) receta.progression = receta.progresiones[Math.abs((Number(estado.autoComposerSongCounter) || 0) * 3) % receta.progresiones.length];
     aplicarSolistaDeLaVuelta(genre, estado);
     aplicarBajoDeLaVuelta(genre, estado);
+    window.BajistaDeLaCancion?.elegirVoz?.(genre, estado);   // y, de vez en cuando, otro bajo (bajista-de-la-cancion.js)
   }
 
   // EL BAJO DE LA CARA (extraído 2026-10-05 del final del reroll): los géneros de banda salen por su

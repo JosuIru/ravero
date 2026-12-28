@@ -79,12 +79,15 @@
   // sin mirar el gancho. Ahora cada himno se puntúa contra el gancho de ESTA canción —las notas que caen en negra o duran
   // una negra, por lo que duran; el semitono con una nota del acorde, por encima o por debajo, cuenta doble— y se sortea entre los tres mejores:
   // con el mejor siempre, dos ganchos parecidos traerían la misma rueda.
-  const HIMNOS_FINALISTAS = 3;
+  // 3 → 5 y el doble de ruedas (2026-12-27): con siete y tres finalistas, seis canciones seguidas compartían rueda en el 60 % de las parejas.
+  const HIMNOS_FINALISTAS = 5;
   // Cuatro acordes distintos todos (2026-12-22): los de tres incumplían la carta de uplifting y vocal.
-  const HIMNOS = [[0, 8, 3, 10], [0, 10, 8, 7], [0, 8, 10, 3], [0, 3, 10, 8], [8, 10, 0, 3], [0, 5, 8, 10], [8, 3, 10, 0]];
+  const HIMNOS = [[0, 8, 3, 10], [0, 10, 8, 7], [0, 8, 10, 3], [0, 3, 10, 8], [8, 10, 0, 3], [0, 5, 8, 10], [8, 3, 10, 0],
+    [0, 10, 3, 8], [5, 8, 10, 0], [3, 10, 0, 8], [0, 5, 3, 10], [8, 0, 3, 10], [0, 8, 5, 10], [5, 0, 8, 10], [3, 8, 0, 10]];
   // EN MENOR ARMÓNICA NO HAY bVII (2026-12-22, `npm run variedad`: trance, las cuatro canciones con esa escala). Los
   // himnos de arriba lo llevan todos y no entraría ninguno. Estos piden la dominante mayor, que es lo que esa escala tiene.
-  const HIMNOS_CON_DOMINANTE = [[0, 8, 3, 7], [0, 5, 8, 7], [8, 5, 0, 7], [0, 3, 8, 7], [0, 8, 5, 7], [0, 3, 5, 7], [8, 7, 0, 3]];
+  const HIMNOS_CON_DOMINANTE = [[0, 8, 3, 7], [0, 5, 8, 7], [8, 5, 0, 7], [0, 3, 8, 7], [0, 8, 5, 7], [0, 3, 5, 7], [8, 7, 0, 3],
+    [0, 5, 3, 7], [5, 8, 0, 7], [3, 8, 0, 7], [0, 7, 8, 5], [8, 0, 5, 7], [3, 0, 8, 7], [5, 7, 0, 8]];
   const himnosDeLaEscala = (intervalos) => (intervalos && !intervalos.includes(10) ? HIMNOS_CON_DOMINANTE : HIMNOS);
   function ganchoDeClubPorCompases(genero) {
     const club = window.ElectronicaQuePulsa && window.ElectronicaQuePulsa.ganchoDeClub;

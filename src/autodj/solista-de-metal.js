@@ -34,6 +34,22 @@
     [[10, 2], [12, 2], [14, 1], [15, 1], [16, 4], [20, 2], [22, 6]],
     [[8, 3], [11, 3], [14, 2], [16, 6], [22, 2], [24, 4]],
   ];
+  // CADA CANCIÓN, SU MOTIVO (2026-12-27): cuatro ritmos para todas se reconocían. Ahora se arma con una entrada (medio compás,
+  // tras el golpe del riff) y una llegada que se queda: las mismas reglas que los cuatro de arriba, que salen de aquí.
+  const ENTRADAS_DEL_MOTIVO = [[[8, 2], [10, 2], [12, 4]], [[8, 4], [12, 2], [14, 2]], [[10, 2], [12, 2], [14, 1], [15, 1]], [[8, 3], [11, 3], [14, 2]], [[8, 2], [10, 4], [14, 2]],
+    [[12, 2], [14, 2]], [[8, 6], [14, 2]], [[8, 1], [9, 1], [10, 2], [12, 4]], [[8, 4], [12, 4]], [[10, 3], [13, 3]]];
+  const LLEGADAS_DEL_MOTIVO = [[[16, 3], [19, 1], [20, 8]], [[16, 8], [24, 4]], [[16, 4], [20, 2], [22, 6]], [[16, 6], [22, 2], [24, 4]], [[16, 2], [18, 2], [20, 8]], [[16, 4], [20, 8]],
+    [[16, 3], [19, 3], [22, 6]], [[16, 12]], [[16, 2], [18, 6], [24, 4]], [[18, 2], [20, 8]]];
+  const NOTAS_CON_PRISA = 5;
+  function ritmoDelMotivo(aleatorio, conPrisa) {
+    const elegir = (lista) => lista[Math.floor(aleatorio() * lista.length) % lista.length];
+    if (!window.Semillas) return elegir(RITMOS_DEL_MOTIVO);
+    for (let intento = 0; intento < 8; intento += 1) {
+      const ritmo = elegir(ENTRADAS_DEL_MOTIVO).concat(elegir(LLEGADAS_DEL_MOTIVO));
+      if (ritmo.length >= 4 && (!conPrisa || ritmo.length <= NOTAS_CON_PRISA)) return ritmo;
+    }
+    return RITMOS_DEL_MOTIVO[conPrisa ? 1 : 0];
+  }
   // Planes de una frase de ocho: [compás en que entra, compases que habla, registro]. Vacío = la banda sola: también es
   // decir algo. LLAMADA Y RESPUESTA (2026-11-04, el usuario: «frase aguda, respuesta atronadora»): 'alto' es el motivo
   // una sexta arriba y más fuerte; 'grave' es la solista bajando a doblar el riff al unísono con la rítmica y el bajo,
@@ -126,7 +142,7 @@
 
   const VOCABULARIOS_DEL_MOTIVO = {
     canto(aleatorio) {
-      const ritmo = RITMOS_DEL_MOTIVO[Math.floor(aleatorio() * RITMOS_DEL_MOTIVO.length)];
+      const ritmo = ritmoDelMotivo(aleatorio, false);
       return { ritmo, grados: paseoDeGrados(ritmo.length, aleatorio) };
     },
     // La nota pedal vuelve entre las del dibujo, a semicorcheas, y la frase se suelta en una nota larga.
@@ -166,7 +182,7 @@
     const bpm = Number(window.state?.bpm) || 120;
     if (bpm >= BPM_DE_PRISA) {
       // Con prisa, canto con los dos ritmos de menos notas: la frase respira aunque la banda corra.
-      const ritmo = RITMOS_DEL_MOTIVO[aleatorio() < 0.5 ? 1 : 3];
+      const ritmo = ritmoDelMotivo(aleatorio, true);
       return { ritmo, grados: paseoDeGrados(ritmo.length, aleatorio) };
     }
     const nombres = Object.keys(VOCABULARIOS_DEL_MOTIVO);

@@ -66,6 +66,37 @@
     return golpes >= 4 && enLaRaiz / golpes >= 0.7;
   }
 
+  // EL CUERPO NO BAJA DEL INSTRUMENTO QUE LO TOCA (2026-12-28, censo de 6 canciones, lector registro-del-banco: en
+  // jungle raggajungle 158/1199 notas de `strings` bajo el violín en trémolo, hasta 9 st, y en salsa chachachá 98/692 bajo
+  // el violín de la charanga, hasta 12 st; frase partida en 65 y 55 compases). La línea ya llega aquí plegada al banco
+  // (55-70 en los dos), pero la tercera y la quinta se le ponían DEBAJO con el único suelo de Mi2: con un colchón de sinte
+  // o la cuerda de conjunto (muestras desde Do2) caben, y con un violín —que empieza en Sol3— quedaban hasta una octava
+  // por debajo de su primera muestra; el sampler las subía una a una y acababan ENCIMA de la voz que canta. El suelo es
+  // el del banco que suena en la pista (su rango muestreado, FichasDeInstrumento), nunca por debajo del Mi2 de siempre.
+  function sueloDelCuerpoEn(pista) {
+    const utiles = window.UtilesDeClipMidi;
+    let banco = utiles && typeof utiles.bancoEfectivoDePista === 'function' ? String(utiles.bancoEfectivoDePista(pista) || '').toLowerCase() : '';
+    if (banco && typeof window.normalizeRealSamplerBankKey === 'function') banco = String(window.normalizeRealSamplerBankKey(banco) || banco);
+    const ficha = banco && window.FichasDeInstrumento ? window.FichasDeInstrumento.fichaDe(banco) : null;
+    const graveMuestreado = Number(ficha && ficha.material && ficha.material.grave);
+    return Number.isFinite(graveMuestreado) ? Math.max(SUELO_DEL_CUERPO, graveMuestreado) : SUELO_DEL_CUERPO;
+  }
+
+  // CON UN BANCO QUE EMPIEZA MÁS ARRIBA, EL ACORDE SE INVIERTE EN VEZ DE SALIRSE (2026-12-28, ver sueloDelCuerpoEn): la
+  // voz que no cabe entre el suelo del banco y la de arriba se cambia por otra nota del mismo acorde que sí quepa
+  // (tercera, quinta o raíz, por ese orden), como una sección de violines que cierra la posición cuando la melodía
+  // baja; si no cabe ninguna, ese golpe suena a una voz. Las notas largas llevan dos, las cortas una, como siempre.
+  // Las voces del acorde (por orden de preferencia) que caben por encima del suelo sin doblar la nota de arriba.
+  function vocesDelAcordeQueCaben(intervalosPorPreferencia, raiz, claseArriba, bajarA, suelo) {
+    const vocesQueCaben = [];
+    for (const intervalo of intervalosPorPreferencia) {
+      if ((((Math.round(raiz + intervalo) % 12) + 12) % 12) === claseArriba) continue;
+      const alturaDeLaVoz = bajarA(intervalo);
+      if (alturaDeLaVoz >= suelo && !vocesQueCaben.includes(alturaDeLaVoz)) vocesQueCaben.push(alturaDeLaVoz);
+    }
+    return vocesQueCaben;
+  }
+
   function acordeDelCompas(raiz) {
     const utiles = window.UtilesDeClipMidi;
     if (utiles && typeof utiles.acordeDiatonicoDesde === 'function') {
@@ -115,6 +146,8 @@
     const lineaDeBajo = esUnaLineaDeBajo(porGolpe, raices, pasos);
     if (lineaDeBajo) contadores.lineasDeBajo += 1;
 
+    const sueloDelCuerpo = sueloDelCuerpoEn(pista);
+    const elBancoSubeElSuelo = sueloDelCuerpo > SUELO_DEL_CUERPO;
     const nuevas = [];
     for (const [paso, golpe] of porGolpe) {
       const nota = golpe[0];
@@ -152,6 +185,16 @@
       }
       const intervaloDeTercera = sinDoblar(tercera);
       const intervaloDeQuinta = sinDoblar(quinta);
+      // Con un banco que empieza más arriba el acorde se INVIERTE en vez de salirse (12-28, ver vocesDelAcordeQueCaben).
+      if (elBancoSubeElSuelo) {
+        const vocesQueCaben = vocesDelAcordeQueCaben([intervaloDeTercera, intervaloDeQuinta, 0], raiz, claseArriba, bajarA, sueloDelCuerpo);
+        const cuantasVoces = duracion >= PASOS_DE_NOTA_LARGA ? 2 : 1;
+        vocesQueCaben.slice(0, cuantasVoces).forEach((alturaDeLaVoz, indiceDeLaVoz) => {
+          nuevas.push(crear(alturaDeLaVoz));
+          contadores[indiceDeLaVoz === 0 ? 'terceras' : 'quintas'] += 1;
+        });
+        continue;
+      }
       const terceraAbajo = bajarA(intervaloDeTercera);
       // El cuerpo no baja de Mi2 (40): por debajo es el terreno del bajo, no de un colchón (2026-10-27).
       if (terceraAbajo >= SUELO_DEL_CUERPO) { nuevas.push(crear(terceraAbajo)); contadores.terceras += 1; }

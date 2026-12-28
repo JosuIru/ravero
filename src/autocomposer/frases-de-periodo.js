@@ -40,6 +40,12 @@
       finales: [[4], [2, 2], [1, 3], [1.5, 2.5]],
     },
   };
+  // House (12-27): el piano y la diva; corcheas con alguna anticipación, y finales que se quedan.
+  IDIOMAS.house = {
+    compases: 2, parte: 0.8,
+    celulas: [[1, 1, 2], [1.5, 1.5, 1], [2, 1, 1], [0.5, 0.5, 1, 2], [1, 2, 1], [1, 1, 1, 1], [1.5, 0.5, 2], [3, 1], [1, 0.5, 1.5, 1], [0.5, 1, 0.5, 2], [1.5, 1, 1.5], [2, 1.5, 0.5]],
+    finales: [[4], [1, 3], [1.5, 2.5], [2, 2], [1, 1, 2]],
+  };
   IDIOMAS['reggaeton-balada'] = { ...IDIOMAS.reggaeton, celulas: [[1, 1, 2], [2, 1, 1], [1, 1, 1, 1], [1.5, 1.5, 1], [1, 2, 1], [1.5, 2.5], [2, 2], [1, 3]] };
 
   const INTENTOS = 60;

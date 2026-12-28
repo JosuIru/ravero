@@ -21,10 +21,10 @@
  * LAS CARAS QUE NO PASAN POR AQUÍ: las que son un vamp o traen su progresión propia (`esVamp`, `progresionPropia`). Ahí la
  * quietud es el idioma y su carta la pide; siguen exactamente igual.
  *
- * PILOTO en cuatro géneros (lofi, synthwave, reggaetón, deep house), pendiente del oído del usuario.
+ * Los géneros que pasan por aquí son los que tienen células en idiomas-armonicos.js.
  * Determinista por (género, cara, canción, candidata): el enlace de una canción da siempre los mismos acordes.
  *
- * Namespace: window.PlanArmonico = { mandaEn, componer, armoniaDelPlan, gradosDelCompas }.
+ * Namespace: window.PlanArmonico = { mandaEn, componer, armoniaDelPlan, armoniaDeLaSeccion, gradosDelCompas }.
  *   Lo compone partitura-unica.js; lo leen phrase-plan.js (por armoniaPara) y progresion-por-seccion.js (por gradosDelCompas).
  */
 (function () {
@@ -33,53 +33,8 @@
   const OPCIONES_POR_CANDIDATA = 60;
   const FINALISTAS = 10;
 
-  // Células de cuatro acordes en grados de la escala viva (0 = tónica), por modo. `lento`: con qué frecuencia la estrofa
-  // da dos compases a cada acorde. `color`: la séptima y la novena son notas del acorde (lofi, deep house) o tensión.
-  const IDIOMAS = {
-    lofi: {
-      lento: 0.3, color: true,
-      armonica: [[0, 3, 4, 0], [0, 5, 3, 4], [3, 4, 0, 5], [5, 4, 0, 0], [0, 4, 5, 3], [3, 0, 5, 4], [5, 3, 0, 4], [0, 4, 0, 3]],
-      mayor: [[1, 4, 0, 5], [0, 5, 1, 4], [3, 2, 1, 0], [3, 4, 2, 5], [5, 1, 4, 0], [0, 2, 3, 4], [2, 5, 1, 4], [3, 2, 5, 1], [0, 3, 2, 5], [1, 2, 3, 0], [5, 3, 0, 2], [0, 3, 1, 4]],
-      menor: [[0, 3, 6, 2], [0, 5, 3, 4], [0, 6, 5, 4], [5, 4, 0, 0], [0, 2, 5, 3], [3, 6, 2, 5], [5, 6, 0, 2], [0, 3, 5, 4], [3, 4, 0, 5], [0, 4, 5, 2]],
-      dorico: [[0, 3, 0, 1], [0, 1, 2, 3], [0, 6, 3, 0], [0, 2, 3, 1], [0, 3, 6, 0], [1, 2, 0, 0], [0, 4, 3, 1], [2, 1, 0, 3], [0, 1, 0, 6], [6, 3, 0, 0]],
-    },
-    synthwave: {
-      lento: 0.3, color: false,
-      menor: [[0, 5, 2, 6], [0, 6, 5, 6], [0, 5, 3, 6], [5, 6, 0, 0], [0, 2, 6, 3], [5, 2, 6, 0], [0, 3, 5, 6], [0, 2, 5, 6], [5, 6, 2, 0], [3, 5, 0, 6], [0, 6, 3, 5], [0, 4, 5, 6], [3, 0, 6, 2]],
-      mayor: [[0, 4, 5, 3], [5, 3, 0, 4], [3, 4, 5, 0], [0, 5, 3, 4], [3, 0, 4, 5], [0, 2, 3, 4], [3, 4, 2, 5], [0, 3, 5, 4], [5, 4, 3, 4], [3, 5, 0, 4]],
-      armonica: [[0, 5, 3, 4], [0, 3, 5, 4], [5, 4, 0, 0], [0, 4, 5, 3], [3, 4, 0, 5], [5, 3, 0, 4], [0, 0, 3, 4], [3, 0, 5, 4]],
-      frigio: [[0, 1, 0, 6], [0, 1, 6, 0], [0, 0, 1, 1], [0, 5, 1, 0], [0, 1, 2, 1], [0, 6, 1, 0], [0, 1, 5, 1], [0, 3, 1, 0], [0, 2, 1, 1]],
-    },
-    reggaeton: {
-      lento: 0.12, color: false,
-      menor: [[0, 5, 2, 6], [5, 6, 0, 0], [0, 6, 5, 4], [0, 5, 6, 0], [5, 2, 6, 0], [0, 3, 5, 6], [0, 3, 6, 2], [0, 0, 5, 6], [5, 6, 4, 0], [3, 0, 5, 6], [0, 2, 5, 6], [5, 4, 0, 6]],
-      armonica: [[0, 5, 3, 4], [0, 3, 5, 4], [5, 4, 0, 0], [0, 4, 5, 3], [3, 4, 0, 5], [5, 3, 0, 4], [0, 0, 3, 4], [3, 0, 5, 4], [0, 4, 0, 3], [3, 5, 4, 0]],
-      frigio: [[0, 1, 0, 6], [0, 5, 1, 0], [0, 0, 1, 1], [0, 6, 5, 1], [0, 3, 1, 0], [0, 1, 6, 0], [5, 1, 0, 0], [0, 5, 6, 1], [0, 2, 1, 0], [3, 2, 1, 0], [0, 6, 1, 0], [5, 6, 1, 0], [1, 0, 5, 6], [0, 2, 6, 1], [0, 5, 6, 0]],
-      mayor: [[0, 3, 4, 3], [0, 4, 5, 3], [5, 3, 0, 4], [0, 3, 0, 4], [3, 4, 0, 5], [0, 5, 3, 4], [1, 4, 0, 0], [3, 0, 4, 0], [0, 5, 1, 4], [5, 4, 3, 4]],
-    },
-    deephouse: {
-      lento: 0.45, color: true,
-      mayor: [[0, 5, 1, 4], [1, 4, 0, 5], [3, 2, 1, 0], [3, 4, 5, 0], [0, 2, 3, 1], [5, 1, 3, 0], [3, 2, 5, 1], [0, 3, 1, 4], [1, 2, 3, 0], [5, 3, 0, 4]],
-      armonica: [[0, 3, 0, 4], [0, 5, 3, 4], [5, 4, 3, 0], [3, 4, 0, 0], [3, 0, 5, 4], [0, 3, 5, 4], [5, 3, 0, 4]],
-      menor: [[0, 3, 6, 2], [0, 3, 0, 4], [5, 6, 0, 0], [0, 6, 5, 6], [3, 4, 0, 0], [5, 4, 3, 0], [0, 2, 3, 4], [3, 0, 5, 6], [0, 5, 3, 4], [0, 0, 3, 6]],
-      dorico: [[0, 3, 0, 3], [0, 1, 0, 3], [0, 6, 3, 0], [0, 2, 3, 1], [1, 2, 0, 0], [0, 3, 6, 0], [0, 1, 2, 1], [6, 3, 0, 0]],
-    },
-  };
-
-  // LA CARA QUE TIENE SU CICLO (docs/caras/cartas): su estrofa o su estribillo salen de estas células y no de la bolsa del
-  // modo; lo que varía en ella es la vuelta, el giro y las otras secciones. `donde`: en qué sección vive el ciclo.
-  // `raices`: cuántos acordes distintos caben en ocho compases, si su carta pone techo.
-  const CICLO_DE_LA_CARA = {
-    'synthwave:outrun': { donde: 'drop', celulas: [[0, 5, 2, 6], [5, 2, 6, 0]], lento: 0 },
-    'synthwave:night-drive': { donde: 'verse', celulas: [[0, 6, 5, 6], [5, 6, 0, 6]], lento: 0.5 },
-    'synthwave:retro-anthem': { donde: 'drop', celulas: [[0, 4, 5, 3], [5, 3, 0, 4], [4, 5, 3, 0], [3, 0, 4, 5]], lento: 0 },
-    'synthwave:carpenter': { donde: 'verse', modo: 'frigio', celulas: [[0, 1, 0, 1], [0, 1, 6, 1], [0, 1, 5, 1]], lento: 0.35 },
-    'lofi:boom-bap-lento': { donde: 'verse', celulas: [[1, 4, 0, 0], [1, 4, 0, 5], [1, 4, 2, 5]], lento: 0.2 },
-    'lofi:chillhop-guitarra': { lento: 0.7 },
-    'deephouse:soulful': { raices: 4 },
-    'deephouse:jazzy-deep': { donde: 'drop', celulas: [[1, 4, 0, 0], [1, 4, 0, 5], [2, 5, 1, 4]], lento: 0 },
-    'reggaeton:perreo': { donde: 'drop', celulas: [[0, 5, 2, 6], [5, 2, 6, 0], [0, 5, 0, 6]], lento: 0, raices: 4 },
-  };
+  // Las células de cada género y el ciclo de cada cara: idiomas-armonicos.js.
+  const { IDIOMAS, CICLO_DE_LA_CARA } = window.IdiomasArmonicos;
 
   // La vuelta A': los dos últimos acordes, cambiados por otra salida. Todas empujan a volver a empezar o llegan a casa.
   const SALIDAS = {
@@ -117,6 +72,7 @@
   function mandaEn(genero) {
     if (!IDIOMAS[claveDelGenero(genero)]) return false;
     const receta = recetaViva();
+    if (receta && CICLO_DE_LA_CARA[`${claveDelGenero(genero)}:${receta.name}`]?.quieta) return false;
     return !(receta && (receta.esVamp === true || receta.progresionPropia === true));
   }
 
@@ -139,7 +95,9 @@
     // La menor armónica: su séptimo grado es disminuido y la guarda lo cambia por el quinto, así que las vueltas de la menor
     // que pasan por el 7 acababan todas en la misma. Aquí la dominante es el V mayor, y las células van por él.
     else if (escala.includes(11)) modo = 'armonica';
-    return idioma[modo] ? modo : 'menor';
+    // La menor melódica (gypsy swing) lleva sexta y séptima mayores: donde no hay células dóricas manda su V mayor.
+    if (!idioma[modo] && escala.includes(11) && idioma.armonica) return 'armonica';
+    return idioma[modo] ? modo : (idioma.menor ? 'menor' : Object.keys(idioma).find((clave) => Array.isArray(idioma[clave])));
   }
 
   const alPaso = (celula, compasesPorAcorde) => celula.flatMap((grado) => Array(compasesPorAcorde).fill(grado));
@@ -210,7 +168,8 @@
   }
 
   function escribirPlan({ genero, idioma, modo, ciclo, tema, escala, azar }) {
-    const celulasDe = (seccion) => (ciclo && ciclo.donde === seccion && (!ciclo.modo || ciclo.modo === modo) ? ciclo.celulas : idioma[modo]);
+    const celulasDe = (seccion) => (ciclo && (ciclo.donde === seccion || ciclo.donde === 'todo') && (!ciclo.modo || ciclo.modo === modo) ? ciclo.celulas : idioma[modo]);
+    const salidas = ciclo && ciclo.salidas && (!ciclo.modo || ciclo.modo === modo) ? ciclo.salidas : SALIDAS[modo];
     const lento = ciclo && Number.isFinite(ciclo.lento) ? ciclo.lento : idioma.lento;
     // La subida y el respiro duran ocho compases: dos mitades distintas, no la misma vuelta de cuatro dos veces.
     const dosDistintas = (lista) => { const primera = elegir(lista, azar); return [primera, elegir(lista.filter((otra) => otra !== primera), azar)]; };
@@ -220,12 +179,12 @@
     const contrastan = otras.filter((celula) => celula[0] !== celulaDeLaEstrofa[0]);
     const celulaDelEstribillo = elegir(contrastan.length && azar() < 0.8 ? contrastan : (otras.length ? otras : celulasDe('drop')), azar);
     const pasoDeLaEstrofa = azar() < lento ? 2 : 1;
-    const estrofa = escribirPeriodo(celulaDeLaEstrofa, elegir(SALIDAS[modo], azar), pasoDeLaEstrofa);
-    const estribillo = escribirPeriodo(celulaDelEstribillo, elegir(SALIDAS[modo], azar), 1);
+    const estrofa = escribirPeriodo(celulaDeLaEstrofa, elegir(salidas, azar), pasoDeLaEstrofa);
+    const estribillo = escribirPeriodo(celulaDelEstribillo, elegir(salidas, azar), 1);
     // El giro de la segunda estrofa: la primera mitad se reconoce; la segunda sale por otra puerta.
     const mitad = estrofa.length / 2;
     const segundaEstrofa = estrofa.slice(0, mitad).concat(rearmonizar(estrofa.slice(mitad), null, escala, idioma.color, azar).slice(0, mitad - 2 * pasoDeLaEstrofa),
-      alPaso(elegir(SALIDAS[modo], azar), pasoDeLaEstrofa));
+      alPaso(elegir(salidas, azar), pasoDeLaEstrofa));
     return {
       genero,
       verse: [estrofa, segundaEstrofa],
@@ -294,6 +253,35 @@
     return armonia;
   }
 
+  // LOS GÉNEROS SIN PARTITURA ÚNICA (disco, gypsy swing, orquestal): su forma la decide su arco de siempre y aquí solo se
+  // escriben sus acordes, una vez por canción.
+  let planSuelto = { clave: '', plan: null };
+  let componiendoSuelto = false;   // el tema, que aquí se lee, pregunta al plan de frases, que pregunta aquí
+  function planDeLaCancion(genero) {
+    const cara = recetaViva()?.name;
+    if (window.PartituraUnica?.activaPara(genero)) {
+      const partitura = window.PartituraUnica.actual(genero);
+      return { plan: partitura && partitura.planArmonico, cara: partitura && partitura.cara };
+    }
+    const estado = window.state || {};
+    const cancion = Number(estado.autoComposerSongCounter) || 0;
+    const clave = [genero, cara, cancion, estado.autoComposerSongScale, estado.autoComposerScale].join('|');
+    if (planSuelto.clave !== clave) {
+      if (componiendoSuelto) return { plan: null, cara };
+      componiendoSuelto = true;
+      try { planSuelto = { clave, plan: componer({ genero, cara, cancion, candidata: 0, memoria: [] }) }; } finally { componiendoSuelto = false; }
+    }
+    return { plan: planSuelto.plan, cara };
+  }
+
+  /** Los acordes { degree, quality } de una sección para el plan de frases, solo donde no hay partitura que los dé. */
+  function armoniaDeLaSeccion(generoPedido, seccion) {
+    const genero = claveDelGenero(generoPedido);
+    if (!mandaEn(genero) || window.PartituraUnica?.activaPara(genero)) return null;
+    const { plan } = planDeLaCancion(genero);
+    return plan ? armoniaDelPlan(plan, [seccion])[seccion] : null;
+  }
+
   // ── QUÉ VERSIÓN TOCA EN CADA COMPÁS ──────────────────────────────────────────────────────────────
   // La intro anuncia la estrofa y el final la recuerda: el respiro de dos acordes se queda para el break.
   const SECCION_DE_LA_FASE = { intro: 'verse', groove: 'verse', verse: 'verse', outro: 'verse', build: 'build', break: 'break', peak: 'drop', drop: 'drop', final: 'drop' };
@@ -335,10 +323,9 @@
   function gradosDelCompas({ genero: generoPedido, cancion, compas }) {
     const genero = claveDelGenero(generoPedido);
     if (!IDIOMAS[genero] || typeof window.getAutoComposerPhaseAtBar !== 'function') return null;
-    const partitura = window.PartituraUnica && window.PartituraUnica.actual(genero);
-    const plan = partitura && partitura.planArmonico;
+    const { plan, cara } = planDeLaCancion(genero);
     if (!plan) return null;
-    const clave = `${cancion}|${genero}|${partitura.cara}|${compas}`;
+    const clave = `${cancion}|${genero}|${cara}|${compas}`;
     if (decididoPorCompas.has(clave)) return decididoPorCompas.get(clave);
     const fase = window.getAutoComposerPhaseAtBar(compas);
     if (!fase || !Number.isFinite(fase.startBar) || !Number.isFinite(fase.totalBars)) return null;
@@ -355,5 +342,5 @@
     return girado;
   }
 
-  window.PlanArmonico = { mandaEn, componer, armoniaDelPlan, gradosDelCompas };
+  window.PlanArmonico = { mandaEn, componer, armoniaDelPlan, armoniaDeLaSeccion, gradosDelCompas };
 })();

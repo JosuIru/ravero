@@ -113,6 +113,8 @@
         window.VueltaQueBaja?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
         // Los cuatros del batería en el último coro del solo de jazz: la banda calla (combo-solo-turns.js).
         window.ComboSoloTurns?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
+        // El rato sin bajo de algunas canciones, pegado al cambio de sección (bajista-de-la-cancion.js).
+        window.BajistaDeLaCancion?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
         // Quién abre la canción: en la intro, las capas que todavía no han entrado (quien-abre.js).
         window.QuienAbre?.aplicarAlClip?.(clip, clipDeLaSubida, String(window.state?.autoComposerGenre || '').toLowerCase(), String(clip.trackId || '').toLowerCase());
         // Las voces que asoman a mitad de la intro y del parón largo de techno (voces-que-asoman.js).

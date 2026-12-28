@@ -316,7 +316,7 @@
         const generoDe303 = String(state.autoComposerGenre || '').toLowerCase();
         const fraseQueMuta = (/^(acid|goa|psytrance)$/.test(generoDe303) && window.FormaDelMaterial)
           ? window.FormaDelMaterial.fraseDe303(bloque303 * compasesPorBloque303, compasesPorBloque303, () => {
-            try { return gen303.generateRhythmicPhrase('acid', 'i', { barDuration: SPB, development: 0 }); } catch (e) { return null; }
+            try { return gen303.generateRhythmicPhrase('acid', 'i', { barDuration: SPB, development: 0, absBar: bloque303 * compasesPorBloque303 }); } catch (e) { return null; }
           })
           : null;
         if (fraseQueMuta) {
@@ -325,6 +325,7 @@
           try {
             fraseDelBloque303 = gen303.generateRhythmicPhrase('acid', 'i', {
               barDuration: SPB,
+              absBar: compasInicial303 + bar,   // sin él la línea salía de un azar suelto: el enlace de una canción no la repetía
               development: genBars > 1 ? bar / (genBars - 1) : 0,
             });
           } catch (_e) { fraseDelBloque303 = null; }

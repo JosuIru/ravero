@@ -596,6 +596,9 @@
         }
       });
       merger.connect(offlineCtx.destination);
+      // El máster ya va por el par 0-1 del merger; el monitor directo también acaba en `destination`, en esos mismos canales, y
+      // lo sumaba otra vez: +6 dB, pico 1,63 donde la mezcla de verdad da 0,82 (2026-12-27, medido con y sin stems).
+      if (window.directMonitorGain && window.directMonitorGain.context === offlineCtx) window.directMonitorGain.gain.value = 0;
     } else {
       stemsPresentes.push({ ...BUSES_STEM[0], canalIzquierdo: 0 });
     }

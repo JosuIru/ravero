@@ -507,7 +507,11 @@
       if (esSolo) densidadTempo = Math.min(0.85, densidadTempo + 0.25);
     }
 
-    const durations = generarRitmo(perfil.feel, barDuration, desarrollo, densidadTempo);
+    // CADA CANCIÓN, SUS RITMOS (2026-12-27; en rock duro, metal y raggamuffin siete u ocho compases de cada diez llevaban un ritmo
+    // que ya sonaba en otra canción): figura a figura, el dado acaba siempre en las mismas corcheas. Ver ritmos-de-la-cancion.js.
+    const ritmoDeLaCancion = barDuration === 16 && perfil.feel !== 'singjay'   // la ráfaga del singjay es su idioma
+      ? window.RitmosDeLaCancion?.duracionesDelCompas({ genero: genre, compas: config.absBar, sitio: motifState.barInPhrase - 1, cierra: esUltimoCompasDeFrase }) : null;
+    const durations = ritmoDeLaCancion || generarRitmo(perfil.feel, barDuration, desarrollo, densidadTempo);
     const degrees = [];
     let accumulated = 0;
     let indiceActual = Number.isFinite(motifState.lastIndex)
@@ -600,8 +604,8 @@
       const ascending = arcoFase > 0 ? (azarDelCompas() < 0.72) : (azarDelCompas() < 0.28);
       const useArpeggio = azarDelCompas() < 0.45;
       const stepBase = (!useArpeggio && azarDelCompas() < 0.5) ? 1 : 2; // 16avos = carrera rápida
-      const gestureDurs = [];
-      let restSteps = barDuration;
+      const gestureDurs = ritmoDeLaCancion ? ritmoDeLaCancion.slice() : [];   // la carrera, también sobre el ritmo de la canción
+      let restSteps = ritmoDeLaCancion ? 0 : barDuration;
       while (restSteps > 0) { const d = Math.min(stepBase, restSteps); gestureDurs.push(d); restSteps -= d; }
       const palette = useArpeggio ? perfil.gradosReposo.slice() : escala; // arpegio (1/3/5) o escala
       const startIdx = Math.max(0, Math.min(palette.length - 1, indiceActual % palette.length));

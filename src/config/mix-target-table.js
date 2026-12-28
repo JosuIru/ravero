@@ -327,7 +327,7 @@
     // el pianet en el suyo. El bajo, del tope del rol al de pista.
     funk: { bajo: -6, colchon: 3, pistas: { guitar_rhythm: -4, lead: -6, bass: -10.5 } },
     // TANDA 11-03 (--por-bus): `instrument` (pluck) −15 con el fader en 0,3, como el de trance: al tope por pista.
-    edm: { protagonista: 5, pistas: { instrument: 6 } },
+    edm: { protagonista: 5, pistas: { instrument: 6 }, brechaDeTimbre: { "lead:wt-lead": 9 } },
     // FUSIÓN (2026-09-01, trazado nota a nota): nació el 08-25 SIN parche de la brecha de
     // rutas y su mitad máquina picaba a −24/−26 dB contra el clavinet sample a −5 — el
     // usuario lo oía como "instrumentación incompleta". El A/B con la paridad global
@@ -515,7 +515,7 @@
     // se puso para desenterrar al lead, pero el arp es quien CARGA la intro, el build y el
     // outro —en esas tres el lead está fuera por el plan de capas— y bajarlo 4 dB las dejaba
     // sin motor. El déficit del solista ya lo cubren su preset nuevo y el +3 de abajo.
-    synthwave: { protagonista: 5, pistas: { pad: -6, arp: -2, texture: -3, lead: 3 } },
+    synthwave: { protagonista: 5, pistas: { pad: -6, arp: -2, texture: -3, lead: 3 }, brechaDeTimbre: { "lead:wt-lead": 6 } },
     // TANDA 5: pop con el bajo fuera (+9,7) y el pad alto; afrobeats al revés en el
     // bajo (−10) y con el colchón alto; grunge = TERCERA aparición del comping alto
     // (guitar_rhythm +21/+18); punk protagonista hundido. pop protagonista NO se
@@ -602,7 +602,10 @@
     // lead:bagpipe 7,6 = rol 3,5 + 4,1 (2026-12-19, lote 5 del suelo a la nota, nivel-del-banco.js): con el suelo fuera del banco
     // (gainMul 0,3) el lead de estampie (f 0,58) bajaba 4,1 dB. Va aquí y NO subiendo el gainMul: el 0,3 está curado para que
     // en ingravidez la gaita suene apagada y lejana (sampler-banks), y allí sus notas suaves pueden bajar, no subir.
-    medieval: { bajo: -3, protagonista: 3.5, pistas: { chords: 5, strings: 4 }, instrumentos: { "flute:flute": -9, "lead:bagpipe": 7.6 } },
+    medieval: { bajo: -3, protagonista: 3.5, pistas: { chords: 5, strings: 4 }, instrumentos: { "flute:flute": -9, "lead:bagpipe": 7.6 },
+      // CANTO LLANO (2026-12-28, barrido): la flauta y el arpa iban 16 y 12 dB por encima del órgano y las cuerdas (semillas 7 y
+      // 11). Ahí no hay solista delante de nadie: es una voz dentro de la sala.
+      brechaDeTimbre: { "canto-llano/lead:flute": -7, "canto-llano/chords:harp": -12 } },
     // CHILLOUT (2026-11-04, barrido por caras): el darkpad de triphop +18/+19/+16 sobre su objetivo de colchón; el pad de
     // wavetable de horizonte-chill, −5. Solo el darkpad, algo menos de la mitad del exceso.
     chillout: { instrumentos: { "pad:darkpad": -8, "bass:sub": -3 } },   // bass:sub −3: el grave en su clip subió 3,4 dB (11-19, auditoría del grave)   // salterio −23,0/−23,0/−11,3 con 205-230 notas; viola −10,6
@@ -913,7 +916,7 @@
     // La brecha de rutas del género (`paridadDeSintes`, ver raggamuffin): solo si quien pregunta es la ruta de sinte.
     const dbParidadDeSintes = (opciones && opciones.ruta === "synth" && porGenero && Number.isFinite(Number(porGenero.paridadDeSintes)))
       ? Math.max(-9, Math.min(9, Number(porGenero.paridadDeSintes))) : 0;
-    const dbDelTimbre = cantaOtroGenero ? 0 : dbDeLaBrechaDeTimbre(genre, trackId);
+    const dbDelTimbre = (cantaOtroGenero ? 0 : dbDeLaBrechaDeTimbre(genre, trackId)) + (window.BajistaDeLaCancion?.dbDeLaVoz?.(genre, trackId, instrumentoDeLaPista) || 0);
     if (dbTotal === 0 && dbDeLaVoz === 0 && dbParidadDeSintes === 0 && dbDelTimbre === 0) return 1;
     // La corrección quirúrgica por pista puede necesitar más recorrido hacia abajo
     // que la de rol (una sola pista +20 sobre objetivo): tope inferior más ancho.
@@ -941,10 +944,14 @@
   // EL SOLISTA SOSTIENE A SU NIVEL (2026-12-28, oído del usuario: en trance el líder «apenas se escucha, está súper ahogado» y
   // «en house pasa algo parecido»). Toda nota larga de sinte se sostiene en el mismo suelo fijo (0,14), así que un acorde de
   // cuatro notas saca unos 6 dB a la melodía de una y subir al solista solo le subía el ataque: +6 dB pedidos, +2,4 oídos. Lo que
-  // `brechaDeTimbre` sube o baja al solista vale también para su sostenido. Solo `lead`: el suelo de los colchones no se toca.
+  // `brechaDeTimbre` sube o baja al solista vale también para su sostenido, y lo mismo el nivel de la voz de bajo cambiada
+  // (BajistaDeLaCancion). El suelo de los colchones no se toca.
   function getSostenidoDelSolistaMul(genre, trackId) {
-    if (String(trackId || "") !== "lead") return 1;
-    return Math.pow(10, Math.max(-12, Math.min(12, dbDeLaBrechaDeTimbre(genre, trackId))) / 20);
+    const pista = String(trackId || "");
+    const instrumento = String(window.state?.channels?.[pista]?.instrument || "");
+    const db = (pista === "lead" ? dbDeLaBrechaDeTimbre(genre, trackId) : 0)
+      + (window.BajistaDeLaCancion?.dbDeLaVoz?.(genre, pista, instrumento) || 0);
+    return Math.pow(10, Math.max(-24, Math.min(18, db)) / 20);
   }
   // La fila de `brechaDeTimbre` que toca: la de la cara («dream/lead:wt-lead») manda sobre la del género.
   function dbDeLaBrechaDeTimbre(genre, trackId) {

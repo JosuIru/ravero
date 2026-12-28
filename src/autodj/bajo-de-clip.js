@@ -438,6 +438,14 @@
         notasGeneradas = window.RiffDeBajoDeCancion.maquinaQueCambiaDeMarcha(notasGeneradas, state.autoComposerGenre, STEPS_PER_BAR_GEN, Math.max(0, Math.round(Number(clip.startBar) || 0)));
       }
       notasGeneradas = parejaConElBombo(notasGeneradas, kickPatternForBass, STEPS_PER_BAR_GEN);
+      // Y el dibujo de alturas de ESTA canción (motivo-de-bajo.js): el ritmo de arriba no se toca.
+      if (window.MotivoDeBajo) {
+        notasGeneradas = window.MotivoDeBajo.aplicar(notasGeneradas, {
+          genero: state.autoComposerGenre,
+          compasBase: Math.max(0, Math.round(Number(clip.startBar) || 0)),
+          raices: chordRootPerBarForClip, raiz: chordRootForClip, pasosPorCompas: STEPS_PER_BAR_GEN,
+        });
+      }
     }
     // SILENCIO INTENCIONAL DEL BAJO ≠ "el generador declina" (2026-07-26). generateBassLineForClip
     // devuelve [] en dos sitios y los DOS son decisiones artísticas: el celta con lead de GAITA

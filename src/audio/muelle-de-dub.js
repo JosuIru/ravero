@@ -16,7 +16,7 @@
   'use strict';
 
   // Cuánto muelle lleva la caja: el dub de mesa, el más hondo; el ragga digital, el más seco.
-  const MUELLE_POR_GENERO = { reggae: 0.3, dub: 0.45, raggamuffin: 0.2, asiandub: 0.3 };
+  const MUELLE_POR_GENERO = { reggae: 0.3, dub: 0.45, raggamuffin: 0.1, asiandub: 0.3 };
   const MUELLE_POR_CARA = { 'techno:deep-dub': 0.28, 'deephouse:dubby': 0.24 };
   const PIEZAS_CON_MUELLE = /^(snare|rim|sidestick)/;
 

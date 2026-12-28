@@ -107,7 +107,7 @@
   const FIN_DE_LA_VOZ_SIN_RESPUESTA = 12;
   // El verso canta un poco más abajo que el estribillo: el estribillo se abre.
   const BAJADA_DEL_VERSO = 3;
-  const contadores = { clips: 0, compasesCantados: 0, notas: 0, respuestas: 0, cuadradasAlAcorde: 0, adornos: 0 };
+  const contadores = { clips: 0, compasesCantados: 0, notas: 0, respuestas: 0, cuadradasAlAcorde: 0, adornos: 0, atrilesBajadosAlBanco: 0 };
 
   const claseDeAltura = (altura) => ((Math.round(altura) % 12) + 12) % 12;
 
@@ -609,6 +609,47 @@
     return altura;
   }
 
+  // LA VOZ CANTA DONDE SU INSTRUMENTO TIENE NOTAS (2026-12-28, censo de 6 canciones, lector registro-del-banco: soul
+  // memphis, 61/349 notas de `guitar_lead` sobre la guitarra limpia, hasta 8 st —nota 84—, frase partida en 42 compases;
+  // newage meditacion, 116/335 notas del `lead` sobre el hang, hasta 10 st —nota 84—, 23 compases). Espiado pase a pase:
+  // quien las sube es esta pasada, que coloca verso y estribillo en el atril del GÉNERO (soul 60-82, pensado para el
+  // saxo; newage 64-84) y va DESPUÉS del pliegue que cruza el atril con el banco, así que nadie las recoge: el sampler
+  // bajaba una octava cada nota que pasaba de la última muestra, ella sola, justo en la cumbre del estribillo. Si el
+  // instrumento que va a sonar acaba antes que el atril (la guitarra limpia en Mi5, el hang en Re5), el atril de la voz
+  // baja ENTERO hasta ese borde —sin pasar del suelo del banco— y verso y estribillo se colocan dentro con las reglas
+  // de siempre. Un sinte no tiene borde y un banco que llega al techo del atril no cambia nada.
+  // El banco es el que SONARÁ en el clip: el invitado del plan en sus compases; y si el canal lleva ahora a un
+  // invitado que ya se habrá ido (el clip se escribe compases antes de sonar), el que declara la cara.
+  function bancoConElQueSonara(pista, compasDelClip, pasosPorCompas) {
+    const utiles = window.UtilesDeClipMidi || {};
+    const delCanal = typeof utiles.bancoEfectivoDePista === 'function' ? String(utiles.bancoEfectivoDePista(pista) || '').toLowerCase() : '';
+    const plan = window.PlanDeCancion;
+    if (!plan || typeof plan.bancoInvitadoEn !== 'function') return delCanal;
+    const invitadoEnElClip = plan.bancoInvitadoEn(pista, compasDelClip);
+    if (invitadoEnElClip) return String(invitadoEnElClip).toLowerCase();
+    const compasQueSuena = Math.floor(Math.max(0, Number((window.state || {}).playbackStepCounter) || 0) / pasosPorCompas);
+    const invitadoQueSuena = String(plan.bancoInvitadoEn(pista, compasQueSuena) || '').toLowerCase();
+    if (!invitadoQueSuena || invitadoQueSuena !== delCanal) return delCanal;
+    const receta = typeof window.getActiveSongRecipe === 'function' ? window.getActiveSongRecipe() : null;
+    const deLaCara = receta ? ((receta.bancos || {})[pista] || (pista === 'lead' ? receta.lead : '')) : '';
+    return String(deLaCara || delCanal).toLowerCase();
+  }
+  const OCTAVA_QUE_NECESITA_EL_TEMA = 12;
+  function atrilQueElBancoAlcanza(atril, pista, compasDelClip, pasosPorCompas) {
+    if (!Array.isArray(atril)) return atril;
+    let banco = bancoConElQueSonara(pista, compasDelClip, pasosPorCompas);
+    if (banco && typeof window.normalizeRealSamplerBankKey === 'function') banco = String(window.normalizeRealSamplerBankKey(banco) || banco);
+    const perfil = (window.REAL_BANK_PLAYBACK_PROFILE || {})[banco];
+    const agudoDelBanco = perfil ? Number(perfil.midiMax) : NaN;
+    const graveDelBanco = perfil ? Number(perfil.midiMin) : NaN;
+    // `techo` es atril[1] + 2 y `suelo`, atril[0] − 2 (más abajo): el atril que se devuelve deja el techo en la última muestra.
+    if (!(agudoDelBanco > 0) || !Number.isFinite(graveDelBanco) || atril[1] + 2 <= agudoDelBanco) return atril;
+    const sueloDeLaVoz = Math.max(graveDelBanco, Math.min(atril[0] - 2, agudoDelBanco - OCTAVA_QUE_NECESITA_EL_TEMA));
+    if (agudoDelBanco - sueloDeLaVoz < OCTAVA_QUE_NECESITA_EL_TEMA) return atril;   // un banco de menos de una octava no es una voz
+    contadores.atrilesBajadosAlBanco += 1;
+    return [sueloDeLaVoz + 2, agudoDelBanco - 2];
+  }
+
   function aplicar(clip) {
     if (window.VOZ_QUE_CANTA === false || !clip) return;
     if (window.FiddleDeBluegrass?.activo?.()) return;   // un breakdown no tiene cantante: canta el fiddle
@@ -633,7 +674,7 @@
     // arreglo la cuenta se cortaba en el 0 de la ventana — el período volvía a empezar a mitad de clímax.
     const compasInicial = window.UtilesDeClipMidi.compasMusicalDelClip(clip);
     const compasesDelClip = Math.max(1, Math.round(Number(clip.durationBars) || (Number(midiClip.length) / pasosPorCompas) || 1));
-    const atril = (((window.UtilesDeClipMidi || {}).REGISTRO_POR_GENERO_Y_ATRIL || {})[genero] || {})[pistaDeLaVoz];
+    const atril = atrilQueElBancoAlcanza((((window.UtilesDeClipMidi || {}).REGISTRO_POR_GENERO_Y_ATRIL || {})[genero] || {})[pistaDeLaVoz], pistaDeLaVoz, clip.startBar, pasosPorCompas);
     const centroDelAtril = Array.isArray(atril) ? Math.round((atril[0] + atril[1]) / 2) : 66;
     const techo = Array.isArray(atril) ? atril[1] + 2 : centroDelAtril + 12;
     const suelo = Array.isArray(atril) ? atril[0] - 2 : centroDelAtril - 12;

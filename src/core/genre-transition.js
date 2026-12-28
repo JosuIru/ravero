@@ -225,6 +225,8 @@
           }
           // Y su bajo (2026-10-30): `bassBank` tampoco entraba, y la primera canción de la cara sonaba con el sub de reserva.
           if (esBancoReal(cara && cara.bassBank)) bancos.add(cara.bassBank);
+          // Y los bajos que algunas canciones estrenan (12-27, bajista-de-la-cancion.js).
+          for (const banco of (window.BajistaDeLaCancion?.bancosQuePuedeUsar?.(clave, cara && cara.name) || [])) bancos.add(banco);
           // Y los que la cara se permite de una canción a otra (2026-12-26, `hermanos`: la flauta de jungle atmosférico).
           for (const banco of Object.values((cara && cara.hermanos) || {}).flat()) if (esBancoReal(banco)) bancos.add(banco);
         }

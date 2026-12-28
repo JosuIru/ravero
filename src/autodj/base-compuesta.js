@@ -48,6 +48,12 @@
     psytrance:                { voces: ['aro', 'timbal', 'madera', 'metal'], golpes: [2, 5], siseos: ['rueda'], nivel: 0.8 },
     trance:                   { voces: ['madera', 'aro', 'conga', 'metal'], golpes: [2, 4], siseos: ['rueda'], nivel: 0.7 },
     goa:                      { voces: ['aro', 'conga', 'timbal'], golpes: [2, 5], siseos: ['rueda'], nivel: 0.8 },
+    // Gabber: las seis canciones medidas llevaban la misma batería, bombo a negras y charles a contratiempo. Eso es el género
+    // y se queda; lo que cambia de una a otra es la chapa y el parche que van entre bombos, como en el 909 de verdad.
+    gabber:                   { voces: ['chapa', 'metal', 'timbal', 'aro'], golpes: [3, 6], siseos: ['pares', 'galope'], nivel: 1 },
+    'gabber|doom':            { voces: ['timbal', 'metal'], golpes: [1, 3], siseos: ['contratiempo'], nivel: 0.9 },
+    'gabber|uptempo':         { voces: ['chapa', 'metal', 'aro'], golpes: [2, 4], siseos: ['contratiempo'], nivel: 1 },
+    hardcore:                 { voces: ['chapa', 'timbal', 'conga', 'aro'], golpes: [3, 6], siseos: ['pares', 'galope'], nivel: 0.9 },
   };
   // La cara que no es de cuatro en el suelo (braindance trocea su break) se queda con lo suyo.
   const CARAS_FUERA = new Set(['acid|braindance']);

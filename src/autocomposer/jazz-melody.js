@@ -202,7 +202,7 @@
   const PROBABILIDAD_DE_INSISTIR = 0.24;
   const PROBABILIDAD_DE_GIRAR = 0.22;
   const hiloDeLaVoz = new Map();   // pista → { claseAnterior, compasEnLaFrase, largoDeLaFrase, sentido }
-  function decirLaFraseHablada(pista, chordSymbol, calidad, compasesRestantes) {
+  function decirLaFraseHablada(pista, chordSymbol, calidad, compasesRestantes, compas) {
     let hilo = hiloDeLaVoz.get(pista);
     if (!hilo) { hilo = { claseAnterior: null, compasEnLaFrase: 0, largoDeLaFrase: 4, sentido: 1 }; hiloDeLaVoz.set(pista, hilo); }
     if (hilo.compasEnLaFrase >= hilo.largoDeLaFrase) hilo.compasEnLaFrase = 0;
@@ -210,7 +210,9 @@
     const cierraLaFrase = hilo.compasEnLaFrase === hilo.largoDeLaFrase - 1;
     if (hilo.compasEnLaFrase === 0) hilo.sentido = 1;                                        // el arco: abre subiendo…
     else if (hilo.compasEnLaFrase === Math.floor(hilo.largoDeLaFrase / 2)) hilo.sentido = -1;   // …y vuelve a casa bajando
-    const duraciones = pickRandom(cierraLaFrase || hilo.compasEnLaFrase % 2 === 1 ? RITMOS_DE_REPOSO : BOSSA_RHYTHMS).slice();
+    // Los ritmos de la canción (12-27): ocho para todas las bossas era el molde que se reconocía.
+    const duraciones = window.RitmosDeLaCancion?.duracionesDelCompas({ genero: 'bossanova', compas, sitio: hilo.compasEnLaFrase, cierra: cierraLaFrase })
+      || pickRandom(cierraLaFrase || hilo.compasEnLaFrase % 2 === 1 ? RITMOS_DE_REPOSO : BOSSA_RHYTHMS).slice();
     const claseDe = (grado) => ((Math.round(toMidi(grado, chordSymbol, 60)) % 12) + 12) % 12;
     // Distancia con signo por el camino corto (−5…+6): la octava la pone quien escribe el clip.
     const distanciaA = (grado) => { const vuelta = (claseDe(grado) - hilo.claseAnterior + 12) % 12; return vuelta > 6 ? vuelta - 12 : vuelta; };
@@ -263,7 +265,7 @@
     const development = Math.max(0, Math.min(1, Number(config.development) || 0));
     const quality = chordQuality(chordSymbol);
     if (barDuration === PASOS_DEL_COMPAS_DE_BOSSA && window.OrchestralMelodyGenerator?.laCaraLaCantaPorGrados?.(config.voice)) {
-      return decirLaFraseHablada(String(config.voice), chordSymbol, quality, config.barsRestantesEnClip);
+      return decirLaFraseHablada(String(config.voice), chordSymbol, quality, config.barsRestantesEnClip, config.absBar);
     }
     const chordTones = CHORD_TONES[quality];
     let tensions = TENSIONS[quality];

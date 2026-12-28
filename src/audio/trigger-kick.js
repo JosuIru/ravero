@@ -229,9 +229,12 @@
     // Órbita es virtual: el estado dice «ingravidez» y esta regex, que ya la nombra, no la veía.
     const generoKick = (typeof window.isIngravidezOrbitaMode === 'function' && window.isIngravidezOrbitaMode())
       ? 'orbita' : String(state.autoComposerGenre || '').toLowerCase();
-    const esElectronicoParaKick = /^(house|deephouse|techhouse|techno|hardtechno|minimal|acid|trance|psytrance|goa|edm|synthwave|drumandbass|jungle|dubstep|breakbeat|trap|hiphop|drill|reggaeton|afrobeats|industrial|dark|gabber|hardcore|orbita|palimpsesto)$/.test(generoKick) || fusionConBomboDeLasReferencias(generoKick);
-    // Los géneros con referencias bajadas y medidas (oido:ficha, 2026-10-22). Trap, hiphop y compañía no: sin vara.
-    const medidoContraReferencias = /^(house|deephouse|techhouse|techno|hardtechno|minimal|acid|trance|psytrance|goa|edm|synthwave|drumandbass|jungle|dubstep|dark)$/.test(generoKick) || fusionConBomboDeLasReferencias(generoKick);   // +dark (12-12): techno oscuro de nave, bombo afinado como el de club (golpe −2,6 → +0,6; bombo−bajo 2,8 → 5,4). No es la lista de acento métrico de acabado-fraseo-y-dinamica (check:gemelas): allí están breakbeat y fusión, que aquí llevan otro bombo
+    const esElectronicoParaKick = /^(house|deephouse|techhouse|techno|hardtechno|minimal|acid|trance|psytrance|goa|edm|synthwave|drumandbass|jungle|dubstep|breakbeat|trap|hiphop|drill|reggaeton|afrobeats|industrial|dark|gabber|hardcore|orbita|palimpsesto|raggamuffin)$/.test(generoKick) || fusionConBomboDeLasReferencias(generoKick);
+    // Los géneros con referencias bajadas y medidas (oido:ficha, 2026-10-22).
+    // + ragga, breakbeat y los urbanos (2026-12-27, el usuario oyendo ragga: «la caja suena un poco sucia»). La caja salía limpia:
+    // el bombo llevaba su sub a 22-26 Hz, 18 dB por encima de ella y 12 sobre el resto de la mezcla. No se oye, llena el
+    // limitador, y lo que suena encima sale roto. Es la cura del 10-22 en los géneros de bombo sintético que faltaban.
+    const medidoContraReferencias = /^(house|deephouse|techhouse|techno|hardtechno|minimal|acid|trance|psytrance|goa|edm|synthwave|drumandbass|jungle|dubstep|dark|raggamuffin|breakbeat|hiphop|trap|drill|reggaeton|afrobeats)$/.test(generoKick) || fusionConBomboDeLasReferencias(generoKick);   // +dark (12-12): techno oscuro de nave, bombo afinado como el de club (golpe −2,6 → +0,6; bombo−bajo 2,8 → 5,4). No es la lista de acento métrico de acabado-fraseo-y-dinamica (check:gemelas): allí están breakbeat y fusión, que aquí llevan otro bombo
     const tonicaKick = tonicaDelBombo();
     if (esElectronicoParaKick && Number.isFinite(tonicaKick)) {
       const clase = ((Math.round(tonicaKick) % 12) + 12) % 12;

@@ -17,7 +17,13 @@
   // latin +11.9 dB conservando crest (9→7). En cambio jazz/funk ya estaban a ~-18 LUFS
   // (decentes) y el makeup los EMPEORABA → quedan FUERA. Tunable: window.GENRE_LOUDNESS_MAKEUP.
   const GENRE_LOUDNESS_MAKEUP = {
-    salsa: 1.5, latin: 1.5, cumbia: 1.45, bossanova: 1.35,
+    // SALSA, LATIN, GOSPEL, WORLD, BALKAN Y CHILLOUT BAJAN (2026-12-27, el usuario: «suena un poco sucio… en algún otro género
+    // también pasa»). Estos makeups son de cuando sonaban flojos (−27 dB); desde entonces subieron las voces, y medido hoy en
+    // tres canciones de cada uno el máster los sacaba a −4…−8 LUFS con la cresta 4-6 dB bajo sus discos: pegados al limitador
+    // y 7 dB por encima de house (−13,8). Aquí, antes del máster y a partes iguales batería y música, que el equilibrio no cambia.
+    // (12-28, con las muestras de verdad: con 0,8 rnb se quedaba en −20…−24 LUFS y con 0,5 latin en −14…−21.)
+    salsa: 0.55, latin: 0.6, gospel: 0.42, world: 0.52, chillout: 0.65, afrobeats: 0.75, disco: 0.8, rnb: 1.2,
+    cumbia: 1.45, bossanova: 1.35,
     soul: 1.35, reggae: 1.3, blues: 1.25,
     // Orquestales (pasada 2026-07-10): referencia medida −27..−29 dB = la misma
     // clase "MUY flojo" que salsa antes de su makeup. Pre-limiter, conserva crest.
@@ -34,12 +40,12 @@
     // seguía por debajo de aquella mediana. No se busca loudness comercial (son géneros
     // de dinámica), solo acortar el foso de 18-21 dB en la radio a algo transitable.
     // Pre-limiter (conserva crest); el lazo del medidor puede recortar si satura.
-    medieval: 1.5, newage: 1.4, indian: 1.4, ambient: 1.3, lofi: 1.25,
+    medieval: 1.5, newage: 1.4, indian: 1.4, ambient: 1.3, lofi: 0.95,
     acustico: 1.8,
     // nativeamerican (2026-10-26, usuario: «house mucho más alto que … native»): sin fila sonaba a −26,5 LUFS con el
     // pico a −12,4 dBTP — 11 dB bajo los duros y nadie lo empujaba. Mismo makeup que acustico: +5 dB, sigue dinámico.
     nativeamerican: 1.8,
-    balkan: 1.35, balkanbeats: 1.15,   // 2026-09-03 'suena pobre': con contrabajo en vez de tuba balkan cayó a −28 LUFS (medido); vecinos acústicos van a 1.3-1.5    // 2026-09-03: sin fila sonaba a −34/−37 LUFS (medido); con 1.35 seguía a −32/−34 (fingerpicking + nylon = poca energía). 1.8 lo acerca a flamenco (−27).
+    balkan: 0.75, balkanbeats: 1.15,   // 2026-09-03 'suena pobre': con contrabajo en vez de tuba balkan cayó a −28 LUFS (medido); vecinos acústicos van a 1.3-1.5    // 2026-09-03: sin fila sonaba a −34/−37 LUFS (medido); con 1.35 seguía a −32/−34 (fingerpicking + nylon = poca energía). 1.8 lo acerca a flamenco (−27).
   };
 
   // DUEÑO ÚNICO de drumsBusPreGainNode/musicBusPreGainNode (arbitraje 2026-07-08):
@@ -329,7 +335,7 @@
         ? Math.max(1, Math.min(2, Number(window.ORBITA_LOUDNESS_MAKEUP))) : 1.35;
       loudnessMakeup = Math.max(loudnessMakeup, makeupOrbita);
     }
-    if (loudnessMakeup > 1) {
+    if (loudnessMakeup !== 1) {   // también por debajo de 1: hay géneros que llegaban demasiado altos
       drumsBase *= loudnessMakeup;
       musicBase *= loudnessMakeup;
     }

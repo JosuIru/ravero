@@ -106,7 +106,12 @@
   const TEXTURA_POR_GENERO = {
     hardtechno: { groove: 'tenido', build: 'tenido', peak: 'tenido', final: 'tenido' },
     minimal: { intro: 'swell', break: 'tenido', outro: 'swell', peak: 'tenido', final: 'tenido' },
-    gabber: { intro: 'swell', break: 'tenido', outro: 'swell', peak: 'stab', final: 'stab' },
+    // EL BUILD DE GABBER LLEVA LA CAMA (2026-12-28, lector `silencio-pegado`: gabber.texture 9-12 compases mudos al final
+    // de un build, 5 de 6 canciones). Su plan de capas la nombra PROTAGONISTA del build (section-layer-plans-data-2), pero
+    // aquí heredaba el «callada» del pad de club, y como a la cama de gabber solo la escribe el balance lento, el cero
+    // caía cuando tocaba su tic: a los 15 compases de un build, a los 7 de otro (espía de setChannelVolume). Dos dueños
+    // contradiciéndose; manda el plan del género, como en hardtechno. El groove se queda como estaba.
+    gabber: { intro: 'swell', build: 'tenido', break: 'tenido', outro: 'swell', peak: 'stab', final: 'stab' },
   };
   // GOA SIN EL GATE DE TRANCE (2026-10-14, usuario: goa «no parece goa»). Por familia, goa heredaba el pad de
   // trance: acordes picados a semicorcheas (gate16) en build, pico y final; medido con el arnés, el pad era la

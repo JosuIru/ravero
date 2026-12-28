@@ -57,7 +57,7 @@
     flamenco: 0.36, gypsyswing: 0.38, balkan: 0.38, world: 0.40, soul: 0.42,
     salsa: 0.42, latin: 0.42, balkanbeats: 0.45, reggae: 0.45, ska: 0.48,
     // Electrónicos: algo de saturación da cuerpo, pero no 17%.
-    house: 0.55, deephouse: 0.55, techhouse: 0.55, minimal: 0.55, techno: 0.60,
+    house: 0.55, deephouse: 0.55, techhouse: 0.55, minimal: 0.55, techno: 0.45,
     trance: 0.55, edm: 0.60, synthwave: 0.55, psytrance: 0.60, goa: 0.60,
     drumandbass: 0.65, jungle: 0.65, breakbeat: 0.65, asiandub: 0.55,
     // FUSIÓN (2026-08-28, informe de excelencia: dimensión timbre 18/100). Sin fila caía
@@ -71,8 +71,11 @@
     fusion: 0.65,
     // Sucios por definición: aquí la distorsión es la firma, se toca lo mínimo.
     punk: 0.95, hardrock: 0.95, grunge: 1.0, rock: 0.85, funkrock: 0.85,
-    industrial: 1.0, hardtechno: 1.0, gabber: 1.0, hardcore: 1.0, dark: 0.9,
-    trap: 0.85, dubstep: 0.9, raggamuffin: 0.8, lofi: 1.0, dub: 0.7, funk: 0.6,
+    // LA CAJA DEL RAGGA Y EL HARD TECHNO, SUCIOS (2026-12-27, el usuario: «la caja suena un poco sucia… techno, hard techno
+    // también»). Medido en tres canciones con el factor a la mitad: la cresta sube 0,5-0,9 dB y el volumen baja 1; el ragga
+    // pasa a la altura del reggae, que es el mismo sound system, y el hard techno conserva su mugre en el rumble.
+    industrial: 1.0, hardtechno: 0.6, gabber: 1.0, hardcore: 1.0, dark: 0.9,
+    trap: 0.85, dubstep: 0.9, raggamuffin: 0.45, lofi: 1.0, dub: 0.7, funk: 0.6,
     metal: 1.0, drill: 0.85, acid: 0.7,
     // Resto (heredan su drive de la familia vía _base, pero el factor va por NOMBRE).
     hiphop: 0.7, reggaeton: 0.6, afrobeats: 0.45, pop: 0.50, blues: 0.55, mixed: 0.60,

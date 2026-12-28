@@ -450,6 +450,7 @@
     if (window.VueltaQueBaja?.capaSuena?.(genero, trackLower, absoluteStep) === false) return 'calla-en-la-vuelta-que-baja';
     if (window.QuienAbre?.capaSuena?.(genero, trackLower, absoluteStep) === false) return 'aun-no-ha-entrado-en-la-intro';
     if (window.VocesQueAsoman?.capaSuena?.(genero, trackLower, Math.floor(absoluteStep / (Number(window.STEPS) || 16))) === false) return 'aun-no-ha-asomado';
+    if (window.BajistaDeLaCancion?.capaSuena?.(genero, trackLower, absoluteStep) === false) return 'el-bajo-descansa';   // bajista-de-la-cancion.js
     if (window.MiedoDeDark?.capaSuena?.(trackLower, absoluteStep) === false) return 'el-vacio-de-dark';   // miedo-de-dark.js, 12-12
     return null;
   }

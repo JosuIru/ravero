@@ -74,7 +74,7 @@
   // maestro de peso/cola que ENTIENDEN ambas rutas (worklet y nativa): alto = 808
   // grave con cola larga; bajo = kick seco y corto. drive leve = saturación de carácter.
   const TONAL = {
-    trap:        { drive: 0.25, decayMul: 1.20, subMul: 1.25, clickMul: 0.90, startFreqMul: 0.92, boom: 0.90 }, // 808: grave, cola larga, sub pesado
+    trap:        { drive: 0.25, decayMul: 1.20, subMul: 0.80, clickMul: 0.90, startFreqMul: 0.92, boom: 0.90 }, // 808: grave, cola larga, sub pesado
     dubstep:     { drive: 0.20, decayMul: 1.15, subMul: 1.30, clickMul: 0.90, startFreqMul: 0.92, boom: 0.92 },
     techno:      { drive: 0.25, decayMul: 0.90, subMul: 1.08, clickMul: 1.25, startFreqMul: 1.05, boom: 0.36 }, // definido con PESO (09-17, "le falta contundencia"; con drive 0,12 medía −1,2 dB: el limitador se lo comía) · drive 0 → 0,25 (11-10, «me gusta macarra»): ya por la ruta nativa y con la música 3 dB atrás, el golpe sube 0,8 dB sobre el total y la octava de 63 Hz queda en −2,7 (mediana de 12 grabaciones −3,0)
     house:       { drive: 0.00, decayMul: 0.95, subMul: 1.05, clickMul: 1.05, startFreqMul: 1.00, boom: 0.48 }, // punchy redondo
@@ -111,13 +111,15 @@
     goa:         { drive: 0.05, decayMul: 0.72, subMul: 1.00, clickMul: 1.15, startFreqMul: 1.05, boom: 0.26 }, // el psy de los 90, algo más redondo
     acid:        { drive: 0.08, decayMul: 0.82, subMul: 0.95, clickMul: 1.22, startFreqMul: 1.04, boom: 0.30 }, // 909 seca con click marcado
     edm:         { drive: 0.12, decayMul: 1.05, subMul: 1.15, clickMul: 1.10, startFreqMul: 1.00, boom: 0.62 }, // big room: grande y con cuerpo
-    breakbeat:   { drive: 0.10, decayMul: 0.88, subMul: 1.00, clickMul: 1.05, startFreqMul: 1.00, boom: 0.40 },
+    breakbeat:   { drive: 0.10, decayMul: 0.88, subMul: 0.55, clickMul: 1.05, startFreqMul: 1.00, boom: 0.40 },
     jungle:      { drive: 0.15, decayMul: 0.80, subMul: 1.05, clickMul: 1.00, startFreqMul: 1.00, boom: 0.35 }, // kick de break sampleado, corto y crudo
     synthwave:   { drive: 0.08, decayMul: 1.00, subMul: 0.95, clickMul: 0.95, startFreqMul: 0.98, boom: 0.50 }, // LinnDrum: medio, con la cola controlada
     // Urbanos: aquí manda el sub y la cola, al revés que en los de club.
-    hiphop:      { drive: 0.12, decayMul: 1.10, subMul: 1.15, clickMul: 0.85, startFreqMul: 0.95, boom: 0.70 }, // boom bap: cuerpo y cola media
-    drill:       { drive: 0.22, decayMul: 1.25, subMul: 1.30, clickMul: 0.85, startFreqMul: 0.90, boom: 0.92 }, // 808 deslizante: gravísimo y largo
-    reggaeton:   { drive: 0.15, decayMul: 1.05, subMul: 1.10, clickMul: 0.95, startFreqMul: 0.96, boom: 0.66 },
+    // (2026-12-27: los subMul de ragga, breakbeat y los cinco urbanos estaban puestos cuando el sub caía a 22 Hz y no se oía. Ya va al
+    // unísono con el golpe, en 45-60 Hz —trigger-kick.js—, y con aquellos valores el bombo se comía la mezcla: gunman, 18 dB sobre su caja.)
+    hiphop:      { drive: 0.12, decayMul: 1.10, subMul: 0.60, clickMul: 0.85, startFreqMul: 0.95, boom: 0.70 }, // boom bap: cuerpo y cola media
+    drill:       { drive: 0.22, decayMul: 1.25, subMul: 0.85, clickMul: 0.85, startFreqMul: 0.90, boom: 0.92 }, // 808 deslizante: gravísimo y largo
+    reggaeton:   { drive: 0.15, decayMul: 1.05, subMul: 0.55, clickMul: 0.95, startFreqMul: 0.96, boom: 0.66 },
     // De banda: bombo ACÚSTICO. Poco sub y MUCHO click (el batiente del pedal), justo lo
     // contrario que un 808 — meterle sub a un bombo de rock es el error clásico.
     rock:        { drive: 0.05, decayMul: 0.90, subMul: 0.75, clickMul: 1.30, startFreqMul: 1.10, boom: 0.32 },
@@ -129,7 +131,7 @@
     // RAGGAMUFFIN / dancehall DIGITAL (1985 en adelante): el kick no es el bombo blando
     // del roots reggae, es una caja de ritmos — corto, seco y medio, con click marcado.
     // Esa dureza digital ES el género: el riddim digital de 1985 se hizo con un teclado de juguete.
-    raggamuffin: { drive: 0.16, decayMul: 0.74, subMul: 0.92, clickMul: 1.22, startFreqMul: 1.04, boom: 0.44 },
+    raggamuffin: { drive: 0.06, decayMul: 0.74, subMul: 0.30, clickMul: 1.22, startFreqMul: 1.04, boom: 0.44 },
     reggae:      { drive: 0.05, decayMul: 1.05, subMul: 1.10, clickMul: 0.70, startFreqMul: 0.95, boom: 0.62 }, // profundo y sin click: el one drop pide peso, no ataque
     ska:         { drive: 0.06, decayMul: 0.80, subMul: 0.80, clickMul: 1.15, startFreqMul: 1.06, boom: 0.30 },
     jazz:        { drive: 0.00, decayMul: 0.85, subMul: 0.65, clickMul: 0.55, startFreqMul: 1.05, boom: 0.25 }, // bombo de escobillas: casi sin ataque, solo insinuado

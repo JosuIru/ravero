@@ -25,7 +25,10 @@
  * nadie más, y en el break se mantiene fuera porque ahí el vacío es idiomático (el corte
  * bass-and-drum del dub, que sí es el gesto).
  *
- * Knobs: window.DEEJAY_INSTRUMENTAL = false · DEEJAY_SILABAS (por compás, def 7).
+ * CADA CANCIÓN, SU FLOW (2026-12-27): la rejilla de sílabas era UNA (0-3-5-8-9-12-14) para todas; medido en seis canciones
+ * seguidas, sonaba en las seis y en más de un tercio de sus compases. Ver flowDeLaCancion.
+ *
+ * Knob: window.DEEJAY_INSTRUMENTAL = false.
  * Diagnóstico: window.DeejayInstrumental.estado().
  */
 (function () {
@@ -51,6 +54,21 @@
     return (altura) => clases.has(((altura % 12) + 12) % 12);
   }
 
+  // Medio compás de arranque (cae en el uno) y tres remates: la llamada, la respuesta —misma cabeza, otra cola— y, en el
+  // estribillo, otra cabeza. Semicorcheas; cada mitad lleva al menos una sílaba fuera del pulso, que es donde empuja el ragga.
+  const CABEZAS = [[0, 3, 5], [0, 2, 3, 6], [0, 1, 3, 5], [0, 3, 6], [0, 2, 5, 7], [0, 1, 2, 5], [0, 3, 4, 6], [0, 2, 3, 5, 6], [0, 1, 3, 6, 7], [0, 3, 5, 6]];
+  const COLAS = [[8, 9, 12, 14], [8, 11, 12, 14], [9, 10, 13], [8, 10, 11, 14], [8, 11, 13], [9, 12, 13, 14], [8, 9, 11, 14], [10, 11, 12, 14], [8, 10, 13], [9, 11, 12], [8, 9, 10, 13]];
+  function flowDeLaCancion(genero, cancion, enElEstribillo) {
+    const azar = window.Semillas ? window.Semillas.azar('flow-del-deejay', genero, cancion) : () => 0;
+    const baraja = (lista) => { const resto = lista.slice(); return () => resto.splice(Math.floor(azar() * resto.length) % resto.length, 1)[0]; };
+    const cabeza = baraja(CABEZAS);
+    const cola = baraja(COLAS);
+    const estrofa = { cabeza: cabeza(), llamada: cola(), respuesta: cola() };
+    const estribillo = { cabeza: cabeza(), llamada: cola(), respuesta: estrofa.respuesta };
+    const flow = enElEstribillo ? estribillo : estrofa;
+    return [flow.cabeza.concat(flow.llamada), flow.cabeza.concat(flow.respuesta)];
+  }
+
   function aplicar(clip) {
     if (window.DEEJAY_INSTRUMENTAL === false || !clip) return;
     const st = window.state || {};
@@ -67,7 +85,10 @@
 
     const spb = Math.max(8, Math.round(Number(window.STEPS) || 16));
     const compases = Math.max(1, Math.round((Number(clip.durationBars) || 1)));
-    const silabas = Math.max(4, Math.min(12, Math.round(Number(window.DEEJAY_SILABAS) || 7)));
+    const cancion = Number(st.autoComposerSongCounter) || 0;
+    // La fase del CLIP: los clips se escriben por delante de lo que suena.
+    const faseDelClip = String(window.getAutoComposerPhaseAtBar?.(Math.round(Number(clip.startBar) || 0))?.key || fase);
+    const flow = flowDeLaCancion(genero, cancion, /^(peak|drop|final)$/.test(faseDelClip));
 
     // Las alturas salen de lo que ya había escrito (respeta armonía y escala vivas): la nota más
     // grave de la voz como eje —el deejay habla abajo— y un vecino por encima para la respuesta.
@@ -81,17 +102,12 @@
     const eje = alturas[Math.floor(alturas.length * 0.3)];
     const arriba = alturas.find((p) => p > eje) || [eje + 2, eje + 3, eje + 1].find(enLaEscalaViva()) || (eje + 3);
 
-    const semilla = hash(pista + '|' + genero + '|' + Math.round(Number(clip.startBar) || 0));
+    const semilla = hash(pista + '|' + genero + '|' + Math.round(Number(clip.startBar) || 0) + '|' + cancion);
     const nuevas = [];
     for (let bar = 0; bar < compases; bar += 1) {
       const desde = bar * spb;
-      // Rejilla silábica: la primera cae en el 1 y el resto empuja los contratiempos.
-      const pasos = [];
-      for (let i = 0; i < silabas; i += 1) {
-        const paso = Math.round((i * spb) / silabas) + (i % 2 === 1 ? 1 : 0);
-        if (paso < spb) pasos.push(paso);
-      }
       const esRespuesta = bar % 2 === 1;   // la segunda frase contesta
+      const pasos = flow[bar % 2].filter((paso) => paso < spb);
       pasos.forEach((paso, i) => {
         const ultima = i === pasos.length - 1;
         // Casi todo en el eje: la repetición ES el fraseo. La variación llega al final.

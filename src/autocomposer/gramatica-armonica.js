@@ -476,6 +476,23 @@
     },
   };
   REPERTORIO_MODAL.celta = REPERTORIO_MODAL.celtic;
+  // BALCANES (2026-12-27: las doce canciones medidas de balkan y balkan beats tocaban la MISMA i-i-V-i y la misma parte B).
+  // Cocek y horo giran sobre la tónica y cierran en la dominante; en hijaz el vecino es el bII o el bvii; en menor, el iv y
+  // la caída bVI-V. En semitonos, y solo valen los patrones cuyas raíces están en la escala viva (hijaz, húngara y menor
+  // armónica no comparten grados). El de siempre sigue en la bolsa.
+  REPERTORIO_MODAL.balkan = {
+    enSemitonos: true, soloDelModo: true,
+    A: [
+      [0, 0, 7, 0], [0, 0, 5, 0, 0, 0, 7, 0], [0, 0, 5, 5, 7, 7, 0, 0], [0, 0, 1, 1, 0, 0, 1, 0], [0, 1, 0, 1, 5, 5, 1, 0],
+      [0, 0, 8, 7, 0, 0, 7, 0], [0, 0, 0, 0, 7, 7, 0, 0], [0, 8, 7, 0, 0, 8, 7, 0], [0, 0, 3, 3, 7, 7, 0, 0], [0, 0, 3, 0, 0, 0, 7, 0],
+      [0, 5, 7, 0, 0, 5, 7, 0], [0, 0, 1, 0, 0, 5, 1, 0], [0, 7, 0, 7, 8, 8, 7, 0], [0, 0, 5, 0, 1, 1, 0, 0],
+    ],
+    B: [
+      [5, 5, 0, 0, 5, 5, 7, 0], [8, 8, 7, 7, 0, 0, 7, 0], [1, 1, 0, 0, 5, 5, 1, 0], [5, 5, 7, 7, 0, 0, 7, 0], [8, 8, 0, 0, 8, 8, 7, 0],
+      [3, 3, 0, 0, 8, 8, 7, 0], [5, 0, 5, 0, 7, 7, 0, 0], [3, 3, 7, 7, 3, 3, 7, 0], [7, 7, 0, 0, 7, 7, 8, 7], [5, 5, 1, 1, 0, 0, 1, 0],
+    ],
+  };
+  REPERTORIO_MODAL.balkanbeats = REPERTORIO_MODAL.balkan;
   // FLAMENCO (palos frigios: soleá, bulería, tangos, fandango, siguiriya…): la cadencia andaluza
   // (iv-bIII-bII-I) está en TODOS los períodos —es el idioma—; lo que cambia es lo que la rodea: a un
   // acorde por compás o por dos, el vaivén I-bII de las llamadas, la entrada por bVI, el remate bII-I.
@@ -509,7 +526,12 @@
    */
   function progresionModal(genero, parte, cancion, intervalosDelModo) {
     const repertorio = REPERTORIO_MODAL[String(genero || '').toLowerCase()];
-    const patrones = repertorio && repertorio[parte];
+    let patrones = repertorio && repertorio[parte];
+    if (patrones && repertorio.soloDelModo) {
+      if (!Array.isArray(intervalosDelModo)) return null;
+      const delModo = new Set(intervalosDelModo.map((semitono) => ((Number(semitono) % 12) + 12) % 12));
+      patrones = patrones.filter((patron) => patron.every((semitono) => delModo.has(semitono)));
+    }
     if (!activa() || !Array.isArray(patrones) || !patrones.length) return null;
     if (!repertorio.enSemitonos && (!Array.isArray(intervalosDelModo) || intervalosDelModo.length !== 7)) return null;
     const numero = Math.abs(Math.round(Number(cancion) || 0));

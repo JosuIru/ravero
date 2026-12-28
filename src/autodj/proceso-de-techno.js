@@ -55,6 +55,17 @@
     6: [[0, 3, 4], [0, 2, 5], [0, 4]],
     7: [[0, 3, 5], [0, 2, 4], [0, 4], [0, 2, 5]],
   };
+  // CICLOS LARGOS PARA MINIMAL (2026-12-27): con la franja de su idioma solo cabían taleas de cinco y de seis, y el 94 % de
+  // los compases de la voz llevaba un ritmo que ya sonaba en otra canción. De nueve a catorce caben más dibujos con los mismos
+  // golpes por compás, y giran más despacio: el hueco sigue siendo el idioma.
+  const TALEAS_LARGAS = {
+    9: [[0, 4], [0, 5], [0, 2, 5], [0, 3, 7]],
+    10: [[0, 3], [0, 6], [0, 3, 7], [0, 2, 7]],
+    11: [[0, 4], [0, 3, 8], [0, 5, 7], [0, 2, 6]],
+    12: [[0, 5], [0, 7, 10], [0, 3, 5], [0, 5, 7, 10]],
+    14: [[0, 5, 9], [0, 3, 8], [0, 6, 10], [0, 4, 7, 11]],
+  };
+  const taleasDe = (genero) => (String(genero || '').toLowerCase() === 'minimal' ? { ...TALEAS, ...TALEAS_LARGAS } : TALEAS);
 
   // Los géneros que giran: la franja de golpes por compás que acepta el juez y la fuerza de sus golpes.
   const GENEROS_CON_PROCESO = {
@@ -110,7 +121,7 @@
     if (golpesPorCompas < minimoDeGolpes) motivos.push(`escaso ${golpesPorCompas.toFixed(1)}/compás`);
     if (golpesPorCompas > maximoDeGolpes) motivos.push(`chorro ${golpesPorCompas.toFixed(1)}/compás`);
     if (periodoDeReencuentro > contexto.compasesDelBuild) motivos.push(`vuelve cada ${periodoDeReencuentro} compases y el build dura ${contexto.compasesDelBuild}`);
-    let sorpresa = { 7: 0.3, 5: 0.2, 6: 0.1 }[candidata.longitudDeTalea] || 0;   // cuanto más impar, más se oye girar
+    let sorpresa = { 7: 0.3, 5: 0.2, 6: 0.1, 9: 0.3, 10: 0.2, 11: 0.3, 12: 0.1, 14: 0.2 }[candidata.longitudDeTalea] || 0;   // cuanto más impar, más se oye girar
     if (contexto.anterior) {
       if (contexto.anterior.longitudDeTalea !== candidata.longitudDeTalea) sorpresa += 0.5;
       else if (String(contexto.anterior.golpesDeTalea) !== String(candidata.golpesDeTalea)) sorpresa += 0.2;
@@ -120,13 +131,14 @@
     return { pasa: motivos.length === 0, sorpresa: Math.min(1, sorpresa), motivos };
   }
 
-  function candidatasDelProceso() {
+  function candidatasDelProceso(genero) {
+    const taleas = taleasDe(genero);
     const taleaForzada = Number(window.PROCESO_TECHNO_TALEA);
     const candidatas = [];
-    for (const longitud of Object.keys(TALEAS).map(Number)) {
-      if (TALEAS[taleaForzada] && longitud !== taleaForzada) continue;
-      for (const golpes of TALEAS[longitud]) {
-        // Color de 4 si los golpes son 3 y de 3 si son 2: nunca divide, siempre desfasado.
+    for (const longitud of Object.keys(taleas).map(Number)) {
+      if (taleas[taleaForzada] && longitud !== taleaForzada) continue;
+      for (const golpes of taleas[longitud]) {
+        // Color de 4 si los golpes son 3, y de 3 si son 2 o 4: nunca divide, siempre desfasado.
         candidatas.push({ longitudDeTalea: longitud, golpesDeTalea: golpes, longitudDeColor: golpes.length === 3 ? 4 : 3 });
       }
     }
@@ -134,7 +146,7 @@
   }
 
   function elegirParaLaCancion(numeroDeCancion, profundidad, genero) {
-    const candidatas = candidatasDelProceso();
+    const candidatas = candidatasDelProceso(genero);
     // La canción anterior se calcula con la misma regla (sin su propia anterior): pura, sin estado.
     const anterior = profundidad > 0 ? elegirParaLaCancion(numeroDeCancion - 1, profundidad - 1, genero).elegida : null;
     const contexto = { compasesDelBuild: compasesDelBuild(), anterior, franja: (configuracionDe(genero) || GENEROS_CON_PROCESO.techno).franja };

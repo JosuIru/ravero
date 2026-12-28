@@ -197,6 +197,8 @@ async function tocarEnLaPagina(pagina, caso, knobs) {
           // eslint-disable-next-line no-undef
           if (typeof instrumentSampleZoneCursor !== 'undefined' && instrumentSampleZoneCursor.clear) instrumentSampleZoneCursor.clear();
           const estado = window.state || {};
+          // El caso pide UN banco: si la canción sorteada cambia de bajo, la corrección de nivel del otro caía sobre este (jazz, −6,5 dB).
+          if (window.BajistaDeLaCancion) window.BajistaDeLaCancion.dbDeLaVoz = () => 0;
           estado.autoComposerGenreManualLock = true; estado.autoComposerLockedGenre = caso.genero;
           // LA FASE, FIJA (11-11): la articulación de la cuerda orquestal depende de ella (intro/break → pizzicato y
           // sordina, build → trémolo). Tras el primer export la página se quedaba en «intro» y la segunda variante del

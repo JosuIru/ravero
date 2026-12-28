@@ -767,6 +767,25 @@
           }
         }
       }
+      // LO QUE NO VA A SONAR NO SE ESCRIBE, TAMPOCO AQUÍ (2026-12-28, lector `silencio-pegado`, censo de 6 canciones:
+      // bossanova.strings 6/6 con 12-24 compases escritos a fader 0 en el primer verso, soul.strings 5/6). La estructura
+      // de banda deja la cuerda fuera de esos versos A PROPÓSITO (entra en el estribillo o en el 2.º verso) y pone el
+      // fader a cero, pero esta ruta la escribía igual. Misma pregunta que el pad de banda, el Hammond y la cuerda
+      // orquestal (SectionOrchestration.quitarNotasCalladas); solo el colchón: al solista lo gobiernan sus turnos.
+      const bandaDeLaSecundaria = window.BandComposer || window._autoDjBandComposer;
+      if (!isLeadLikeSecondary && out.length > 0 && window.SectionOrchestration?.quitarNotasCalladas
+          && bandaDeLaSecundaria?.isBandGenre?.(String(state.autoComposerGenre || "").toLowerCase())) {
+        const pasosPorCompasDelColchon = Number(window.STEPS) || 16;
+        const compasesDelColchon = Math.max(1, Math.min(8, Math.round(Number(clip.durationBars) || 1)));
+        if (window.SectionOrchestration.quitarNotasCalladas(out, String(state.autoComposerGenre || "").toLowerCase(), String(trackLower || ""),
+          Math.max(0, Math.round(Number(clip.startBar) || 0)), compasesDelColchon, pasosPorCompasDelColchon) === 0) {
+          midiClip.notes = [];
+          midiClip.length = compasesDelColchon * pasosPorCompasDelColchon;
+          midiClip.modifiedAt = Date.now();
+          traceComposition({ generator: "MelodicoSecundario", role: "calla-por-seccion" });
+          return true;
+        }
+      }
       if (out.length > 0) {
         midiClip.notes = out;
         // PLIEGUE DE REGISTRO también en la voz SECUNDARIA (07-20 "trompeta de sección

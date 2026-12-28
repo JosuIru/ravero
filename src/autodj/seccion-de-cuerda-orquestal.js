@@ -287,6 +287,46 @@
     return notas;
   }
 
+  // LA SECCIÓN TAMBIÉN ESQUIVA A QUIEN CANTA (2026-12-28, lector roce: newage «meditacion», lead+pad y lead+strings con
+  // semitono tenido en uno de cada cinco compases —el Mi de la arcada bajo el Fa que canta la flauta—). Los demás colchones
+  // ya lo hacían (PAD_ESQUIVA_MELODIA, 08-09; acordes tenidos, 12-16); esta sección, nacida el 11-03, no miraba la melodía.
+  // Mismo remedio: la voz de la arcada que roza entra muy floja, el acorde conserva sus notas y el roce deja de oírse. Con
+  // el tiempo delante: solo cuenta lo cantado que suena cuatro pasos o más dentro del compás (la nota de paso es la
+  // disonancia cuidada). Devuelve la pregunta y la versión de las melodías vistas, para el sello del mantenimiento.
+  const INTENSIDAD_DE_LA_ARCADA_QUE_ESQUIVA = 22;
+  const PASOS_DE_UN_ROCE_TENIDO = 4;
+  function cantoPorCompas(pistaPropia, SPB) {
+    const pasosCantadosPorCompas = new Map();   // compás absoluto → Map(clase → pasos que suena en ese compás)
+    let version = 0;
+    if (typeof window.getClipsForTrack !== 'function' || typeof window.getMidiClip !== 'function') return null;
+    const vocesCantantes = ((window.UtilesDeClipMidi || {}).VOCES_CANTANTES || ['lead']).filter((voz) => voz !== pistaPropia);
+    for (const voz of vocesCantantes) {
+      for (const clipQueCanta of (window.getClipsForTrack(voz) || [])) {
+        const midiQueCanta = clipQueCanta && clipQueCanta.midiClipId ? window.getMidiClip(clipQueCanta.midiClipId) : null;
+        if (!midiQueCanta || !Array.isArray(midiQueCanta.notes)) continue;
+        version = Math.max(version, Number(midiQueCanta.modifiedAt) || 0);
+        const pasoInicialDelClip = Math.round(Number(clipQueCanta.startBar) || 0) * SPB;
+        for (const notaCantada of midiQueCanta.notes) {
+          if (!notaCantada || !Number.isFinite(Number(notaCantada.pitch))) continue;
+          const desde = pasoInicialDelClip + (Number(notaCantada.startStep) || 0);
+          const hasta = desde + Math.max(1, Number(notaCantada.durationSteps) || 1);
+          for (let compas = Math.floor(desde / SPB); compas * SPB < hasta; compas += 1) {
+            const pasosEnElCompas = Math.min(hasta, (compas + 1) * SPB) - Math.max(desde, compas * SPB);
+            const clases = pasosCantadosPorCompas.get(compas) || pasosCantadosPorCompas.set(compas, new Map()).get(compas);
+            const claseCantada = clase(notaCantada.pitch);
+            clases.set(claseCantada, Math.max(clases.get(claseCantada) || 0, pasosEnElCompas));
+          }
+        }
+      }
+    }
+    const roza = (altura, compasAbsoluto) => {
+      const clases = pasosCantadosPorCompas.get(compasAbsoluto);
+      if (!clases) return false;
+      return [1, 11].some((distancia) => (clases.get((clase(altura) + distancia) % 12) || 0) >= PASOS_DE_UN_ROCE_TENIDO);
+    };
+    return { roza, version };
+  }
+
   function generarSeccionOrquestal(midiClip, contexto) {
     const { clip, trackId, trackLower, genero, chordRootForClip, chordRootPerBarForClip,
       sectionForClip, traceComposition } = contexto || {};
@@ -352,6 +392,9 @@
     const notas = notasDeOstinato && notasDeOstinato.length ? notasDeOstinato : [];
     if (!notas.length) {
     const PASO_DE_RESPIRO = Math.max(1, Math.round(SPB * 0.18)); // cuánto se suelta antes al final de frase
+    const canto = cantoPorCompas(pista, SPB);
+    const rozaConQuienCanta = (altura, compas) => Boolean(canto && canto.roza(altura, compasInicial + compas));
+    if (canto) { midiClip.__esquivaMelodia = true; midiClip.__esquiveDeLeadVersion = canto.version; }
     for (let v = 0; v < nVoces; v += 1) {
       let compas = 0;
       while (compas < compases) {
@@ -359,8 +402,11 @@
         if (!voces) { compas += 1; continue; }
         const altura = voces[v];
         // Alargo mientras la MISMA altura siga en la voz (nota común ligada = arcada sostenida).
+        // …y mientras no cambie si roza o no con quien canta: la arcada que esquiva es otra arcada.
+        const esquiva = rozaConQuienCanta(altura, compas);
         let hasta = compas;
-        while (hasta + 1 < compases && vocesPorCompas[hasta + 1] && vocesPorCompas[hasta + 1][v] === altura) hasta += 1;
+        while (hasta + 1 < compases && vocesPorCompas[hasta + 1] && vocesPorCompas[hasta + 1][v] === altura
+          && rozaConQuienCanta(altura, hasta + 1) === esquiva) hasta += 1;
         const inicio = compas * SPB;
         let duracion = (hasta - compas + 1) * SPB;
         // Respira: si la arcada termina en el último compás de una frase de cuatro, suéltala un punto antes.
@@ -369,7 +415,7 @@
         else duracion = Math.max(1, duracion - 1);               // leve articulación entre arcadas
         // Las voces agudas cantan un pelín más que las interiores; la raíz (chelo) sostiene firme.
         const velVoz = velBase + (v === nVoces - 1 ? 6 : 0) - (v > 0 && v < nVoces - 1 ? 6 : 0);
-        notas.push(mkNota(altura, inicio, duracion, velVoz));
+        notas.push(mkNota(altura, inicio, duracion, esquiva ? Math.min(velVoz, INTENSIDAD_DE_LA_ARCADA_QUE_ESQUIVA) : velVoz));
         compas = hasta + 1;
       }
     }

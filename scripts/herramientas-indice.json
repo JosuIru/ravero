@@ -47,6 +47,20 @@
   "textoBuscable": "scripts/eval/auditoria-de-caras.js auditoría de caras ¿cada cara varía entre sus canciones y se distingue de sus hermanas? medido. auditoría de caras — ¿cada cara varía entre sus canciones y se distingue de sus hermanas? medido. (2026-10-29) el usuario: «tendríamos que auditar todas las caras… buscamos la variación y la originalidad dentro de las caras también; no quiero que todas suenen con los mismos timbres» y «tienes que medirlo, no se puede comprobar viendo el código». hay 514 caras en 72 géneros. leer lo que declara cada receta no vale: hoy mismo el código decía «charles por receta» y sonaba un dado por compás, «deriva por fase» y no sonaba nunca, «bombo en la tónica» y sonaba un semitono fuera. esto mide lo que el motor resuelve y toca tras todos sus gobernadores.  por cara, n canciones (por defecto 3) con la cara fijada (forcesongrecipe) y números de canción distintos, con el arnés. de cada canción: timbre resuelto por pista (banco/preset), dibujo de batería por pieza, dibujo de ataques del bajo, clases de altura y ritmo de la voz principal, tempo y pistas activas. distancia entre dos canciones (0-1) por dimensión y total. por cara: variedad interna   media de distancias entre sus n canciones (¿suena distinta cada vez?); vecina             la cara hermana más cercana y su distancia media (¿se distingue de las demás?). marcas: gemela    la vecina está más cerca que las propias canciones entre sí (no se distingue mejor que por azar); rigida    variedad interna total por debajo del umbral, o timbres idénticos en las n canciones; rota      alguna pista con notas y timbre sin resolver; misma-frase  las canciones comparten más de la mitad de sus frases de bajo (notas por paso sobre la tónica) y de sus giros (cuatro intervalos seguidos de la voz principal): suenan a la misma canción (10-30). lo que no mide: el audio (eso es la capa b, en directo, solo para lo marcado).  uso: node scripts/eval/auditoria-de-caras.js --genres=house,techno --canciones=3 --compases=64 node scripts/eval/auditoria-de-caras.js --control     # misma canción ×3 → variedad 0; géneros distintos → lejos salida: reportes/eval/auditoria-de-caras.json y resumen por consola. síntomas: «todas las caras suenan igual», «suenan todas a la misma canción», «el bajo toca siempre la misma frase», «la cara siempre con los mismos timbres», «caras gemelas», auditar caras."
  },
  {
+  "ruta": "scripts/eval/bajista-de-la-cancion.test.js",
+  "familia": "eval",
+  "nombre": "El bajista de la canción: de vez en cuando otro bajo, y de vez en cuando un rato sin bajo (src/autocomposer/bajista-de-la-cancion.js).",
+  "pregunta": "node --test scripts/eval/bajista-de-la-cancion.test.js",
+  "comando": "node --test scripts/eval/bajista-de-la-cancion.test.js",
+  "alias": [],
+  "ejemplos": [
+   "node --test scripts/eval/bajista-de-la-cancion.test.js"
+  ],
+  "estado": "huerfana",
+  "ultimoCambio": "",
+  "textoBuscable": "scripts/eval/bajista-de-la-cancion.test.js el bajista de la canción: de vez en cuando otro bajo, y de vez en cuando un rato sin bajo (src/autocomposer/bajista-de-la-cancion.js). node --test scripts/eval/bajista-de-la-cancion.test.js el bajista de la canción: de vez en cuando otro bajo, y de vez en cuando un rato sin bajo (src/autocomposer/bajista-de-la-cancion.js). node --test scripts/eval/bajista-de-la-cancion.test.js"
+ },
+ {
   "ruta": "scripts/eval/barrido-nocturno.js",
   "familia": "eval",
   "nombre": "BARRIDO NOCTURNO",
@@ -819,6 +833,18 @@
   "textoBuscable": "scripts/eval/modo-fiesta.test.js ¿el modo fiesta reparte bien los instrumentos entre los móviles? ¿el modo fiesta reparte bien los instrumentos entre los móviles? ¿el modo fiesta reparte bien los instrumentos entre los móviles? uso: npm run test:fiesta  (node --test, sin navegador: mando-permisos.js y mando-fiesta.js de verdad, reloj simulado) mira: un puesto por persona, quien vuelve con otro número recupera el suyo, los que no caben votan y entran al quedar sitio, sin permiso de tocar no hay puesto, y sin fiesta no se manda nada."
  },
  {
+  "ruta": "scripts/eval/motivo-de-bajo.test.js",
+  "familia": "eval",
+  "nombre": "PRUEBA del motivo de bajo por canción (motivo-de-bajo.js): que no mueva el ritmo, que el compás empiece en la raíz, que nada se salga de",
+  "pregunta": "la escala, que cada canción traiga el suyo y que el sub se quede quieto debajo del bajo medio.",
+  "comando": "node scripts/eval/motivo-de-bajo.test.js",
+  "alias": [],
+  "ejemplos": [],
+  "estado": "huerfana",
+  "ultimoCambio": "",
+  "textoBuscable": "scripts/eval/motivo-de-bajo.test.js prueba del motivo de bajo por canción (motivo-de-bajo.js): que no mueva el ritmo, que el compás empiece en la raíz, que nada se salga de la escala, que cada canción traiga el suyo y que el sub se quede quieto debajo del bajo medio. prueba del motivo de bajo por canción (motivo-de-bajo.js): que no mueva el ritmo, que el compás empiece en la raíz, que nada se salga de la escala, que cada canción traiga el suyo y que el sub se quede quieto debajo del bajo medio."
+ },
+ {
   "ruta": "scripts/eval/nivel-de-los-bancos.js",
   "familia": "eval",
   "nombre": "NIVEL DE LOS BANCOS",
@@ -996,6 +1022,18 @@
   "estado": "viva",
   "ultimoCambio": "2026-11-12",
   "textoBuscable": "scripts/eval/probar-juegos.js ¿los juegos del sdk arrancan, cruzan sus portales y vuelven de sus solos? ¿los juegos del sdk arrancan, cruzan sus portales y vuelven de sus solos? ¿los juegos del sdk arrancan, cruzan sus portales y vuelven de sus solos? los juegos de sdk/juego comparten armazón (juegos-comun.js) y, desde el 2026-10-01, viven varios en una misma página: portales entre juegos, el eco como llave, los tambores como solo de batería y «el viaje», que los encadena en anillo. un cambio en el armazón los rompe a todos a la vez y no se nota hasta jugar. esta vara los abre en chrome sin pantalla contra dist/juego y comprueba:  cancioneros  cada juego carga su cancionero y las canciones del repertorio se descodifican portales     corredor ↔ surf, tabla ↔ sombra y rompeladrillos ↔ serpiente, ida y vuelta desde las dos páginas: la canción no cambia, los puntos viajan, el muro se conserva llave        la frase del eco: acertada abre el portal; un fallo la repite, dos la cierran, sin tocar se cierra solo         el solo de batería desde los siete juegos: entra, dura sus compases y vuelve remate       avanzar de canción pasa por el compás que toca el jugador y luego entra la siguiente frases       frases robadas: una ronda entera contra el motor, el juicio, y el robo a la tercera viaje        la vuelta entera al anillo de seis juegos inclinacion  la sombra rueda hacia donde se inclina el móvil pinball      el pinball de la torre: rampa, desagüe, bola presa y atajo, tres bolas, cruces de las vías, ascensor, drop, imán, caras de la mesa, solo de batería, lluvia de la torre, azotea (canción siguiente) y un rato de piloto  los portales y los solos se fuerzan con los ganchos de prueba de cada juego (raverocorredor.darllave, raverodemo.abrirportal, partida.pedirsolo…): se comprueba el cruce, no que el logro lo dispare.  uso: node scripts/eval/probar-juegos.js                       # todo (unos 12 minutos) node scripts/eval/probar-juegos.js --solo=portales,llave # solo esas tandas --capturas=carpeta   guarda una imagen de cada mundo al llegar antes: `node scripts/motor/build-juego.js` (o `--solo-pagina` si la música ya está renderizada)."
+ },
+ {
+  "ruta": "scripts/eval/progresiones-de-banda.test.js",
+  "familia": "eval",
+  "nombre": "PRUEBA de los acordes y los ritmos por canción (progresiones-de-banda.js, ritmos-de-la-cancion.js, deejay-instrumental.js): que cada canción",
+  "pregunta": "traiga los suyos, que repetir la canción los repita y que ninguna cara se salga de lo que pide su carta.",
+  "comando": "node scripts/eval/progresiones-de-banda.test.js",
+  "alias": [],
+  "ejemplos": [],
+  "estado": "huerfana",
+  "ultimoCambio": "",
+  "textoBuscable": "scripts/eval/progresiones-de-banda.test.js prueba de los acordes y los ritmos por canción (progresiones-de-banda.js, ritmos-de-la-cancion.js, deejay-instrumental.js): que cada canción traiga los suyos, que repetir la canción los repita y que ninguna cara se salga de lo que pide su carta. prueba de los acordes y los ritmos por canción (progresiones-de-banda.js, ritmos-de-la-cancion.js, deejay-instrumental.js): que cada canción traiga los suyos, que repetir la canción los repita y que ninguna cara se salga de lo que pide su carta."
  },
  {
   "ruta": "scripts/eval/quien-compone.js",
@@ -1999,7 +2037,7 @@
    "npm run censo -- --lectores=intros-y-breaks --genres=techno,house,rock --canciones=3"
   ],
   "estado": "viva",
-  "ultimoCambio": "",
+  "ultimoCambio": "2026-12-28",
   "textoBuscable": "scripts/eval/lectores/intros-y-breaks.js lector \"intros-y-breaks\" ¿qué suena en la intro y en el break, y se mueve algo dentro? lector \"intros-y-breaks\" — ¿qué suena en la intro y en el break, y se mueve algo dentro? (2026-12-28) usuario: «las intros y los breaks de las composiciones a veces se quedan un poco pobres». `cuerpo` da la media de voces por sección y deja la intro fuera del veredicto; `dramaturgia` mira las fronteras. ninguna cuenta lo que pasa dentro de una intro o de un break, que es donde se oye lo pobre: pocas voces, y las mismas de principio a fin. por cada tramo seguido de intro o de break (fase macro, o sección de banda con ese nombre): voces melódicas vivas, notas y golpes de batería por compás, y las capas de cada frase de 4 compases. pobre  = de media ≤ 1,5 voces melódicas y menos de la cuarta parte de las notas del cuerpo de la canción. quieto = 8 compases o más en los que no entra ni sale ninguna capa (batería incluida) y las notas no crecen. no juzga el gusto: un break de una voz sola puede ser el mejor momento de la canción. dice dónde mirar. ojo: la batería es la rejilla del compositor; lo que se decide al sonar (schedule-note, máscaras) no se ve aquí. npm run censo -- --lectores=intros-y-breaks --genres=techno,house,rock --canciones=3"
  },
  {

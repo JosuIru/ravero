@@ -47,6 +47,20 @@
   // Contornos en grados de la escala, relativos a la nota de llegada (la última, siempre 0).
   const CONTORNOS_DEL_MOTIVO = [[2, 1, 0], [-2, -1, 0], [4, 2, 0], [1, 2, 0]];
   const REGISTRO_FLAUTA = { suelo: 64, techo: 86 };
+  // EL REGISTRO LO PONE EL BANCO QUE SUENA (2026-12-28, censo de 6 canciones, lector registro-del-banco: en zortziko y
+  // fandango 139/305 y 61/288 notas de la flauta bajo su banco, hasta 12 st, y la frase partida en 22 y 16 compases).
+  // El 64-86 de arriba es el de la travesera (muestras desde 59), el violín o el clarinete; pero diez caras ponen en
+  // esta pista la flauta dulce soprano —el txistu de las vascas, el whistle de las irlandesas—, que no tiene nada por
+  // debajo del Do5 (72): el sampler subía una octava CADA nota grave ella sola y el contorno escrito no era el que
+  // sonaba. Si el banco no llega al suelo de siempre, la voz entera vive en la ventana cantable de su banco (la
+  // misma que usa el pliegue de registro de las demás pistas: 72-91 para la dulce, 67-79 para el puntero de gaita).
+  function registroDe(pista) {
+    const utiles = window.UtilesDeClipMidi || {};
+    const banco = typeof utiles.bancoEfectivoDePista === 'function' ? utiles.bancoEfectivoDePista(pista) : '';
+    const ventanaDelBanco = banco && typeof utiles.ventanaRegistroDeBanco === 'function' ? utiles.ventanaRegistroDeBanco(banco) : null;
+    if (!ventanaDelBanco || !(ventanaDelBanco[0] > REGISTRO_FLAUTA.suelo)) return REGISTRO_FLAUTA;
+    return { suelo: ventanaDelBanco[0], techo: Math.max(ventanaDelBanco[1], ventanaDelBanco[0] + 12), delBanco: true };
+  }
 
   function hashDeterminista(...valores) {
     let mezcla = 0x9e3779b9;
@@ -60,6 +74,7 @@
   // Lo que la voz necesita saber de la armonía y del violín, sobre la escala anclada en la tónica que suena.
   function herramientasDeVoz(opciones) {
     const { notasDelLead, tonica, raizDelCompas } = opciones;
+    const registro = opciones.registro || REGISTRO_FLAUTA;
     const escala = Array.isArray(opciones.escala) && opciones.escala.length >= 5
       ? [...new Set(opciones.escala.map((grado) => ((Math.round(grado) % 12) + 12) % 12))].sort((a, b) => a - b)
       : [0, 2, 3, 5, 7, 9, 10];
@@ -86,8 +101,8 @@
     };
     const enRegistro = (altura) => {
       let ajustada = altura;
-      while (ajustada > REGISTRO_FLAUTA.techo) ajustada -= 12;
-      while (ajustada < REGISTRO_FLAUTA.suelo) ajustada += 12;
+      while (ajustada > registro.techo) ajustada -= 12;
+      while (ajustada < registro.suelo) ajustada += 12;
       return ajustada;
     };
     const leadEn = (paso) => {
@@ -110,7 +125,7 @@
       return intervalo === 1 || intervalo === 11 || intervalo === 6;
     });
     return {
-      gradoDe, alturaDe, claseDe, clasesDelAcorde, enRegistro, leadEn, tonica,
+      gradoDe, alturaDe, claseDe, clasesDelAcorde, enRegistro, leadEn, tonica, registro,
       velocidadDelLead: (paso) => Number((leadEn(paso) || {}).velocity) || 84,
       // La nota que mejor convive: la pedida si no choca; si choca, el grado vecino más cercano que no.
       consonante(altura, inicio, duracion) {
@@ -126,7 +141,7 @@
       conCut(salida, altura, inicio, duracion, velocidad, adornar = true) {
         if (adornar && duracion >= 3) {
           const antesDelPulso = (typeof window.microShiftDePaso === 'function') ? window.microShiftDePaso(-0.22) : -0.035;
-          salida.push({ pitch: Math.min(REGISTRO_FLAUTA.techo + 2, alturaDe(gradoDe(altura) + 1)), startStep: inicio, durationSteps: 1,
+          salida.push({ pitch: Math.min(registro.techo + 2, alturaDe(gradoDe(altura) + 1)), startStep: inicio, durationSteps: 1,
             velocity: Math.max(1, Math.round(velocidad * 0.5)), graceMs: 35, microShift: antesDelPulso, selected: false });
         }
         salida.push({ pitch: altura, startStep: inicio, durationSteps: duracion, velocity: Math.max(1, Math.round(velocidad)), selected: false });
@@ -207,12 +222,13 @@
       if (acorde.has(voz.claseDe(candidata))) { elegida = candidata; break; }
     }
     if (elegida === null) elegida = voz.alturaDe(gradoLead + 2);
-    if (elegida > REGISTRO_FLAUTA.techo) elegida -= 12;   // 6ª por debajo si arriba no cabe
-    if (elegida < REGISTRO_FLAUTA.suelo) elegida += 12;
+    if (elegida > voz.registro.techo) elegida -= 12;   // 6ª por debajo si arriba no cabe
+    if (elegida < voz.registro.suelo) elegida += 12;
+    if (voz.registro.delBanco) elegida = voz.enRegistro(elegida);   // con el registro del banco una octava puede no bastar
     if (anterior !== null) {
       for (const desplazamiento of [-12, 12]) {
         const alternativa = elegida + desplazamiento;
-        if (alternativa >= REGISTRO_FLAUTA.suelo && alternativa <= REGISTRO_FLAUTA.techo
+        if (alternativa >= voz.registro.suelo && alternativa <= voz.registro.techo
             && Math.abs(alternativa - anterior) < Math.abs(elegida - anterior)) elegida = alternativa;
       }
     }
@@ -261,7 +277,7 @@
 
   /**
    * opciones: { notasUnisono, notasDelLead, compasInicial, compases, pasosPorCompas, tonica, escala,
-   * tradicionDeBanda, raizDelCompas }. Devuelve las notas del clip de la flauta (vacío = calla).
+   * tradicionDeBanda, raizDelCompas, registro (el de registroDe; sin él, el de la travesera) }. Devuelve las notas del clip de la flauta (vacío = calla).
    */
   function componer(opciones) {
     const { notasUnisono, notasDelLead, compasInicial, compases, pasosPorCompas, tradicionDeBanda } = opciones;
@@ -303,5 +319,5 @@
     return salida;
   }
 
-  window.SegundaVozCelta = { componer, conPapeles: true };
+  window.SegundaVozCelta = { componer, registroDe, conPapeles: true };
 })();

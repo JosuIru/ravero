@@ -1058,7 +1058,8 @@
     // por sección, ya compuesta y elegida (partitura-unica.js). `componiendo` es la propia partitura pidiendo
     // candidatas: ahí se compone como siempre.
     const acordesDeLaPartitura = (!options.componiendo && window.PartituraUnica && window.PartituraUnica.activaPara(genreKey))
-      ? window.PartituraUnica.armoniaPara(genreKey, sectionKey) : null;
+      ? window.PartituraUnica.armoniaPara(genreKey, sectionKey)
+      : (options.componiendo ? null : window.PlanArmonico?.armoniaDeLaSeccion(genreKey, sectionKey));   // disco, gypsy swing, orquestal (12-27)
     if (acordesDeLaPartitura) base = acordesDeLaPartitura.map((acorde) => ({ degree: acorde.degree, quality: acorde.quality }));
     // LA CARA MANDA LA PROGRESIÓN EN ASIANDUB (2026-10-22, `npm run variedad`: el 90 % de las parejas de canciones
     // compartía una progresión de ocho). Sus siete caras declaran la suya (drone, ambient, modal, tension, reggaeTwo)

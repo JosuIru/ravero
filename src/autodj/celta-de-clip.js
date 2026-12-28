@@ -82,9 +82,9 @@
     return acorde.has(clase(abajo)) ? abajo : arriba;
   }
 
-  function segundaVozDeLaFlauta(notasUnisono, notasDelLead, clip, largoDelClip, pasosPorCompas, tonica, escala, tradicionDeBanda, raizDelCompas) {
+  function segundaVozDeLaFlauta(notasUnisono, notasDelLead, clip, largoDelClip, pasosPorCompas, tonica, escala, tradicionDeBanda, raizDelCompas, registro) {
     return window.SegundaVozCelta.componer({
-      notasUnisono, notasDelLead, pasosPorCompas, tonica, escala, tradicionDeBanda, raizDelCompas,
+      notasUnisono, notasDelLead, pasosPorCompas, tonica, escala, tradicionDeBanda, raizDelCompas, registro,
       compasInicial: Math.round(Number(clip.startBar) || 0),
       compases: Math.max(1, Math.round(largoDelClip / pasosPorCompas)),
     });
@@ -219,6 +219,7 @@
           if (nota && Number.isFinite(Number(nota.pitch)) && (!previa || Number(nota.pitch) > Number(previa.pitch))) masAgudaPorPaso.set(paso, nota);
         }
         leadNotes = leadNotes.filter((nota) => masAgudaPorPaso.get(Math.round(Number(nota && nota.startStep) || 0)) === nota);
+        const { registroDeLaVoz, sueloDelUnisono, techoDelUnisono, octavaDeLaFrase } = unisonoEnElBanco(trackLower, leadNotes);   // 12-28: la frase ENTERA al registro del banco
         leadNotes.forEach((n, i) => {
           const startStepRaw = Math.round(Number(n.startStep) || 0);
           const durRaw = Math.max(1, Math.round(Number(n.durationSteps) || 1));
@@ -231,14 +232,14 @@
           // notas graves del fiddle (bajo el banco de flauta=60) caía a synth. Unísono = mezcla.
           // El plegado mantiene la flauta en su registro cómodo (60-84). Restaurar octava:
           // CELTA_FLUTE_OCTAVE (inlineado el 2026-10-16: siempre activo) = true. (En armonía de banda sube la 3ª sobre el unísono.)
-          let pitch = (Number(n.pitch) || 60) + (0);
+          let pitch = (Number(n.pitch) || 60) + octavaDeLaFrase;
           // La 3ª sobre CADA nota (la tonada clonada un grado arriba) solo sin SegundaVozCelta (2026-11-16).
           if (modoArmonia && !segundaConPapeles) {                      // 2ª voz a 3ª (escocés/bretón/gallego)
             const compasDeLaNota = Math.floor(Math.max(0, Math.round(Number(n.startStep) || 0)) / spbC);
             pitch = terceraQueCaeEnElAcorde(pitch, terceraDiatonicaArriba, terceraDiatonicaAbajo, chordRootPerBarForClip ? rootAt(compasDeLaNota) : null, durRaw);
           }
-          while (pitch > 84) pitch -= 12;
-          while (pitch < 60) pitch += 12;
+          while (pitch > techoDelUnisono) pitch -= 12;
+          while (pitch < sueloDelUnisono) pitch += 12;
           const startStep = Number(n.startStep) || 0;
           const dur = Math.max(1, Number(n.durationSteps) || 1);
           const h = heteroOn ? jit(i) : 50;
@@ -249,7 +250,7 @@
           const microShift = baseShift ? Number((baseShift + ((h % 9) - 4) * 0.001).toFixed(4)) : 0;
           // El whistle adorna donde le sale: cut propio en nota larga (~16%), distinto del fiddle.
           if (dur >= 3 && h < 16) {
-            wn.push({ pitch: Math.min(86, pitch + 2), startStep, durationSteps: 1, velocity: Math.max(1, Math.round((Number(n.velocity) || 80) * 0.5)), microShift, selected: false });
+            wn.push({ pitch: Math.min(techoDelUnisono + 2, pitch + 2), startStep, durationSteps: 1, velocity: Math.max(1, Math.round((Number(n.velocity) || 80) * 0.5)), microShift, selected: false });
             wn.push({ pitch, startStep: startStep + 1, durationSteps: dur - 1, velocity: Math.max(1, Math.round((Number(n.velocity) || 80) * 0.78)), microShift, selected: false });
           } else {
             // Micro-variación de dinámica (±8%): respira como un 2º músico, no como un clon.
@@ -259,7 +260,7 @@
         });
         // LA SEGUNDA VOZ CON PAPELES (2026-11-16, segunda-voz-celta.js); el unísono de arriba es uno de ellos.
         const conPapeles = segundaConPapeles ? segundaVozDeLaFlauta(wn, leadNotes, clip, lenC, spbC, tonicaUnison,
-          escalaDeLaTonada || (Array.isArray(escalaUnison) ? escalaUnison : null), modoArmonia, rootAt) : null;
+          escalaDeLaTonada || (Array.isArray(escalaUnison) ? escalaUnison : null), modoArmonia, rootAt, registroDeLaVoz) : null;
         midiClip.notes = conPapeles || wn;
         midiClip.length = lenC;
         midiClip.__segundaDeTonada = Boolean(conPapeles);   // los pases genéricos no la reescriben (esTonadaIntacta)
@@ -956,8 +957,52 @@
     return true;
   }
 
+  // LA FRASE ENTERA AL REGISTRO DEL BANCO (2026-12-28, lector registro-del-banco: 139/305 notas de la flauta del
+  // zortziko y 61/288 de la del fandango bajo su banco). El unísono se plegaba nota a nota a 60-84, el registro
+  // de la travesera, y la flauta dulce de estas caras empieza en el Do5: las notas de 60 a 71 las subía después el
+  // sampler, una a una. Cuando el banco no llega a ese suelo (SegundaVozCelta.registroDe), la tonada del clip —la
+  // frase de 8 compases— se sube o se queda ENTERA en la octava en que más notas le caben en la ventana del banco,
+  // como el whistle que toca la tonada del violín en su octava; solo lo que no cabe ni así se pliega.
+  function unisonoEnElBanco(pista, notasDeLaFrase) {
+    const registroDeLaVoz = window.SegundaVozCelta && typeof window.SegundaVozCelta.registroDe === 'function'
+      ? window.SegundaVozCelta.registroDe(pista) : null;
+    const registroDelBanco = registroDeLaVoz && registroDeLaVoz.delBanco ? registroDeLaVoz : null;
+    const sueloDelUnisono = registroDelBanco ? registroDelBanco.suelo : 60;
+    const techoDelUnisono = registroDelBanco ? registroDelBanco.techo : 84;
+    const octavaDeLaFrase = registroDelBanco ? octavaDondeCabeLaFrase(notasDeLaFrase, sueloDelUnisono, techoDelUnisono) : 0;
+    return { registroDeLaVoz, sueloDelUnisono, techoDelUnisono, octavaDeLaFrase };
+  }
+
+  // La octava (0, +12, −12 o +24) en la que más notas de la frase caben entre suelo y techo: la tonada se mueve ENTERA,
+  // como el whistle que toca la del violín en su octava (ver el unísono del viento en generarConjuntoCelta).
+  function octavaDondeCabeLaFrase(notasDeLaFrase, suelo, techo) {
+    let mejorCuenta = -1;
+    let mejorOctava = 0;
+    for (const candidata of [0, 12, -12, 24]) {
+      const cuantasCaben = notasDeLaFrase.filter((nota) => {
+        const altura = (Number(nota && nota.pitch) || 60) + candidata;
+        return altura >= suelo && altura <= techo;
+      }).length;
+      if (cuantasCaben > mejorCuenta) { mejorCuenta = cuantasCaben; mejorOctava = candidata; }
+    }
+    return mejorOctava;
+  }
+
+  // EL CONTRABAJO DE LA PISTA DE CUERDA ES EL BORDÓN, NO UN SEGUNDO BAJO (2026-12-28, censo de 6 canciones, lector
+  // fallos-silenciosos: ROL-AJENO en celtic.strings, zortziko, 122 compases). Ocho caras ponen `double-bass` en `strings`
+  // —la paleta por cara: «`strings` el bordón (cello, contrabajo, viola)»— y el enrutador, al ver «bass» en el nombre del
+  // banco, dejaba de tratarla como voz de la sesión y le escribía una línea de BassLineGen: medido en el zortziko, 120 de
+  // 124 compases con dos bajos a la vez (el de la pista `bass` y este), con la misma figura solo en 27. Es el fallo del
+  // banjo-jig del 11-10 (timbres-hermanos), que allí se cortó solo para el banco heredado. La pista sigue siendo la
+  // cuerda de la sesión: bordón grave en los aires y callada en la danza, como el chelo y la viola de las demás caras.
+  function elContrabajoEsElBordon(pista, instrumento) {
+    return /^(celtic|celta)$/.test(String(state.autoComposerGenre || '').toLowerCase())
+      && String(pista || '').toLowerCase() === 'strings' && /double-bass|contrabass/.test(String(instrumento || '').toLowerCase());
+  }
+
   window.CeltaDeClip = {
     sinBajoEnLaVozSola,
+    elContrabajoEsElBordon,
     esTonadaIntacta,
     elAireVaALaMitad,
     acordeDeLaTonada,

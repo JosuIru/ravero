@@ -65,12 +65,12 @@
     salsa:    { eqBands: [2.0, 1.8, 2.6],  compBase: 0.42, softClipBase: 0.26, ceiling: 0.92 }, // +brillo: trompetas y campana chispeantes
     pop:      { eqBands: [2.8, 0.6, 2.2],  compBase: 0.50, softClipBase: 0.38, ceiling: 0.93 },
     house:    { eqBands: [3.0, -0.5, 3.0], compBase: 0.60, softClipBase: 0.45, ceiling: 0.93 },
-    techno:   { eqBands: [2.8, -1.0, 2.8], compBase: 0.70, softClipBase: 0.55, ceiling: 0.92 },
+    techno:   { eqBands: [2.8, -1.0, 2.8], compBase: 0.70, softClipBase: 0.42, ceiling: 0.92 },
     trance:   { eqBands: [3.2, -0.8, 3.0], compBase: 0.60, softClipBase: 0.50, ceiling: 0.92 },
     dubstep:  { eqBands: [3.4, -2.0, 2.8], compBase: 0.70, softClipBase: 0.65, ceiling: 0.91 },
     trap:     { eqBands: [3.2, -0.8, 2.8], compBase: 0.60, softClipBase: 0.50, ceiling: 0.92 },
     hiphop:   { eqBands: [2.2, 1.0, 1.4],  compBase: 0.48, softClipBase: 0.28, ceiling: 0.93 },
-    hardtechno:{eqBands: [3.2, 1.0, 1.3], compBase: 0.62, softClipBase: 0.42, ceiling: 0.93 }, // softClip bajado 0.55→0.42: saturación audible de más · medios −1,2 → 1 (11-10: el perfil de tono ya los recortaba; ver su comentario)
+    hardtechno:{eqBands: [3.2, 1.0, 1.3], compBase: 0.62, softClipBase: 0.34, ceiling: 0.93 }, // softClip bajado 0.55→0.42: saturación audible de más · medios −1,2 → 1 (11-10: el perfil de tono ya los recortaba; ver su comentario)
     hardcore: { eqBands: [3.0, -0.8, 2.8], compBase: 0.58, softClipBase: 0.50, ceiling: 0.92 },
     gabber:   { eqBands: [3.4, -1.0, 3.2], compBase: 0.58, softClipBase: 0.55, ceiling: 0.92 },
     goa:      { eqBands: [2.2, -0.5, 2.3], compBase: 0.60, softClipBase: 0.36, ceiling: 0.90 },
@@ -146,7 +146,7 @@
     balkanbeats: { eqBands: [2.0, 0.8, 1.8], compBase: 0.46, softClipBase: 0.26, ceiling: 0.93 }, // metales cálidos + pegada breakbeat
     asiandub:    { eqBands: [2.6, -0.5, 2.0], compBase: 0.55, softClipBase: 0.42, ceiling: 0.92 }, // dnb: graves/altos brillantes, medios con hueco
     jungle:      { eqBands: [2.6, -0.4, 1.8], compBase: 0.55, softClipBase: 0.42, ceiling: 0.92 }, // sub profundo + break crujiente
-    raggamuffin: { eqBands: [2.2, -0.3, 1.2], compBase: 0.50, softClipBase: 0.38, ceiling: 0.93 }, // riddim digital: grave firme sin hype de agudos
+    raggamuffin: { eqBands: [2.2, -0.3, 1.2], compBase: 0.50, softClipBase: 0.24, ceiling: 0.93 }, // riddim digital: grave firme sin hype de agudos
     gypsyswing:  { eqBands: [1.8, 1.2, 1.8], compBase: 0.36, softClipBase: 0.18, ceiling: 0.94 }, // banda acústica cálida, dinámica de swing
     ingravidez:{eqBands: [1.0, 0.3, 2.4],  compBase: 0.18, softClipBase: 0.08, ceiling: 0.95 }, // muy dinámico, grave contenido, aire arriba
     sueno:    {eqBands: [0.4, 0.0, 0.8],  compBase: 0.42, softClipBase: 0.04, ceiling: 0.90 }, // sueño: sin picos ni brillo que despierte

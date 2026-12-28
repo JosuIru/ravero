@@ -120,6 +120,29 @@
     [4, 4, 1, 1, 1, 1, 4],             // pregunta-respuesta con floreo
   ];
 
+  // LOS RITMOS SON DE LA CANCIÓN (2026-12-27): con estos dieciséis para todas, dos de cada tres compases de la melodía india
+  // llevaban un ritmo que ya sonaba en otra canción. Cada una arma los suyos uniendo dos mitades del mismo idioma y se los
+  // queda; van de más ralo a más melismático porque quien elige (generateRhythmicPhrase) cuenta con que los últimos corran.
+  const MITADES_MAQAM = [[8], [4, 4], [6, 2], [2, 6], [3, 5], [4, 2, 2], [2, 2, 4], [3, 3, 2], [3, 2, 3], [2, 4, 2], [3, 1, 4], [4, 3, 1], [1, 3, 4],
+    [2, 2, 2, 2], [3, 1, 2, 2], [2, 1, 1, 4], [1, 1, 2, 4], [4, 1, 1, 2], [2, 3, 1, 2], [2, 1, 1, 2, 2], [1, 1, 2, 2, 2], [2, 2, 1, 1, 2], [3, 1, 1, 1, 2],
+    [1, 1, 1, 1, 4], [4, 1, 1, 1, 1], [1, 1, 1, 1, 2, 2], [2, 2, 1, 1, 1, 1], [1, 1, 2, 1, 1, 2], [2, 1, 1, 1, 1, 2]];
+  let ritmosGuardados = { clave: '', valor: null };
+  function ritmosDeLaCancion(generoClave) {
+    const cancion = Number((window.state || {}).autoComposerSongCounter) || 0;
+    const clave = `${generoClave}|${cancion}`;
+    if (ritmosGuardados.clave === clave) return ritmosGuardados.valor;
+    if (!window.Semillas) return RITMOS_MAQAM;
+    const azar = window.Semillas.azar('ritmos-de-maqam', generoClave, cancion);
+    const mitad = () => MITADES_MAQAM[Math.floor(azar() * MITADES_MAQAM.length)];
+    const distintos = new Map();
+    for (let intento = 0; intento < 60 && distintos.size < RITMOS_MAQAM.length; intento += 1) {
+      const ritmo = mitad().concat(mitad());
+      if (ritmo.length >= 3 && ritmo.length <= 10) distintos.set(ritmo.join(), ritmo);
+    }
+    ritmosGuardados = { clave, valor: [...distintos.values()].sort((uno, otro) => uno.length - otro.length) };
+    return ritmosGuardados.valor;
+  }
+
   function pickRandom(array) {
     return array[Math.floor(azarDelCompas() * array.length)];
   }
@@ -214,20 +237,21 @@
 
     // Ritmo: a más desarrollo, mayor probabilidad del patrón más adornado (los
     // últimos RITMOS_MAQAM son más melismáticos = rachas de semicorcheas).
-    let indiceRitmo = Math.floor(azarDelCompas() * RITMOS_MAQAM.length);
+    const ritmos = ritmosDeLaCancion(String(genreKey || '').toLowerCase());
+    let indiceRitmo = Math.floor(azarDelCompas() * ritmos.length);
     if (azarDelCompas() < desarrollo) {
-      indiceRitmo = Math.max(indiceRitmo, Math.floor((0.4 + desarrollo * 0.6) * (RITMOS_MAQAM.length - 1)));
+      indiceRitmo = Math.max(indiceRitmo, Math.floor((0.4 + desarrollo * 0.6) * (ritmos.length - 1)));
     }
     // TAQSIM EN EXPOSICIÓN (Lote 3 largo): las primeras frases del taqsim son RALAS —
     // notas tenidas que enuncian el maqam y respiran (el melisma denso es del clímax).
     // Con desarrollo bajo, la receta taqsim elige solo patrones espaciosos; el rubato
     // ancho lo pone melodic-agogics (TAQSIM_RUBATO) sobre estas notas largas.
-    const RITMOS_TAQSIM_RALOS = [3, 5, 7, 14, 15];  // [4,2,2,4,2,2] / [3,1,4,2,2,4] / [6,2,2,2,4] / [8,1,1,2,4] / [4,4,1,1,1,1,4]
+    const RITMOS_TAQSIM_RALOS = [0, 1, 2, 3, 4];   // van ordenados por número de notas: los cinco más espaciosos
     if ((desarrollo < 0.4)
         && String(window.state?.autoComposerSongRecipe?.name || '').toLowerCase() === 'taqsim') {
       indiceRitmo = RITMOS_TAQSIM_RALOS[Math.floor(azarDelCompas() * RITMOS_TAQSIM_RALOS.length)];
     }
-    let durations = RITMOS_MAQAM[indiceRitmo].slice();
+    let durations = ritmos[indiceRitmo].slice();
     let durationSum = durations.reduce((sum, value) => sum + value, 0);
     if (durationSum !== barDuration) {
       durations = [];

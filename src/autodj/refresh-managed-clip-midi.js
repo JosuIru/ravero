@@ -1691,7 +1691,9 @@
     // llega al nivel 'escala' (techno + flamenco al 35 %: la andaluza del flamenco sobre el pulso del
     // techno). Solo la tabla y el repertorio; el palo flamenco de abajo sigue atado al género vivo.
     const generoModal = (window.RepartoDePapeles && window.RepartoDePapeles.generoDe('progresion')) || genreKey;
-    let modalProg = (window.MODAL_PROGRESSION !== false) ? NON_BAND_MODAL_PROG[generoModal] : null;
+    // Donde los acordes se componen por canción (gypsy swing, 12-27: las seis canciones medidas tocaban LA MISMA i-iv-V-i de esta tabla), no.
+    const seComponen = generoModal === genreKey && window.PlanArmonico?.mandaEn(genreKey);
+    let modalProg = (window.MODAL_PROGRESSION !== false && !seComponen) ? NON_BAND_MODAL_PROG[generoModal] : null;
     // EL REPERTORIO MODAL DE LA CANCIÓN (2026-10-04, huella armónica: celta con la MISMA progresión en
     // las 20 canciones). Si el género tiene repertorio en la gramática, la parte A y la B salen de él
     // por nº de canción, traducidas a los intervalos del modo vivo. Ver gramatica-armonica.js.
@@ -2638,7 +2640,8 @@
     // tocando frases de 50 notas (barro en graves). isBassLikeTrack(track, instr) cubre ambos.
     const assignedInstrument = String(state.channels?.[trackId]?.instrument || "");
     const isBassByInstrument = typeof isBassLikeTrack === "function"
-      && isBassLikeTrack(trackLower, assignedInstrument);
+      && isBassLikeTrack(trackLower, assignedInstrument)
+      && !window.CeltaDeClip.elContrabajoEsElBordon(trackLower, assignedInstrument);   // 12-28: el bordón celta de contrabajo no es un 2.º bajo
     const isMelodicTrack = !isDrumLikeInstrument(trackId, trackId)
       && !/(bass|sub|808)/.test(trackLower)
       && !isBassByInstrument;
