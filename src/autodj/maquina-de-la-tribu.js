@@ -17,6 +17,7 @@
 
   const PASOS = 16;
   const COMPASES_DEL_GRITO_LARGO = 16;   // cada tantos compases de estribillo, la última frase sube
+  const MITAD_DE_LA_CANCION = 48;        // compases: la forma de la cara ronda los 96
   const SUELO_DE_LA_VOZ = 57;     // La3: por encima del bajo y de los tambores
   const TECHO_DE_LA_VOZ = 84;     // Do6: más arriba el hoover pincha
   const SUELO_DEL_GOLPE = 50;
@@ -105,7 +106,7 @@
     const clave = `${cancion}${window.Semillas ? window.Semillas.salDeLaSesion() : ''}`;
     if (laDeAhora.clave !== clave || !laDeAhora.material) {
       const dado = (que) => (window.Semillas ? window.Semillas.azar('fusion', 'tribu', que, clave) : Math.random);
-      laDeAhora = { clave, material: { llamada: componerLlamada(dado('llamada')), grito: componerGrito(dado('grito')), golpes: componerGolpes(dado('golpes')) } };
+      laDeAhora = { clave, material: { llamada: componerLlamada(dado('llamada')), grito: componerGrito(dado('grito')), golpes: componerGolpes(dado('golpes')), golpesDelCierre: componerGolpes(dado('golpes-cierre')), golpesDelRegreso: componerGolpes(dado('golpes-regreso')) } };
     }
     return laDeAhora.material;
   }
@@ -155,8 +156,12 @@
     return [];
   }
 
-  function golpesDelCompas(delCompas, momento, raiz) {
-    const dibujo = materialDeLaCancion().golpes;
+  // TRES DIBUJOS, NO UNO (2026-12-28, juez: el mismo ritmo en el 83 % de los compases y nada nuevo desde el 33). El cuarto compás
+  // de cada frase contesta con otro, y los estribillos de la segunda mitad vuelven con uno sin estrenar.
+  function golpesDelCompas(delCompas, momento, raiz, compasAbsoluto) {
+    const { golpes, golpesDelCierre, golpesDelRegreso } = materialDeLaCancion();
+    const esElRegreso = compasAbsoluto - momento.dentro >= MITAD_DE_LA_CANCION;
+    const dibujo = momento.dentro % 4 === 3 ? golpesDelCierre : (esElRegreso ? golpesDelRegreso : golpes);
     if (delCompas.papel === 'build') return momento.quedan <= 4 ? [nota(raiz, 0, 2, 100), nota(raiz + 7, 0, 2, 92)] : [];
     if (delCompas.papel !== 'estribillo') return [];
     // La segunda menor en el último golpe del segundo y cuarto compás: el mordisco frigio que tira hacia la raíz.
@@ -192,7 +197,7 @@
       if (!Number.isFinite(raizDelCompas)) continue;
       const delCompas = tambores.compas(compasInicial + indice);
       const momento = tambores.momento(compasInicial + indice);
-      for (const golpe of escritor.escribir(delCompas, momento, enSuOctava(raizDelCompas, escritor.suelo))) {
+      for (const golpe of escritor.escribir(delCompas, momento, enSuOctava(raizDelCompas, escritor.suelo), compasInicial + indice)) {
         notas.push({ ...golpe, startStep: golpe.startStep + indice * PASOS });
       }
     }

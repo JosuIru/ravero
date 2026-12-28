@@ -343,7 +343,9 @@
     // pistas, traza por nota), así que solo se puede bajar lo que la tapa: el colchón de cuerda (+5/+7 sobre su objetivo), −4.
     // 11-12 tarde, renders de 40 s por pista: voz −26/−29 dB, colchón −19/−28 y acordes de cuerda −23/−28 → la cuerda −3 más
     // (colchón −7, acordes −3). Subir la voz por su preset (synthPresetAmpByName) NO es lineal: 0,95 → +1 dB, 1,2 → +15 dB.
-    fusion: { colchon: 4, protagonista: 2, pistas: { keys: 4 }, instrumentos: { "lead:clavinet": -5, "keys:rhodes": -3, "pad:strings-ensemble": -1, "chords:strings-ensemble": 3 } },
+    // Los bajos cambiados el 12-28 (cada cara con el suyo), igualados al reese que sustituyen: pista sola, 70 s, semilla 7.
+    // El que gruñe en industrial-rock medía −13,1 donde el reese daba −20,7; el de hard techno en digital-hardcore, −14,1 contra −16,5.
+    fusion: { colchon: 4, protagonista: 2, pistas: { keys: 4 }, brechaDeTimbre: { "industrial-rock/bass:wt-growl": -3, "digital-hardcore/bass:infernalbass": -4 }, instrumentos: { "lead:clavinet": -5, "keys:rhodes": -3, "pad:strings-ensemble": -1, "chords:strings-ensemble": 3 } },
     // minimal protagonista 5→2 (oído 2026-08-01: mismo carácter hipnótico que techno —
     // su +5 calibrado se modera; el colchón conserva su corrección).
     // + texture -14 (2026-08-16): la cama nueva salía ATRONA aquí, con desviación +16,5.

@@ -72,7 +72,8 @@
     if (!deLaBase || !pistaDeLaBaseActiva() || CARAS_SIN_PISTA_DE_LA_BASE.test(String(receta.name || ''))) return;
     const timbre = ((window.GENRE_TRACK_INSTRUMENTS || {})[base] || {})[deLaBase.timbreDe];
     if (typeof timbre !== 'string' || !timbre) return;
-    receta.bancos = { ...(receta.bancos || {}), [deLaBase.pista]: timbre };
+    // Si la cara declara su propio timbre para esa pista, manda (12-28, dark-synthpop: la campana `bell` desafinaba).
+    receta.bancos = { [deLaBase.pista]: timbre, ...(receta.bancos || {}) };
     if (Array.isArray(receta.banda) && !receta.banda.includes(deLaBase.pista)) receta.banda = [...receta.banda, deLaBase.pista];
     receta.pistaDeLaBase = deLaBase.pista;
   }

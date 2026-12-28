@@ -643,6 +643,7 @@
   "src/autodj/riffs-de-rock.js",
   "src/autodj/maquina-de-la-tribu.js",
   "src/autodj/maquina-de-la-rabia.js",
+  "src/autodj/maquina-de-la-persecucion.js",
   "src/autodj/guitarra-del-riff.js",
   "src/autodj/guitarrista-del-crossover.js",
   "src/autodj/baterista-de-la-banda.js",

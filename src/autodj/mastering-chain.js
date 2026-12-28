@@ -774,10 +774,14 @@
   // dueños de la misma decisión. El lazo la lee ahora de aquí (esGeneroSinEmpujeDeClub).
   // jungle (10-11): al pasar a electrónico se habría llevado el 1,8 de club que su hermano dnb
   // ya no lleva; va con los graves continuos. dark: arco duro y patrón de techno.
+  // fusion (2026-12-28, el usuario: «que no suene sucio, que suene claro y limpio»): sus caras se montan sobre las bases que
+  // ya salieron de aquí (industrial, drum and bass, hard techno) y seguían con el 1,8. Medido en cinco caras (90 s): el
+  // crest a corto plazo sube de 6,4-8,2 a 8,3-9,6 dB (acid y asian dub: 9,5-11) y el nivel baja 1,4-2,9 LU, a −8…−10 LUFS.
+  // El drive del pico de las caras duras (FUSION_DROP_DRIVE) se conserva: muerde sobre 1,0 y no sobre 1,58.
   function generosSinEmpujeDeClub() {
     return new Set(['hardtechno', 'industrial', 'gabber', 'hardcore',
       'dubstep', 'drumandbass', 'jungle',
-      'techno', 'dark']);
+      'techno', 'dark', 'fusion']);
   }
   function esGeneroSinEmpujeDeClub(genero) {
     return generosSinEmpujeDeClub().has(String(genero || '').toLowerCase());

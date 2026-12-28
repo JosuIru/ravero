@@ -2548,6 +2548,7 @@
     }
     if (window.MaquinaDeLaRabia?.escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, traceComposition })) return true;   // fusión crossover: solista, martillo y colchón son de su máquina
     if (window.MaquinaDeLaTribu?.escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, traceComposition })) return true;   // fusión raíz-tribal: voz, golpes y colchón son de su máquina
+    if (window.MaquinaDeLaPersecucion?.escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, keyShiftForClip, traceComposition })) return true;   // fusión cine-breaks: el tráiler
     if (trackLower === 'guitarra_metal' || trackLower === 'maquina' || trackLower === 'banda_del_alma') { const escritorDePistaPropia = trackLower === 'maquina' ? window.MaquinaDelAlma : (trackLower === 'banda_del_alma' ? window.MaquinaDelAlma?.banda : window.GuitarraMetalDeLosDuros); if (escritorDePistaPropia) return escritorDePistaPropia.escribirClip(midiClip, { clip, chordRootForClip, chordRootPerBarForClip, sectionForClip, traceComposition }); }   // los guitarrazos de los duros · la secuencia del alma electrónica (maquina-del-alma.js)
     // FLAMENCO, POR TABLA (2026-10-07, piloto de la fase E4): respuesta del instrumento, piano y cuerda de
     // cuadro y el dúo canónico que calla el resto. Las filas, su orden y su porqué están en

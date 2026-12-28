@@ -63,9 +63,11 @@
   // subió unos 4 dB con la batería quieta. Bajar la voz antes del bus no servía: su limitador lo recuperaba. Medido con stems.
   const BALANCE_POST_LIMITADOR_DB = {
     techno: -6,
-    'fusion:crossover-rage': -3, 'fusion:big-beat': -3.9, 'fusion:industrial-rock': -4.2, 'fusion:indus-jungle': -7.5,
+    'fusion:crossover-rage': -1, 'fusion:big-beat': -3.9, 'fusion:industrial-rock': -1, 'fusion:indus-jungle': -7.5,
     // La música iba 14 dB sobre la batería (big-beat y raíz tribal, 5-6) y el máster salía a −4 LUFS con el pico sobre 0 (12-28).
-    'fusion:riff-saturado': -9,
+    // Sin el empuje de club (12-28, fusión limpia) el máster ya no infla lo que llega: con −9 riff-saturado salía a −11,4 LUFS y
+    // con −4,2 industrial-rock a −13,6 y con −3 crossover-rage a −13,3, cuando las demás caras quedan en −8…−10.
+    'fusion:riff-saturado': -7,
   };
   // Presencia (peaking 3 kHz) del bus de batería, en dB, por género; los demás, 5 si son electrónicos/urbanos y 2 si no.
   // house y deephouse a 7 como techno (2026-10-13, «rústicos… apagados»): aire 6-16 kHz −15/−16 dB sobre los medios
