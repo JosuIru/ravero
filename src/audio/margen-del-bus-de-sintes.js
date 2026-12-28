@@ -45,6 +45,20 @@
     acid: 0.11,
   };
 
+  // POR CARA (2026-12-27, fusion:raiz-tribal). Mismo mal que acid, pero de principio a fin: colchón, voz y golpes llegaban
+  // juntos al recorte, la música iba 6,7 dB por encima de los tambores —que son los que mandan en la cara— y bajar el
+  // colchón a un tercio en el fader no movía ni un decibelio. Aquí el recorte vale en toda la canción.
+  const RECORTE_POR_CARA = {
+    'fusion:raiz-tribal': { pad: 0.25, lead: 0.5, synth_stab: 0.5 },
+  };
+  const TOPE_FOLD_POR_CARA = {
+    'fusion:raiz-tribal': 0.05,
+  };
+  function caraActual() {
+    const receta = typeof window.getActiveSongRecipe === 'function' ? window.getActiveSongRecipe() : null;
+    return receta ? `${generoActual()}:${receta.name}` : '';
+  }
+
   function apagado() {
     return window.MARGEN_BUS_SINTES === false;
   }
@@ -56,10 +70,11 @@
   /** Multiplicador de velocidad para una voz melódica de `pista` en la fase que suena. */
   function recorteDeVoz(pista) {
     if (apagado()) return 1;
-    const recortes = RECORTE_POR_GENERO[generoActual()];
+    const recortesDeLaCara = RECORTE_POR_CARA[caraActual()];
+    const recortes = recortesDeLaCara || RECORTE_POR_GENERO[generoActual()];
     if (!recortes) return 1;
     const fase = String((window.state || {}).autoComposerMacroPhase || '').toLowerCase();
-    if (!FASES_APILADAS.test(fase)) return 1;
+    if (!recortesDeLaCara && !FASES_APILADAS.test(fase)) return 1;
     const clavePista = String(pista || '').toLowerCase();
     const aMano = window.MARGEN_BUS_SINTES_MUL;
     const valor = (aMano && Number.isFinite(Number(aMano[clavePista])))
@@ -71,9 +86,9 @@
   function foldAcotado(fold) {
     const pedido = Number(fold) || 0;
     if (apagado()) return pedido;
-    const tope = TOPE_FOLD_POR_GENERO[generoActual()];
+    const tope = TOPE_FOLD_POR_CARA[caraActual()] ?? TOPE_FOLD_POR_GENERO[generoActual()];
     return Number.isFinite(tope) ? Math.min(pedido, tope) : pedido;
   }
 
-  window.MargenDelBusDeSintes = { recorteDeVoz, foldAcotado, RECORTE_POR_GENERO, TOPE_FOLD_POR_GENERO };
+  window.MargenDelBusDeSintes = { recorteDeVoz, foldAcotado, RECORTE_POR_GENERO, TOPE_FOLD_POR_GENERO, RECORTE_POR_CARA, TOPE_FOLD_POR_CARA };
 })();

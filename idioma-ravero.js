@@ -318,7 +318,13 @@
     selector.className = "ravero-idioma";
     selector.setAttribute("translate", "no");
     selector.setAttribute("aria-label", "Idioma / Language / Hizkuntza");
-    for (const [codigo, nombre] of Object.entries(IDIOMAS)) selector.add(new Option(nombre, codigo));
+    // Solo las siglas (ES · EN · EU): el nombre entero ensanchaba la cabecera. El nombre queda para lectores de pantalla y al pasar el ratón.
+    for (const [codigo, nombre] of Object.entries(IDIOMAS)) {
+      const opcion = new Option(codigo.toUpperCase(), codigo);
+      opcion.title = nombre;
+      opcion.setAttribute("aria-label", nombre);
+      selector.add(opcion);
+    }
     selector.value = idioma;
     selector.addEventListener("change", () => poner(selector.value));
     documento.addEventListener("ravero:idioma", () => { selector.value = idioma; });

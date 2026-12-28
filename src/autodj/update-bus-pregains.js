@@ -53,7 +53,12 @@
   // 4-8) y su golpe quedaba 3,5 dB bajo. Con la música −3 dB más: 2,8 en peaktime y 6,2 en búnker (ya estaba en 5,2),
   // y las octavas de 63-500 Hz se acercan a la mediana. Se deja un punto corto de lo probado: el brillo sube con él.
   // −5 → −6 el mismo día («apriétale para que salga un poco más duro»): el valor que se midió (2,8 / 6,2).
-  const BALANCE_POST_LIMITADOR_DB = { techno: -6 };
+  // POR CARA, 'género:cara' (2026-12-28). Las caras de sinte de fusión dejaron de pasar por la pantalla de guitarra y la música
+  // subió unos 4 dB con la batería quieta. Bajar la voz antes del bus no servía: su limitador lo recuperaba. Medido con stems.
+  const BALANCE_POST_LIMITADOR_DB = {
+    techno: -6,
+    'fusion:crossover-rage': -3, 'fusion:big-beat': -3.9, 'fusion:industrial-rock': -4.2, 'fusion:indus-jungle': -7.5,
+  };
   // Presencia (peaking 3 kHz) del bus de batería, en dB, por género; los demás, 5 si son electrónicos/urbanos y 2 si no.
   // house y deephouse a 7 como techno (2026-10-13, «rústicos… apagados»): aire 6-16 kHz −15/−16 dB sobre los medios
   // frente a −10 de mediana en las referencias reales; charles, shaker y palmada son lo que pone esa banda.
@@ -433,7 +438,8 @@
     if (window.musicBusPostGainNode) {
       const tabla = (window.BALANCE_POST_LIMITADOR_DB && typeof window.BALANCE_POST_LIMITADOR_DB === "object") ? window.BALANCE_POST_LIMITADOR_DB : BALANCE_POST_LIMITADOR_DB;
       // Apagado = ganancia 1 (se escribe siempre: si no, el nodo se quedaba en el último valor).
-      const recorteDb = clamp(Number(tabla[genre]) || 0, -9, 3);
+      const caraQueSuena = window.getActiveSongRecipe?.()?.name;
+      const recorteDb = clamp(Number(tabla[`${genre}:${caraQueSuena}`] ?? tabla[genre]) || 0, -9, 3);
       window.musicBusPostGainNode.gain.setTargetAtTime(Math.pow(10, recorteDb / 20), now, 0.08);
     }
   }

@@ -83,7 +83,11 @@
   // Cuántas octavas cierra el filtro desde arriba. Medido 12-04 con el growl de riddim: su corte en reposo anda por
   // 2,2 kHz y casi toda su energía está por debajo de 1 kHz; cerrando solo una octava (hasta 1,1 kHz) el timbre no se
   // movía (0,43 octavas de centroide, lo mismo que sin wub). El wub tiene que cerrar hasta el cuerpo de la nota.
-  const RECORRIDO_POR_CARA = { deep: 2.2, melodic: 2.4, halftime: 3.0, riddim: 3.4, tearout: 3.8 };
+  const RECORRIDO_POR_CARA = { deep: 2.2, melodic: 2.4, halftime: 3.0, riddim: 3.4, tearout: 3.8,
+    'crossover-rage': 4.2 /* fusión: su riff habla con el mismo filtro (maquina-de-la-rabia.js) */ };
+  // El wub de dubstep suena en la pista `reese`; el de fusión, en la del bajo, que la mezcla deja oscura: con su corte en reposo el
+  // filtro iba de 200 a 450 Hz y no se oía hablar (medido 12-28). Aquí la cara dice hasta dónde abre.
+  const APERTURA_POR_CARA = { 'crossover-rage': 2800 };
   const CICLOS_POR_NEGRA = { negra: 1, corchea: 2, tresillo: 3, semicorchea: 4 };
   const FASES_CON_FRASE = /(groove|peak|drop)/i;
   // El filtro no abre más arriba: por encima el growl deja de ser un bajo y pelea con el charles.
@@ -167,7 +171,7 @@
   function automatizar(parametros, palabra, inicio, duracion, corteEnReposo) {
     if (palabra === 'quieto' || !Array.isArray(parametros) || !(duracion > 0) || !(corteEnReposo > 0)) return false;
     const recorrido = RECORRIDO_POR_CARA[cara()] || 2;
-    const techo = Math.min(TECHO_DEL_WUB_HZ, corteEnReposo * APERTURA_SOBRE_EL_REPOSO);
+    const techo = APERTURA_POR_CARA[cara()] || Math.min(TECHO_DEL_WUB_HZ, corteEnReposo * APERTURA_SOBRE_EL_REPOSO);
     const suelo = Math.max(SUELO_DEL_WUB_HZ, techo / Math.pow(2, recorrido));
     if (!(techo > suelo * 1.2)) return false;
     const pulsosPorMinuto = Math.max(60, Math.min(200, Number(estado().bpm) || 140));

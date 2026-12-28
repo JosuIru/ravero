@@ -252,7 +252,7 @@
       if (caraBajo === 'celta') return 'celtic';             // el galope del reel
       // LAS DOS CARAS DE BANDA: un bajista de banda va pegado al riff y al bombo, no hace
       // de sub. Sin esto, el crossover y el punk-reggae sonaban con bajo de discoteca (2026-08-30).
-      if (caraBajo === 'rabia') return 'rock';
+      if (caraBajo === 'rabia') return 'reese';                   // 12-28: su riff lo lleva un bajo que gruñe, no un bajista
       if (caraBajo === 'punkreggae') return 'reggae';             // el punk-reggae británico de finales de los 70
       // BIG BEAT: el bajo del big beat CAMINA y responde al break —
       // no es un pedal de club. 'funk' es el que se mueve por grados y contesta.
@@ -1330,7 +1330,15 @@
   function generarCompasEtereo(raiz, base, vel) {
     const notas = [];
     if (azarDelBajo() < 0.58) return notas; // espacio: el silencio también es bajo
-    const intervalo = [0, 0, 7, 12, 5][Math.floor(azarDelBajo() * 5)];
+    let intervalo = [0, 0, 7, 12, 5][Math.floor(azarDelBajo() * 5)];
+    // LA CUARTA, SOLO SI LA ESCALA LA TIENE (2026-12-28, barrido: bajo y cuerdas a un semitono en 10 de 26 compases de
+    // «psiconauta»). En la húngara menor la cuarta va aumentada: el ajuste a la escala volvía esa cuarta en un tritono
+    // de compás entero contra la quinta de las cuerdas. Donde no hay cuarta justa, la consonancia abierta es la quinta.
+    if (intervalo === 5 && typeof window.getAutoComposerScaleIntervals === 'function') {
+      const perfilDelGenero = typeof window.getAutoComposerGenreProfile === 'function' ? window.getAutoComposerGenreProfile() : null;
+      const gradosDeLaEscala = window.getAutoComposerScaleIntervals(perfilDelGenero);
+      if (Array.isArray(gradosDeLaEscala) && gradosDeLaEscala.includes(6) && !gradosDeLaEscala.includes(5)) intervalo = 7;
+    }
     const entrada = [0, 2, 4, 6, 8, 10][Math.floor(azarDelBajo() * 6)];
     const dur = 10 + Math.floor(azarDelBajo() * 6); // 10-15 steps: resuena
     // intervalo 12 = octava: pasa por saltoOctava para que SÍ se oiga (si no, se plegaba a la raíz).
@@ -1493,9 +1501,15 @@
       const faseDelCompas = String((window.getAutoComposerPhaseAtBar?.(compasIndex) || {}).key || '');
       const enMarcha = recetaDelBajo.drumVariantAlta === 'marchaIndustrial' && /(build|peak|drop|chorus|final)/i.test(faseDelCompas);
       const segundoAtaque = enMarcha ? 8 : 10;
+      const cambiaElAcorde = Number.isFinite(raizSiguiente) && Math.abs(raizSiguiente - raiz) % 12 !== 0;
+      const pasoAlSiguiente = cambiaElAcorde ? (escaleraDiatonicaHacia(raizSiguiente, 1, true)[0] ?? quinta) : quinta;
       notas.push(nota(raiz, base, segundoAtaque, vel));
-      notas.push(nota([raiz, quinta, oct, aprox][figura], base + segundoAtaque, 16 - segundoAtaque, stabVel));
-      return window.SeccionQueVuelve?.ultimaVuelta?.avisoDelBajo?.(notas, compasIndex, nota([quinta, aprox, raiz, quinta][figura], base + 14, 2, stabVel - 6)) || notas;
+      // LA NOTA DE PASO, DE PASO (2026-12-28, «en algún cambio de frase parece que desafina»): la que lleva al acorde siguiente duraba
+      // seis pasos contra el colchón, que sigue en el acorde viejo (La♯ contra La), y a veces ni
+      // era de la escala (Sol♯ en Re menor). El ataque es de la raíz; ella, de la escala y solo el final.
+      if (figura === 3 && pasoAlSiguiente !== quinta) notas.push(nota(raiz, base + segundoAtaque, 14 - segundoAtaque, stabVel), nota(pasoAlSiguiente, base + 14, 2, stabVel));
+      else notas.push(nota([raiz, quinta, oct, pasoAlSiguiente][figura], base + segundoAtaque, 16 - segundoAtaque, stabVel));
+      return window.SeccionQueVuelve?.ultimaVuelta?.avisoDelBajo?.(notas, compasIndex, nota([quinta, pasoAlSiguiente, raiz, quinta][figura], base + 14, 2, stabVel - 6)) || notas;
     }
     if (esDubstep) {
       // DUBSTEP: máxima sensación half-time. Raíz larguísima anclando el "1", wub en el "3".

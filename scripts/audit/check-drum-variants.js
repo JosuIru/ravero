@@ -63,6 +63,16 @@ if (!tabla) {
   process.exit(1);
 }
 
+// Los ESQUELETOS PRESTADOS entre géneros se añaden al cargar, fuera del literal: sin ellos, una hermana de un esqueleto
+// prestado (las del amen de cine-breaks, 2026-12-27) salía como huérfana siendo correcta.
+const prestados = new Map();
+const textoDeLaConfiguracion = fs.readFileSync(FICHERO, 'utf8');
+const bloqueDePrestamos = (textoDeLaConfiguracion.match(/const ESQUELETOS_PRESTADOS = \[[\s\S]*?\n\];/) || [''])[0];
+for (const [, genero, listaDeVariantes] of bloqueDePrestamos.matchAll(/\{ a: '([^']+)', de: '[^']+', variantes: \[([^\]]*)\]/g)) {
+  const nombres = [...listaDeVariantes.matchAll(/'([^']+)'/g)].map(([, nombre]) => nombre);
+  prestados.set(genero, new Set([...(prestados.get(genero) || []), ...nombres]));
+}
+
 const errores = [];
 const poolsCortos = [];
 
@@ -72,7 +82,7 @@ for (const [genero, variantes] of Object.entries(tabla)) {
     for (const [pista, pasos] of Object.entries(patron)) {
       if (pista === 'soloPorCara') continue;   // marca, no pista: la variante solo la impone su cara
       // `hermanaDe` (2026-10-30): marca de familia —la variante es una de las que toca la cara de esa otra—; tiene que existir.
-      if (pista === 'hermanaDe') { if (!variantes[pasos]) errores.push(`${genero}.${nombreVariante}: hermanaDe '${pasos}' no está en la tabla de ${genero}`); continue; }
+      if (pista === 'hermanaDe') { if (!variantes[pasos] && !prestados.get(genero)?.has(pasos)) errores.push(`${genero}.${nombreVariante}: hermanaDe '${pasos}' no está en la tabla de ${genero}`); continue; }
       const donde = `${genero}.${nombreVariante}.${pista}`;
       if (!Array.isArray(pasos)) { errores.push(`${donde}: no es un array`); continue; }
       if (pasos.length !== PASOS_POR_COMPAS) {

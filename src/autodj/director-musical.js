@@ -528,7 +528,7 @@
 
   // Bando máquina de fusión (mismo censo que dominio/forma/escritura — si se añade
   // una cara allí, añadirla aquí o dirigirá la partitura de banda).
-  const CARAS_MAQUINA_FUSION = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado)$/;
+  const CARAS_MAQUINA_FUSION = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado|raiztribal|rabia)$/;
 
   function partituraDe(genero) {
     const g = String(genero || '').toLowerCase();

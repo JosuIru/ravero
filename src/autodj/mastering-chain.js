@@ -590,7 +590,7 @@
       } catch (e) { caraDrive = ''; }
       // rabia y riffsaturado (2026-10-19): las dos caras más duras de las nueve de ahora se quedaron fuera de esta lista,
       // escrita cuando fusión tenía dieciocho caras. Knob: window.FUSION_DURAS_AL_DIA = false → la lista de antes.
-      const durasDeAhora = window.FUSION_DURAS_AL_DIA !== false && /^(rabia|riffsaturado)$/.test(caraDrive);
+      const durasDeAhora = window.FUSION_DURAS_AL_DIA !== false && /^(rabia|riffsaturado|raiztribal)$/.test(caraDrive);
       if (durasDeAhora || /^(bigbeat|indusjungle|hardtek|digitalduro|ebm|fundamental|electrofrances|psicobeat|ragga)$/.test(caraDrive)) { // −balcan (caza gemelas 08-28: recibía el drive del bando duro con el clang dosificado de blanda — máster pegando sin percusión que lo justifique)
         const dropDrive = Number.isFinite(Number(window.FUSION_DROP_DRIVE))
           ? Math.max(1, Math.min(1.4, Number(window.FUSION_DROP_DRIVE))) : 1.18;

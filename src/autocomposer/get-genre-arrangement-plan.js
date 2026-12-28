@@ -30,7 +30,7 @@
         caraForma = String((typeof window.getActiveSongRecipe === "function"
           ? window.getActiveSongRecipe() : null)?.subgenre || "").toLowerCase();
       } catch (e) { caraForma = ""; }
-      const esMaquinaForma = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado)$/.test(caraForma);
+      const esMaquinaForma = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado|raiztribal|rabia)$/.test(caraForma);
       return esMaquinaForma
         ? { plan: ARRANGEMENT_PLAN_BREAKBEAT_REAL64, key: "breakbeat64" }
         : { plan: ARRANGEMENT_PLAN_FUNK_REAL64, key: "funk64" };

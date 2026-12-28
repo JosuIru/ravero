@@ -105,6 +105,7 @@
     return {
       genero: String(estado.autoComposerGenre || ''),
       variante: String(estado.autoComposerSongVariant || ''),
+      cara: nombreDeLaCara(),
       mezcla: estado.autoComposerSecondaryGenre && estado.autoComposerSecondaryGenre !== 'none' ? String(estado.autoComposerSecondaryGenre) + ' ' + Math.round((Number(estado.autoComposerGenreBlend) || 0) * 100) + '%' : '',
       fase: String(estado.autoComposerMacroPhase || ''),
       compas: Number(estado.autoComposerBarCounter) || 0,
@@ -115,6 +116,25 @@
       // Cargar un banco decodifica y corrige timbre en el hilo principal: si un bloqueo cae con cargas en vuelo, es eso.
       cargandoBancos: typeof window.precargasDeBancosActivas === 'function' ? Number(window.precargasDeBancosActivas()) || 0 : 0,
     };
+  }
+
+  function nombreDeLaCara() {
+    try { return String(((window.getActiveSongRecipe && window.getActiveSongRecipe()) || {}).name || ''); } catch (fallo) { window.RedDeFallos?.anotar(fallo, 'caja negra: cara'); return ''; }
+  }
+
+  /** Qué instrumento y a qué volumen lleva cada pista (12-28, trance: «un líder apenas se escucha, súper ahogado»: la copia
+   *  no decía ni la cara ni quién era el líder, y la pista que dio, un banco cargado, era falsa). */
+  function instrumentosPorPista() {
+    try {
+      const canales = (window.state || {}).channels || {};
+      const pistas = (window.arrangementState && window.arrangementState.tracks) || [];
+      return pistas.map((pista) => {
+        const idDePista = String((pista && pista.id) || '');
+        const canal = canales[idDePista] || {};
+        const volumen = Number(canal.volume);
+        return canal.instrument ? idDePista + '=' + canal.instrument + (Number.isFinite(volumen) ? ':' + volumen.toFixed(2) : '') : '';
+      }).filter(Boolean).join(' ');
+    } catch (fallo) { window.RedDeFallos?.anotar(fallo, 'caja negra: instrumentos por pista'); return ''; }
   }
 
   function anotar(tipo, detalle) {
@@ -198,7 +218,7 @@
     if (colorDelSemaforo !== null && semaforo.semaforo !== colorDelSemaforo) {
       anotar('semaforo', { de: colorDelSemaforo, a: semaforo.semaforo, motivo: String(semaforo.motivo || ''), atrasoMs: Math.round(Number(semaforo.atrasoMs) || 0), retraso: Math.round(Number(semaforo.lag) || 0) });
       // Al ponerse rojo, la foto de la memoria en ese instante: es la pregunta del usuario.
-      if (semaforo.semaforo === 'sucia') anotar('pulso', { porque: 'semáforo en rojo', audioMB: memoriaDeAudio(), voces: vocesVivas() });
+      if (semaforo.semaforo === 'sucia') anotar('pulso', { porque: 'semáforo en rojo', audioMB: memoriaDeAudio(), voces: vocesVivas(), pistas: instrumentosPorPista() });
     }
     colorDelSemaforo = semaforo.semaforo;
   }
@@ -266,7 +286,7 @@
         segundosDesdeElPulso += 1;
         if (segundosDesdeElPulso >= SEGUNDOS_ENTRE_PULSOS) {
           segundosDesdeElPulso = 0;
-          anotar('pulso', { nivelDb: nivelMedioDb(), audioMB: memoriaDeAudio(), voces: vocesVivas() });
+          anotar('pulso', { nivelDb: nivelMedioDb(), audioMB: memoriaDeAudio(), voces: vocesVivas(), pistas: instrumentosPorPista() });
         }
       }
       segundosSinGuardar += 1;
@@ -319,7 +339,7 @@
 
   function paquete(sucesos) {
     let alGuardar = null;
-    try { alGuardar = Object.assign({ nivelDb: nivelMedioDb(), palancas: palancasDelVolumen() }, loQueSonaba()); } catch (fallo) { window.RedDeFallos?.anotar(fallo, 'caja negra: foto del volumen al guardar'); }
+    try { alGuardar = Object.assign({ nivelDb: nivelMedioDb(), palancas: palancasDelVolumen(), pistas: instrumentosPorPista() }, loQueSonaba()); } catch (fallo) { window.RedDeFallos?.anotar(fallo, 'caja negra: foto del volumen al guardar'); }
     // El equipo y su salida: sin esto, una caja negra de cortes no dice si era un búfer corto o falta de fuerza.
     const contextoDeAudio = window.audioCtx;
     const equipo = { nucleos: Number(navigator.hardwareConcurrency) || null, margenDeSalidaS: contextoDeAudio ? contextoDeAudio.baseLatency : null, retrasoDeSalidaS: contextoDeAudio ? contextoDeAudio.outputLatency : null,

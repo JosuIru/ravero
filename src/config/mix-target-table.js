@@ -398,7 +398,10 @@
     // +6 es el tope del lazo, no el déficit (16,6): con el offset global de melódicos (−1,5)
     // quedan +4,5 efectivos y el género sigue por debajo de su objetivo. Primero que se
     // oigan. Revertir: dejar solo `bajo: -4`.
-    house: { bajo: -4, protagonista: 6, colchon: 6 },
+    // LA MELODÍA DE HOUSE, POR ENCIMA DE SUS ACORDES (2026-12-28, el usuario: «en House pasa algo parecido»): en el pico iba entre
+    // 6 y 16 dB por debajo en cinco de seis canciones. Suben los tres timbres hundidos y bajan los dos acordes que más tapaban
+    // (acid-stab y darkpad); el pluck ya iba a la par.
+    house: { bajo: -4, protagonista: 6, colchon: 6, brechaDeTimbre: { "lead:wt-lead": 9, "lead:lead": 8, "lead:fm-brass-80s": 5 }, instrumentos: { "chords:acid-stab": -2, "chords:darkpad": 0 } },
     // trance NO va aquí: ya tiene entrada propia más abajo (`protagonista: 4`) y declarar
     // otra la habría PISADO en silencio. Lo cazó el guardián de claves duplicadas del
     // pre-commit; su `bajo: -2` está fusionado allí.
@@ -574,7 +577,10 @@
     // TANDA 11-03 (eval:balance --por-bus, la batería ya no se cuela en el solo): el arpegio —protagonista del groove según el
     // director— y el stab, −8,5 dB bajo su objetivo; toda la música de trance quedaba 19-26 dB bajo la batería. Al tope por pista.
     // + segunda pasada (ventana de 20 s, otra canción): `instrument` −20,6 (antes −21,2; su fader se queda en 0,32) y el pad −21,6.
-    trance: { protagonista: 4, bajo: -2, conPared: { arp: -3 }, pistas: { arp: 6, synth_stab: 5, instrument: 6, pad: 6 } },
+    // EL LÍDER, A LA ALTURA DEL COLCHÓN (2026-12-28, oído del usuario: «apenas se escucha, está súper ahogado»): wt-lead iba 11 dB
+    // bajo el pad en el break de uplifting y el pluck 5,5 en progressive. Se sube ese timbre, no la pista: el supersaw y los
+    // solistas duros ya iban a su altura; en dream, con un pad más suave, basta con 3. El sostenido le sigue (getSostenidoDelSolistaMul).
+    trance: { protagonista: 4, bajo: -2, conPared: { arp: -3 }, pistas: { arp: 6, synth_stab: 5, instrument: 6, pad: 6 }, brechaDeTimbre: { "lead:wt-lead": 9, "dream/lead:wt-lead": 3, "lead:pluck": 5 } },
     // SKA RECALIBRADO (2026-08-10, oído: "reggae y ska van por buen camino pero están muy
     // pobres" + "en ska el bajo no está correcto"). Medido, y el oído acertaba de pleno:
     //   bass −21,0 dB → ATRONA +8,9   ·   keys (trumpet) −33,7 ok
@@ -713,7 +719,13 @@
     // de `brass` en la misma banda (2 kHz) y quedaba 8 dB por debajo y tapada (−3 dB en su banda): la respuesta no se oía.
     // `lead:trumpet-stac: 8` (= +5 sobre el rol): −23 → −18,7 bajo objetivo, 3 dB bajo la trompeta a la que contesta y
     // +1,5 dB en su banda (track-balance --cara, semillas 7 y 11, measure 8). Solo ese timbre: el clarinete afín no cambia.
-    balkanbeats: { protagonista: 3, pistas: { brass: 6, strings: 5 }, instrumentos: { "chords:accordion-real": -3, "lead:trumpet-stac": 8 } },
+    balkanbeats: { protagonista: 3, pistas: { brass: 6, strings: 5 }, instrumentos: { "chords:accordion-real": -3, "lead:trumpet-stac": 8 },
+      // …Y EL +8 NUNCA LLEGÓ: la suma está topada en +6 (2026-12-28, barrido: la peor de todas). El metal de disko-partizani es
+      // el tema y sonaba 18-23 dB bajo la batería. Lo que falta va por la vía sin tope, solo en esa cara.
+      brechaDeTimbre: { "disko-partizani/lead:trumpet-stac": 9, "disko-partizani/brass:trumpet": 7, "disko-partizani/chords:accordion-real": 4 } },
+    // DEMBOW CRUDO (2026-12-28, barrido): su carta es «solo ritmo y voz», y la voz (el pluck de melody y la trompeta que contesta)
+    // iba 14-20 dB bajo la batería. El órgano en golpes cortos se queda: acompaña.
+    reggaeton: { brechaDeTimbre: { "dembow-crudo/melody:pluck": 5, "dembow-crudo/lead:trumpet": 7 } },
     gypsyswing: { protagonista: 5, pistas: { instrument: 5 } },
     // OÍDO 2026-08-01 (tras la presencia del kit): "el lead revienta los oídos y los
     // otros murmuran". La física del porqué: el lead SOSTIENE sus notas a pleno nivel
@@ -901,7 +913,7 @@
     // La brecha de rutas del género (`paridadDeSintes`, ver raggamuffin): solo si quien pregunta es la ruta de sinte.
     const dbParidadDeSintes = (opciones && opciones.ruta === "synth" && porGenero && Number.isFinite(Number(porGenero.paridadDeSintes)))
       ? Math.max(-9, Math.min(9, Number(porGenero.paridadDeSintes))) : 0;
-    const dbDelTimbre = cantaOtroGenero ? 0 : (Number(porGenero?.brechaDeTimbre?.[`${trackId}:${instrumentoDeLaPista}`]) || 0);
+    const dbDelTimbre = cantaOtroGenero ? 0 : dbDeLaBrechaDeTimbre(genre, trackId);
     if (dbTotal === 0 && dbDeLaVoz === 0 && dbParidadDeSintes === 0 && dbDelTimbre === 0) return 1;
     // La corrección quirúrgica por pista puede necesitar más recorrido hacia abajo
     // que la de rol (una sola pista +20 sobre objetivo): tope inferior más ancho.
@@ -924,6 +936,23 @@
     const porPista = porGenero.pistas && Number.isFinite(Number(porGenero.pistas[String(trackId || "")]))
       ? Number(porGenero.pistas[String(trackId || "")]) : (Number.isFinite(Number(porGenero[rol])) ? Number(porGenero[rol]) : 0);
     return Math.pow(10, Math.max(-10.5, Math.min(0, porInstrumento - porPista)) / 20);
+  }
+
+  // EL SOLISTA SOSTIENE A SU NIVEL (2026-12-28, oído del usuario: en trance el líder «apenas se escucha, está súper ahogado» y
+  // «en house pasa algo parecido»). Toda nota larga de sinte se sostiene en el mismo suelo fijo (0,14), así que un acorde de
+  // cuatro notas saca unos 6 dB a la melodía de una y subir al solista solo le subía el ataque: +6 dB pedidos, +2,4 oídos. Lo que
+  // `brechaDeTimbre` sube o baja al solista vale también para su sostenido. Solo `lead`: el suelo de los colchones no se toca.
+  function getSostenidoDelSolistaMul(genre, trackId) {
+    if (String(trackId || "") !== "lead") return 1;
+    return Math.pow(10, Math.max(-12, Math.min(12, dbDeLaBrechaDeTimbre(genre, trackId))) / 20);
+  }
+  // La fila de `brechaDeTimbre` que toca: la de la cara («dream/lead:wt-lead») manda sobre la del género.
+  function dbDeLaBrechaDeTimbre(genre, trackId) {
+    const brechas = window.MIX_CONVERGE_DB[String(genre || "").toLowerCase()]?.brechaDeTimbre;
+    if (!brechas) return 0;
+    const clave = `${trackId}:${String(window.state?.channels?.[String(trackId || "")]?.instrument || "")}`;
+    const cara = typeof window.getActiveSongRecipe === "function" ? window.getActiveSongRecipe()?.name : "";
+    return Number(brechas[`${cara}/${clave}`] ?? brechas[clave]) || 0;
   }
 
   // Tablas declarativas CONGELADAS (piloto anti-pisotón, 2026-09-01): quien
@@ -976,4 +1005,5 @@
   }
   window.getMixConvergeMul = getMixConvergeMulConColor;
   window.getMixConvergeMul.delInstrumento = getMixInstrumentoMul;   // sin global nuevo: cuelga de su dueño
+  window.getMixConvergeMul.sostenidoDelSolista = getSostenidoDelSolistaMul;
 })();

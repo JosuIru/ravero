@@ -231,14 +231,14 @@
       const caraRitmo = (caraInvitadaRitmo && recetaRitmo.caraInvitadaSub)
         ? String(recetaRitmo.caraInvitadaSub)
         : String(recetaRitmo?.subgenre || "");
-      if (/^(bigbeat|fundamental|flamenca|balcan)$/.test(caraRitmo)) genreKey = "bigbeat";
+      if (/^(bigbeat|rabia|fundamental|flamenca|balcan)$/.test(caraRitmo)) genreKey = "bigbeat";
       else if (/^(ragga)$/.test(caraRitmo)) genreKey = "dnb";              // ragga-jungle
       else if (/^(celta)$/.test(caraRitmo)) genreKey = "house";            // el 4/4 del ceilidh-rave
       else if (/^(arabe)$/.test(caraRitmo)) genreKey = "hiphop";           // beat pesado bajo el maqam
       else if (/^(clasica)$/.test(caraRitmo)) genreKey = "minimal";        // pulso escaso
       else if (/^(psicobeat)$/.test(caraRitmo)) genreKey = "acid";          // la línea ácida pide su hat
       else if (/^(indusjungle|digitalduro)$/.test(caraRitmo)) genreKey = "dnb";
-      else if (/^(hardtek)$/.test(caraRitmo)) genreKey = "hardtechno";
+      else if (/^(hardtek|raiztribal)$/.test(caraRitmo)) genreKey = "hardtechno";
       else if (/^(ebm)$/.test(caraRitmo)) genreKey = "industrial";        // el kick sincopado de chapa
       else if (/^(rave|darkpop)$/.test(caraRitmo)) genreKey = "techno";   // rave melódico / synthpop frío: 4/4 con hat denso
       else if (/^(electrofrances|sintenocturno|cine|indietronica)$/.test(caraRitmo)) genreKey = "house"; // indietronica: máquina pop de indie electrónico, no el funkdance del bando banda

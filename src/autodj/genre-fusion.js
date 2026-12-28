@@ -199,7 +199,7 @@
   // EL BANDO DE LA CARA, EN UN SOLO SITIO (2026-09-22). La lista de caras MÁQUINA estaba copiada en
   // tres archivos (la partitura del director, la forma del arreglo y el timbre por bando) con la nota
   // "si se añade una cara allí, añadirla aquí" — o sea, tres sitios donde olvidarse. Aquí queda una.
-  const CARAS_DE_MAQUINA = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|riffsaturado|hard-?techno|industrial|synthwave|techno|acid|dark)/;
+  const CARAS_DE_MAQUINA = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|riffsaturado|raiztribal|rabia|hard-?techno|industrial|synthwave|techno|acid|dark)/;
   function esCaraMaquinaDeFusion(caraOpcional) {
     let cara = String(caraOpcional || '');
     if (!cara) {

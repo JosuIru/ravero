@@ -1957,21 +1957,16 @@
       // de sus referencias: menor, bajo gruñón que bombea, 120-128, visceral, el kit que se acelera en lo alto y una sorpresa en
       // cada canción (sorprendeSiempre: parada o vacío, nunca «sin gesto»).
       { name: 'french-electro', ultimaVuelta: { keys: ['rebote', 'hemiolia'], lead: ['espejo', 'desplazada'] } /* 12-25, juez: los acordes del final eran los del primer pico, 36 compases; en la canción 2, el solista */, melody: { salto: 0.5, arp: -0.12 }, umbralDeTenida: 8 /* 12-07, juez de caras: SALTARINA; en el verso el generador escribía un 59 % de saltos de cuarta o más, y el ancla al acorde de las notas de una negra añadía terceras (como en breakbeat:nuskool) */, scale: 'minor', tempoPropio: { min: 120, max: 128 }, nivelDb: -1.6,  bancos: { arp: 'fm-brass-80s' }, banda: ['lead', 'chords', 'synth_stab', 'keys'], subgenre: 'electrofrances', base: 'synthwave', drumVariant: 'rectoOutrun', drumVariantAlta: 'kickIncansable', sorprendeSiempre: true, emocion: 'furia', intencion: 'visceral', lead: 'distorted', bassBank: 'wt-growl', bpm: [0.30, 0.80], energy: 1.26, intensity: 1.22, progression: 'minor' },
-      // Crossover — el riff de guitarra ES la melodía, base de break.
-      // dosisSub 0,3 (10-29): con la de club de fusión (0,1) los graves caían a −11 (refs −3,6); con 0,35 medía −2,2.
-      // EL RIFF ES DE LA BANDA (10-29, «dales»): el bajo toca el riff crossover de la canción y la guitarra lo dobla
-      // en quintas (guitarra-del-riff.js); ampli de metal (más ganancia y presencia que el de rock por defecto).
-      // LA BANDA DE TRES Y SU BATERÍA (10-29 noche, «la cara crossover-rage, qué pretende ser» → «dales al 1 y al 2»): en el crossover no
-      // hay sintes —fuera el stab: guitarra, bajo y batería— y su batería toca funk-rock, no big beat (funkRock,
-      // pattern-configs). `grooveUnico`: el drop pega con el riff entero, no cambiando a un break sorteado.
-      // A SU TEMPO (10-29 noche, «va mejorando, dale una vuelta más»): salía a 132 BPM (el rango de breakbeat) y el riff
-      // sincopado corría como punk. El crossover vive en 86-106 (sus tres temas de referencia, ~88, ~94 y
-      // ~103): ahí el riff se balancea y pesa. Y el estribillo cambia de batería (`drumVariantAlta`): el verso
-      // es el funk seco, lo alto empuja con el bombo y remata con la caja.
-      // LA MÁQUINA DEL ESTRIBILLO (10-30, la capa electro del big beat punk): en el Drop un stab duro dobla el riff (guitarra-del-riff.js); el verso sigue siendo la banda de tres.
-      { name: 'crossover-rage', riffDeBajo: 'crossover', guitarraDelRiff: true, ampFamily: 'metal', pantalla: 'v30-mordida', fuerzaDelKit: { snare: 3.5 }, bomboDb: -11, dosisSub: 0.45, scale: 'minor', nivelDb: -3, bateriaDb: 0, /* −5 → −2 (10-29): platos 22 dB bajo la guitarra; a +1 solo subía el bombo (crest 7,2), los agudos que faltan son de timbre */ /* 10-25: grave−música 7,5 → 1,0 (refs +1,2), música +3,3 dB, −12 LUFS */  subgenre: 'rabia',  base: 'breakbeat', drumVariant: ['funkRock', 'funkRockCorto', 'funkRockPesado', 'funkRockRoto'], grooveUnico: true, drumVariantAlta: 'funkRockAlto', emocion: 'agresividad', intencion: 'visceral', lead: 'guitar-electric', bassBank: 'bass-electric', tempoPropio: { min: 86, max: 106 }, bpm: [0.20, 0.80], energy: 1.26, intensity: 1.20, progression: 'tension', progresiones: ['tension', 'minor', 'industrialHard', 'technoDark', 'modal', 'dubVamp', 'darkPsy', 'bordon'], banda: ['lead', 'synth_stab'], maquinaEnElEstribillo: true, bancos: { synth_stab: 'hard-electro-stab' },
-        // 11-12: el sorteo de timbres le cambiaba el stab por acid-stab o wt-stab-digital (11 dB bajo su objetivo): la máquina es la suya.
-        hermanos: { synth_stab: [] } },
+      // CROSSOVER ELECTRÓNICO (2026-12-28, el usuario: «no pega mucho dentro de fusión, tiene que ser más electrónica para que encaje, y
+      // aparte es un poco sosa»). Era una banda de tres: guitarra, bajo eléctrico y batería de funk-rock. Se queda lo que es suyo
+      // —el riff sincopado a 86-106 ES la melodía, uno por canción (riffs-de-crossover.js)— y lo toca un bajo que gruñe y habla con
+      // el filtro; la máquina contesta, dobla y se atasca (maquina-de-la-rabia.js). Es el medio tiempo pesado que faltaba:
+      // french-electro va a 120-128 y electro-rage a 160-172, esta última todavía con guitarras.
+      { name: 'crossover-rage', intencion: 'visceral', emocion: 'agresividad', subgenre: 'rabia', base: 'breakbeat', drumVariant: ['rabiaQuePisa', 'rabiaQueArrastra', 'rabiaQueTropieza'], drumVariantAlta: 'rabiaQueAplasta', grooveUnico: true,
+        riffDeBajo: 'rabia', maquinaDeLaRabia: true, esVamp: true, sinCruce: true, colchonSiempre: true, sorprendeSiempre: true, nivelDb: 0, bateriaDb: 2 /* medido: la caja de máquina quedaba 5-7 dB bajo la música */, scale: 'minor', progression: 'industrialHard', progresiones: ['industrialHard', 'technoDark', 'bordon'],
+        tempoPropio: { min: 86, max: 106 }, bpm: [0.20, 0.80], energy: 1.26, intensity: 1.20, lead: 'distorted', leadsAfines: ['wt-metal'], bassBank: 'reese' /* no wt-growl: apenas tiene nada sobre 450 Hz y el filtro abría sin que se oyera (0,6 octavas; el reese, 1,7-2) */, bancos: { synth_stab: 'hard-electro-stab', pad: 'wt-pad-oscuro' }, hermanos: { synth_stab: [], pad: [] },
+        banda: ['lead', 'pad', 'synth_stab'],
+        planDeCapas: { intro: { off: ['lead', 'synth_stab'], spotlight: 'pad' }, groove: { off: ['synth_stab', 'pad'], spotlight: 'lead' }, build: { off: ['synth_stab'], spotlight: 'lead' }, peak: { off: ['pad'], spotlight: 'lead' }, final: { off: ['pad'], spotlight: 'lead' }, break: { off: ['lead', 'synth_stab'], spotlight: 'pad' }, outro: { off: ['lead', 'synth_stab'], spotlight: 'pad' } } },
       // La cara fundacional (acid jazz y french touch): clavinet sobre four-on-the-floor. La
       // única sin base dura: es la banda; sigue existiendo como respiro entre bombas.
       // BIG BEAT (2026-12-21, el usuario: «me mola fatboy»). Era electro-funk —clavinet, funky drummer, mixolidio, festiva—, la
@@ -2001,15 +1996,15 @@
         colchonSiempre: true },
       // ELECTRO-RAGE (10-30, «la 3 como cara»): el crossover de drum and bass con guitarras y el electro-rock británico — riff crossover a 140-150 (11-01, «suena muy acelerado»: a 173 el riff, escrito para 86-106, iba casi al doble) sobre el 2-step de dnb, bajo reese, el riff a medio tiempo y la máquina contesta en los huecos de la guitarra y marca el estribillo (11-01: doblando cada semicorchea era «super acelerado»; sin ella en el verso, «no lleva nada electro»).
       { name: 'electro-rage', intencion: 'visceral', emocion: 'agresividad', riffDeBajo: 'crossover', guitarraDelRiff: true, maquinaQueContesta: true, riffAMedioTiempo: true, ampFamily: 'metal', sinCruce: true, subgenre: 'electrorage', base: 'drumandbass', drumVariant: 'dosPasosConRiff', drumVariantAlta: 'dosPasosConRiffAlto', grooveUnico: true, dosisSub: 0.3, nivelDb: 0, bateriaDb: -2, scale: 'minor', lead: 'guitar-electric', bassBank: 'reese', bancos: { synth_stab: 'hard-electro-stab', pad: 'wt-pad-oscuro' }, hermanos: { synth_stab: [] } /* 11-12: como crossover-rage */, tempoPropio: { min: 160, max: 172 } /* 11-27, el usuario: «demasiado tranquila, más ritmo caña»: su 2-step es el del drum and bass y a 140-150 sonaba a medio tiempo; el riff sigue a medio tiempo encima */, bpm: [0.20, 0.80], energy: 1.28, intensity: 1.22, progression: 'tension', banda: ['lead', 'synth_stab', 'pad'] },
-      // Groove thrash tribal brasileño (10-29, el usuario pedía la caña del crossover y del thrash): metal a medio tiempo
-      // afinado en Re sobre percusión brasileña — la fusión del thrash brasileño de los 90 con la percusión bahiana y los cantos xavantes.
-      // El riff tribal lo tocan bajo y guitarra juntos (AABA, con huecos para los tambores); la batería es la
-      // raíz pesada (kit y máster de su base, metal) y el percusionista de mano rueda encima. Sin cruce: ya es mestiza.
-      { name: 'raiz-tribal', intencion: 'visceral', subgenre: 'raiztribal', base: 'metal', drumVariant: 'raizTribal', riffDeBajo: 'tribal', guitarraDelRiff: true,
-        ampFamily: 'metal', sinCruce: true, dosisSub: 0.6, /* 0,3 → 0,6: graves −11,7 → −6,6 */ nivelDb: 1, bateriaDb: 3, /* −3 → +3 (10-29, riff ya en su registro): caja −27 y charles −32 con la guitarra a −11, agudos −29 */
-        tempoPropio: { min: 88, max: 108 }, bpm: [0.20, 0.80], scale: 'phrygian', emocion: 'agresividad',
-        lead: 'guitar-electric', bassBank: 'bass-electric', energy: 1.24, intensity: 1.20, progression: 'tension',
-        banda: ['lead'] },   // guitarra, bajo, batería y tambores: nada de colchón
+      // TRIBAL ELECTRÓNICO (2026-12-27, el usuario: «desentona bastante, aparte de que es muy sosa… lo otro es electrónico y esto es
+      // muy de guitarreo»). Era una banda de metal a medio tiempo. Ahora mandan los tambores (tambores-de-la-tribu.js), el riff
+      // frigio lo lleva solo un bajo sintético y la máquina contesta en sus huecos (maquina-de-la-tribu.js). Bombo roto
+      // en el verso y a negras en el estribillo.
+      { name: 'raiz-tribal', intencion: 'visceral', emocion: 'agresividad', subgenre: 'raiztribal', base: 'industrial', drumVariant: ['tribuQueAnda', 'tribuQueCojea', 'tribuQueEmpuja'], drumVariantAlta: 'tribuQueCorre', grooveUnico: true,
+        riffDeBajo: 'tribal', maquinaDeLaTribu: true, esVamp: true /* sin esto tocaba la bolsa del género (i-iv, bVI-bVII) y no su pedal frigio */, sinCruce: true, colchonSiempre: true, nivelDb: 0, bateriaDb: 2, scale: 'phrygian', progression: 'industrialHard', progresiones: ['industrialHard', 'technoDark', 'bordon'],
+        tempoPropio: { min: 126, max: 136 }, bpm: [0.20, 0.80], energy: 1.26, intensity: 1.22, lead: 'hoover', leadsAfines: ['distorted'], bassBank: 'reese', bancos: { synth_stab: 'industrial-stab', pad: 'wt-pad-oscuro' }, hermanos: { synth_stab: [], pad: [] },
+        banda: ['lead', 'pad', 'synth_stab'],
+        planDeCapas: { intro: { off: ['lead', 'synth_stab'], spotlight: 'pad' }, groove: { off: ['synth_stab'], spotlight: 'lead' }, build: { off: [], spotlight: 'lead' }, peak: { off: [], spotlight: 'lead' }, break: { off: ['lead', 'synth_stab'], spotlight: 'pad' }, outro: { off: ['lead', 'synth_stab'], spotlight: 'pad' } } },
       // Digital hardcore — el punk hecho máquina, distorsión total al techo de BPM: el grito.
       { name: 'digital-hardcore', tempoPropio: { min: 150, max: 175 } /* 11-13, juez de caras: su carta */, scale: 'minor', nivelDb: -1.1, subgenre: 'digitalduro',    base: 'hardtechno', drumVariant: 'kickIncansable', emocion: 'agresividad', intencion: 'visceral', lead: 'distorted', bassBank: 'reese', bpm: [0.92, 1.00], energy: 1.35, intensity: 1.30, progression: 'industrialHard', banda: ['lead', 'chords', 'synth_stab'] },
       // Industrial-rock — marcha mecánica, reese, clang y máquina. (Antes de

@@ -34,10 +34,10 @@
     // forzaba "mic-sample" y TAPABA el synth rotativo, dejando el lead monótono. Se saltan
     // este bloque y caen al preset synth del género.
     const genreIdentity = (window.AUTO_COMPOSER_GENRE_INSTRUMENT_IDENTITY || {})[genreKey] || null;
-    const electronicSynthLead = typeof window.isElectronicGenre === 'function'
+    const electronicSynthLead = Boolean(window.applyAutoComposerInstrumentLayer?.esCaraDeSinteDeFusion?.()) || (typeof window.isElectronicGenre === 'function'
       && window.isElectronicGenre(genreKey)
       && !genreIdentity?.primaryBank
-      && Boolean(genreIdentity?.fallbackPreset);
+      && Boolean(genreIdentity?.fallbackPreset));
     if (!electronicSynthLead
       && state.autoComposerRealInstrumentsEnabled !== false
       && preferredBanks.length

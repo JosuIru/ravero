@@ -205,6 +205,7 @@
     // TECHNO: tres familias en vez de una. Club para la pista grande, chapa industrial para las
     // caras duras, y la máquina sintética (con el kit de KIT_POR_RECETA) para las hipnóticas.
     'fusion:electro-rage': 'sintetico',   // 11-01: que suene el 909 de su fila, no un kit de muestras
+    'fusion:raiz-tribal': 'sintetico',    // 12-27: igual
     // (12-10: las tres pasan a su máquina entera —909 y 808—, más abajo en LAS MÁQUINAS DE LA MAKINA EN EL CLUB.)
     'techno:industrial-push': 'industrial', 'techno:bunker': 'industrial',
     // INDUSTRIAL (2026-10-31): las de secuencia, con máquina; las de nave se quedan con el yunque del género.
@@ -251,7 +252,7 @@
     'lofi:rhodes-nocturno': 'escobillas', 'lofi:lluvia': 'escobillas',
     'trance:progressive': 'sintetico', 'trance:dream': 'sintetico',
     // FUSIÓN (2026-10-29): el crossover es una banda — caja, charles y platos del kit de rock en vez de los del club de su base.
-    'fusion:crossover-rage': 'rock',
+    'fusion:crossover-rage': 'sintetico',   // 12-28: ya no es una banda; que suene su fila de máquina
     // ASIANDUB (2026-11-08, el usuario: «aún las veo un poco bajas de electrónica»). La capa de tabla del género
     // (asiandub-hand-percussion, 08-13) se escribió para tocar SU ciclo encima de la batería electrónica, «como un
     // tablista invitado»; el 09-09 los kits de mundo metieron asiandub en el de tabla y desde entonces la tabla

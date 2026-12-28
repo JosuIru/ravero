@@ -48,7 +48,7 @@
   // Las caras de máquina quieren el pulso RECTO; las de groove (electro-funk, cumbia,
   // French electro) quieren que meza de verdad, que es de donde sale el baile.
   const SWING_POR_CARA = [
-    { cara: /hardtek|digitalduro|indusjungle|ebm|bigbeat|psicobeat/, swing: 0.04 },   // máquina: recto
+    { cara: /hardtek|digitalduro|indusjungle|ebm|bigbeat|psicobeat|raiztribal|rabia/, swing: 0.04 },   // máquina: recto
     { cara: /funk|latina|electrofrances|ragga|indietronica/,             swing: 0.14 },   // groove: que meza
   ];
 

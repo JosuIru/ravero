@@ -163,6 +163,17 @@
       // techo, baja entera y conserva sus distancias (misma lección que en
       // aplicarPliegueRegistroLead).
       let baseCompas = raizDeCompas(bar);
+      // LA VOZ QUE SE ABRE NO MUERDE A LA TRÍADA (2026-12-28, barrido: semitono tenido entre pad, chords y cuerdas). Cada capa
+      // sostiene su nota de la tríada y el acorde abierto le sumaba SU quinta: sobre la quinta sale la novena, que en menor queda
+      // a un semitono de la tercera de los chords (sol contra la bemol) y en los modos con segunda menor, de la raíz del pad;
+      // sobre la tercera sale la séptima mayor, que muerde la raíz doblada encima (do sostenido contra re). Un compás entero,
+      // a plena voz. Donde muerde, se abre a la raíz; donde no, se queda.
+      const raizEnEscala = snapSusAEscala(baseCompas), terceraEnEscala = snapSusAEscala(baseCompas + terceraSus);
+      const vozAbierta = snapSusAEscala(baseCompas + iv + 7);
+      const semitonoEntre = (una, otra) => [1, 11].includes((((una - otra) % 12) + 12) % 12);
+      const muerdeLaTriada = !_olaSleep && !_orbitaMode
+        && (semitonoEntre(vozAbierta, raizEnEscala) || semitonoEntre(vozAbierta, terceraEnEscala));
+      const vozQueAbre = muerdeLaTriada && iv % 12 !== 0 ? 12 - iv : 7;
       const alturaDeLaPila = ola > 0.7 ? (esStringsCapa ? 19 : 12) : 7;
       while (baseCompas + iv + alturaDeLaPila > 76 && baseCompas + iv - 12 >= 36) baseCompas -= 12;
       susNotes.push(mkSus(baseCompas + iv, off + entrada, durSus, velBase));
@@ -186,12 +197,12 @@
         }
       } else if (ola > 0.7) {
         const abre = (retraso) => (flota ? retraso : 0);
-        susNotes.push(mkSus(baseCompas + iv + 7, off + abre(1), SPB - abre(1), Math.round(velBase * 0.8)));
+        susNotes.push(mkSus(baseCompas + iv + vozQueAbre, off + abre(1), SPB - abre(1), Math.round(velBase * 0.8)));
         susNotes.push(mkSus(baseCompas + iv + 12, off + abre(3), SPB - abre(3), Math.round(velBase * 0.65)));
-        if (esStringsCapa) susNotes.push(mkSus(baseCompas + iv + 19, off + abre(5), SPB - abre(5), Math.round(velBase * 0.5)));
+        if (esStringsCapa) susNotes.push(mkSus(baseCompas + iv + 12 + vozQueAbre, off + abre(5), SPB - abre(5), Math.round(velBase * 0.5)));
       } else if ((seed + bar) % 4 === 1) {
         // Segunda voz ocasional (quinta), aún más suave, fuera del clímax.
-        susNotes.push(mkSus(baseCompas + iv + 7, off + entrada + 2, SPB - entrada - 2, 30));
+        susNotes.push(mkSus(baseCompas + iv + vozQueAbre, off + entrada + 2, SPB - entrada - 2, 30));
       }
     }
     if (_olaSleep && susNotes.length === 0) {

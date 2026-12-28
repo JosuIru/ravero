@@ -28,7 +28,7 @@
     // orbita-* del sorteo ("las flautas suenan muy terrenales" era ESTE bucle).
     const orbitaSynthLead = genreKey === "ingravidez"
       && typeof window.isIngravidezOrbitaMode === "function" && window.isIngravidezOrbitaMode();
-    const electronicSynthLead = orbitaSynthLead || (typeof window.isElectronicGenre === "function"
+    const electronicSynthLead = orbitaSynthLead || Boolean(window.applyAutoComposerInstrumentLayer?.esCaraDeSinteDeFusion?.()) || (typeof window.isElectronicGenre === "function"
       && window.isElectronicGenre(genreKey)
       && !genreIdentity?.primaryBank
       && Boolean(genreIdentity?.fallbackPreset));

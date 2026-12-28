@@ -682,14 +682,36 @@ const GENRE_PATTERN_VARIATIONS = {
       snare: [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0],
       hihat: [1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1]
     },
-    // Groove thrash tribal brasileño (2026-10-29): medio tiempo pesado. Bombo con el arrastre del 1 y la síncopa antes del 3,
-    // caja en 2 y 4 con fantasma, charles a negras abierto (el plato que ruge). Los tambores tribales los pone el
-    // percusionista de mano de jungle encima (jungle-hand-percussion, cara `raiz-tribal`).
-    raizTribal: {
-      kick: [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1],
-      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      hihat: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
-    },
+    // Raíz-tribal (2026-12-27): la máquina deja sitio a los tambores (tambores-de-la-tribu.js). Bombo roto y aro en 2 y 4,
+    // tres manos por canción; `tribuQueCorre` es su estribillo, con el bombo a negras y la palmada.
+    tribuQueAnda: { soloPorCara: true, kick: [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+    tribuQueCojea: { soloPorCara: true, kick: [1,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+    tribuQueEmpuja: { soloPorCara: true, kick: [1,0,0,0,0,0,1,0,0,1,0,0,0,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,0,1,1,0,0,0,1,0,0,1,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+    tribuQueCorre: { soloPorCara: true, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+    // LAS HERMANAS DE CADA CARA (2026-12-27, el usuario: «que se genere música infinita de verdad»). Once de las catorce caras de
+    // fusión tenían un solo groove de verso para todas sus canciones. Mismo peso y misma caja que su madre; cambia dónde empuja
+    // el bombo y el dibujo del charles. Cada canción saca una de la familia (`hermanaDe`, song-drum-variant.js).
+    funkBreakCojo: { soloPorCara: true, hermanaDe: 'funkBreak', kick: [1,0,0,1,0,0,0,0,1,0,1,0,0,1,0,0], snare: [0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1], hihat: [1,1,0,1,1,0,1,1,0,1,1,0,1,1,0,1] },
+    funkBreakHondo: { soloPorCara: true, hermanaDe: 'funkBreak', kick: [1,0,0,0,0,0,1,0,0,1,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0], hihat: [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1] },
+    funkBreakPicado: { soloPorCara: true, hermanaDe: 'funkBreak', kick: [1,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0], snare: [0,0,0,0,1,0,0,1,0,1,0,0,1,0,1,0], hihat: [1,1,1,0,1,1,1,0,1,1,1,0,1,1,1,0] },
+    medioTiempoHondo: { soloPorCara: true, hermanaDe: 'medioTiempoNegro', kick: [1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0] },
+    medioTiempoAndante: { soloPorCara: true, hermanaDe: 'medioTiempoNegro', kick: [1,0,0,1,0,0,0,0,0,0,1,0,0,1,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0] },
+    medioTiempoSeco: { soloPorCara: true, hermanaDe: 'medioTiempoNegro', kick: [1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0], snare: [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0], hihat: [1,0,0,0,1,0,1,0,1,0,0,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1] },
+    rectoCortado: { soloPorCara: true, hermanaDe: 'rectoOutrun', kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,0,0,1,0,0,0,1,0,0,1,1,0], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+    rectoDeGoma: { soloPorCara: true, hermanaDe: 'rectoOutrun', kick: [1,0,0,0,1,0,0,1,1,0,0,0,1,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+    rectoConHueco: { soloPorCara: true, hermanaDe: 'rectoOutrun', kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,1,0,0,1,0,0,0,1,1,0,0,1,0], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1] },
+    bigBeatGordo: { soloPorCara: true, hermanaDe: 'bigBeatBreak', kick: [1,0,0,1,0,0,0,0,0,0,1,0,0,0,1,0], snare: [0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1] },
+    bigBeatRodado: { soloPorCara: true, hermanaDe: 'bigBeatBreak', kick: [1,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,1], hihat: [1,0,1,1,0,1,0,1,1,0,1,1,0,1,0,1] },
+    bigBeatCortado: { soloPorCara: true, hermanaDe: 'bigBeatBreak', kick: [1,0,1,0,0,0,1,0,0,1,0,0,0,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0], hihat: [1,1,0,1,1,0,1,0,1,1,0,1,1,0,1,0] },
+    amenAlReves: { soloPorCara: true, hermanaDe: 'amenClasico', kick: [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0], snare: [0,0,0,0,1,0,0,1,0,1,0,0,0,0,1,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0] },
+    amenCorto: { soloPorCara: true, hermanaDe: 'amenClasico', kick: [1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0] },
+    amenCargado: { soloPorCara: true, hermanaDe: 'amenClasico', kick: [1,0,1,0,0,0,1,0,0,0,1,1,0,0,0,0], snare: [0,0,0,0,1,0,0,1,0,1,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,1,1,0,1,0] },
+    kickQueTropieza: { soloPorCara: true, hermanaDe: 'kickIncansable', kick: [1,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0], snare: [0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,1], hihat: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+    kickDeAmetralladora: { soloPorCara: true, hermanaDe: 'kickIncansable', kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,1], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+    kickPartido: { soloPorCara: true, hermanaDe: 'kickIncansable', kick: [1,0,0,0,1,0,0,1,1,0,0,0,1,0,0,1], snare: [0,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0], hihat: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
+    marchaDePiston: { soloPorCara: true, hermanaDe: 'marchaIndustrial', kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0] },
+    marchaQueArrastra: { soloPorCara: true, hermanaDe: 'marchaIndustrial', kick: [1,0,0,1,1,0,0,0,1,0,0,1,1,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1], clap: [0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0] },
+    marchaDeCadena: { soloPorCara: true, hermanaDe: 'marchaIndustrial', kick: [1,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1], hihat: [1,1,0,1,1,1,0,1,1,1,0,1,1,1,0,1], clap: [0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0] },
     // Rave four-on-the-floor limpio (rave melódico): el pulso recto con hats en corcheas.
     raveRecto: {
       kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
@@ -782,28 +804,13 @@ const GENRE_PATTERN_VARIATIONS = {
       clap: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
       soloPorCara: true
     },
-    // Crossover-rage (2026-10-29 noche): el groove de batería del crossover es funk-rock, no big beat. Bombo en el 1, el
-    // empujón en el «y» del 2 y el 3 con su síncopa; caja seca en 2 y 4; charles a corcheas.
-    // El riff sincopado encaja en los huecos del bombo, que es de donde sale el «bounce» del crossover.
-    funkRock: {
-      kick: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0],
-      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
-      clap: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      soloPorCara: true
-    },
-    // El estribillo de crossover-rage (10-29 noche): el mismo funk-rock con el bombo empujando en corcheas sincopadas
-    // (1, «y» del 2, 3, «y» del 3, «y» del 4) y la caja que remata en la última semicorchea hacia el uno siguiente.
-    funkRockAlto: {
-      kick: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0],
-      snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
-      hihat: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
-      clap: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      soloPorCara: true
-    },
-    funkRockCorto: { kick: [1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], soloPorCara: true },   // otras tres manos para la misma banda (2026-10-31)
-    funkRockPesado: { kick: [1,0,1,0,0,0,0,1,1,0,0,0,0,1,0,0], snare: [0,0,0,0,1,0,0,1,0,0,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], soloPorCara: true },
-    funkRockRoto: { kick: [1,0,0,0,0,1,0,0,0,0,1,0,0,0,1,0], snare: [0,0,0,0,1,0,0,0,0,1,0,0,1,0,0,0], hihat: [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0], soloPorCara: true },
+    // CROSSOVER ELECTRÓNICO (2026-12-28, el usuario: «tiene que ser más electrónica… es un poco sosa»): medio tiempo de máquina. El
+    // bombo pisa el uno y se engancha al riff; la caja, sola y grande, en 2 y 4; el charles se
+    // sale del contratiempo lo justo para cojear. Tres manos por canción; `rabiaQueAplasta` es su estribillo, con el bombo a negras.
+    rabiaQuePisa: { soloPorCara: true, kick: [1,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,0,0,1,1,0,0,1,0,0,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+    rabiaQueArrastra: { soloPorCara: true, kick: [1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,1,0,0,1,0,1,0,1,1,0,0,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+    rabiaQueTropieza: { soloPorCara: true, kick: [1,0,0,0,0,0,0,1,0,1,0,0,0,0,1,0], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [0,0,1,0,1,0,1,0,0,0,1,0,1,1,1,0], clap: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+    rabiaQueAplasta: { soloPorCara: true, kick: [1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,1], snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0], hihat: [1,0,1,1,1,0,1,1,1,0,1,1,1,0,1,1], clap: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0] },
     // Indus-jungle (2026-11-01, el usuario: «me gustaba cuando era más industrial que jungle»; antes solo en lo alto, 10-29):
     // ES su groove, con dos hermanas por canción. A 165 el break de jungle corre; aquí la máquina PISA a medio tiempo — bombo en el 1 y el
     // arrastre antes del 3, una caja de chapa sola en el 3, charles a corcheas como una prensa. El sub de jungle ya

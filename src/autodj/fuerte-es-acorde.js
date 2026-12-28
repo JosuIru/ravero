@@ -366,7 +366,44 @@
   // seguro (por eso corre también en las bandas, donde la revisión de tenidas no entra). El acorde maj7 pedido por la
   // progresión se respeta. Solo country: es donde se midió.
   const GENEROS_DE_TRIADA = /^country$/;
+  // …Y LAS CARAS DE SINTE SUCIO SOBRE TRÍADAS (2026-12-28, el usuario en indus-jungle: «en algún cambio de frase parece que
+  // desafina un poquitín»). Medido en dos canciones: al entrar el VI (Mi♭ en Sol menor) el hoover se quedaba dos compases
+  // repitiendo Re, un semitono bajo la raíz que tienen bajo y colchón, tres veces por canción; y los metales sostenían La contra el
+  // Si♭ de la tríada. En un piano esa séptima es color; en un hoover saturado se oye desafinada. Aquí cuentan las tres
+  // notas de la tríada, por arriba y por abajo, y desde dos pasos: el motivo repite notas cortas y el roce dura lo mismo.
+  const CARAS_DE_SINTE_SOBRE_TRIADAS = /^indusjungle$/;
+  const PASOS_DE_NOTA_CORTA_QUE_ROZA = 2;
+  function esCaraDeSinteSobreTriadas(genero) {
+    return genero === 'fusion' && CARAS_DE_SINTE_SOBRE_TRIADAS.test(String((window.state || {}).autoComposerSongRecipe?.subgenre || ''));
+  }
+  // La nota corta que sigue por grado a otra altura es de paso y se queda.
+  function posarEnLaTriada(midiClip) {
+    const raices = Array.isArray(midiClip.__chordRootPerBar) ? midiClip.__chordRootPerBar : null;
+    const escala = escalaViva();
+    if (!raices || !raices.length || !escala) return;
+    const spb = pasosPorCompas();
+    const pasoDe = (nota) => Math.max(0, Math.round(Number(nota.startStep) || 0));
+    const linea = midiClip.notes.filter((nota) => nota && Number.isFinite(Number(nota.pitch))).sort((una, otra) => pasoDe(una) - pasoDe(otra));
+    linea.forEach((nota, orden) => {
+      const duracion = Math.round(Number(nota.durationSteps ?? nota.duration) || 1);
+      const raiz = Number(raices[Math.min(Math.floor(pasoDe(nota) / spb), raices.length - 1)]);
+      if (duracion < PASOS_DE_NOTA_CORTA_QUE_ROZA || !Number.isFinite(raiz)) return;
+      const altura = Math.round(Number(nota.pitch));
+      const siguiente = linea[orden + 1];
+      const distancia = siguiente ? Math.abs(Math.round(Number(siguiente.pitch)) - altura) : 0;
+      if (duracion < PASOS_DE_NOTA_TENIDA && distancia >= 1 && distancia <= 2) return;
+      const tercera = escala.pcs.has(pc(raiz + 3)) ? 3 : 4;
+      const quinta = escala.pcs.has(pc(raiz + 7)) ? 7 : 6;
+      const triada = new Set([pc(raiz), pc(raiz + tercera), pc(raiz + quinta)]);
+      if (triada.has(pc(altura))) return;
+      const haciaElAcorde = triada.has(pc(altura + 1)) ? 1 : (triada.has(pc(altura - 1)) ? -1 : 0);
+      if (!haciaElAcorde) return;
+      nota.pitch = altura + haciaElAcorde;
+      contadores.posadasEnLaTriada = (contadores.posadasEnLaTriada || 0) + 1;
+    });
+  }
   function posarSeptimasMayoresTenidas(midiClip, genero) {
+    if (esCaraDeSinteSobreTriadas(genero)) { posarEnLaTriada(midiClip); return; }
     if (!GENEROS_DE_TRIADA.test(genero)) return;
     const raices = Array.isArray(midiClip.__chordRootPerBar) ? midiClip.__chordRootPerBar : null;
     if (!raices || !raices.length) return;
@@ -433,6 +470,12 @@
     if (window.FUERTE_ES_ACORDE === false || !clip) return;
     const pista = String(clip.trackId || '').toLowerCase();
     const esSolista = cuentaComoSolista(pista);
+    // La fanfarria de estas caras no cuenta como solista, pero sostiene igual que él contra el colchón.
+    if (modo === 'tenidas' && pista === 'brass' && !mirar && esCaraDeSinteSobreTriadas(String((window.state || {}).autoComposerGenre || '').toLowerCase())) {
+      const clipDeMetales = window.midiClips?.[clip.midiClipId];
+      if (Array.isArray(clipDeMetales?.notes)) posarSeptimasMayoresTenidas(clipDeMetales, 'fusion');
+      return;
+    }
     if (soloSolista && !esSolista) return;
     if (!PISTAS.test(pista) && !esSolista) return;
     const genero = String((window.state || {}).autoComposerGenre || '').toLowerCase();

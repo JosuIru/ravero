@@ -4785,7 +4785,7 @@
   const faseDelGolpe = String((window.state || {}).autoComposerMacroPhase || '').toLowerCase();
   const golpeSecoDeTechno = String(requestedTrackId || '') === 'instrument' && String(generoActual || '').toLowerCase() === 'techno'
     && !/^(peak|drop)$/.test(faseDelGolpe);
-  const sueloFijoDeSostenido = (rodanteDeGoa || golpeSecoDeTechno) ? 0 : 0.14 * (faderSujetadoPorElUsuario ? sueloDeVolumen(trackVolume) : 1) * sueloQueSigueALaMezcla(generoActual, requestedTrackId) * sueloDelInstrumento;
+  const sueloFijoDeSostenido = (rodanteDeGoa || golpeSecoDeTechno) ? 0 : 0.14 * (faderSujetadoPorElUsuario ? sueloDeVolumen(trackVolume) : 1) * sueloQueSigueALaMezcla(generoActual, requestedTrackId) * sueloDelInstrumento * (window.getMixConvergeMul?.sostenidoDelSolista?.(generoActual, requestedTrackId) ?? 1);
   const envSustainLevel = fraccionSueloSustain !== null
     ? Math.max(synthPeak * fraccionSueloSustain, sustainDelPreset * synthPeak)
     : Math.max(sueloFijoDeSostenido, sustainDelPreset * synthPeak);

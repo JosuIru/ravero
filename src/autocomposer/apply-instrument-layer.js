@@ -8,6 +8,16 @@
   // canción (con la sal de la sesión): el enlace reproduce lo mismo. Knob: AZAR_SEMBRADO = false → Math.random.
   const tiradaDelCompas = () => (window.Semillas ? window.Semillas.tiradaEnVivo('apply-instrument-layer') : Math.random());
 
+  // ¿Suena una cara de fusión cuyo solista es un sinte? Lo dice el resolvedor de instrumentos, no una lista de caras.
+  function caraDeSinteDeFusion() {
+    if (window.FUSION_SINTE_SIN_BANCO === false || String(window.state?.autoComposerGenre || '').toLowerCase() !== 'fusion') return false;
+    const receta = typeof window.getActiveSongRecipe === 'function' ? window.getActiveSongRecipe() : null;
+    if (!receta || !receta.lead || typeof window.resolveInstrumentId !== 'function') return false;
+    if (receta.vozCruzada || receta.guitarraDelRiff || (receta.banda || []).includes('instrument')) return false;
+    const resuelto = window.resolveInstrumentId(String(receta.lead), { trackId: 'lead', genre: 'fusion' });
+    return Boolean(resuelto) && resuelto.kind !== 'real-bank';
+  }
+
   function applyAutoComposerInstrumentLayer(profile, intensity, options = {}) {
     if (!profile) return false;
     const allowRootChange = options.allowRootChange !== false;
@@ -56,7 +66,8 @@
       && Object.prototype.hasOwnProperty.call(INSTRUMENT_REAL_SAMPLER_BANKS, sessionLeadBank))
       ? sessionLeadBank
       : (genreInstrumentIdentity?.primaryBank || null);
-    const identityPrimaryBank = (orbitaSynthLead || (rawPrimaryBank && MELODIC_EXCLUDED_BANKS.has(rawPrimaryBank)))
+    const caraDeSinte = caraDeSinteDeFusion();   // sin esto, el banco principal del género (guitarra eléctrica) entraba por aquí
+    const identityPrimaryBank = (orbitaSynthLead || caraDeSinte || (rawPrimaryBank && MELODIC_EXCLUDED_BANKS.has(rawPrimaryBank)))
       ? null
       : rawPrimaryBank;
   
@@ -112,7 +123,11 @@
     // canción. (Los electrónicos con banco real propio definen primaryBank y no entran.)
     const electronicSynthLead = electronicGenre && !identityPrimaryBank
       && Boolean(genreInstrumentIdentity?.fallbackPreset);
-    if (electronicSynthLead || orbitaSynthLead) preferredBanks = [];
+    // LAS CARAS DE SINTE DE FUSIÓN (2026-12-27, medido en raiz-tribal: a mitad de canción la música se hundía 12 dB en los
+    // medios). Fusión reparte este hueco entre trompeta, clavinet y guitarra eléctrica aunque la cara no los toque, y el hueco
+    // manda en los efectos COMPARTIDOS: al salir la guitarra, todos los sintes pasaban por su pantalla de ampli y la
+    // distorsión caía a la mitad. Si el solista de la cara es un sinte, el hueco queda libre toda la canción.
+    if (electronicSynthLead || orbitaSynthLead || caraDeSinte) preferredBanks = [];
     if (preferredBanks.length === 0 && state.instrumentSamplerBank !== "none") {
       state.instrumentSamplerBank = "none";
       const bankSelectReset = document.getElementById("instrumentSamplerBank");
@@ -651,5 +666,7 @@
   }
 
   window.applyAutoComposerInstrumentLayer = applyAutoComposerInstrumentLayer;
+  // Los otros dos que escriben en el hueco (instrument-health-guard y apply-genre-instrument-hint) preguntan aquí.
+  applyAutoComposerInstrumentLayer.esCaraDeSinteDeFusion = caraDeSinteDeFusion;
   if (typeof DEBUG_LOGGING !== 'undefined' && DEBUG_LOGGING) console.log('[AutoMig] applyAutoComposerInstrumentLayer cargado');
 })();

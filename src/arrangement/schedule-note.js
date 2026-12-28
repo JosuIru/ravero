@@ -294,6 +294,7 @@
     // Las banderas valen un paso y se bajan fuera de la guarda: si el evento cae y la canción pasa a un género
     // excluido, nadie llegaba a bajarlas y la pista se quedaba solo con el bombo.
     state.__stopTimeEnEsteCompas = false;
+    let quienAguantaElStopTime = null;
     state.__killswitchEnEsteCompas = false;
     if (window.EVENTO_UNICO !== false && state.autoComposerEnabled) {
       const generoEvento = String(state.autoComposerGenre || '').toLowerCase();
@@ -338,7 +339,16 @@
           } else {
             // STOP-TIME: la señal se publica aquí y el bucle de pistas (que sí conoce
             // cada trackId) calla todo salvo el kick.
-            state.__stopTimeEnEsteCompas = true;
+            // SOLO EL BOMBO… Y SIN BOMBO (2026-12-28, crossover y big beat de fusión): en el mismo compás caía el gesto que
+            // quita el bombo al entrar en el pico (plan-de-cancion, `bombo`) y quedaban casi dos segundos a cero, que se oyen
+            // como un fallo. Con el bombo callado o roto aguanta la batería entera: la banda para y el ritmo sigue. Se pregunta
+            // por lo que va a sonar (el clip del arreglo), no por el patrón vivo, que en el crossover escribía otros golpes.
+            const primerPaso = absoluteStep - step;
+            const bomboFuera = Boolean(state.__gestoHipnotico && state.__gestoHipnotico.tipo === 'bombo') || window.__falsoDropEnEsteCompas === true;
+            const vaANegras = !bomboFuera && [0, 1, 2, 3].every((pulso) => shouldTrackPlayWithArrangement('kick', pulso * STEPS / 4,
+              primerPaso + pulso * STEPS / 4, playbackPatterns, state.muted, state.soloed));
+            quienAguantaElStopTime = vaANegras ? /^kick/ : /^(kick|snare|clap|hihat|hat|openhat|ride|crash|tom|perc|conga|bongo)/;
+            state.__stopTimeEnEsteCompas = vaANegras;   // la lee la percusión electrónica: con la batería entera, ella también sigue
             const st = window.__eventoUnicoStats || (window.__eventoUnicoStats = { tijeras: 0, stops: 0 });
             if (step === 0) st.stops += 1;
           }
@@ -398,8 +408,8 @@
     // Usar for loop en lugar de forEach para evitar crear closures (reduce GC durante reproducción)
     for (let trackIdx = 0; trackIdx < playbackTracks.length; trackIdx++) {
       const track = playbackTracks[trackIdx];
-      // STOP-TIME del evento único: un compás donde solo queda el kick.
-      if (state.__stopTimeEnEsteCompas && !/^kick/.test(String(track || '').toLowerCase())) continue;
+      // STOP-TIME del evento único: un compás donde solo queda el kick (o la batería, si el bombo va suelto).
+      if (quienAguantaElStopTime && !quienAguantaElStopTime.test(String(track || '').toLowerCase())) continue;
       // FALSO DROP (baraja del club, lo arma run-bar): el primer compás de la llegada sin suelo.
       if (window.__falsoDropEnEsteCompas === true && /^(kick|bass|sub|reese|808)/.test(String(track || '').toLowerCase())) continue;
       // Killswitch: solo las pistas de guitarra (y el lead, que en estos géneros ES la

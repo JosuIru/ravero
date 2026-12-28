@@ -1687,7 +1687,7 @@
       const caraTimbre = String(window.getActiveSongRecipe()?.subgenre || "").toLowerCase();
       const paletaDeLaCara = window.FUSION_PALETA_POR_CARA !== false ? PALETA_DE_FUSION_POR_CARA[caraTimbre] : null;
       if (paletaDeLaCara && paletaDeLaCara[track]) return paletaDeLaCara[track];
-      if (track !== "synth_stab" && /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado)$/.test(caraTimbre)) {
+      if (track !== "synth_stab" && /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado|raiztribal|rabia)$/.test(caraTimbre)) {
         return track === "keys" ? "pluck" : "dark-chord";
       }
     }

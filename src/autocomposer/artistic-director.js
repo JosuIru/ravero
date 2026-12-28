@@ -203,7 +203,7 @@
     const receta = (typeof window.getActiveSongRecipe === 'function') ? window.getActiveSongRecipe() : null;
     if (receta) {
       const etiqueta = (String(receta.name || '') + ' ' + String(receta.subgenre || '')).toLowerCase();
-      if (/bigbeat|hardtek|digitalduro|ebm|indusjungle|psicobeat|electrofrances|rave/.test(etiqueta)) inclinacion = 0.15;
+      if (/bigbeat|hardtek|digitalduro|ebm|indusjungle|psicobeat|electrofrances|rave|raiztribal|rabia/.test(etiqueta)) inclinacion = 0.15;
       else if (/funk|cine|art|clasica|campanasprog|latina|balcan|arabe|celta|flamenca/.test(etiqueta)) inclinacion = -0.15;
     }
     const acotar = (valor) => Math.max(0.15, Math.min(1, valor));

@@ -40,31 +40,6 @@
   };
   const FASES_SIN_MANO = /intro|outro/;
 
-  // EL BREAK DE ROOTS ES DE LOS TAMBORES (10-29 noche, «algo más? → dales»). En el groove thrash tribal brasileño
-  // el puente es la batucada: la guitarra se queda en una raíz tenida (guitarra-del-riff.js) y los toms graves de la
-  // batería pisan con el djembé como surdos. En ese break el percusionista toca este ciclo además del suyo, y el último
-  // compás redobla en semicorcheas subiendo de grave a agudo para devolver el riff.
-  const TOMS_DEL_BREAK_DE_ROOTS = {
-    0: { tom: 'low', fuerza: 1.0 }, 3: { tom: 'low', fuerza: 0.7 }, 4: { tom: 'mid', fuerza: 0.85 },
-    6: { tom: 'low', fuerza: 0.75 }, 8: { tom: 'low', fuerza: 1.0 }, 10: { tom: 'mid', fuerza: 0.8 },
-    11: { tom: 'mid', fuerza: 0.6 }, 12: { tom: 'high', fuerza: 0.85 }, 14: { tom: 'mid', fuerza: 0.7 },
-  };
-  const TOMS_DEL_REDOBLE = ['low', 'mid', 'high'];
-  function esElBreakDeRaizTribal(caraMano) {
-    return caraMano === 'raiztribal' && /break/.test(String(state.autoComposerMacroPhase || ''));
-  }
-  function tomsDelBreakDeRaizTribal(paso, pasoEnCompas, time) {
-    if (typeof window.triggerTom !== 'function' || !window.audioCtx) return;
-    let ultimoCompas = false;
-    try { ultimoCompas = Boolean(window.getArrangementContextForStep?.(paso)?.isSectionEnd); } catch (e) { window.RedDeFallos?.avisar(e, 'tomsDelBreakDeRaizTribal: último compás del break'); }
-    const golpe = ultimoCompas
-      ? { tom: TOMS_DEL_REDOBLE[Math.min(2, Math.floor(pasoEnCompas / 6))], fuerza: pasoEnCompas % 4 === 0 ? 0.95 : 0.7 }
-      : TOMS_DEL_BREAK_DE_ROOTS[pasoEnCompas];
-    if (!golpe) return;
-    const destino = (window.channels && window.channels.snare && window.channels.snare.input) || window.masterBus || window.audioCtx.destination;
-    window.triggerTom(window.audioCtx, destino, time, golpe.fuerza, golpe.tom);
-  }
-
   let precargaLanzada = false;
   function asegurarBancos() {
     if (precargaLanzada) return;
@@ -94,7 +69,7 @@
       // percusionista invitado rueda encima del beat — es su idioma también.
       if (generoMano !== 'fusion') return false;
       const caraMano = caraDeFusion();
-      if (!/^(latina|fundamental|andina|indusjungle|flamenca|arabe|balcan|ragga|raiztribal)$/.test(caraMano)) return false;   // + raíz tribal (10-29): la batucada del groove thrash brasileño
+      if (!/^(latina|fundamental|andina|indusjungle|flamenca|arabe|balcan|ragga)$/.test(caraMano)) return false;
       // En indus-jungle (11-01) la mano es jungle: solo acompaña al break roto de lo alto, no a la máquina.
       if (caraMano === 'indusjungle') {
         const conElBreak = state.autoComposerSongRecipe?.drumVariantAlta === 'rotoDoble';
@@ -120,16 +95,16 @@
   /** Llamado desde trigger-hat en cada paso del secuenciador. */
   function maybeTriggerJunglePerc(time) {
     if (typeof state === 'undefined' || !state) return;
-    // Los toms son síntesis: no esperan a que carguen bongó y djembé.
-    const tocanLosToms = window.JUNGLE_PERC_ENABLED !== false && esElBreakDeRaizTribal(caraDeFusion());
-    const tocaLaMano = capaActiva();
-    if (!tocaLaMano && !tocanLosToms) return;
+    // Raíz-tribal no lleva este ciclo encima: sus tambores son la canción (tambores-de-la-tribu.js). Aquí solo se les da el
+    // reloj y la carga del djembé; el tom es síntesis, así que tocan aunque el banco no haya llegado.
+    const esLaTribu = Boolean(window.JUNGLE_PERC_ENABLED !== false && window.TamboresDeLaTribu?.caraActiva());
+    if (esLaTribu) asegurarBancos();
+    if (!esLaTribu && !capaActiva()) return;
     const paso = Number(state.playbackStepCounter);
     if (!Number.isFinite(paso) || paso === ultimoPasoDisparado) return;
     ultimoPasoDisparado = paso;
+    if (esLaTribu) { window.TamboresDeLaTribu.tocarPaso(paso, time); return; }
     const pasoEnCompas = ((paso % 16) + 16) % 16;
-    if (tocanLosToms) tomsDelBreakDeRaizTribal(paso, pasoEnCompas, time);
-    if (!tocaLaMano) return;
     const golpe = CICLO_JUNGLA[pasoEnCompas];
     if (!golpe) return;
     const compas = Math.floor(paso / 16);

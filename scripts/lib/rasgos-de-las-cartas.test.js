@@ -204,7 +204,7 @@ test('clasificar cuenta las 11 familias y todos los rasgos', () => {
   const porFamilia = rasgos.clasificar();
   assert.equal(Object.keys(porFamilia).length, 11);
   const total = Object.values(porFamilia).reduce((suma, fila) => suma + fila.rasgos, 0);
-  assert.equal(total, 2203);   // +10 (2026-12-26): quién conversa con quién en las diez caras de órbita; −1 (2026-12-21): cartas de fusión rehechas; +4 (2026-11-21): los rasgos de la carta de descontrol; +9 (2026-12-18): batida y teclado en tres caras de bossanova; +3 (2026-12-19): registro del teclado de bossanova
+  assert.equal(total, 2204);   // +1 (2026-12-27): carta nueva de raiz-tribal; +10 (2026-12-26): quién conversa con quién en las diez caras de órbita; −1 (2026-12-21): cartas de fusión rehechas; +4 (2026-11-21): los rasgos de la carta de descontrol; +9 (2026-12-18): batida y teclado en tres caras de bossanova; +3 (2026-12-19): registro del teclado de bossanova
   for (const fila of Object.values(porFamilia)) assert.ok(fila.comprobables <= fila.rasgos);
 });
 

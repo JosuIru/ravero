@@ -69,7 +69,6 @@
   // guitarra SOLA tocando una frase entera del riff (AAAB, cuatro compases) y en el quinto cae la banda de golpe;
   // y acaba con el riff hasta el final y un último golpe de todos a la vez, en seco, sin desvanecerse. Por eso
   // intro y outro van con el riff entero, y el último compás del outro es 'final'.
-  // Roots solo respira en el break: el riff calla en una raíz tenida y los tambores toman la canción.
   const COMPASES_DE_GUITARRA_SOLA = 4;
   function momentoDeLaSeccion(compasAbsoluto) {
     if (typeof window.getArrangementContextForStep !== 'function') return null;
@@ -309,8 +308,8 @@
       return window.RiffDeBajoDeCancion.solista(midiClip, { clip, chordRootForClip, chordRootPerBarForClip, traceComposition });
     }
     if (trackLower !== PISTA_DEL_RIFF[genero]) return false;
-    // El crossover respira por secciones (y lleva los ruidos de guitarra); el tribal y el metal solo callan el riff en el break.
-    const respira = receta.riffDeBajo === 'crossover' || receta.riffDeBajo === 'tribal' || GENEROS_CON_RIFF_DE_BANDA.test(genero);
+    // El crossover respira por secciones (y lleva los ruidos de guitarra); el metal solo calla el riff en el break.
+    const respira = receta.riffDeBajo === 'crossover' || GENEROS_CON_RIFF_DE_BANDA.test(genero);
     const conRuidosDeGuitarra = receta.riffDeBajo === 'crossover';
     const riffs = window.RiffDeBajoDeCancion;
     if (!riffs || typeof riffs.compas !== 'function' || !riffs.escritorDeCaraPara(genero)) return false;

@@ -2544,6 +2544,8 @@
       traceComposition({ generator: 'JungleCaraCalla', role: 'silencio' });
       return true;
     }
+    if (window.MaquinaDeLaRabia?.escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, traceComposition })) return true;   // fusión crossover: solista, martillo y colchón son de su máquina
+    if (window.MaquinaDeLaTribu?.escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, traceComposition })) return true;   // fusión raíz-tribal: voz, golpes y colchón son de su máquina
     if (trackLower === 'guitarra_metal' || trackLower === 'maquina' || trackLower === 'banda_del_alma') { const escritorDePistaPropia = trackLower === 'maquina' ? window.MaquinaDelAlma : (trackLower === 'banda_del_alma' ? window.MaquinaDelAlma?.banda : window.GuitarraMetalDeLosDuros); if (escritorDePistaPropia) return escritorDePistaPropia.escribirClip(midiClip, { clip, chordRootForClip, chordRootPerBarForClip, sectionForClip, traceComposition }); }   // los guitarrazos de los duros · la secuencia del alma electrónica (maquina-del-alma.js)
     // FLAMENCO, POR TABLA (2026-10-07, piloto de la fase E4): respuesta del instrumento, piano y cuerda de
     // cuadro y el dúo canónico que calla el resto. Las filas, su orden y su porqué están en
@@ -3126,7 +3128,7 @@
     if ((_arpGenre === 'fusion')
         && /^(keys|chords)$/.test(trackLower) && Number.isFinite(chordRootForClip)) {
       const caraAcople = (() => { try { return String((window.getActiveSongRecipe() || {}).subgenre || '').toLowerCase(); } catch (e) { return ''; } })();
-      const caraMaquinaAcople = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado)$/.test(caraAcople);
+      const caraMaquinaAcople = /^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado|raiztribal|rabia)$/.test(caraAcople);
       if (caraAcople === 'funk') {
         // La cara de electro-funk: el clavinet hace CHANK (el idioma que ya tiene funk).
         if (generarChankFunk(midiClip, { clip, chordRootForClip, chordRootPerBarForClip, traceComposition })) return true;
@@ -3179,7 +3181,7 @@
         caraEscritura = String((typeof window.getActiveSongRecipe === 'function'
           ? (window.getActiveSongRecipe() || {}) : {}).subgenre || '').toLowerCase();
       } catch (e) { caraEscritura = ''; }
-      if (/^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado)$/.test(caraEscritura)) {
+      if (/^(bigbeat|rave|darkpop|dublento|cine|psicobeat|indusjungle|hardtek|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|art|fundamental|digitalduro|ebm|electrofrances|sintenocturno|indusrock|riffsaturado|raiztribal|rabia)$/.test(caraEscritura)) {
         const golpesCara = /^(bigbeat|hardtek|digitalduro|ebm|electrofrances|indusjungle)$/.test(caraEscritura) ? 2 : 1;
         if (generarAcordeDeTechnoConCola(midiClip, {
           clip, chordRootForClip, chordRootPerBarForClip, golpesPorCompas: golpesCara, traceComposition,

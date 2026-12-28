@@ -72,6 +72,8 @@
     'drumandbass:jungle':   { kick: 'acoustic', snare: 'acoustic', hihat: 'metallic', clap: '909' },
     'drumandbass:halftime': { kick: '808', snare: 'industrialsnare', hihat: '808closed', clap: 'reverb' },
     'fusion:electro-rage':  { kick: '909', snare: 'clap909', hihat: '909closed', clap: 'layered' },   // la caja de ritmos es la mitad de lo electro (11-01)
+    'fusion:crossover-rage': { kick: 'industrialkick', snare: 'industrialsnare', hihat: '909closed', clap: 'layered' },   // la banda de tres pasó a máquina (12-28)
+    'fusion:raiz-tribal':   { kick: '909', snare: 'rim', hihat: 'metallic', clap: 'layered' },   // caja de aro: el cuerpo es de los tambores (12-27)
     'drumandbass:jump-up':  { kick: '909', snare: 'clap909', hihat: '909closed', clap: 'layered' },
     'jungle:techstep':      { kick: 'industrialkick', snare: 'industrialsnare', hihat: 'metallic', clap: 'clang' },
     'breakbeat:electro':    { kick: '808', snare: 'clap909', hihat: '808closed', clap: 'snap' },

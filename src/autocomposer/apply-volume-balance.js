@@ -191,7 +191,7 @@
           : !/^(distorted|supersaw|pluck|acid|industrial-stab|organ)$/.test(leadDeLaReceta);
         // dublento/cine añadidas al lado máquina (2026-08-26, 'que pueda más la base electrónica'):
         // son beats con un instrumento real ENCIMA — el lead (violín/trompeta) sigue a 0.95.
-        if (/bigbeat|big-beat|rave|darkpop|dark-synthpop|dublento|dub-cinematico|cine|psicobeat|breaks-psicodelicos|indusjungle|indus-jungle|hardtek|hard-techno|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|indie-electro|art-electronica|fundamental|digitalduro|digital-hardcore|ebm|electrofrances|french-electro|sintenocturno|outrun|riffsaturado|cuerda-volcanica/.test(etiquetaDominio)) {
+        if (/bigbeat|big-beat|rave|darkpop|dark-synthpop|dublento|dub-cinematico|cine|psicobeat|breaks-psicodelicos|indusjungle|indus-jungle|hardtek|hard-techno|flamenca|arabe|celta|balcan|clasica|ragga|trip|indietronica|indie-electro|art-electronica|fundamental|digitalduro|digital-hardcore|ebm|electrofrances|french-electro|sintenocturno|outrun|riffsaturado|raiztribal|rabia|cuerda-volcanica/.test(etiquetaDominio)) {
           // dark-chord/pluck son presets CALIENTES (oído 08-26 'el dark chord suena
           // mucho más alto'): bajan ellos, no se infla el resto contra el limitador.
           // "Suena más ambient que baile" (oído 08-27): la v1 del hueco bajaba también

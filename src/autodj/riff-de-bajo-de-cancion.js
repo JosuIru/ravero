@@ -366,13 +366,43 @@
   // crossover el riff de guitarra ES la canción y el bajo lo dobla al unísono; aquí lo escribe la cara una vez y lo
   // toca el bajo (este módulo) y la guitarra (guitarra-del-riff.js, por encima del bajo, en quintas).
   // [paso, intervalo, duración, desvío de velocity]. Vocabulario propio, no transcripción.
-  // TRIBAL (groove thrash tribal brasileño): medio tiempo pesado, la raíz ahogada que insiste, el roce de b2 y b5 y HUECOS
-  // —el riff deja sitio a los tambores, que en ese estilo son la mitad de la canción—. Figura AABA.
-  const CELDAS_TRIBALES = [
-    [[0, 0, 3, 0], [3, 0, 3, -6], [6, 0, 2, -10], [8, 1, 4, -4], [12, 0, 2, -6], [14, 0, 2, -10]],
-    [[0, 0, 2, 0], [2, 0, 2, -10], [4, 0, 2, -8], [6, 6, 2, -4], [8, 0, 4, 0], [12, -2, 2, -8], [14, 1, 2, -6]],
-    [[0, 0, 6, 0], [6, 0, 2, -8], [8, 3, 2, -6], [10, 1, 2, -6], [12, 0, 4, -4]],
-  ];
+  // TRIBAL (fusión raíz-tribal): la raíz que insiste, el roce de b2 y b5 y HUECOS para los tambores. Hasta el 2026-12-27 eran
+  // tres celdas de verso y tres de estribillo escritas a mano; ahora cada canción compone las suyas con esas mismas reglas:
+  //   · el compás se parte en grupos de 2, 3 y 4, y no todos llevan nota: ahí respira;
+  //   · abre en la raíz y vuelve a ella más de la mitad de las veces; el color es b2, b3, 4.ª, b5 o b7 por debajo;
+  //   · la última nota del compás tira hacia la raíz que viene: b2 o b7.
+  const PASOS_DEL_TRIBAL = 16;
+  const COLORES_TRIBALES = [1, 1, 3, 5, 6, -2];
+  function celdaTribal(aleatorio, delEstribillo) {
+    const largos = delEstribillo ? [2, 4, 4, 6] : [2, 2, 3, 3, 4];
+    const golpes = [];
+    let paso = 0;
+    while (paso < PASOS_DEL_TRIBAL) {
+      const quedan = PASOS_DEL_TRIBAL - paso;
+      const posibles = largos.filter((largo) => largo === quedan || quedan - largo >= 2);
+      const largo = posibles.length ? posibles[Math.floor(aleatorio() * posibles.length)] : quedan;
+      const respira = paso > 0 && aleatorio() < (delEstribillo ? 0.12 : 0.22);
+      if (!respira) {
+        const intervalo = paso === 0 || aleatorio() < 0.58 ? 0 : COLORES_TRIBALES[Math.floor(aleatorio() * COLORES_TRIBALES.length)];
+        golpes.push([paso, intervalo, largo, paso === 0 ? (delEstribillo ? 2 : 0) : (paso % 4 === 0 ? -4 : -8)]);
+      }
+      paso += largo;
+    }
+    const ultima = golpes[golpes.length - 1];
+    if (golpes.length > 2 && ultima[0] >= 10) ultima[1] = aleatorio() < 0.6 ? 1 : -2;
+    return golpes;
+  }
+  function tresCeldasTribales(aleatorio, delEstribillo) {
+    const celdas = [];
+    for (let intento = 0; celdas.length < 3 && intento < 24; intento += 1) {
+      const celda = celdaTribal(aleatorio, delEstribillo);
+      const conColor = celda.some(([, intervalo]) => intervalo !== 0);
+      const esNueva = !celdas.some((otra) => JSON.stringify(otra) === JSON.stringify(celda));
+      if (celda.length >= 3 && conColor && esNueva) celdas.push(celda);
+    }
+    while (celdas.length < 3) celdas.push([[0, 0, 4, 0], [6, 0, 2, -8], [8, 1, 4, -4]]);
+    return celdas;
+  }
   function dosCeldas(aleatorio, celdas) {
     const disponibles = celdas.map((_, indice) => indice);
     const primera = disponibles.splice(Math.floor(aleatorio() * disponibles.length), 1)[0];
@@ -381,23 +411,11 @@
   }
   // El de crossover lo escribe un generador aparte (riffs-de-crossover.js), que se engancha después de este archivo.
   const riffCrossover = (aleatorio) => window.RiffDeBajoDeCancion.escribirRiffDeBanda(aleatorio);
-  // EL PICO DE LA TRIBU (2026-12-04, juez de caras en raíz-tribal: «el pico no estrena ni una figura de sus 32», bajo sin
-  // material nuevo desde el compás 23 de 96 y guitarra desde el 48: dos celdas en AABA de principio a fin). Como en metal y
-  // crossover, el riff tiene ahora frase de ocho, pasadas que reparten las celdas de otra manera y un ESTRIBILLO propio:
-  // cuando la banda empuja, las notas se abren —la raíz larga, la b3 y el tritono que bajan a la b2— y los huecos para
-  // los tambores siguen ahí. Mismo vocabulario (raíz, b2, b3, 4.ª, b5, b7 por debajo): sigue siendo su canción.
-  const ESTRIBILLOS_TRIBALES = [
-    [[0, 0, 4, 2], [4, 0, 2, -6], [6, 1, 2, -4], [8, 0, 4, 0], [12, 6, 2, -4], [14, 5, 2, -6]],
-    [[0, 0, 2, 2], [2, 0, 2, -8], [4, 3, 4, -2], [8, 1, 4, -2], [12, 0, 4, 0]],
-    [[0, 0, 6, 2], [6, -2, 2, -6], [8, 0, 2, 0], [10, 0, 2, -8], [12, 1, 2, -4], [14, 3, 2, -4]],
-  ];
+  // EL PICO DE LA TRIBU (2026-12-04, juez de caras: «el pico no estrena ni una figura de sus 32»). El riff tiene frase de
+  // ocho, pasadas que reparten las celdas de otra manera y un ESTRIBILLO propio, de notas más abiertas.
   function riffTribal(aleatorio) {
-    const sacarTres = (lista) => {
-      const quedan = lista.map((sinUso, indice) => indice);
-      return [0, 1, 2].map(() => lista[quedan.splice(Math.floor(aleatorio() * quedan.length), 1)[0]]);
-    };
-    const [primera, segunda, tercera] = sacarTres(CELDAS_TRIBALES);
-    const [firme, respuesta, salida] = sacarTres(ESTRIBILLOS_TRIBALES);
+    const [primera, segunda, tercera] = tresCeldasTribales(aleatorio, false);
+    const [firme, respuesta, salida] = tresCeldasTribales(aleatorio, true);
     const frase = [primera, primera, segunda, primera, primera, primera, segunda, tercera];
     const fraseDelEstribillo = [firme, firme, respuesta, firme, firme, firme, respuesta, salida];
     return {
@@ -534,11 +552,22 @@
     // de cierre por DEBAJO de la raíz.
     'sub-de-dub': [[0, 'r', 7, 0], [8, 'r', 5, -4], [13, 'g', 3, -10]],
   };
+  // La máquina se carga después que este archivo: se envuelve al primer compás.
+  let compasEnvuelto = null;
+  function compasDeLaRabia(...datos) {
+    if (!compasEnvuelto) {
+      const compasDelRiff = compasDeBanda(3, true);
+      compasEnvuelto = window.MaquinaDeLaRabia ? window.MaquinaDeLaRabia.conPalabras(compasDelRiff) : compasDelRiff;
+    }
+    return compasEnvuelto(...datos);
+  }
   const ESCRITORES_DE_CARA = {
     ...Object.fromEntries(Object.entries(FIGURAS_DE_CARA_DE_HOUSE).map(([nombre, figura]) => [nombre, { riff: figuraFija(figura, GESTOS_DE_LA_FIGURA[nombre], nombre), compas: compasDeClub }])),
     pesado: { riff: riffPesado, compas: compasPesado },
     crossover: { riff: riffCrossover, compas: compasDeBanda(3, true) },
     tribal: { riff: riffTribal, compas: compasDeBanda(2) },
+    // El riff de crossover en un bajo que gruñe (2026-12-28): maquina-de-la-rabia.js le quita la púa, lo liga y le pone palabras.
+    rabia: { riff: riffCrossover, compas: (...datos) => compasDeLaRabia(...datos) },
   };
 
   const ESCRITORES = {

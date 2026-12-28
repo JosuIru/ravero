@@ -120,8 +120,8 @@
     if (typeof window.getActiveSongRecipe !== 'function') return 'funk';
     let cara = '';
     try { cara = String((window.getActiveSongRecipe() || {}).subgenre || '').toLowerCase(); } catch (e) { return 'funk'; }
-    if (/^(ebm|indusrock|riffsaturado|hardtek|digitalduro|indusjungle)$/.test(cara)) return 'maquina';
-    if (/^(bigbeat|rabia|electrofrances)$/.test(cara)) return 'riff';
+    if (/^(ebm|indusrock|riffsaturado|hardtek|digitalduro|indusjungle|raiztribal|rabia)$/.test(cara)) return 'maquina';
+    if (/^(bigbeat|electrofrances)$/.test(cara)) return 'riff';
     if (/^(rave|sintenocturno|cine|art)$/.test(cara)) return 'orquesta';
     if (/^psicobeat$/.test(cara)) return 'hipnotico';
     return 'funk';

@@ -300,7 +300,7 @@
         caraClub = String((typeof window.getActiveSongRecipe === 'function'
           ? (window.getActiveSongRecipe() || {}) : {}).subgenre || '').toLowerCase();
       } catch (e) { caraClub = ''; }
-      if (/^(bigbeat|rave|darkpop|psicobeat|indusjungle|hardtek|digitalduro|ebm|electrofrances|sintenocturno|ragga|balcan|celta|flamenca|fundamental)$/.test(caraClub)) {
+      if (/^(bigbeat|rave|darkpop|psicobeat|indusjungle|hardtek|digitalduro|ebm|electrofrances|sintenocturno|ragga|balcan|celta|flamenca|fundamental|raiztribal|rabia)$/.test(caraClub)) {
         // 0.5→0.3 y cola CORTA (oído 08-26 "ahora suena sucia la percusión"): a 0.5
         // con la cola larga del boom, dos graves apilados por golpe embarraban el bus
         // (la lección de los tres pisos de graves). El sub es un refuerzo del golpe,
