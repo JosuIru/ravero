@@ -574,7 +574,8 @@
     ...Object.fromEntries(Object.entries(FIGURAS_DE_CARA_DE_HOUSE).map(([nombre, figura]) => [nombre, { riff: figuraFija(figura, GESTOS_DE_LA_FIGURA[nombre], nombre), compas: compasDeClub }])),
     pesado: { riff: riffPesado, compas: compasPesado },
     crossover: { riff: riffCrossover, compas: compasDeBanda(3, true) },
-    tribal: { riff: riffTribal, compas: compasDeBanda(2) },
+    // Sobre la segunda menor, los colores del bajo se quedan en el modo de la canción (maquina-de-la-tribu.js).
+    tribal: { riff: riffTribal, compas: (riff, ayudantes, raiz, ...resto) => compasDeBanda(2)(riff, ayudantes, raiz, ...resto).map((golpe) => ({ ...golpe, pitch: window.MaquinaDeLaTribu?.enElModoDeLaCancion?.(golpe.pitch, raiz) ?? golpe.pitch })) },
     // El riff de crossover en un bajo que gruñe (2026-12-28): maquina-de-la-rabia.js le quita la púa, lo liga y le pone palabras.
     rabia: { riff: riffCrossover, compas: (...datos) => compasDeLaRabia(...datos) },
   };

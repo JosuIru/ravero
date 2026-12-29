@@ -91,7 +91,8 @@
     };
     src.onended = liberar;
     const esperaMs = Math.max(0, ((Number(time) || 0) - audioCtx.currentTime) * 1000);
-    safetyTimerId = setTimeout(liberar, Math.max(300, esperaMs + bufferDuration * 1000 + 500));
+    // En un cálculo en archivo (radio, exportar) no: cortaría el golpe antes de sonar (ver percusion-de-muestras.js).
+    if (typeof audioCtx.startRendering !== 'function') safetyTimerId = setTimeout(liberar, Math.max(300, esperaMs + bufferDuration * 1000 + 500));
   }
 
   // Acento de címbalos de dedo (zills/sagat): destello metálico cristalino sobre el

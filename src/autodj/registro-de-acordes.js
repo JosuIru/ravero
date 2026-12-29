@@ -71,6 +71,8 @@
 
   window.RegistroDeAcordes = {
     unificar,
+    /** El grado (0-11 sobre la tónica viva) de la raíz de ese compás; undefined si nadie lo ha decidido. Lo lee el coro de la tribu. */
+    gradoEn: (compas) => (registro.clave === claveDeLaCancion() ? registro.gradoPorCompas.get(compas) : undefined),
     informe: () => ({ clave: registro.clave, compases: registro.gradoPorCompas.size, pedidos: registro.pedidos,
       corregidos: registro.corregidos, registrados: registro.registrados }),
   };

@@ -57,7 +57,7 @@
    "node --test scripts/eval/bajista-de-la-cancion.test.js"
   ],
   "estado": "huerfana",
-  "ultimoCambio": "",
+  "ultimoCambio": "2026-12-27",
   "textoBuscable": "scripts/eval/bajista-de-la-cancion.test.js el bajista de la canción: de vez en cuando otro bajo, y de vez en cuando un rato sin bajo (src/autocomposer/bajista-de-la-cancion.js). node --test scripts/eval/bajista-de-la-cancion.test.js el bajista de la canción: de vez en cuando otro bajo, y de vez en cuando un rato sin bajo (src/autocomposer/bajista-de-la-cancion.js). node --test scripts/eval/bajista-de-la-cancion.test.js"
  },
  {
@@ -305,6 +305,20 @@
   "estado": "viva",
   "ultimoCambio": "2026-12-01",
   "textoBuscable": "scripts/eval/control-melodia-real.js control el juez de melodía contra melodías reales (2026-11-21). control — el juez de melodía contra melodías reales (2026-11-21). ¿el lector `melodia` (saltarina, frase-sin-reposo, saltos-sin-compensar) suspende a la música de verdad? es el control negativo del juez: si una melodía real sale con defecto, el defecto es del listón, no de ravero. pasa el lector, tal cual, sobre las melodías de 909 canciones de pop (pop909, scripts/lib/corpus-pop909.js), el soprano de los corales de bach (las dos, melodía cantada) y sobre las melodías de baile de thesession y nottingham (reels, jigs, hornpipes, polkas, marchas, valses), con el listón que el lector aplicaría a cada una (`listonde`: cantada o baile instrumental).  falla (sale con 1) si con su listón más del 15 % de las piezas reales de un grupo sale acusada de algo. el 21-11, antes de calibrar, los reels reales salían saltarina en el 39 % y sin-reposo en el 59 %, y el pop real saltos-sin-compensar en el 28 %.  uso: node scripts/eval/control-melodia-real.js            (tabla por familia y el veredicto) node scripts/eval/control-melodia-real.js --sin-perfil  (todo con el listón de melodía cantada)"
+ },
+ {
+  "ruta": "scripts/eval/coro-de-la-tribu.test.js",
+  "familia": "eval",
+  "nombre": "EL CORO DE LA TRIBU",
+  "pregunta": "¿la gente entra donde debe, deja solos a los tambores al principio y cambia de canción en canción?",
+  "comando": "npm run test:corodelatribu",
+  "alias": [
+   "test:corodelatribu"
+  ],
+  "ejemplos": [],
+  "estado": "viva",
+  "ultimoCambio": "",
+  "textoBuscable": "scripts/eval/coro-de-la-tribu.test.js el coro de la tribu ¿la gente entra donde debe, deja solos a los tambores al principio y cambia de canción en canción? el coro de la tribu — ¿la gente entra donde debe, deja solos a los tambores al principio y cambia de canción en canción? (2026-12-29) carga coro-de-la-tribu.js en un `vm`, sin audio, y mira qué canta en cada sección. también que un cálculo en archivo no corte los golpes. uso: node --test scripts/eval/coro-de-la-tribu.test.js"
  },
  {
   "ruta": "scripts/eval/coste-del-hilo-de-audio.js",
@@ -841,7 +855,7 @@
   "alias": [],
   "ejemplos": [],
   "estado": "huerfana",
-  "ultimoCambio": "",
+  "ultimoCambio": "2026-12-27",
   "textoBuscable": "scripts/eval/motivo-de-bajo.test.js prueba del motivo de bajo por canción (motivo-de-bajo.js): que no mueva el ritmo, que el compás empiece en la raíz, que nada se salga de la escala, que cada canción traiga el suyo y que el sub se quede quieto debajo del bajo medio. prueba del motivo de bajo por canción (motivo-de-bajo.js): que no mueva el ritmo, que el compás empiece en la raíz, que nada se salga de la escala, que cada canción traiga el suyo y que el sub se quede quieto debajo del bajo medio."
  },
  {
@@ -1032,7 +1046,7 @@
   "alias": [],
   "ejemplos": [],
   "estado": "huerfana",
-  "ultimoCambio": "",
+  "ultimoCambio": "2026-12-27",
   "textoBuscable": "scripts/eval/progresiones-de-banda.test.js prueba de los acordes y los ritmos por canción (progresiones-de-banda.js, ritmos-de-la-cancion.js, deejay-instrumental.js): que cada canción traiga los suyos, que repetir la canción los repita y que ninguna cara se salga de lo que pide su carta. prueba de los acordes y los ritmos por canción (progresiones-de-banda.js, ritmos-de-la-cancion.js, deejay-instrumental.js): que cada canción traiga los suyos, que repetir la canción los repita y que ninguna cara se salga de lo que pide su carta."
  },
  {

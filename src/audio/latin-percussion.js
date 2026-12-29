@@ -131,7 +131,8 @@
       };
       src.onended = liberarGolpe;
       const esperaMs = Math.max(0, ((Number(time) || 0) - audioCtx.currentTime) * 1000);
-      safetyTimerId = setTimeout(liberarGolpe, Math.max(300, esperaMs + buffer.duration * 1000 + 500));
+      // En un cálculo en archivo (radio, exportar) no: cortaría el golpe antes de sonar (ver percusion-de-muestras.js).
+      if (typeof audioCtx.startRendering !== 'function') safetyTimerId = setTimeout(liberarGolpe, Math.max(300, esperaMs + buffer.duration * 1000 + 500));
     } catch (e) {
       return false;
     }

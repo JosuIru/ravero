@@ -530,6 +530,7 @@
   "src/ui/interruptor-de-voces.js",
   "src/audio/asiandub-hand-percussion.js",
   "src/audio/tambores-de-la-tribu.js",
+  "src/audio/coro-de-la-tribu.js",
   "src/audio/jungle-hand-percussion.js",
   "src/audio/celtic-percussion.js",
   "src/audio/latin-percussion.js",

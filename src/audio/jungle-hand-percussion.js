@@ -96,14 +96,13 @@
   function maybeTriggerJunglePerc(time) {
     if (typeof state === 'undefined' || !state) return;
     // Raíz-tribal no lleva este ciclo encima: sus tambores son la canción (tambores-de-la-tribu.js). Aquí solo se les da el
-    // reloj y la carga del djembé; el tom es síntesis, así que tocan aunque el banco no haya llegado.
+    // reloj: su djembé lo pide coro-de-la-tribu.js, y el tom es síntesis, así que tocan aunque el banco no haya llegado.
     const esLaTribu = Boolean(window.JUNGLE_PERC_ENABLED !== false && window.TamboresDeLaTribu?.caraActiva());
-    if (esLaTribu) asegurarBancos();
     if (!esLaTribu && !capaActiva()) return;
     const paso = Number(state.playbackStepCounter);
     if (!Number.isFinite(paso) || paso === ultimoPasoDisparado) return;
     ultimoPasoDisparado = paso;
-    if (esLaTribu) { window.TamboresDeLaTribu.tocarPaso(paso, time); return; }
+    if (esLaTribu) { window.TamboresDeLaTribu.tocarPaso(paso, time); window.TamboresDeLaTribu.coro?.tocarPaso(paso, time); return; }
     const pasoEnCompas = ((paso % 16) + 16) % 16;
     const golpe = CICLO_JUNGLA[pasoEnCompas];
     if (!golpe) return;

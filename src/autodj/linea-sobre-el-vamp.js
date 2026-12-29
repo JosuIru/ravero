@@ -53,7 +53,12 @@
 
   function actuaEn(pista) {
     const estado = window.state || {};
-    if ((estado.autoComposerSongRecipe || {}).esVamp !== true) return false;
+    const receta = estado.autoComposerSongRecipe || {};
+    if (receta.esVamp !== true) return false;
+    // LA CARA QUE COMPONE CON SU MÁQUINA RECIBE LA RAÍZ DE VERDAD (2026-12-29, render de raíz tribal con testigo de notas). Sus
+    // solistas ya viajan solos y construyen un modo entero o doblan el riff del bajo sobre lo que reciben: con el ancla en la
+    // quinta, el frigio de La salía en Mi (Fa♯ y Do♯ sobre un colchón de La) y crossover doblaba el riff en otro tono.
+    if (receta.maquinaDeLaTribu === true || receta.maquinaDeLaRabia === true) return false;
     if (!PISTAS_QUE_CANTAN.test(String(pista || '').toLowerCase())) return false;
     const genero = String(estado.autoComposerGenre || '').toLowerCase();
     return !(typeof window.isBandGenre === 'function' && window.isBandGenre(genero));

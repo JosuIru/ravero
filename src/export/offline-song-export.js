@@ -491,6 +491,8 @@
     }
     // Los gongs de las caras de Asia 🏯 los dispara el secuenciador, no una pista: nadie más los espera.
     try { await window.AsiaIdioma?.asegurarParaExport?.(); } catch (e) { window.RedDeFallos?.avisar(e, 'export: gongs de Asia'); }
+    // Los tambores de raíz tribal y su gente (coro-de-la-tribu.js), por lo mismo.
+    try { await window.TamboresDeLaTribu?.coro?.asegurarParaExport?.(); } catch (e) { window.RedDeFallos?.avisar(e, 'export: tambores de la tribu'); }
     // La batería de samples también se espera (ver asegurarKitsParaExport en real-drum-samples.js): sin
     // esto el export tomaba la batería sintética de reserva si la segunda fase de carga no había llegado.
     if (typeof window.asegurarKitsParaExport === 'function') {

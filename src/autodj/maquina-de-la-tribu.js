@@ -183,11 +183,25 @@
     pad: { suelo: SUELO_DEL_COLCHON, escribir: colchonDelCompas },
   };
 
+  // EL MODO ES EL DE LA CANCIÓN, NO EL DE CADA ACORDE (2026-12-29, raíz tribal «desentona»: el 35 % de lo que cantaba el solista
+  // caía fuera). La armonía alterna la tónica y su segunda menor; escrito sobre esa raíz, el frigio entero subía un semitono y
+  // en el compás de La♯ sonaban Re♯, Fa♯ y Sol♯ contra una canción en La. Lo que se sale baja al grado que tiene debajo. Solo en
+  // ese acorde: sobre la tónica los colores de paso del bajo (la quinta bemol) son a propósito. Lo usa también riffTribal.
+  const claseDe = (altura) => ((Math.round(altura) % 12) + 12) % 12;
+  const CLASES_DEL_FRIGIO = new Set(FRIGIO.map(claseDe));
+  function enElModoDeLaCancion(altura, raizDelAcorde, desplazamiento) {
+    const estado = window.state || {};
+    const tonica = (Number(estado.autoComposerPhraseRoot) || 48) + (Number.isFinite(Number(desplazamiento)) ? Number(desplazamiento) : Number(estado.autoComposerKeyShift) || 0);
+    if (claseDe(raizDelAcorde - tonica) !== 1) return altura;
+    return CLASES_DEL_FRIGIO.has(claseDe(altura - tonica)) ? altura : altura - 1;
+  }
+
   /** Escribe el clip si la cara lo pide y la pista es suya. Devuelve true si lo ha escrito (aunque quede en silencio). */
-  function escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, traceComposition } = {}) {
+  function escribir(midiClip, { trackLower, clip, chordRootForClip, chordRootPerBarForClip, keyShiftForClip, traceComposition } = {}) {
     const escritor = ESCRITORES[trackLower];
     const tambores = window.TamboresDeLaTribu;
     if (!escritor || !midiClip || !clip || !tambores || !recetaDeLaTribu()) return false;
+    tambores.coro?.pedirSonidos();   // al componer, para que el djembé y la gente estén cuando suene el primer compás
     const compases = Math.max(1, Math.round(Number(clip.durationBars) || 1));
     const compasInicial = Math.max(0, Math.round(Number(clip.startBar) || 0));
     const notas = [];
@@ -198,7 +212,7 @@
       const delCompas = tambores.compas(compasInicial + indice);
       const momento = tambores.momento(compasInicial + indice);
       for (const golpe of escritor.escribir(delCompas, momento, enSuOctava(raizDelCompas, escritor.suelo), compasInicial + indice)) {
-        notas.push({ ...golpe, startStep: golpe.startStep + indice * PASOS });
+        notas.push({ ...golpe, pitch: enElModoDeLaCancion(golpe.pitch, raizDelCompas, keyShiftForClip), startStep: golpe.startStep + indice * PASOS });
       }
     }
     midiClip.notes = notas;
@@ -211,5 +225,5 @@
     return true;
   }
 
-  window.MaquinaDeLaTribu = { escribir, materialDeLaCancion };
+  window.MaquinaDeLaTribu = { escribir, materialDeLaCancion, enElModoDeLaCancion };
 })();

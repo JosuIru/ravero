@@ -45,6 +45,10 @@
       for (const nodo of nodos) { try { if (nodo) nodo.disconnect(); } catch (e) { window.RedDeFallos?.avisar(e, 'desconectar un nodo de percusión de muestras'); } }
     };
     fuente.onended = liberar;
+    // En un cálculo en archivo (la radio, exportar, las grabaciones de prueba) el temporizador corta el golpe ANTES de que suene: cuenta en
+    // tiempo real, y allí primero se compone todo y luego se calcula, a menos velocidad que el reloj si el equipo va cargado. Medido el
+    // 2026-12-29 en raíz tribal: djembé perdido, distinto en cada grabación. Ahí `onended` llega siempre y no hace falta red.
+    if (typeof fuente.context.startRendering === 'function') return;
     const esperaMs = Math.max(0, ((Number(tiempo) || 0) - fuente.context.currentTime) * 1000);
     temporizador = setTimeout(liberar, Math.max(300, esperaMs + duracionSeg * 1000 + 500));
   }
